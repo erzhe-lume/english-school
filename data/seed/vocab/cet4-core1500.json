@@ -1,0 +1,9864 @@
+{
+"book": "cet4-core1500",
+"level": "cet4",
+"words": [
+{
+"headword": "peril",
+"phonetic": "[ˈperəl]",
+"pos": "n.",
+"meaningCn": "n.危险"
+},
+{
+"headword": "experienced",
+"phonetic": "[ɪkˈspɪəriənst]",
+"pos": "adj.",
+"meaningCn": "adj.有经验的；熟练的"
+},
+{
+"headword": "confess",
+"phonetic": "[kənˈfes]",
+"pos": "v.",
+"meaningCn": "v.承认；坦⽩"
+},
+{
+"headword": "murder",
+"phonetic": "[ˈmɜːdə(r)]",
+"pos": "n.",
+"meaningCn": "n./v.谋杀"
+},
+{
+"headword": "mortgage",
+"phonetic": "[ˈmɔːgɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.按揭贷款"
+},
+{
+"headword": "cite",
+"phonetic": "[saɪt]",
+"pos": "v.",
+"meaningCn": "v.引⽤；列举"
+},
+{
+"headword": "account",
+"phonetic": "[əˈkaʊnt]",
+"pos": "n.",
+"meaningCn": "n.账户；描述v.认为是"
+},
+{
+"headword": "accountable",
+"phonetic": "[əˈkaʊntəbl]",
+"pos": "adj.",
+"meaningCn": "adj.负责任的"
+},
+{
+"headword": "discount",
+"phonetic": "[ˈdɪskaʊnt]",
+"pos": "n.",
+"meaningCn": "n.折扣"
+},
+{
+"headword": "charge",
+"phonetic": "[tʃaːdʒ]",
+"pos": "n.",
+"meaningCn": "n.收费；控告；掌管；电荷v.收费；控诉；充电"
+},
+{
+"headword": "organism",
+"phonetic": "[ˈɔːgənɪzəm]",
+"pos": "n.",
+"meaningCn": "n.有机体；⽣物体"
+},
+{
+"headword": "journalism",
+"phonetic": "[ˈdʒɜːnəlɪzəm]",
+"pos": "n.",
+"meaningCn": "n.新闻业"
+},
+{
+"headword": "journal",
+"phonetic": "[ˈdʒɜːnl]",
+"pos": "n.",
+"meaningCn": "n.杂志；期刊；⽇记"
+},
+{
+"headword": "capital",
+"phonetic": "[ˈk(pɪtl]",
+"pos": "n.",
+"meaningCn": "n.⾸都；资⾦；⼤写字⺟adj.资本的"
+},
+{
+"headword": "credit",
+"phonetic": "[ˈkredɪt]",
+"pos": "n.",
+"meaningCn": "n.信⽤；信⽤贷款"
+},
+{
+"headword": "incredible",
+"phonetic": "[ɪnˈkredəbl]",
+"pos": "adj.",
+"meaningCn": "adj.难以置信的；极好的"
+},
+{
+"headword": "civil",
+"phonetic": "[ˈsɪvl]",
+"pos": "adj.",
+"meaningCn": "adj.公⺠的；⺠事的"
+},
+{
+"headword": "citizen",
+"phonetic": "[ˈsɪtɪzn]",
+"pos": "n.",
+"meaningCn": "n.市⺠"
+},
+{
+"headword": "civilization",
+"phonetic": "[ˌsɪvəlaɪˈzeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.⽂明；开化"
+},
+{
+"headword": "campaign",
+"phonetic": "[k(mˈpeɪn]",
+"pos": "n.",
+"meaningCn": "n.活动；战役"
+},
+{
+"headword": "campus",
+"phonetic": "[ˈk(mpəs]",
+"pos": "n.",
+"meaningCn": "n.校园"
+},
+{
+"headword": "barrier",
+"phonetic": "[ˈb(riə(r)]",
+"pos": "n.",
+"meaningCn": "n.屏障；障碍"
+},
+{
+"headword": "squeeze",
+"phonetic": "[skwiːz]",
+"pos": "v.",
+"meaningCn": "v.挤；压"
+},
+{
+"headword": "aptitude",
+"phonetic": "[ˈ(ptɪtjuːd]",
+"pos": "n.",
+"meaningCn": "n.能⼒；天赋"
+},
+{
+"headword": "adapt",
+"phonetic": "[əˈd(pt]",
+"pos": "v.",
+"meaningCn": "v.改编；适应"
+},
+{
+"headword": "phase",
+"phonetic": "[feɪz]",
+"pos": "n.",
+"meaningCn": "n.阶段；时期"
+},
+{
+"headword": "cabinet",
+"phonetic": "[ˈk(bɪnət]",
+"pos": "n.",
+"meaningCn": "n.储藏柜；内阁"
+},
+{
+"headword": "blanket",
+"phonetic": "[ˈbl(ŋkɪt]",
+"pos": "n.",
+"meaningCn": "n.⽑毯adj.总结的"
+},
+{
+"headword": "bundle",
+"phonetic": "[ˈbʌndl]",
+"pos": "n.",
+"meaningCn": "n.捆；⼀批"
+},
+{
+"headword": "sparkle",
+"phonetic": "[ˈspaːkl]",
+"pos": "n.",
+"meaningCn": "n.闪烁；活⼒v.闪耀"
+},
+{
+"headword": "startle",
+"phonetic": "[ˈstaːtl]",
+"pos": "v.",
+"meaningCn": "v.使惊吓"
+},
+{
+"headword": "packet",
+"phonetic": "[ˈp(kɪt]",
+"pos": "n.",
+"meaningCn": "n.⼩包裹"
+},
+{
+"headword": "scenery",
+"phonetic": "[ˈsiːnəri]",
+"pos": "n.",
+"meaningCn": "n.⻛景；舞台布景"
+},
+{
+"headword": "anchor",
+"phonetic": "[ˈ(ŋkə(r)]",
+"pos": "n.",
+"meaningCn": "n.锚v.抛锚"
+},
+{
+"headword": "custom",
+"phonetic": "[ˈkʌstəm]",
+"pos": "n.",
+"meaningCn": "n.⻛俗；习惯"
+},
+{
+"headword": "counter",
+"phonetic": "[ˈkaʊntə(r)]",
+"pos": "n.",
+"meaningCn": "n.柜台；对⽴⾯adj.反⾯的v.反驳"
+},
+{
+"headword": "shelter",
+"phonetic": "[ˈʃeltə(r)]",
+"pos": "n.",
+"meaningCn": "n.庇护处v.躲避；保护"
+},
+{
+"headword": "hinder",
+"phonetic": "[ˈhɪndə(r)]",
+"pos": "v.",
+"meaningCn": "v.妨碍；阻碍"
+},
+{
+"headword": "contend",
+"phonetic": "[kənˈtend]",
+"pos": "v.",
+"meaningCn": "v.声称；主张；竞争"
+},
+{
+"headword": "content",
+"phonetic": "[ˈkɒntent]",
+"pos": "n.",
+"meaningCn": "n.内容；⽬录adj.满意的v.使满意"
+},
+{
+"headword": "imply",
+"phonetic": "[ɪmˈplaɪ]",
+"pos": "v.",
+"meaningCn": "v.暗示；说明"
+},
+{
+"headword": "implicit",
+"phonetic": "[ɪmˈplɪsɪt]",
+"pos": "adj.",
+"meaningCn": "adj.含蓄的；内含的"
+},
+{
+"headword": "implication",
+"phonetic": "[ˌɪmplɪˈkeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.可能的影响；暗指；牵涉"
+},
+{
+"headword": "flexible",
+"phonetic": "[ˈfleksəbl]",
+"pos": "adj.",
+"meaningCn": "adj.灵活的"
+},
+{
+"headword": "debate",
+"phonetic": "[dɪˈbeɪt]",
+"pos": "n.",
+"meaningCn": "n./v.讨论；辩论"
+},
+{
+"headword": "declare",
+"phonetic": "[dɪˈkleə(r)]",
+"pos": "v.",
+"meaningCn": "v.声明；宣告"
+},
+{
+"headword": "detail",
+"phonetic": "[ˈdiːteɪl]",
+"pos": "n.",
+"meaningCn": "n.细节；详情"
+},
+{
+"headword": "determine",
+"phonetic": "[dɪˈtɜːmɪn]",
+"pos": "v.",
+"meaningCn": "v.决定；决⼼"
+},
+{
+"headword": "devote",
+"phonetic": "[dɪˈvəʊt]",
+"pos": "v.",
+"meaningCn": "v.奉献；专⽤于"
+},
+{
+"headword": "devotion",
+"phonetic": "[dɪˈvəʊʃn]",
+"pos": "n.",
+"meaningCn": "n.奉献；忠诚"
+},
+{
+"headword": "decline",
+"phonetic": "[dɪˈklaɪn]",
+"pos": "v.",
+"meaningCn": "v./n.减少；下降"
+},
+{
+"headword": "medium",
+"phonetic": "[ˈmiːdiəm]",
+"pos": "adj.",
+"meaningCn": "adj.中等的n.媒介"
+},
+{
+"headword": "immediate",
+"phonetic": "[ɪˈmiːdiət]",
+"pos": "adj.",
+"meaningCn": "adj.⽴即的；⽬前的"
+},
+{
+"headword": "intermediate",
+"phonetic": "[ˌɪntəˈmiːdiət]",
+"pos": "adj.",
+"meaningCn": "adj.中间的；中级的"
+},
+{
+"headword": "command",
+"phonetic": "[kəˈmaːnd]",
+"pos": "v.",
+"meaningCn": "v.命令n.指示；命令"
+},
+{
+"headword": "recommend",
+"phonetic": "[ˌrekəˈmend]",
+"pos": "v.",
+"meaningCn": "v.推荐；劝告"
+},
+{
+"headword": "minister",
+"phonetic": "[ˈmɪnɪstə(r)]",
+"pos": "n.",
+"meaningCn": "n.部⻓；⼤⾂"
+},
+{
+"headword": "minor",
+"phonetic": "[ˈmaɪnə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.少数的；次要的；较⼩的"
+},
+{
+"headword": "complex",
+"phonetic": "[ˈkɒmpleks]",
+"pos": "adj.",
+"meaningCn": "adj.复杂的"
+},
+{
+"headword": "prominent",
+"phonetic": "[ˈprɒmɪnənt]",
+"pos": "adj.",
+"meaningCn": "adj.突出的；杰出的"
+},
+{
+"headword": "edition",
+"phonetic": "[ɪˈdɪʃn]",
+"pos": "n.",
+"meaningCn": "n.版本"
+},
+{
+"headword": "editor",
+"phonetic": "[ˈedɪtə(r)]",
+"pos": "n.",
+"meaningCn": "n.编辑；编者"
+},
+{
+"headword": "radical",
+"phonetic": "[ˈr(dɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.激进的；根本的n.激进分⼦"
+},
+{
+"headword": "ample",
+"phonetic": "[ˈ(mpl]",
+"pos": "adj.",
+"meaningCn": "adj.充⾜的；⾜够的"
+},
+{
+"headword": "voyage",
+"phonetic": "[ˈvɔɪɪdʒ]",
+"pos": "v.",
+"meaningCn": "v./n.航⾏；航海"
+},
+{
+"headword": "bonus",
+"phonetic": "[ˈbəʊnəs]",
+"pos": "n.",
+"meaningCn": "n.奖⾦；红利"
+},
+{
+"headword": "migrate",
+"phonetic": "[maɪˈgreɪt]",
+"pos": "v.",
+"meaningCn": "v.迁徙；迁移"
+},
+{
+"headword": "migrant",
+"phonetic": "[ˈmaɪgrənt]",
+"pos": "n.",
+"meaningCn": "n.移⺠；候⻦"
+},
+{
+"headword": "obese",
+"phonetic": "[əʊˈbiːs]",
+"pos": "adj.",
+"meaningCn": "adj.肥胖的；病态肥胖的"
+},
+{
+"headword": "bid",
+"phonetic": "[bɪd]",
+"pos": "v.",
+"meaningCn": "v./n.出价；投标；努⼒争取"
+},
+{
+"headword": "glory",
+"phonetic": "[ˈglɔːri]",
+"pos": "n.",
+"meaningCn": "n.荣誉；光荣"
+},
+{
+"headword": "judgement",
+"phonetic": "[ˈdʒʌdʒmənt]",
+"pos": "",
+"meaningCn": "（亦作judgment）n.判断；判决；意⻅"
+},
+{
+"headword": "liquid",
+"phonetic": "[ˈlɪkwɪd]",
+"pos": "n.",
+"meaningCn": "n.液体adj.液体的"
+},
+{
+"headword": "diminish",
+"phonetic": "[dɪˈmɪnɪʃ]",
+"pos": "v.",
+"meaningCn": "v.减少；降低"
+},
+{
+"headword": "delete",
+"phonetic": "[dɪˈliːt]",
+"pos": "v.",
+"meaningCn": "v.删除"
+},
+{
+"headword": "delighted",
+"phonetic": "[dɪˈlaɪtɪd]",
+"pos": "adj.",
+"meaningCn": "adj.⾼兴的；快乐的"
+},
+{
+"headword": "deny",
+"phonetic": "[dɪˈnaɪ]",
+"pos": "v.",
+"meaningCn": "v.否定；否认；拒绝"
+},
+{
+"headword": "department",
+"phonetic": "[dɪˈpaːtmənt]",
+"pos": "n.",
+"meaningCn": "n.部⻔；部；司"
+},
+{
+"headword": "deposit",
+"phonetic": "[dɪˈpɒzɪt]",
+"pos": "v.",
+"meaningCn": "v.储存；放置n.订⾦；存"
+},
+{
+"headword": "despite",
+"phonetic": "[dɪˈspaɪt]",
+"pos": "prep.",
+"meaningCn": "prep.尽管；不管"
+},
+{
+"headword": "domestic",
+"phonetic": "[dəˈmestɪk]",
+"pos": "adj.",
+"meaningCn": "adj.国内的；家庭的；驯养的"
+},
+{
+"headword": "partial",
+"phonetic": "[ˈpaːʃl]",
+"pos": "adj.",
+"meaningCn": "adj.部分的；偏袒的"
+},
+{
+"headword": "depart",
+"phonetic": "[dɪˈpaːt]",
+"pos": "v.",
+"meaningCn": "v.离开；出发；启程；离职"
+},
+{
+"headword": "departure",
+"phonetic": "[dɪˈpaːtʃə(r)]",
+"pos": "n.",
+"meaningCn": "n.离开；启程"
+},
+{
+"headword": "derive",
+"phonetic": "[dɪˈraɪv]",
+"pos": "v.",
+"meaningCn": "v.（使）起源；获得"
+},
+{
+"headword": "deprive",
+"phonetic": "[dɪˈpraɪv]",
+"pos": "v.",
+"meaningCn": "v.剥夺；使丧失"
+},
+{
+"headword": "particle",
+"phonetic": "[ˈpaːtɪkl]",
+"pos": "n.",
+"meaningCn": "n.粒⼦；微粒"
+},
+{
+"headword": "particularly",
+"phonetic": "[pəˈtɪkjələli]",
+"pos": "adv.",
+"meaningCn": "adv.尤其；特别"
+},
+{
+"headword": "circuit",
+"phonetic": "[ˈsɜːkɪt]",
+"pos": "n.",
+"meaningCn": "n.环⾏；巡回；电路"
+},
+{
+"headword": "circular",
+"phonetic": "[ˈsɜːkjələ(r)]",
+"pos": "adj.",
+"meaningCn": "adj.圆的；环形的；循环的"
+},
+{
+"headword": "circulate",
+"phonetic": "[ˈsɜːkjəleɪt]",
+"pos": "v.",
+"meaningCn": "v.循环；流传"
+},
+{
+"headword": "extend",
+"phonetic": "[ɪkˈstend]",
+"pos": "v.",
+"meaningCn": "v.延伸；扩展"
+},
+{
+"headword": "extension",
+"phonetic": "[ɪkˈstenʃn]",
+"pos": "n.",
+"meaningCn": "n.延伸；延⻓"
+},
+{
+"headword": "extensive",
+"phonetic": "[ɪkˈstensɪv]",
+"pos": "adj.",
+"meaningCn": "adj.⼴阔的；⼴泛的"
+},
+{
+"headword": "comparative",
+"phonetic": "[kəmˈp(rətɪv]",
+"pos": "adj.",
+"meaningCn": "adj.⽐较的；相⽐的"
+},
+{
+"headword": "appear",
+"phonetic": "[əˈpɪə(r)]",
+"pos": "v.",
+"meaningCn": "v.出现"
+},
+{
+"headword": "appearance",
+"phonetic": "[əˈpɪərəns]",
+"pos": "n.",
+"meaningCn": "n.外貌；出现"
+},
+{
+"headword": "parade",
+"phonetic": "[pəˈreɪd]",
+"pos": "n.",
+"meaningCn": "n.游⾏；检阅v.游⾏"
+},
+{
+"headword": "separate",
+"phonetic": "[ˈseprət]",
+"pos": "adj.",
+"meaningCn": "adj.单独的；分开的v.（使）分开；分离"
+},
+{
+"headword": "parallel",
+"phonetic": "[ˈp(rəlel]",
+"pos": "adj.",
+"meaningCn": "adj.平⾏的；相似的"
+},
+{
+"headword": "rhythm",
+"phonetic": "[ˈrɪðəm]",
+"pos": "n.",
+"meaningCn": "n.节奏；韵律"
+},
+{
+"headword": "drawback",
+"phonetic": "[ˈdrɔːb(k]",
+"pos": "n.",
+"meaningCn": "n.缺点；缺陷；不利条件"
+},
+{
+"headword": "graceful",
+"phonetic": "[ˈgreɪsfl]",
+"pos": "adj.",
+"meaningCn": "adj.优美的；优雅的；得体的"
+},
+{
+"headword": "gratitude",
+"phonetic": "[ˈgr(tɪtjuːd]",
+"pos": "n.",
+"meaningCn": "n.感谢；感激"
+},
+{
+"headword": "peculiar",
+"phonetic": "[pɪˈkjuːliə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.奇怪的；特殊的"
+},
+{
+"headword": "guidance",
+"phonetic": "[ˈgaɪdns]",
+"pos": "n.",
+"meaningCn": "n.指导；指引"
+},
+{
+"headword": "significance",
+"phonetic": "[sɪgˈnɪfɪkəns]",
+"pos": "n.",
+"meaningCn": "n.意义；重要性"
+},
+{
+"headword": "significant",
+"phonetic": "[sɪgˈnɪfɪkənt]",
+"pos": "adj.",
+"meaningCn": "adj.显著的；重要的"
+},
+{
+"headword": "tolerate",
+"phonetic": "[ˈtɒləreɪt]",
+"pos": "v.",
+"meaningCn": "v.容许；容忍；允许"
+},
+{
+"headword": "tolerance",
+"phonetic": "[ˈtɒlərəns]",
+"pos": "n.",
+"meaningCn": "n.忍受；宽容；忍受"
+},
+{
+"headword": "tolerant",
+"phonetic": "[ˈtɒlərənt]",
+"pos": "adj.",
+"meaningCn": "adj.容忍的；宽容的"
+},
+{
+"headword": "assistance",
+"phonetic": "[əˈsɪstəns]",
+"pos": "n.",
+"meaningCn": "n.帮助；援助"
+},
+{
+"headword": "prohibit",
+"phonetic": "[prəˈhɪbɪt]",
+"pos": "v.",
+"meaningCn": "v.禁⽌；阻⽌"
+},
+{
+"headword": "prompt",
+"phonetic": "[prɒmpt]",
+"pos": "adj.",
+"meaningCn": "adj.迅速的；⽴刻的v.促使；导致"
+},
+{
+"headword": "propose",
+"phonetic": "[prəˈpəʊz]",
+"pos": "v.",
+"meaningCn": "v.提议；求婚"
+},
+{
+"headword": "protest",
+"phonetic": "[ˈprəʊtest]",
+"pos": "v.",
+"meaningCn": "v.抗议；反对n.抗议；反对"
+},
+{
+"headword": "provided",
+"phonetic": "[prəˈvaɪdɪd]",
+"pos": "conj.",
+"meaningCn": "conj.在...条件下；假如"
+},
+{
+"headword": "provision",
+"phonetic": "[prəˈvɪʒn]",
+"pos": "n.",
+"meaningCn": "n.预备；供应；规定；条款"
+},
+{
+"headword": "proclaim",
+"phonetic": "[prəˈkleɪm]",
+"pos": "v.",
+"meaningCn": "v.宣布；表明"
+},
+{
+"headword": "provoke",
+"phonetic": "[prəˈvəʊk]",
+"pos": "v.",
+"meaningCn": "v.激怒；引起"
+},
+{
+"headword": "purchase",
+"phonetic": "[ˈpɜːtʃəs]",
+"pos": "v.",
+"meaningCn": "v./n.购买"
+},
+{
+"headword": "pursue",
+"phonetic": "[pəˈsjuː]",
+"pos": "v.",
+"meaningCn": "v.追求；追赶"
+},
+{
+"headword": "pursuit",
+"phonetic": "[pəˈsjuːt]",
+"pos": "n.",
+"meaningCn": "n.追赶；追求；爱好"
+},
+{
+"headword": "defeat",
+"phonetic": "[dɪˈfiːt]",
+"pos": "v.",
+"meaningCn": "v.战胜；击败n.击败；失败"
+},
+{
+"headword": "deceive",
+"phonetic": "[dɪˈsiːv]",
+"pos": "v.",
+"meaningCn": "v.欺骗；蒙骗"
+},
+{
+"headword": "defy",
+"phonetic": "[dɪˈfaɪ]",
+"pos": "v.",
+"meaningCn": "v.反抗；不服从"
+},
+{
+"headword": "anxious",
+"phonetic": "[ˈ(ŋkʃəs]",
+"pos": "adj.",
+"meaningCn": "adj.焦虑的；急切的"
+},
+{
+"headword": "harmony",
+"phonetic": "[ˈhaːməni]",
+"pos": "n.",
+"meaningCn": "n.融洽；和谐"
+},
+{
+"headword": "harmonious",
+"phonetic": "[haːˈməʊniəs]",
+"pos": "adj.",
+"meaningCn": "adj.和谐的；协调的"
+},
+{
+"headword": "infect",
+"phonetic": "[ɪnˈfekt]",
+"pos": "v.",
+"meaningCn": "v.传染；感染"
+},
+{
+"headword": "infectious",
+"phonetic": "[ɪnˈfekʃəs]",
+"pos": "adj.",
+"meaningCn": "adj.传染的；有感染⼒的"
+},
+{
+"headword": "spacious",
+"phonetic": "[ˈspeɪʃəs]",
+"pos": "adj.",
+"meaningCn": "adj.宽敞的"
+},
+{
+"headword": "conscientious",
+"phonetic": "[ˌkɒnʃiˈenʃəs]",
+"pos": "adj.",
+"meaningCn": "adj.勤勉认真的；⼀丝不苟的"
+},
+{
+"headword": "prosperous",
+"phonetic": "[ˈprɒspərəs]",
+"pos": "adj.",
+"meaningCn": "adj.繁荣的；兴旺的"
+},
+{
+"headword": "prosperity",
+"phonetic": "[prɒˈsperəti]",
+"pos": "n.",
+"meaningCn": "n.繁荣；昌盛；兴旺"
+},
+{
+"headword": "ambitious",
+"phonetic": "[(mˈbɪʃəs]",
+"pos": "adj.",
+"meaningCn": "adj.有抱负的；野⼼勃勃的"
+},
+{
+"headword": "obvious",
+"phonetic": "[ˈɒbviəs]",
+"pos": "adj.",
+"meaningCn": "adj.明显的；显然的"
+},
+{
+"headword": "tedious",
+"phonetic": "[ˈtiːdiəs]",
+"pos": "adj.",
+"meaningCn": "adj.冗⻓的；单调乏味的"
+},
+{
+"headword": "conscious",
+"phonetic": "[ˈkɒnʃəs]",
+"pos": "adj.",
+"meaningCn": "adj.意识到的；有知觉的；刻意的"
+},
+{
+"headword": "consciousness",
+"phonetic": "[ˈkɒnʃəsnəs]",
+"pos": "n.",
+"meaningCn": "n.意识；知觉；观念"
+},
+{
+"headword": "despair",
+"phonetic": "[dɪˈspeə(r)]",
+"pos": "n.",
+"meaningCn": "n./v.绝望"
+},
+{
+"headword": "detective",
+"phonetic": "[dɪˈtektɪv]",
+"pos": "n.",
+"meaningCn": "n.侦探adj.刑侦的"
+},
+{
+"headword": "detect",
+"phonetic": "[dɪˈtekt]",
+"pos": "v.",
+"meaningCn": "v.查明；检测"
+},
+{
+"headword": "decay",
+"phonetic": "[dɪˈkeɪ]",
+"pos": "n.",
+"meaningCn": "n./v.衰退；腐烂；腐朽"
+},
+{
+"headword": "tremendous",
+"phonetic": "[trəˈmendəs]",
+"pos": "adj.",
+"meaningCn": "adj.巨⼤的；极⼤的"
+},
+{
+"headword": "marvelous",
+"phonetic": "[ˈmaːvələs]",
+"pos": "adj.",
+"meaningCn": "adj.不可思议的；令⼈惊异的"
+},
+{
+"headword": "jealous",
+"phonetic": "[ˈdʒeləs]",
+"pos": "adj.",
+"meaningCn": "adj.妒忌的"
+},
+{
+"headword": "numerous",
+"phonetic": "[ˈnjuːmərəs]",
+"pos": "adj.",
+"meaningCn": "adj.众多的；许多的"
+},
+{
+"headword": "poison",
+"phonetic": "[ˈpɔɪzn]",
+"pos": "n.",
+"meaningCn": "n.毒药"
+},
+{
+"headword": "poisonous",
+"phonetic": "[ˈpɔɪzənəs]",
+"pos": "adj.",
+"meaningCn": "adj.有毒的；引起中毒的"
+},
+{
+"headword": "demonstrate",
+"phonetic": "[ˈdemənstreɪt]",
+"pos": "v.",
+"meaningCn": "v.证明；证实"
+},
+{
+"headword": "deputy",
+"phonetic": "[ˈdepjuti]",
+"pos": "n.",
+"meaningCn": "n.副⼿；代理"
+},
+{
+"headword": "continuous",
+"phonetic": "[kənˈtɪnjuəs]",
+"pos": "adj.",
+"meaningCn": "adj.连续不断的；持续的"
+},
+{
+"headword": "enormous",
+"phonetic": "[ɪˈnɔːməs]",
+"pos": "adj.",
+"meaningCn": "adj.巨⼤的；庞⼤的"
+},
+{
+"headword": "authority",
+"phonetic": "[ɔːˈθɒrəti]",
+"pos": "n.",
+"meaningCn": "n.权⼒；权威"
+},
+{
+"headword": "aware",
+"phonetic": "[əˈweə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.意识到的；知道的"
+},
+{
+"headword": "ashamed",
+"phonetic": "[əˈʃeɪmd]",
+"pos": "adj.",
+"meaningCn": "adj.羞愧的；惭愧的"
+},
+{
+"headword": "amuse",
+"phonetic": "[əˈmjuːz]",
+"pos": "v.",
+"meaningCn": "v.逗乐；（使）娱乐"
+},
+{
+"headword": "deliberate",
+"phonetic": "[dɪˈlɪbərət]",
+"pos": "adj.",
+"meaningCn": "adj.故意的；不慌不忙的v.仔细考虑"
+},
+{
+"headword": "deliberately",
+"phonetic": "[dɪˈlɪbərətli]",
+"pos": "adv.",
+"meaningCn": "adv.故意；不慌不忙地"
+},
+{
+"headword": "award",
+"phonetic": "[əˈwɔːd]",
+"pos": "n.",
+"meaningCn": "n.奖品；奖⾦"
+},
+{
+"headword": "deteriorate",
+"phonetic": "[dɪˈtɪəriəreɪt]",
+"pos": "v.",
+"meaningCn": "v.恶化"
+},
+{
+"headword": "arise",
+"phonetic": "[əˈraɪz]",
+"pos": "v.",
+"meaningCn": "v.出现；由...引起；上升"
+},
+{
+"headword": "arouse",
+"phonetic": "[əˈraʊz]",
+"pos": "v.",
+"meaningCn": "v.唤醒；引起；激起"
+},
+{
+"headword": "concept",
+"phonetic": "[ˈkɒnsept]",
+"pos": "n.",
+"meaningCn": "n.概念；观念"
+},
+{
+"headword": "avenue",
+"phonetic": "[ˈ(vənjuː]",
+"pos": "n.",
+"meaningCn": "n.⼤街；林荫道；途径"
+},
+{
+"headword": "capable",
+"phonetic": "[ˈkeɪpəbl]",
+"pos": "adj.",
+"meaningCn": "adj.有能⼒的；能⼲的"
+},
+{
+"headword": "occupy",
+"phonetic": "[ˈɒkjupaɪ]",
+"pos": "v.",
+"meaningCn": "v.占领；占⽤"
+},
+{
+"headword": "occupation",
+"phonetic": "[ˌɒkjuˈpeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.占领；职业"
+},
+{
+"headword": "perceive",
+"phonetic": "[pəˈsiːv]",
+"pos": "v.",
+"meaningCn": "v.认为；理解；察觉"
+},
+{
+"headword": "reception",
+"phonetic": "[rɪˈsepʃn]",
+"pos": "n.",
+"meaningCn": "n.接待处；招待会；接收"
+},
+{
+"headword": "defense",
+"phonetic": "[dɪ'fens]",
+"pos": "n.",
+"meaningCn": "n.防卫；保护；辩护"
+},
+{
+"headword": "occasion",
+"phonetic": "[əˈkeɪʒn]",
+"pos": "n.",
+"meaningCn": "n.时机；场合"
+},
+{
+"headword": "occasional",
+"phonetic": "[əˈkeɪʒənl]",
+"pos": "adj.",
+"meaningCn": "adj.偶然的；临时的"
+},
+{
+"headword": "cable",
+"phonetic": "[ˈkeɪbl]",
+"pos": "n.",
+"meaningCn": "n.电缆；缆绳；电报"
+},
+{
+"headword": "region",
+"phonetic": "[ˈriːdʒən]",
+"pos": "n.",
+"meaningCn": "n.区域；地区；领域"
+},
+{
+"headword": "regulate",
+"phonetic": "[ˈregjuleɪt]",
+"pos": "v.",
+"meaningCn": "v.管理；控制；调整；调节"
+},
+{
+"headword": "royal",
+"phonetic": "[ˈrɔɪəl]",
+"pos": "adj.",
+"meaningCn": "adj.王室的；皇家的；盛⼤的"
+},
+{
+"headword": "bankrupt",
+"phonetic": "[ˈb(ŋkrʌpt]",
+"pos": "adj.",
+"meaningCn": "adj.破产的v.使破产n.破产者"
+},
+{
+"headword": "corrupt",
+"phonetic": "[kəˈrʌpt]",
+"pos": "adj.",
+"meaningCn": "adj.贪污的v.使腐化；使堕落"
+},
+{
+"headword": "disrupt",
+"phonetic": "[dɪsˈrʌpt]",
+"pos": "v.",
+"meaningCn": "v.扰乱；使中断"
+},
+{
+"headword": "interrupt",
+"phonetic": "[ˌɪntəˈrʌpt]",
+"pos": "v.",
+"meaningCn": "v.打断；打扰"
+},
+{
+"headword": "moral",
+"phonetic": "[ˈmɒrəl]",
+"pos": "adj.",
+"meaningCn": "adj.道德的；道义上的n.道德；寓意"
+},
+{
+"headword": "orbit",
+"phonetic": "[ˈɔːbɪt]",
+"pos": "v.",
+"meaningCn": "v.环绕...运⾏n.轨道"
+},
+{
+"headword": "optimism",
+"phonetic": "[ˈɒptɪmɪzəm]",
+"pos": "n.",
+"meaningCn": "n.乐观；乐观主义"
+},
+{
+"headword": "antique",
+"phonetic": "[(nˈtiːk]",
+"pos": "n.",
+"meaningCn": "n.古董；⽂物adj.古⽼的；古董的"
+},
+{
+"headword": "nourish",
+"phonetic": "[ˈnʌrɪʃ]",
+"pos": "v.",
+"meaningCn": "v.滋养；养育"
+},
+{
+"headword": "inferior",
+"phonetic": "[ɪnˈfɪəriə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.较差的；低等的"
+},
+{
+"headword": "optional",
+"phonetic": "[ˈɒpʃənl]",
+"pos": "adj.",
+"meaningCn": "adj.可选择的"
+},
+{
+"headword": "adoption",
+"phonetic": "[əˈdɒpʃn]",
+"pos": "n.",
+"meaningCn": "n.采⽤；收养"
+},
+{
+"headword": "geology",
+"phonetic": "[dʒiˈɒlədʒi]",
+"pos": "n.",
+"meaningCn": "n.地质学；低质"
+},
+{
+"headword": "sensible",
+"phonetic": "[ˈsensəbl]",
+"pos": "adj.",
+"meaningCn": "adj.明智的；意识到的"
+},
+{
+"headword": "sensitive",
+"phonetic": "[ˈsensətɪv]",
+"pos": "adj.",
+"meaningCn": "adj.敏感的；灵敏的"
+},
+{
+"headword": "consent",
+"phonetic": "[kənˈsent]",
+"pos": "n.",
+"meaningCn": "n./v.同意；赞成"
+},
+{
+"headword": "resent",
+"phonetic": "[rɪˈzent]",
+"pos": "v.",
+"meaningCn": "v.愤恨；怨恨"
+},
+{
+"headword": "represent",
+"phonetic": "[ˌreprɪˈzent]",
+"pos": "v.",
+"meaningCn": "v.代表；陈述"
+},
+{
+"headword": "representative",
+"phonetic": "[ˌreprɪˈzentətɪv]",
+"pos": "adj.",
+"meaningCn": "adj.典型的；有代表性的n.代表"
+},
+{
+"headword": "fraction",
+"phonetic": "[ˈfr(kʃn]",
+"pos": "n.",
+"meaningCn": "n.⼩部分；分数"
+},
+{
+"headword": "fragment",
+"phonetic": "[ˈfr(gmənt]",
+"pos": "n.",
+"meaningCn": "n.碎⽚；⽚段"
+},
+{
+"headword": "principal",
+"phonetic": "[ˈprɪnsəpl]",
+"pos": "adj.",
+"meaningCn": "adj.主要的n.校⻓"
+},
+{
+"headword": "principle",
+"phonetic": "[ˈprɪnsəpl]",
+"pos": "n.",
+"meaningCn": "n.原则"
+},
+{
+"headword": "premier",
+"phonetic": "[ˈpremiə(r)]",
+"pos": "n.",
+"meaningCn": "n.总理；⾸相adj.⾸要的"
+},
+{
+"headword": "preferable",
+"phonetic": "[ˈprefrəbl]",
+"pos": "adj.",
+"meaningCn": "adj.更好的；更合适的"
+},
+{
+"headword": "preference",
+"phonetic": "[ˈprefrəns]",
+"pos": "n.",
+"meaningCn": "n.偏爱；喜爱"
+},
+{
+"headword": "preliminary",
+"phonetic": "[prɪˈlɪmɪnəri]",
+"pos": "adj.",
+"meaningCn": "adj.预备的；初步的"
+},
+{
+"headword": "prejudice",
+"phonetic": "[ˈpredʒudɪs]",
+"pos": "n.",
+"meaningCn": "n.偏⻅；成⻅"
+},
+{
+"headword": "pretend",
+"phonetic": "[prɪˈtend]",
+"pos": "v.",
+"meaningCn": "v.假装；装作"
+},
+{
+"headword": "prevent",
+"phonetic": "[prɪˈvent]",
+"pos": "v.",
+"meaningCn": "v.预防；防⽌"
+},
+{
+"headword": "prevail",
+"phonetic": "[prɪˈveɪl]",
+"pos": "v.",
+"meaningCn": "v.盛⾏；流⾏"
+},
+{
+"headword": "precise",
+"phonetic": "[prɪˈsaɪs]",
+"pos": "adj.",
+"meaningCn": "adj.精确的；准确的"
+},
+{
+"headword": "invade",
+"phonetic": "[ɪnˈveɪd]",
+"pos": "v.",
+"meaningCn": "v.⼊侵；侵略；⼲扰"
+},
+{
+"headword": "index",
+"phonetic": "[ˈɪndeks]",
+"pos": "n.",
+"meaningCn": "n.索引；指标"
+},
+{
+"headword": "indicate",
+"phonetic": "[ˈɪndɪkeɪt]",
+"pos": "v.",
+"meaningCn": "v.表明；暗示"
+},
+{
+"headword": "thoughtful",
+"phonetic": "[ˈθɔːtfl]",
+"pos": "adj.",
+"meaningCn": "adj.沉思的；周到的；体贴的"
+},
+{
+"headword": "considerate",
+"phonetic": "[kənˈsɪdərət]",
+"pos": "adj.",
+"meaningCn": "adj.体贴的；体谅的"
+},
+{
+"headword": "faithful",
+"phonetic": "[ˈfeɪθfl]",
+"pos": "adj.",
+"meaningCn": "adj.忠诚的；如实的"
+},
+{
+"headword": "fruitful",
+"phonetic": "[ˈfruːtfl]",
+"pos": "adj.",
+"meaningCn": "adj.成果丰硕的"
+},
+{
+"headword": "calendar",
+"phonetic": "[ˈk(lɪndə(r)]",
+"pos": "n.",
+"meaningCn": "n.⽇历；⽇程表"
+},
+{
+"headword": "scholar",
+"phonetic": "[ˈskɒlə(r)]",
+"pos": "n.",
+"meaningCn": "n.学者"
+},
+{
+"headword": "lunar",
+"phonetic": "[ˈluːnə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.⽉亮的；阴历的"
+},
+{
+"headword": "plentiful",
+"phonetic": "[ˈplentɪfl]",
+"pos": "adj.",
+"meaningCn": "adj.丰富的；众多的"
+},
+{
+"headword": "skillful",
+"phonetic": "[ˈskɪlfl]",
+"pos": "adj.",
+"meaningCn": "adj.熟练的；巧妙的"
+},
+{
+"headword": "dynamic",
+"phonetic": "[daɪˈn(mɪk]",
+"pos": "n.",
+"meaningCn": "n.动⼒；活⼒adj.充满活⼒的；动⼒的"
+},
+{
+"headword": "dramatic",
+"phonetic": "[drəˈm(tɪk]",
+"pos": "adj.",
+"meaningCn": "adj.戏剧的"
+},
+{
+"headword": "magnetic",
+"phonetic": "[m(gˈnetɪk]",
+"pos": "adj.",
+"meaningCn": "adj.磁性的；有吸引⼒的"
+},
+{
+"headword": "alcohol",
+"phonetic": "[ˈ(lkəhɒl]",
+"pos": "n.",
+"meaningCn": "n.酒；酒精；⼄醇"
+},
+{
+"headword": "diplomatic",
+"phonetic": "[ˌdɪpləˈm(tɪk]",
+"pos": "adj.",
+"meaningCn": "adj.外交的；灵活变通的"
+},
+{
+"headword": "idealistic",
+"phonetic": "[ˌaɪdiəˈlɪstɪk]",
+"pos": "adj.",
+"meaningCn": "adj.理想主义的；空想的"
+},
+{
+"headword": "strategic",
+"phonetic": "[strəˈtiːdʒɪk]",
+"pos": "adj.",
+"meaningCn": "adj.战略的；策略的"
+},
+{
+"headword": "ethic",
+"phonetic": "[ˈeθɪk]",
+"pos": "n.",
+"meaningCn": "n.道德规范；伦理"
+},
+{
+"headword": "pessimistic",
+"phonetic": "[ˌpesɪˈmɪstɪk]",
+"pos": "adj.",
+"meaningCn": "adj.悲观的；悲观主义的"
+},
+{
+"headword": "romantic",
+"phonetic": "[rəʊˈm(ntɪk]",
+"pos": "adj.",
+"meaningCn": "adj.浪漫的"
+},
+{
+"headword": "academic",
+"phonetic": "[ˌ(kəˈdemɪk]",
+"pos": "adj.",
+"meaningCn": "adj.学术的；学院的"
+},
+{
+"headword": "characteristic",
+"phonetic": "[ˌk(rəktəˈrɪstɪk]",
+"pos": "n.",
+"meaningCn": "n.特征adj.典型的"
+},
+{
+"headword": "cubic",
+"phonetic": "[ˈkjuːbɪk]",
+"pos": "adj.",
+"meaningCn": "adj.⽴⽅的；⽴⽅体的"
+},
+{
+"headword": "brochure",
+"phonetic": "[ˈbrəʊʃə(r)]",
+"pos": "n.",
+"meaningCn": "n.⼿册；⼩册⼦"
+},
+{
+"headword": "assure",
+"phonetic": "[əˈʃʊə(r)]",
+"pos": "v.",
+"meaningCn": "v.使确信；确保"
+},
+{
+"headword": "ensure",
+"phonetic": "[ɪnˈʃʊə(r)]",
+"pos": "v.",
+"meaningCn": "v.保证"
+},
+{
+"headword": "insure",
+"phonetic": "[ɪnˈʃʊə(r)]",
+"pos": "v.",
+"meaningCn": "v.投保；承保"
+},
+{
+"headword": "insurance",
+"phonetic": "[ɪnˈʃʊərəns]",
+"pos": "n.",
+"meaningCn": "n.保险；保险费"
+},
+{
+"headword": "panel",
+"phonetic": "[ˈp(nl]",
+"pos": "n.",
+"meaningCn": "n.嵌板；镶板；专家咨询组"
+},
+{
+"headword": "punctual",
+"phonetic": "[ˈpʌŋktʃuəl]",
+"pos": "adj.",
+"meaningCn": "adj.按时的；准时的"
+},
+{
+"headword": "input",
+"phonetic": "[ˈɪnpʊt]",
+"pos": "n.",
+"meaningCn": "n./v.输⼊；投⼊"
+},
+{
+"headword": "install",
+"phonetic": "[ɪnˈstɔːl]",
+"pos": "v.",
+"meaningCn": "v.安装；任命"
+},
+{
+"headword": "inclusive",
+"phonetic": "[ɪnˈkluːsɪv]",
+"pos": "adj.",
+"meaningCn": "adj.包括的；包容⼴阔的"
+},
+{
+"headword": "instant",
+"phonetic": "[ˈɪnstənt]",
+"pos": "adj.",
+"meaningCn": "adj.⽴即的n.瞬间"
+},
+{
+"headword": "instinct",
+"phonetic": "[ˈɪnstɪŋkt]",
+"pos": "n.",
+"meaningCn": "n.本能；天性"
+},
+{
+"headword": "institute",
+"phonetic": "[ˈɪnstɪtjuːt]",
+"pos": "n.",
+"meaningCn": "n.机构；研究院"
+},
+{
+"headword": "insult",
+"phonetic": "[ɪnˈsʌlt]",
+"pos": "v.",
+"meaningCn": "v.侮辱；冒犯n.侮辱；冒犯[ˈɪnsʌlt]"
+},
+{
+"headword": "investigate",
+"phonetic": "[ɪnˈvestɪgeɪt]",
+"pos": "v.",
+"meaningCn": "v.调查"
+},
+{
+"headword": "insane",
+"phonetic": "[ɪnˈseɪn]",
+"pos": "adj.",
+"meaningCn": "adj.精神失常的；疯狂的"
+},
+{
+"headword": "implement",
+"phonetic": "[ˈɪmplɪment]",
+"pos": "v.",
+"meaningCn": "v.执⾏；贯彻n.⼯具"
+},
+{
+"headword": "impulse",
+"phonetic": "[ˈɪmpʌls]",
+"pos": "n.",
+"meaningCn": "n.冲动；推动⼒v.推动adj.⼀时兴起的"
+},
+{
+"headword": "inflate",
+"phonetic": "[ɪnˈfleɪt]",
+"pos": "v.",
+"meaningCn": "v.（使）充⽓；（使）膨胀"
+},
+{
+"headword": "inflation",
+"phonetic": "[ɪnˈfleɪʃn]",
+"pos": "n.",
+"meaningCn": "n.通货膨胀"
+},
+{
+"headword": "insight",
+"phonetic": "[ˈɪnsaɪt]",
+"pos": "n.",
+"meaningCn": "n.洞悉；洞察⼒"
+},
+{
+"headword": "intact",
+"phonetic": "[ɪnˈt(kt]",
+"pos": "adj.",
+"meaningCn": "adj.完整的"
+},
+{
+"headword": "intake",
+"phonetic": "[ˈɪnteɪk]",
+"pos": "n.",
+"meaningCn": "n.摄取量；摄⼊"
+},
+{
+"headword": "intrude",
+"phonetic": "[ɪnˈtruːd]",
+"pos": "v.",
+"meaningCn": "v.闯⼊；侵⼊"
+},
+{
+"headword": "irregular",
+"phonetic": "[ɪˈregjələ(r)]",
+"pos": "adj.",
+"meaningCn": "adj.不规则的；⽆规律的"
+},
+{
+"headword": "irrigate",
+"phonetic": "[ˈɪrɪgeɪt]",
+"pos": "v.",
+"meaningCn": "v.灌溉；冲洗"
+},
+{
+"headword": "object",
+"phonetic": "[ˈɒbdʒɪkt]",
+"pos": "n.",
+"meaningCn": "n.物体；⽬标[əbˈdʒekt]v.反对"
+},
+{
+"headword": "oblige",
+"phonetic": "[əˈblaɪdʒ]",
+"pos": "v.",
+"meaningCn": "v.迫使；帮忙"
+},
+{
+"headword": "obstacle",
+"phonetic": "[ˈɒbstəkl]",
+"pos": "n.",
+"meaningCn": "n.障碍；障碍物"
+},
+{
+"headword": "vague",
+"phonetic": "[veɪg]",
+"pos": "adj.",
+"meaningCn": "adj.模糊的；不明确的"
+},
+{
+"headword": "error",
+"phonetic": "[ˈerə(r)]",
+"pos": "n.",
+"meaningCn": "n.错误；差错"
+},
+{
+"headword": "miserable",
+"phonetic": "[ˈmɪzrəbl]",
+"pos": "adj.",
+"meaningCn": "adj.痛苦的；悲惨的"
+},
+{
+"headword": "construct",
+"phonetic": "[kənˈstrʌkt ]",
+"pos": "v.",
+"meaningCn": "v.建造；修建"
+},
+{
+"headword": "structure",
+"phonetic": "[ˈstrʌktʃə(r)]",
+"pos": "n.",
+"meaningCn": "n.结构；构造；建筑物"
+},
+{
+"headword": "destruction",
+"phonetic": "[dɪˈstrʌkʃn]",
+"pos": "n.",
+"meaningCn": "n.破坏；毁灭"
+},
+{
+"headword": "instruction",
+"phonetic": "[ɪnˈstrʌkʃn]",
+"pos": "n.",
+"meaningCn": "n.教授；指示；命令"
+},
+{
+"headword": "instrument",
+"phonetic": "[ˈɪnstrəmənt]",
+"pos": "n.",
+"meaningCn": "n.仪器；⼯具；乐器；⼿段"
+},
+{
+"headword": "navy",
+"phonetic": "[ˈneɪvi]",
+"pos": "n.",
+"meaningCn": "n.海军"
+},
+{
+"headword": "navigate",
+"phonetic": "[ˈn(vɪgeɪt]",
+"pos": "v.",
+"meaningCn": "v.导航；航⾏"
+},
+{
+"headword": "pump",
+"phonetic": "[pʌmp]",
+"pos": "n.",
+"meaningCn": "n.泵v.⽤泵输送"
+},
+{
+"headword": "prescribe",
+"phonetic": "[prɪˈskraɪb]",
+"pos": "v.",
+"meaningCn": "v.开处⽅"
+},
+{
+"headword": "artificial",
+"phonetic": "[ˌaːtɪˈfɪʃl]",
+"pos": "adj.",
+"meaningCn": "adj.⼈造的；⼈⼯的"
+},
+{
+"headword": "privilege",
+"phonetic": "[ˈprɪvəlɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.特权；优惠"
+},
+{
+"headword": "infer",
+"phonetic": "[ɪnˈfɜː(r)]",
+"pos": "v.",
+"meaningCn": "v.推断；推论"
+},
+{
+"headword": "vital",
+"phonetic": "[ˈvaɪtl]",
+"pos": "adj.",
+"meaningCn": "adj.⾄关重要的；⽣命的；充满⽣机的"
+},
+{
+"headword": "vigor",
+"phonetic": "[ˈvɪgə]",
+"pos": "n.",
+"meaningCn": "n.活⼒；精⼒；热情"
+},
+{
+"headword": "vigorous",
+"phonetic": "[ˈvɪgərəs]",
+"pos": "adj.",
+"meaningCn": "adj.充满活⼒的"
+},
+{
+"headword": "vivid",
+"phonetic": "[ˈvɪvɪd]",
+"pos": "adj.",
+"meaningCn": "adj.⽣动的；清晰的"
+},
+{
+"headword": "enclose",
+"phonetic": "[ɪnˈkləʊz]",
+"pos": "v.",
+"meaningCn": "v.围住"
+},
+{
+"headword": "exclusively",
+"phonetic": "[ɪkˈskluːsɪvli]",
+"pos": "adv.",
+"meaningCn": "adv.仅仅；专⻔地"
+},
+{
+"headword": "mutual",
+"phonetic": "[ˈmjuːtʃuəl]",
+"pos": "adj.",
+"meaningCn": "adj.相互的；共同的"
+},
+{
+"headword": "moisture",
+"phonetic": "[ˈmɔɪstʃə(r)]",
+"pos": "n.",
+"meaningCn": "n.潮⽓；⽔分"
+},
+{
+"headword": "moist",
+"phonetic": "[mɔɪst]",
+"pos": "adj.",
+"meaningCn": "adj.潮湿的；湿润的"
+},
+{
+"headword": "feature",
+"phonetic": "[ˈfiːtʃə(r)]",
+"pos": "n.",
+"meaningCn": "n.特征；特⾊"
+},
+{
+"headword": "procedure",
+"phonetic": "[prəˈsiːdʒə(r)]",
+"pos": "n.",
+"meaningCn": "n.程序；步骤"
+},
+{
+"headword": "manufacture",
+"phonetic": "[ˌm(njuˈf(ktʃə(r)]",
+"pos": "v.",
+"meaningCn": "v.（⽤机器⼤量）⽣产；制造"
+},
+{
+"headword": "restrict",
+"phonetic": "[rɪˈstrɪkt]",
+"pos": "v.",
+"meaningCn": "v.限制；限定；约束"
+},
+{
+"headword": "stimulate",
+"phonetic": "[ˈstɪmjuleɪt]",
+"pos": "v.",
+"meaningCn": "v.刺激；激励；激发"
+},
+{
+"headword": "venture",
+"phonetic": "[ˈventʃə(r)]",
+"pos": "n.",
+"meaningCn": "n.（⻛险的）企业；冒险⾏动v.敢于去"
+},
+{
+"headword": "innovate",
+"phonetic": "[ˈɪnəveɪt]",
+"pos": "v.",
+"meaningCn": "v.创新；改⾰"
+},
+{
+"headword": "innovation",
+"phonetic": "[ˌɪnəˈveɪʃn]",
+"pos": "n.",
+"meaningCn": "n.创新；⾰新"
+},
+{
+"headword": "innovative",
+"phonetic": "[ˈɪnəveɪtɪv]",
+"pos": "adj.",
+"meaningCn": "adj.⾰新的；创新的"
+},
+{
+"headword": "violate",
+"phonetic": "[ˈvaɪəleɪt]",
+"pos": "v.",
+"meaningCn": "v.侵犯；违反；违背"
+},
+{
+"headword": "delicate",
+"phonetic": "[ˈdelɪkət]",
+"pos": "adj.",
+"meaningCn": "adj.精致的；脆弱的；微妙的"
+},
+{
+"headword": "estimate",
+"phonetic": "[ˈestɪmət]",
+"pos": "v.",
+"meaningCn": "v.估计；估算"
+},
+{
+"headword": "evaluate",
+"phonetic": "[ɪˈv(ljueɪt]",
+"pos": "v.",
+"meaningCn": "v.评估；估价"
+},
+{
+"headword": "imitate",
+"phonetic": "[ˈɪmɪteɪt]",
+"pos": "v.",
+"meaningCn": "v.模仿；仿效"
+},
+{
+"headword": "penetrate",
+"phonetic": "[ˈpenətreɪt]",
+"pos": "v.",
+"meaningCn": "v.穿过；渗透"
+},
+{
+"headword": "adequate",
+"phonetic": "[ˈ(dɪkwət]",
+"pos": "adj.",
+"meaningCn": "adj.⾜够的"
+},
+{
+"headword": "anticipate",
+"phonetic": "[(nˈtɪsɪpeɪt]",
+"pos": "v.",
+"meaningCn": "v.预料；预期；期望"
+},
+{
+"headword": "candidate",
+"phonetic": "[ˈk(ndɪdət]",
+"pos": "n.",
+"meaningCn": "n.候选⼈；应试者"
+},
+{
+"headword": "furnish",
+"phonetic": "[ˈfɜːnɪʃ]",
+"pos": "v.",
+"meaningCn": "v.布置家具；提供"
+},
+{
+"headword": "furniture",
+"phonetic": "[ˈfɜːnɪtʃə(r)]",
+"pos": "n.",
+"meaningCn": "n.家具"
+},
+{
+"headword": "pirate",
+"phonetic": "[ˈpaɪrət]",
+"pos": "n.",
+"meaningCn": "n.海盗；盗版者v.窃⽤adj.盗版的"
+},
+{
+"headword": "vibrate",
+"phonetic": "[ˈvaɪbreɪt]",
+"pos": "v.",
+"meaningCn": "v.（使）颤动"
+},
+{
+"headword": "coordinate",
+"phonetic": "[kəʊˈɔːdɪneɪt]",
+"pos": "v.",
+"meaningCn": "v.（使）协调；搭配n.坐标"
+},
+{
+"headword": "isolate",
+"phonetic": "[ˈaɪsəleɪt]",
+"pos": "v.",
+"meaningCn": "v.使隔离；使分离"
+},
+{
+"headword": "accelerate",
+"phonetic": "[əkˈseləreɪt]",
+"pos": "v.",
+"meaningCn": "v.（使）加速"
+},
+{
+"headword": "justice",
+"phonetic": "[ˈdʒʌstɪs]",
+"pos": "n.",
+"meaningCn": "n.公正；正义；司法"
+},
+{
+"headword": "adjust",
+"phonetic": "[əˈdʒʌst]",
+"pos": "v.",
+"meaningCn": "v.调整；调节；适应"
+},
+{
+"headword": "portion",
+"phonetic": "[ˈpɔːʃn]",
+"pos": "n.",
+"meaningCn": "n.部分；⼀份"
+},
+{
+"headword": "petrol",
+"phonetic": "[ˈpetrəl]",
+"pos": "n.",
+"meaningCn": "n.汽油"
+},
+{
+"headword": "velocity",
+"phonetic": "[vəˈlɒsəti]",
+"pos": "n.",
+"meaningCn": "n.速度；⾼速"
+},
+{
+"headword": "integrity",
+"phonetic": "[ɪnˈtegrəti]",
+"pos": "n.",
+"meaningCn": "n.完整；诚实；正直"
+},
+{
+"headword": "density",
+"phonetic": "[ˈdensəti]",
+"pos": "n.",
+"meaningCn": "n.密度"
+},
+{
+"headword": "dense",
+"phonetic": "[dens]",
+"pos": "adj.",
+"meaningCn": "adj.密集的"
+},
+{
+"headword": "elastic",
+"phonetic": "[ɪˈl(stɪk]",
+"pos": "adj.",
+"meaningCn": "adj.有弹性的；灵活的n.松紧带"
+},
+{
+"headword": "dignity",
+"phonetic": "[ˈdɪgnəti]",
+"pos": "n.",
+"meaningCn": "n.尊严；尊贵；⾼尚"
+},
+{
+"headword": "forbid",
+"phonetic": "[fəˈbɪd]",
+"pos": "v.",
+"meaningCn": "v.禁⽌；不许；阻⽌"
+},
+{
+"headword": "minority",
+"phonetic": "[maɪˈnɒrəti]",
+"pos": "n.",
+"meaningCn": "n.少数；少数⺠族"
+},
+{
+"headword": "nationality",
+"phonetic": "[ˌn(ʃəˈn(ləti]",
+"pos": "n.",
+"meaningCn": "n.国籍；⺠族"
+},
+{
+"headword": "arrange",
+"phonetic": "[əˈreɪndʒ]",
+"pos": "v.",
+"meaningCn": "v.整理；排列；安排"
+},
+{
+"headword": "register",
+"phonetic": "[ˈredʒɪstə(r)]",
+"pos": "v.",
+"meaningCn": "v.登记；注册n.登记簿"
+},
+{
+"headword": "joint",
+"phonetic": "[dʒɔɪnt]",
+"pos": "adj.",
+"meaningCn": "adj.联合的；共同的"
+},
+{
+"headword": "incline",
+"phonetic": "[ɪnˈklaɪn]",
+"pos": "v.",
+"meaningCn": "v.倾向于n.斜坡"
+},
+{
+"headword": "facility",
+"phonetic": "[fəˈsɪləti]",
+"pos": "n.",
+"meaningCn": "n.设备；设施"
+},
+{
+"headword": "penalty",
+"phonetic": "[ˈpenəlti]",
+"pos": "n.",
+"meaningCn": "n.惩罚；处罚；刑罚"
+},
+{
+"headword": "collaborate",
+"phonetic": "[kəˈl(bəreɪt]",
+"pos": "v.",
+"meaningCn": "v.合作"
+},
+{
+"headword": "collaboration",
+"phonetic": "[kəˌl(bəˈreɪʃn]",
+"pos": "n.",
+"meaningCn": "n.合作"
+},
+{
+"headword": "elaborate",
+"phonetic": "[ɪˈl(bərət]",
+"pos": "adj.",
+"meaningCn": "adj.精⼼制作的；复杂的；详尽的"
+},
+{
+"headword": "multiply",
+"phonetic": "[ˈmʌltɪplaɪ]",
+"pos": "v.",
+"meaningCn": "v.乘；倍增"
+},
+{
+"headword": "forecast",
+"phonetic": "[ˈfɔːkaːst]",
+"pos": "n.",
+"meaningCn": "n./v.预测；预报"
+},
+{
+"headword": "foremost",
+"phonetic": "[ˈfɔːməʊst]",
+"pos": "adj.",
+"meaningCn": "adj.最重要的；最前的"
+},
+{
+"headword": "legislate",
+"phonetic": "[ˈledʒɪsleɪt]",
+"pos": "v.",
+"meaningCn": "v.⽴法；制定法律"
+},
+{
+"headword": "refrigerator",
+"phonetic": "[rɪˈfrɪdʒəreɪtə(r)]",
+"pos": "n.",
+"meaningCn": "n.冰箱；冷藏库"
+},
+{
+"headword": "ballot",
+"phonetic": "[ˈb(lət]",
+"pos": "n.",
+"meaningCn": "n.投票；投票选举v.投票"
+},
+{
+"headword": "gravity",
+"phonetic": "[ˈgr(vəti]",
+"pos": "n.",
+"meaningCn": "n.重⼒；地⼼引⼒；严重性"
+},
+{
+"headword": "discard",
+"phonetic": "[dɪˈskaːd]",
+"pos": "v.",
+"meaningCn": "v.丢弃；抛弃"
+},
+{
+"headword": "distribute",
+"phonetic": "[dɪˈstrɪbjuːt]",
+"pos": "v.",
+"meaningCn": "v.分配"
+},
+{
+"headword": "discharge",
+"phonetic": "[dɪsˈtʃaːdʒ]",
+"pos": "v.",
+"meaningCn": "v.释放；解雇；排放n.排出（物）"
+},
+{
+"headword": "discriminate",
+"phonetic": "[dɪˈskrɪmɪneɪt]",
+"pos": "v.",
+"meaningCn": "v.辨别；歧视"
+},
+{
+"headword": "disguise",
+"phonetic": "[dɪsˈgaɪz]",
+"pos": "v.",
+"meaningCn": "v./n.伪装；假扮"
+},
+{
+"headword": "disgust",
+"phonetic": "[dɪsˈgʌst]",
+"pos": "n.",
+"meaningCn": "n.厌恶；反感v.使厌恶；使反感"
+},
+{
+"headword": "integrate",
+"phonetic": "[ˈɪntɪgreɪt]",
+"pos": "v.",
+"meaningCn": "v.（使）合并；融⼊群体"
+},
+{
+"headword": "disintegrate",
+"phonetic": "[dɪsˈɪntɪgreɪt]",
+"pos": "v.",
+"meaningCn": "v.瓦解；解体"
+},
+{
+"headword": "distress",
+"phonetic": "[dɪˈstres]",
+"pos": "n.",
+"meaningCn": "n.痛苦；悲伤；贫困v.使悲伤"
+},
+{
+"headword": "dispute",
+"phonetic": "[dɪˈspjuːt]",
+"pos": "n.",
+"meaningCn": "n./v.争论；辩论"
+},
+{
+"headword": "dilemma",
+"phonetic": "[dɪˈlemə]",
+"pos": "n.",
+"meaningCn": "n.（进退两难的）窘境；困境"
+},
+{
+"headword": "dioxide",
+"phonetic": "[daɪˈɒksaɪd]",
+"pos": "n.",
+"meaningCn": "n.⼆氧化物"
+},
+{
+"headword": "disobey",
+"phonetic": "[ˌdɪsəˈbeɪ]",
+"pos": "v.",
+"meaningCn": "v.不服从；违反"
+},
+{
+"headword": "distinct",
+"phonetic": "[dɪˈstɪŋkt]",
+"pos": "adj.",
+"meaningCn": "adj.明显的；清楚的"
+},
+{
+"headword": "distinction",
+"phonetic": "[dɪˈstɪŋkʃn]",
+"pos": "n.",
+"meaningCn": "n.差别；优秀；荣誉"
+},
+{
+"headword": "distinguished",
+"phonetic": "[dɪˈstɪŋgwɪʃt]",
+"pos": "adj.",
+"meaningCn": "adj.卓越的；杰出的"
+},
+{
+"headword": "genius",
+"phonetic": "[ˈdʒiːniəs]",
+"pos": "n.",
+"meaningCn": "n.天才；天赋；天资"
+},
+{
+"headword": "genuine",
+"phonetic": "[ˈdʒenjuɪn]",
+"pos": "adj.",
+"meaningCn": "adj.真的；真诚的"
+},
+{
+"headword": "gene",
+"phonetic": "[dʒiːn]",
+"pos": "n.",
+"meaningCn": "n.基因"
+},
+{
+"headword": "abolish",
+"phonetic": "[əˈbɒlɪʃ]",
+"pos": "v.",
+"meaningCn": "v.废除；废⽌"
+},
+{
+"headword": "dispatch",
+"phonetic": "[dɪˈsp(tʃ]",
+"pos": "v.",
+"meaningCn": "v./n.派遣"
+},
+{
+"headword": "absent",
+"phonetic": "[(bˈsent]",
+"pos": "adj.",
+"meaningCn": "adj.缺少的；缺席的；⼼不在焉的"
+},
+{
+"headword": "cease",
+"phonetic": "[siːs]",
+"pos": "v.",
+"meaningCn": "v.终⽌；结束n.停⽌"
+},
+{
+"headword": "proceed",
+"phonetic": "[prəˈsiːd]",
+"pos": "v.",
+"meaningCn": "v.继续做；前往；⾏进"
+},
+{
+"headword": "procession",
+"phonetic": "[prəˈseʃn]",
+"pos": "n.",
+"meaningCn": "n.队伍；（⼈或⻋辆的）⾏列"
+},
+{
+"headword": "exceed",
+"phonetic": "[ɪkˈsiːd]",
+"pos": "v.",
+"meaningCn": "v.超出；超过；超越"
+},
+{
+"headword": "excess",
+"phonetic": "[ɪkˈses]",
+"pos": "n.",
+"meaningCn": "n.过量；过度adj.超额的"
+},
+{
+"headword": "excessive",
+"phonetic": "[ɪkˈsesɪv]",
+"pos": "adj.",
+"meaningCn": "adj.过分的；过度的"
+},
+{
+"headword": "abuse",
+"phonetic": "[əˈbjuːs]",
+"pos": "v.",
+"meaningCn": "v./n.滥⽤；虐待"
+},
+{
+"headword": "absorb",
+"phonetic": "[əbˈzɔːb]",
+"pos": "v.",
+"meaningCn": "v.吸收；吸引；使专⼼"
+},
+{
+"headword": "abstract",
+"phonetic": "[ˈ(bstr(kt]",
+"pos": "n.",
+"meaningCn": "n.摘要adj.抽象的v.提取"
+},
+{
+"headword": "solemn",
+"phonetic": "[ˈsɒləm]",
+"pos": "adj.",
+"meaningCn": "adj.庄严的；严肃的"
+},
+{
+"headword": "practically",
+"phonetic": "[ˈpr(ktɪkli]",
+"pos": "adv.",
+"meaningCn": "adv.实际地；⼏乎"
+},
+{
+"headword": "pioneer",
+"phonetic": "[ˌpaɪəˈnɪə(r)]",
+"pos": "n.",
+"meaningCn": "n.先锋；先驱"
+},
+{
+"headword": "routine",
+"phonetic": "[ruːˈtiːn]",
+"pos": "n.",
+"meaningCn": "n.常规adj.常规的；⽇常的"
+},
+{
+"headword": "marine",
+"phonetic": "[məˈriːn]",
+"pos": "adj.",
+"meaningCn": "adj.海洋的；海运的"
+},
+{
+"headword": "ideal",
+"phonetic": "[aɪˈdiːəl]",
+"pos": "adj.",
+"meaningCn": "adj.理想的；想象的n.理想；典范"
+},
+{
+"headword": "vehicle",
+"phonetic": "[ˈviːəkl]",
+"pos": "n.",
+"meaningCn": "n.⻋辆；⼯具；⼿段"
+},
+{
+"headword": "intimate",
+"phonetic": "[ˈɪntɪmət]",
+"pos": "adj.",
+"meaningCn": "adj.亲密的v.透露n.密友"
+},
+{
+"headword": "realistic",
+"phonetic": "[ˌriːəˈlɪstɪk]",
+"pos": "adj.",
+"meaningCn": "adj.现实的；实际的"
+},
+{
+"headword": "surge",
+"phonetic": "[sɜːdʒ]",
+"pos": "v.",
+"meaningCn": "v./n.激增；涌动"
+},
+{
+"headword": "reckon",
+"phonetic": "[ˈrekən]",
+"pos": "v.",
+"meaningCn": "v.认为；预计；估计"
+},
+{
+"headword": "ozone",
+"phonetic": "[ˈəʊzəʊn]",
+"pos": "n.",
+"meaningCn": "n.臭氧"
+},
+{
+"headword": "display",
+"phonetic": "[dɪˈspleɪ]",
+"pos": "n.",
+"meaningCn": "n./v.展示；陈列"
+},
+{
+"headword": "habitat",
+"phonetic": "[ˈh(bɪt(t]",
+"pos": "n.",
+"meaningCn": "n.栖息地"
+},
+{
+"headword": "inhabit",
+"phonetic": "[ɪnˈh(bɪt]",
+"pos": "v.",
+"meaningCn": "v.居住于；栖息在"
+},
+{
+"headword": "inhabitant",
+"phonetic": "[ɪnˈh(bɪtənt]",
+"pos": "n.",
+"meaningCn": "n.居⺠；栖息动物"
+},
+{
+"headword": "vertical",
+"phonetic": "[ˈvɜːtɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.垂直的；直⽴的；纵向的"
+},
+{
+"headword": "convert",
+"phonetic": "[kənˈvɜːt]",
+"pos": "v.",
+"meaningCn": "v.（使）转变；（使）皈依"
+},
+{
+"headword": "converse",
+"phonetic": "[kənˈvɜːs]",
+"pos": "v.",
+"meaningCn": "v.交谈；谈话n.相反的事物"
+},
+{
+"headword": "conversation",
+"phonetic": "[ˌkɒnvəˈseɪʃn]",
+"pos": "n.",
+"meaningCn": "n.（⾮正式的）谈话；交谈"
+},
+{
+"headword": "version",
+"phonetic": "[ˈvɜːʃn]",
+"pos": "n.",
+"meaningCn": "n.版本；样式；说法"
+},
+{
+"headword": "confine",
+"phonetic": "[kənˈfaɪn]",
+"pos": "v.",
+"meaningCn": "v.限制；禁闭"
+},
+{
+"headword": "finite",
+"phonetic": "[ˈfaɪnaɪt]",
+"pos": "adj.",
+"meaningCn": "adj.有限的"
+},
+{
+"headword": "infinite",
+"phonetic": "[ˈɪnfɪnət]",
+"pos": "adj.",
+"meaningCn": "adj.⽆限的；极⼤的"
+},
+{
+"headword": "define",
+"phonetic": "[dɪˈfaɪn]",
+"pos": "v.",
+"meaningCn": "v.阐明；给...下定义；界定"
+},
+{
+"headword": "definition",
+"phonetic": "[ˌdefɪˈnɪʃn]",
+"pos": "n.",
+"meaningCn": "n.定义"
+},
+{
+"headword": "definite",
+"phonetic": "[ˈdefɪnət]",
+"pos": "adj.",
+"meaningCn": "adj.确定的；肯定的"
+},
+{
+"headword": "reverse",
+"phonetic": "[rɪˈvɜːs]",
+"pos": "v.",
+"meaningCn": "v.颠倒；反转adj.相反的"
+},
+{
+"headword": "diverse",
+"phonetic": "[daɪˈvɜːs]",
+"pos": "adj.",
+"meaningCn": "adj.不同的；多种多样的"
+},
+{
+"headword": "successive",
+"phonetic": "[səkˈsesɪv]",
+"pos": "adj.",
+"meaningCn": "adj.连续的；相继的"
+},
+{
+"headword": "refine",
+"phonetic": "[rɪˈfaɪn]",
+"pos": "v.",
+"meaningCn": "v.精炼；提纯；改善"
+},
+{
+"headword": "refined",
+"phonetic": "[rɪˈfaɪnd]",
+"pos": "adj.",
+"meaningCn": "adj.精炼的；有教养的"
+},
+{
+"headword": "municipal",
+"phonetic": "[mjuːˈnɪsɪpl]",
+"pos": "adj.",
+"meaningCn": "adj.市政的；城市的"
+},
+{
+"headword": "unique",
+"phonetic": "[juˈniːk]",
+"pos": "adj.",
+"meaningCn": "adj.独特的；独⼀⽆⼆的"
+},
+{
+"headword": "community",
+"phonetic": "[kəˈmjuːnəti]",
+"pos": "n.",
+"meaningCn": "n.社区；社会；社团"
+},
+{
+"headword": "commune",
+"phonetic": "[ˈkɒmjuːn]",
+"pos": "n.",
+"meaningCn": "n.公社"
+},
+{
+"headword": "interval",
+"phonetic": "[ˈɪntəvl]",
+"pos": "n.",
+"meaningCn": "n.间隔；休息时间"
+},
+{
+"headword": "universal",
+"phonetic": "[ˌjuːnɪˈvɜːsl]",
+"pos": "adj.",
+"meaningCn": "adj.普遍的；通⽤的；全体的；共同的"
+},
+{
+"headword": "nuclear",
+"phonetic": "[ˈnjuːkliə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.原⼦核的；核能的"
+},
+{
+"headword": "superficial",
+"phonetic": "[ˌsuːpəˈfɪʃl]",
+"pos": "adj.",
+"meaningCn": "adj.表⾯的；肤浅的"
+},
+{
+"headword": "supreme",
+"phonetic": "[suːˈpriːm]",
+"pos": "adj.",
+"meaningCn": "adj.最⾼的；⾄⾼⽆上的；最重要的"
+},
+{
+"headword": "superior",
+"phonetic": "[suːˈpɪəriə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.更⾼的；更好的；有优越感的"
+},
+{
+"headword": "explode",
+"phonetic": "[ɪkˈspləʊd]",
+"pos": "v.",
+"meaningCn": "v.（使）爆炸；爆发"
+},
+{
+"headword": "explosion",
+"phonetic": "[ɪkˈspləʊʒn]",
+"pos": "n.",
+"meaningCn": "n.爆炸；激增"
+},
+{
+"headword": "intelligent",
+"phonetic": "[ɪnˈtelɪdʒənt]",
+"pos": "adj.",
+"meaningCn": "adj.聪明的；有才智的；智能的"
+},
+{
+"headword": "intelligence",
+"phonetic": "[ɪnˈtelɪdʒəns]",
+"pos": "n.",
+"meaningCn": "n.智⼒；才智；情报"
+},
+{
+"headword": "interfere",
+"phonetic": "[ˌɪntəˈfɪə(r)]",
+"pos": "v.",
+"meaningCn": "v.⼲涉；⼲扰；妨碍"
+},
+{
+"headword": "interior",
+"phonetic": "[ɪnˈtɪəriə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.内部的n.内部；内地"
+},
+{
+"headword": "interpret",
+"phonetic": "[ɪnˈtɜːprət]",
+"pos": "v.",
+"meaningCn": "v.解释；说明；⼝译"
+},
+{
+"headword": "enterprise",
+"phonetic": "[ˈentəpraɪz]",
+"pos": "n.",
+"meaningCn": "n.企业；事业⼼"
+},
+{
+"headword": "entrepreneur",
+"phonetic": "[ˌɒntrəprəˈnɜː(r)]",
+"pos": "n.",
+"meaningCn": "n.企业家"
+},
+{
+"headword": "exhaust",
+"phonetic": "[ɪgˈzɔːst]",
+"pos": "v.",
+"meaningCn": "v.使筋疲⼒尽；耗尽"
+},
+{
+"headword": "exhausted",
+"phonetic": "[ɪgˈzɔːstɪd]",
+"pos": "adj.",
+"meaningCn": "adj.筋疲⼒尽的；耗尽的"
+},
+{
+"headword": "exaggerate",
+"phonetic": "[ɪgˈz(dʒəreɪt]",
+"pos": "v.",
+"meaningCn": "v.夸⼤；夸张"
+},
+{
+"headword": "exclaim",
+"phonetic": "[ɪkˈskleɪm]",
+"pos": "v.",
+"meaningCn": "v.呼喊；惊叫"
+},
+{
+"headword": "execute",
+"phonetic": "[ˈeksɪkjuːt]",
+"pos": "v.",
+"meaningCn": "v.实施；执⾏；处死"
+},
+{
+"headword": "executive",
+"phonetic": "[ɪgˈzekjətɪv]",
+"pos": "n.",
+"meaningCn": "n.主管领导；管理⼈员adj.⾏政的"
+},
+{
+"headword": "explicit",
+"phonetic": "[ɪkˈsplɪsɪt]",
+"pos": "adj.",
+"meaningCn": "adj.明确的；详述的"
+},
+{
+"headword": "extinguish",
+"phonetic": "[ɪkˈstɪŋgwɪʃ]",
+"pos": "v.",
+"meaningCn": "v.熄灭；消灭；使破灭"
+},
+{
+"headword": "exploit",
+"phonetic": "[ɪkˈsplɔɪt ]",
+"pos": "v.",
+"meaningCn": "v.利⽤；开采；剥削"
+},
+{
+"headword": "exert",
+"phonetic": "[ɪgˈzɜːt]",
+"pos": "v.",
+"meaningCn": "v.运⽤；发挥；尽⼒；施加"
+},
+{
+"headword": "exhibit",
+"phonetic": "[ɪgˈzɪbɪt]",
+"pos": "v.",
+"meaningCn": "v.展览；展出；表现；显出"
+},
+{
+"headword": "reliability",
+"phonetic": "[rɪˌlaɪə'bɪlɪti]",
+"pos": "n.",
+"meaningCn": "n.可靠性"
+},
+{
+"headword": "reliable",
+"phonetic": "[rɪˈlaɪəbl]",
+"pos": "adj.",
+"meaningCn": "adj.可靠的"
+},
+{
+"headword": "stability",
+"phonetic": "[stəˈbɪləti]",
+"pos": "n.",
+"meaningCn": "n.稳定（性）；稳固（性）"
+},
+{
+"headword": "stable",
+"phonetic": "[ˈsteɪbl]",
+"pos": "adj.",
+"meaningCn": "adj.稳定的；牢固的"
+},
+{
+"headword": "fertile",
+"phonetic": "[ˈfɜːtaɪl]",
+"pos": "adj.",
+"meaningCn": "adj.肥沃的；富饶的；可繁殖的"
+},
+{
+"headword": "fertilizer",
+"phonetic": "[ˈfɜːtəlaɪzə(r)]",
+"pos": "n.",
+"meaningCn": "n.肥料"
+},
+{
+"headword": "hostile",
+"phonetic": "[ˈhɒstaɪl]",
+"pos": "adj.",
+"meaningCn": "adj.敌对的；怀敌意的；敌⽅的"
+},
+{
+"headword": "restrain",
+"phonetic": "[rɪˈstreɪn]",
+"pos": "v.",
+"meaningCn": "v.约束；管制；抑制"
+},
+{
+"headword": "expert",
+"phonetic": "[ˈekspɜːt]",
+"pos": "n.",
+"meaningCn": "n.专家；⾏家adj.专业的"
+},
+{
+"headword": "expertise",
+"phonetic": "[ˌekspɜːˈtiːz]",
+"pos": "n.",
+"meaningCn": "n.专⻓；专⻔技能"
+},
+{
+"headword": "prior",
+"phonetic": "[ˈpraɪə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.先前的；优先的"
+},
+{
+"headword": "priority",
+"phonetic": "[praɪˈɒrəti]",
+"pos": "n.",
+"meaningCn": "n.优先；优先权"
+},
+{
+"headword": "retail",
+"phonetic": "[ˈriːteɪl ]",
+"pos": "n.",
+"meaningCn": "n./v.零售"
+},
+{
+"headword": "recruit",
+"phonetic": "[rɪˈkruːt]",
+"pos": "v.",
+"meaningCn": "v.招募；招聘"
+},
+{
+"headword": "refrain",
+"phonetic": "[rɪˈfreɪn]",
+"pos": "v.",
+"meaningCn": "v.克制"
+},
+{
+"headword": "renovate",
+"phonetic": "[ˈrenəveɪt]",
+"pos": "v.",
+"meaningCn": "v.翻新；修复"
+},
+{
+"headword": "revenue",
+"phonetic": "[ˈrevənjuː]",
+"pos": "n.",
+"meaningCn": "n.财政收⼊；税收"
+},
+{
+"headword": "remedy",
+"phonetic": "[ˈremədi]",
+"pos": "v.",
+"meaningCn": "v.改正n.治疗⽅法；补救措施"
+},
+{
+"headword": "rescue",
+"phonetic": "[ˈreskjuː]",
+"pos": "v.",
+"meaningCn": "v./n.援救；营救"
+},
+{
+"headword": "resort",
+"phonetic": "[rɪˈzɔːt]",
+"pos": "v.",
+"meaningCn": "v.求助；诉诸于n.度假胜地"
+},
+{
+"headword": "reveal",
+"phonetic": "[rɪˈviːl]",
+"pos": "v.",
+"meaningCn": "v.揭示；暴露"
+},
+{
+"headword": "precaution",
+"phonetic": "[prɪˈkɔːʃn]",
+"pos": "n.",
+"meaningCn": "n.预防措施"
+},
+{
+"headword": "reinforce",
+"phonetic": "[ˌriːɪnˈfɔːs]",
+"pos": "v.",
+"meaningCn": "v.增援；加强；巩固"
+},
+{
+"headword": "refresh",
+"phonetic": "[rɪˈfreʃ]",
+"pos": "v.",
+"meaningCn": "v.使恢复；更新；使想起"
+},
+{
+"headword": "restore",
+"phonetic": "[rɪˈstɔː(r)]",
+"pos": "v.",
+"meaningCn": "v.恢复；归还；修复"
+},
+{
+"headword": "retreat",
+"phonetic": "[rɪˈtriːt]",
+"pos": "v.",
+"meaningCn": "v./n.后退；撤退；躲避"
+},
+{
+"headword": "revolt",
+"phonetic": "[rɪˈvəʊlt]",
+"pos": "v.",
+"meaningCn": "v./n.反抗；反叛"
+},
+{
+"headword": "speculate",
+"phonetic": "[ˈspekjuleɪt]",
+"pos": "v.",
+"meaningCn": "v.推测；推断；猜测；投机"
+},
+{
+"headword": "respective",
+"phonetic": "[rɪˈspektɪv]",
+"pos": "adj.",
+"meaningCn": "adj.各⾃的；各个的"
+},
+{
+"headword": "rebel",
+"phonetic": "[ˈrebl]",
+"pos": "v.",
+"meaningCn": "v.反抗；造反；反叛n.反叛者[rɪˈbel]"
+},
+{
+"headword": "corporation",
+"phonetic": "[ˌkɔːpəˈreɪʃn]",
+"pos": "n.",
+"meaningCn": "n.公司；企业；法⼈"
+},
+{
+"headword": "inspect",
+"phonetic": "[ɪnˈspekt]",
+"pos": "v.",
+"meaningCn": "v.检查；视察；检阅"
+},
+{
+"headword": "perspective",
+"phonetic": "[pəˈspektɪv]",
+"pos": "n.",
+"meaningCn": "n.观点；看法；透视；视⻆"
+},
+{
+"headword": "prospect",
+"phonetic": "[ˈprɒspekt ]",
+"pos": "n.",
+"meaningCn": "n.展望；前景；景⾊"
+},
+{
+"headword": "specific",
+"phonetic": "[spəˈsɪfɪk]",
+"pos": "adj.",
+"meaningCn": "adj.明确的；具体的"
+},
+{
+"headword": "specialize",
+"phonetic": "[ˈspeʃəlaɪz]",
+"pos": "v.",
+"meaningCn": "v.专攻；专⻔从事"
+},
+{
+"headword": "recreation",
+"phonetic": "[ˌriːkriˈeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.娱乐；娱乐活动"
+},
+{
+"headword": "increasingly",
+"phonetic": "[ɪnˈkriːsɪŋli]",
+"pos": "adv.",
+"meaningCn": "adv.⽇益增⻓地；越来越多地"
+},
+{
+"headword": "vacant",
+"phonetic": "[ˈveɪkənt]",
+"pos": "adj.",
+"meaningCn": "adj.空的；空缺的；呆滞的"
+},
+{
+"headword": "vacuum",
+"phonetic": "[ˈv(kjuːm]",
+"pos": "n.",
+"meaningCn": "n.真空；真空吸尘器v.⽤真空吸尘器打"
+},
+{
+"headword": "vanish",
+"phonetic": "[ˈv(nɪʃ]",
+"pos": "v.",
+"meaningCn": "v.突然不⻅；消失"
+},
+{
+"headword": "literal",
+"phonetic": "[ˈlɪtərəl]",
+"pos": "adj.",
+"meaningCn": "adj.字⾯意义的；⽂字的；完全按原⽂的"
+},
+{
+"headword": "decent",
+"phonetic": "[ˈdiːsnt]",
+"pos": "adj.",
+"meaningCn": "adj.体⾯的；得体的；像样的；⾼雅的"
+},
+{
+"headword": "inherit",
+"phonetic": "[ɪnˈherɪt]",
+"pos": "v.",
+"meaningCn": "v.继承（遗产）；遗传"
+},
+{
+"headword": "dimension",
+"phonetic": "[dɪˈmenʃn]",
+"pos": "n.",
+"meaningCn": "n.维度；⽅⾯"
+},
+{
+"headword": "immense",
+"phonetic": "[ɪˈmens]",
+"pos": "adj.",
+"meaningCn": "adj.巨⼤的"
+},
+{
+"headword": "utilize",
+"phonetic": "[ˈjuːtəlaɪz]",
+"pos": "v.",
+"meaningCn": "v.利⽤；使⽤"
+},
+{
+"headword": "utility",
+"phonetic": "[juːˈtɪləti]",
+"pos": "n.",
+"meaningCn": "n.实⽤；效⽤；公共事业"
+},
+{
+"headword": "species",
+"phonetic": "[ˈspiːʃiːz]",
+"pos": "n.",
+"meaningCn": "n.物种"
+},
+{
+"headword": "decorate",
+"phonetic": "[ˈdekəreɪt]",
+"pos": "v.",
+"meaningCn": "v.装饰；装潢"
+},
+{
+"headword": "humble",
+"phonetic": "[ˈhʌmbl]",
+"pos": "adj.",
+"meaningCn": "adj.谦逊的"
+},
+{
+"headword": "equality",
+"phonetic": "[iˈkwɒləti]",
+"pos": "n.",
+"meaningCn": "n.相等；等同；平等"
+},
+{
+"headword": "equivalent",
+"phonetic": "[ɪˈkwɪvələnt]",
+"pos": "adj.",
+"meaningCn": "adj.等价的；相等的n.等价物；等量"
+},
+{
+"headword": "sequence",
+"phonetic": "[ˈsiːkwəns]",
+"pos": "n.",
+"meaningCn": "n.顺序；次序"
+},
+{
+"headword": "consequence",
+"phonetic": "[ˈkɒnsɪkwəns]",
+"pos": "n.",
+"meaningCn": "n.结果；后果"
+},
+{
+"headword": "consequently",
+"phonetic": "[ˈkɒnsɪkwəntli]",
+"pos": "adv.",
+"meaningCn": "adv.因此；所以"
+},
+{
+"headword": "subsequent",
+"phonetic": "[ˈsʌbsɪkwənt]",
+"pos": "adj.",
+"meaningCn": "adj.随后的；后来的"
+},
+{
+"headword": "sympathize",
+"phonetic": "[ˈsɪmpəθaɪz]",
+"pos": "v.",
+"meaningCn": "v.同情；⽀持"
+},
+{
+"headword": "sympathetic",
+"phonetic": "[ˌsɪmpəˈθetɪk]",
+"pos": "adj.",
+"meaningCn": "adj.同情的；赞同的"
+},
+{
+"headword": "passion",
+"phonetic": "[ˈp(ʃn]",
+"pos": "n.",
+"meaningCn": "n 激情；热情；爱好"
+},
+{
+"headword": "passionate",
+"phonetic": "[ˈp(ʃənət]",
+"pos": "adj.",
+"meaningCn": "adj.狂热的"
+},
+{
+"headword": "passive",
+"phonetic": "[ˈp(sɪv]",
+"pos": "adj.",
+"meaningCn": "adj.被动的；消极的"
+},
+{
+"headword": "format",
+"phonetic": "[ˈfɔːm(t]",
+"pos": "n.",
+"meaningCn": "n 形式；版式；格式"
+},
+{
+"headword": "inform",
+"phonetic": "[ɪnˈfɔːm]",
+"pos": "v.",
+"meaningCn": "v.通知；了解"
+},
+{
+"headword": "reform",
+"phonetic": "[rɪˈfɔːrm]",
+"pos": "v.",
+"meaningCn": "v./n.改良；改⾰"
+},
+{
+"headword": "formulate",
+"phonetic": "[ˈfɔːmjuleɪt]",
+"pos": "v.",
+"meaningCn": "v.规划；制定；确切表达"
+},
+{
+"headword": "federal",
+"phonetic": "[ˈfedərəl]",
+"pos": "adj.",
+"meaningCn": "adj.联邦的；联盟的"
+},
+{
+"headword": "extraordinary",
+"phonetic": "[ɪkˈstrɔːdnri]",
+"pos": "adj.",
+"meaningCn": "adj.⾮同寻常的"
+},
+{
+"headword": "margin",
+"phonetic": "[ˈmaːdʒɪn]",
+"pos": "n.",
+"meaningCn": "n 边缘；⻚边的空⽩"
+},
+{
+"headword": "fluctuate",
+"phonetic": "[ˈflʌktʃueɪt]",
+"pos": "v.",
+"meaningCn": "v.波动；起伏"
+},
+{
+"headword": "fluid",
+"phonetic": "[ˈfluːɪd]",
+"pos": "n.",
+"meaningCn": "n.液体adj.流动的"
+},
+{
+"headword": "fluent",
+"phonetic": "[ˈfluːənt]",
+"pos": "adj.",
+"meaningCn": "adj.流利的；流畅的"
+},
+{
+"headword": "suspend",
+"phonetic": "[səˈspend]",
+"pos": "v.",
+"meaningCn": "v.推迟；使暂停；吊；悬"
+},
+{
+"headword": "suspect",
+"phonetic": "[səˈspekt]",
+"pos": "v.",
+"meaningCn": "v.怀疑n.嫌疑犯"
+},
+{
+"headword": "temporary",
+"phonetic": "[ˈtemprəri]",
+"pos": "adj.",
+"meaningCn": "adj.暂时的；临时的"
+},
+{
+"headword": "contemporary",
+"phonetic": "[kənˈtemprəri]",
+"pos": "adj.",
+"meaningCn": "adj.当代的；现代的"
+},
+{
+"headword": "tremble",
+"phonetic": "[ˈtrembl]",
+"pos": "v.",
+"meaningCn": "v.颤抖；战栗；焦虑n.颤抖"
+},
+{
+"headword": "terminal",
+"phonetic": "[ˈtɜːmɪnl]",
+"pos": "adj.",
+"meaningCn": "adj.末端的；终点的；晚期的n.末端"
+},
+{
+"headword": "majority",
+"phonetic": "[məˈdʒɒrəti]",
+"pos": "n.",
+"meaningCn": "n.多数；⼤多数"
+},
+{
+"headword": "collapse",
+"phonetic": "[kəˈl(ps]",
+"pos": "v.",
+"meaningCn": "v./n.倒塌；崩溃"
+},
+{
+"headword": "colleague",
+"phonetic": "[ˈkɒliːg]",
+"pos": "n.",
+"meaningCn": "n.同事；同僚"
+},
+{
+"headword": "collision",
+"phonetic": "[kəˈlɪʒn]",
+"pos": "n.",
+"meaningCn": "n.碰撞；冲突；抵触"
+},
+{
+"headword": "comprise",
+"phonetic": "[kəmˈpraɪz]",
+"pos": "v.",
+"meaningCn": "v.包含；包括；抵触"
+},
+{
+"headword": "compromise",
+"phonetic": "[ˈkɒmprəmaɪz]",
+"pos": "v.",
+"meaningCn": "v./n.妥协；和解"
+},
+{
+"headword": "compact",
+"phonetic": "[kəmˈp(kt]",
+"pos": "adj.",
+"meaningCn": "adj.紧凑的；体积⼩的n.协议"
+},
+{
+"headword": "commence",
+"phonetic": "[kəˈmens]",
+"pos": "v.",
+"meaningCn": "v.开始；着⼿"
+},
+{
+"headword": "comply",
+"phonetic": "[kəmˈplaɪ]",
+"pos": "v.",
+"meaningCn": "v.服从；顺从；遵从；遵守"
+},
+{
+"headword": "concrete",
+"phonetic": "[ˈkɒŋkriːt]",
+"pos": "adj.",
+"meaningCn": "adj.实在的；具体的n.混凝⼟"
+},
+{
+"headword": "condemn",
+"phonetic": "[kənˈdem]",
+"pos": "v.",
+"meaningCn": "v.谴责；指责；判刑"
+},
+{
+"headword": "contest",
+"phonetic": "[ˈkɒntest]",
+"pos": "n.",
+"meaningCn": "n.竞赛v.争取赢得"
+},
+{
+"headword": "contract",
+"phonetic": "[ˈkɒntr(kt]",
+"pos": "n.",
+"meaningCn": "n.合同；契约v.缩⼩；感染[kənˈtr(kt]"
+},
+{
+"headword": "context",
+"phonetic": "[ˈkɒntekst]",
+"pos": "n.",
+"meaningCn": "n.上下⽂；背景；环境"
+},
+{
+"headword": "conceal",
+"phonetic": "[kənˈsiːl]",
+"pos": "v.",
+"meaningCn": "v.隐藏；隐瞒"
+},
+{
+"headword": "condense",
+"phonetic": "[kənˈdens]",
+"pos": "v.",
+"meaningCn": "v.使浓缩；简缩"
+},
+{
+"headword": "confirm",
+"phonetic": "[kənˈfɜːm]",
+"pos": "v.",
+"meaningCn": "v.确认；确定；批准"
+},
+{
+"headword": "constitute",
+"phonetic": "[ˈkɒnstɪtjuːt]",
+"pos": "v.",
+"meaningCn": "v.组成；构成；建⽴；制定"
+},
+{
+"headword": "contact",
+"phonetic": "[ˈkɒnt(kt]",
+"pos": "n.",
+"meaningCn": "n./v.接触；联系"
+},
+{
+"headword": "convey",
+"phonetic": "[kənˈveɪ]",
+"pos": "v.",
+"meaningCn": "v.表达；传送"
+},
+{
+"headword": "convince",
+"phonetic": "[kənˈvɪns]",
+"pos": "v.",
+"meaningCn": "v.使确信；使信服"
+},
+{
+"headword": "conflict",
+"phonetic": "[ˈkɒnflɪkt]",
+"pos": "n.",
+"meaningCn": "n./v.冲突；⽃争"
+},
+{
+"headword": "consolidate",
+"phonetic": "[kənˈsɒlɪdeɪt]",
+"pos": "v.",
+"meaningCn": "v.（使）巩固；（使）强化；（使）合并"
+},
+{
+"headword": "contaminate",
+"phonetic": "[kənˈt(mɪneɪt]",
+"pos": "v.",
+"meaningCn": "v.污染；弄脏；腐蚀"
+},
+{
+"headword": "council",
+"phonetic": "[ˈkaʊnsl]",
+"pos": "n.",
+"meaningCn": "n.理事会；委员会"
+},
+{
+"headword": "coherence",
+"phonetic": "[kəʊˈhɪərəns]",
+"pos": "n.",
+"meaningCn": "n.⼀致；连贯性"
+},
+{
+"headword": "coherent",
+"phonetic": "[kəʊˈhɪərənt]",
+"pos": "adj.",
+"meaningCn": "adj.合乎逻辑的；有条理的"
+},
+{
+"headword": "conference",
+"phonetic": "[ˈkɒnfərəns]",
+"pos": "n.",
+"meaningCn": "n.会议；讨论会"
+},
+{
+"headword": "conscience",
+"phonetic": "[ˈkɒnʃəns]",
+"pos": "n.",
+"meaningCn": "n.良⼼；道德⼼"
+},
+{
+"headword": "existence",
+"phonetic": "[ɪgˈzɪstəns]",
+"pos": "n.",
+"meaningCn": "n.存在；⽣活（⽅式）"
+},
+{
+"headword": "compel",
+"phonetic": "[kəmˈpel]",
+"pos": "v.",
+"meaningCn": "v.强迫；引起"
+},
+{
+"headword": "compulsory",
+"phonetic": "[kəmˈpʌlsəri]",
+"pos": "adj.",
+"meaningCn": "adj.强制性的；必修的；义务的"
+},
+{
+"headword": "expel",
+"phonetic": "[ɪkˈspel]",
+"pos": "v.",
+"meaningCn": "v.开除；驱逐出境"
+},
+{
+"headword": "appeal",
+"phonetic": "[əˈpiːl]",
+"pos": "v.",
+"meaningCn": "v./n.呼吁；上诉；吸引⼒"
+},
+{
+"headword": "counsel",
+"phonetic": "[ˈkaʊnsl]",
+"pos": "n.",
+"meaningCn": "n.建议；劝告；法律顾问v.劝告；建议"
+},
+{
+"headword": "consult",
+"phonetic": "[kənˈsʌlt]",
+"pos": "v.",
+"meaningCn": "v.咨询；请教；协商；查阅"
+},
+{
+"headword": "consultant",
+"phonetic": "[kənˈsʌltənt]",
+"pos": "n.",
+"meaningCn": "n.顾问"
+},
+{
+"headword": "category",
+"phonetic": "[ˈk(təgəri]",
+"pos": "n.",
+"meaningCn": "n.种类；类别；范畴"
+},
+{
+"headword": "combat",
+"phonetic": "[ˈkɒmb(t]",
+"pos": "n.",
+"meaningCn": "n./v 搏⽃；战⽃"
+},
+{
+"headword": "compress",
+"phonetic": "[kəmˈpres ]",
+"pos": "v.",
+"meaningCn": "v.压缩；精简"
+},
+{
+"headword": "depress",
+"phonetic": "[dɪˈpres]",
+"pos": "v.",
+"meaningCn": "v.使沮丧；使萧条"
+},
+{
+"headword": "depression",
+"phonetic": "[dɪˈpreʃn]",
+"pos": "n.",
+"meaningCn": "n.抑郁；萧条期"
+},
+{
+"headword": "annual",
+"phonetic": "[ˈ(njuəl]",
+"pos": "adj.",
+"meaningCn": "adj.每年的；年度的n.年刊"
+},
+{
+"headword": "section",
+"phonetic": "[ˈsekʃn]",
+"pos": "n.",
+"meaningCn": "n.部⻔；部分；⼀段"
+},
+{
+"headword": "segment",
+"phonetic": "[ˈsegmənt]",
+"pos": "n.",
+"meaningCn": "n.部分；段v.分割"
+},
+{
+"headword": "liberate",
+"phonetic": "[ˈlɪbəreɪt]",
+"pos": "v.",
+"meaningCn": "v.解放；释放"
+},
+{
+"headword": "liberty",
+"phonetic": "[ˈlɪbəti]",
+"pos": "n.",
+"meaningCn": "n.⾃由"
+},
+{
+"headword": "deliver",
+"phonetic": "[dɪˈlɪvə(r)]",
+"pos": "v.",
+"meaningCn": "v.递送；发表；分娩；接⽣"
+},
+{
+"headword": "contradict",
+"phonetic": "[ˌkɒntrəˈdɪkt]",
+"pos": "v.",
+"meaningCn": "v.反驳；与...⽭盾"
+},
+{
+"headword": "contrary",
+"phonetic": "[ˈkɒntrəri]",
+"pos": "adj.",
+"meaningCn": "adj.相反的；对⽴的n.相反"
+},
+{
+"headword": "contrast",
+"phonetic": "[ˈkɒntraːst]",
+"pos": "v.",
+"meaningCn": "v./n.对⽐；对照"
+},
+{
+"headword": "controversy",
+"phonetic": "[ˈkɒntrəvɜːsi]",
+"pos": "n.",
+"meaningCn": "n.争论；辩论"
+},
+{
+"headword": "reproduce",
+"phonetic": "[ˌriːprəˈdjuːs]",
+"pos": "v.",
+"meaningCn": "v.繁殖；⽣殖；复制；使再⽣"
+},
+{
+"headword": "transmission",
+"phonetic": "[tr(nzˈmɪʃn]",
+"pos": "n.",
+"meaningCn": "n.传递；传播"
+},
+{
+"headword": "mission",
+"phonetic": "[ˈmɪʃn]",
+"pos": "n.",
+"meaningCn": "n.任务；使命；使团"
+},
+{
+"headword": "commission",
+"phonetic": "[kəˈmɪʃn]",
+"pos": "n.",
+"meaningCn": "n.委员会；佣⾦"
+},
+{
+"headword": "omit",
+"phonetic": "[əˈmɪt]",
+"pos": "v.",
+"meaningCn": "v.省略；删掉；遗漏"
+},
+{
+"headword": "dismiss",
+"phonetic": "[dɪsˈmɪs]",
+"pos": "v.",
+"meaningCn": "v.解雇；遣散；解散；驳回"
+},
+{
+"headword": "commit",
+"phonetic": "[kəˈmɪt]",
+"pos": "v.",
+"meaningCn": "v.犯罪；承诺"
+},
+{
+"headword": "committee",
+"phonetic": "[kəˈmɪti]",
+"pos": "n.",
+"meaningCn": "n.委员会；全体委员"
+},
+{
+"headword": "settlement",
+"phonetic": "[ˈsetlmənt]",
+"pos": "n.",
+"meaningCn": "n.定居点；解决；结算；移⺠"
+},
+{
+"headword": "supplement",
+"phonetic": "[ˈsʌplɪmənt]",
+"pos": "v.",
+"meaningCn": "v./n.补充；增补"
+},
+{
+"headword": "installment",
+"phonetic": "[ɪnˈstɔːlmənt]",
+"pos": "n.",
+"meaningCn": "n.分期付款"
+},
+{
+"headword": "conduct",
+"phonetic": "[kənˈdʌkt]",
+"pos": "v.",
+"meaningCn": "v.组织；指挥；引导n.⾏为举⽌"
+},
+{
+"headword": "shortage",
+"phonetic": "[ˈʃɔːtɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.不⾜；缺少；短缺"
+},
+{
+"headword": "drain",
+"phonetic": "[dreɪn]",
+"pos": "v.",
+"meaningCn": "v.排空；流出n.下⽔道；排⽔管"
+},
+{
+"headword": "drainage",
+"phonetic": "[ˈdreɪnɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.排⽔；排⽔系统"
+},
+{
+"headword": "beverage",
+"phonetic": "[ˈbevərɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.饮料"
+},
+{
+"headword": "arbitrary",
+"phonetic": "[ˈaːbɪtrəri]",
+"pos": "adj.",
+"meaningCn": "adj.随意的；专横的"
+},
+{
+"headword": "boundary",
+"phonetic": "[ˈbaʊndri]",
+"pos": "n.",
+"meaningCn": "n.分界线；边界"
+},
+{
+"headword": "elementary",
+"phonetic": "[ˌelɪˈmentri]",
+"pos": "adj.",
+"meaningCn": "adj.基本的；初级的"
+},
+{
+"headword": "monetary",
+"phonetic": "[ˈmʌnɪtri]",
+"pos": "adj.",
+"meaningCn": "adj.货币的；⾦融的"
+},
+{
+"headword": "voluntary",
+"phonetic": "[ˈvɒləntri]",
+"pos": "adj.",
+"meaningCn": "adj.⾃愿的；志愿的"
+},
+{
+"headword": "acute",
+"phonetic": "[əˈkjuːt]",
+"pos": "adj.",
+"meaningCn": "adj.⼗分严重的；急性的；灵敏的"
+},
+{
+"headword": "hospitable",
+"phonetic": "[hɒˈspɪtəbl]",
+"pos": "adj.",
+"meaningCn": "adj.好客的；适宜的"
+},
+{
+"headword": "injection",
+"phonetic": "[ɪnˈdʒekʃn]",
+"pos": "n.",
+"meaningCn": "n.注射；注⼊"
+},
+{
+"headword": "reject",
+"phonetic": "[rɪˈdʒekt ]",
+"pos": "v.",
+"meaningCn": "v.拒绝"
+},
+{
+"headword": "catalogue",
+"phonetic": "[ˈk(təlɒg]",
+"pos": "",
+"meaningCn": "（亦作catalog）n.⽬录；⽬录册"
+},
+{
+"headword": "sponsor",
+"phonetic": "[ˈspɒnsə(r)]",
+"pos": "n.",
+"meaningCn": "n.赞助商v.赞助"
+},
+{
+"headword": "correspond",
+"phonetic": "[ˌkɒrəˈspɒnd]",
+"pos": "v.",
+"meaningCn": "v.相符合；⼀致；通信"
+},
+{
+"headword": "corresponding",
+"phonetic": "[ˌkɒrəˈspɒndɪŋ]",
+"pos": "adj.",
+"meaningCn": "adj.符合的；相应的"
+},
+{
+"headword": "decade",
+"phonetic": "[ˈdekeɪd]",
+"pos": "n.",
+"meaningCn": "n.⼗年"
+},
+{
+"headword": "aggressive",
+"phonetic": "[əˈgresɪv]",
+"pos": "adj.",
+"meaningCn": "adj.有进取⼼的；挑衅的；侵略的"
+},
+{
+"headword": "congress",
+"phonetic": "[ˈkɒŋgres]",
+"pos": "n.",
+"meaningCn": "n.代表⼤会；国会；议会"
+},
+{
+"headword": "resign",
+"phonetic": "[rɪˈzaɪn]",
+"pos": "v.",
+"meaningCn": "v.辞职"
+},
+{
+"headword": "mount",
+"phonetic": "[maʊnt]",
+"pos": "v.",
+"meaningCn": "v.登上；增加"
+},
+{
+"headword": "sacrifice",
+"phonetic": "[ˈs(krɪfaɪs]",
+"pos": "v.",
+"meaningCn": "v.牺牲；祭献n.牺牲；祭品"
+},
+{
+"headword": "accord",
+"phonetic": "[əˈkɔːd]",
+"pos": "v.",
+"meaningCn": "v.符合；给予n.协议；条约"
+},
+{
+"headword": "accordance",
+"phonetic": "[əˈkɔːdns]",
+"pos": "n.",
+"meaningCn": "n.符合；⼀致"
+},
+{
+"headword": "accordingly",
+"phonetic": "[əˈkɔːdɪŋli]",
+"pos": "adv.",
+"meaningCn": "adv.相应地；照着；因此"
+},
+{
+"headword": "enthusiasm",
+"phonetic": "[ɪnˈθjuːzi(zəm]",
+"pos": "n.",
+"meaningCn": "n.热情"
+},
+{
+"headword": "enthusiastic",
+"phonetic": "[ɪnˌθjuːziˈ(stɪk]",
+"pos": "adj.",
+"meaningCn": "adj.热情的"
+},
+{
+"headword": "logic",
+"phonetic": "[ˈlɒdʒɪk]",
+"pos": "n.",
+"meaningCn": "n.逻辑"
+},
+{
+"headword": "logical",
+"phonetic": "[ˈlɒdʒɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.符合逻辑的；合乎情理的"
+},
+{
+"headword": "embrace",
+"phonetic": "[ɪmˈbreɪs]",
+"pos": "v.",
+"meaningCn": "v.拥抱；包括"
+},
+{
+"headword": "emphasize",
+"phonetic": "[ˈemfəsaɪz]",
+"pos": "v.",
+"meaningCn": "v.强调；重读；重视"
+},
+{
+"headword": "encounter",
+"phonetic": "[ɪnˈkaʊntə(r)]",
+"pos": "v.",
+"meaningCn": "v./n.遭遇；遇到"
+},
+{
+"headword": "endure",
+"phonetic": "[ɪnˈdjʊə(r)]",
+"pos": "v.",
+"meaningCn": "v.忍受；容忍"
+},
+{
+"headword": "enforce",
+"phonetic": "[ɪnˈfɔːs]",
+"pos": "v.",
+"meaningCn": "v.强制实施；强制执⾏；强迫"
+},
+{
+"headword": "engage",
+"phonetic": "[ɪnˈgeɪdʒ]",
+"pos": "v.",
+"meaningCn": "v.从事；吸引；聘⽤；交战"
+},
+{
+"headword": "entitle",
+"phonetic": "[ɪnˈtaɪtl]",
+"pos": "v.",
+"meaningCn": "v.给予（某⼈）权利；给...题名"
+},
+{
+"headword": "envy",
+"phonetic": "[ˈenvi]",
+"pos": "v.",
+"meaningCn": "v./n.忌妒；羡慕"
+},
+{
+"headword": "entry",
+"phonetic": "[ˈentri]",
+"pos": "n.",
+"meaningCn": "n.⼊⼝；进⼊；登记；条⽬"
+},
+{
+"headword": "enlighten",
+"phonetic": "[ɪnˈlaɪtn]",
+"pos": "v.",
+"meaningCn": "v.启发；开导；阐明"
+},
+{
+"headword": "enroll",
+"phonetic": "[ɪnˈrəʊl]",
+"pos": "",
+"meaningCn": "（亦作enrol）v.注册；登记；加⼊"
+},
+{
+"headword": "property",
+"phonetic": "[ˈprɒpəti]",
+"pos": "n.",
+"meaningCn": "n.财产；资产；性质"
+},
+{
+"headword": "feasible",
+"phonetic": "[ˈfiːzəbl]",
+"pos": "adj.",
+"meaningCn": "adj.可⾏的"
+},
+{
+"headword": "tangible",
+"phonetic": "[ˈt(ndʒəbl]",
+"pos": "adj.",
+"meaningCn": "adj.有形的；实际的；可触摸的"
+},
+{
+"headword": "intangible",
+"phonetic": "[ɪnˈt(ndʒəbl]",
+"pos": "adj.",
+"meaningCn": "adj.⽆形的；难以形容的"
+},
+{
+"headword": "administer",
+"phonetic": "[ədˈmɪnɪstə(r)]",
+"pos": "v.",
+"meaningCn": "v.管理；执⾏"
+},
+{
+"headword": "advocate",
+"phonetic": "[ˈ(dvəkeɪt ]",
+"pos": "v.",
+"meaningCn": "v.提倡；⽀持n.⽀持者；拥护者"
+},
+{
+"headword": "accumulate",
+"phonetic": "[əˈkjuːmjəleɪt]",
+"pos": "v.",
+"meaningCn": "v.积累"
+},
+{
+"headword": "acquaint",
+"phonetic": "[əˈkweɪnt]",
+"pos": "v.",
+"meaningCn": "v.使熟悉；使了解"
+},
+{
+"headword": "acquaintance",
+"phonetic": "[əˈkweɪntəns]",
+"pos": "n.",
+"meaningCn": "n.熟⼈"
+},
+{
+"headword": "accuse",
+"phonetic": "[əˈkjuːz]",
+"pos": "v.",
+"meaningCn": "v.控告；指控；谴责"
+},
+{
+"headword": "appetite",
+"phonetic": "[ˈ(pɪtaɪt]",
+"pos": "n.",
+"meaningCn": "n.⻝欲；胃⼝；欲望"
+},
+{
+"headword": "approximate",
+"phonetic": "[əˈprɒksɪmət]",
+"pos": "adj.",
+"meaningCn": "adj.近似的"
+},
+{
+"headword": "acknowledge",
+"phonetic": "[əkˈnɒlɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.承认；感谢"
+},
+{
+"headword": "approach",
+"phonetic": "[əˈprəʊtʃ]",
+"pos": "v.",
+"meaningCn": "v.接近n.⽅法"
+},
+{
+"headword": "attribute",
+"phonetic": "[əˈtrɪbjuːt ]",
+"pos": "v.",
+"meaningCn": "v.把...归因于[ˈ(trɪbjuːt] n.属性"
+},
+{
+"headword": "arrest",
+"phonetic": "[əˈrest]",
+"pos": "v.",
+"meaningCn": "v./n.逮捕"
+},
+{
+"headword": "annoy",
+"phonetic": "[əˈnɔɪ]",
+"pos": "v.",
+"meaningCn": "v.使恼怒；使⽣⽓"
+},
+{
+"headword": "asset",
+"phonetic": "[ˈ(set]",
+"pos": "n.",
+"meaningCn": "n.资产；有⽤的⼈或物"
+},
+{
+"headword": "evident",
+"phonetic": "[ˈevɪdənt]",
+"pos": "adj.",
+"meaningCn": "adj.明显的；显然的"
+},
+{
+"headword": "evidence",
+"phonetic": "[ˈevɪdəns]",
+"pos": "n.",
+"meaningCn": "n.证据；证明"
+},
+{
+"headword": "visible",
+"phonetic": "[ˈvɪzəbl]",
+"pos": "adj.",
+"meaningCn": "adj.可⻅的"
+},
+{
+"headword": "invisible",
+"phonetic": "[ɪnˈvɪzəbl]",
+"pos": "adj.",
+"meaningCn": "adj.看不⻅的；⽆形的"
+},
+{
+"headword": "vision",
+"phonetic": "[ˈvɪʒn]",
+"pos": "n.",
+"meaningCn": "n.视⼒；视野"
+},
+{
+"headword": "devise",
+"phonetic": "[dɪˈvaɪz]",
+"pos": "v.",
+"meaningCn": "v.发明；设计；想出"
+},
+{
+"headword": "revise",
+"phonetic": "[rɪˈvaɪz]",
+"pos": "v.",
+"meaningCn": "v.修订；修改；复习n.校订"
+},
+{
+"headword": "witness",
+"phonetic": "[ˈwɪtnəs]",
+"pos": "n.",
+"meaningCn": "n.⽬击者；证⼈v.⽬击"
+},
+{
+"headword": "summit",
+"phonetic": "[ˈsʌmɪt]",
+"pos": "n.",
+"meaningCn": "n.最⾼点；⾸脑会议；峰会；顶峰"
+},
+{
+"headword": "assume",
+"phonetic": "[əˈsjuːm]",
+"pos": "v.",
+"meaningCn": "v.假定；承担；呈现"
+},
+{
+"headword": "democracy",
+"phonetic": "[dɪˈmɒkrəsi]",
+"pos": "n.",
+"meaningCn": "n.⺠主；⺠主政体"
+},
+{
+"headword": "democratic",
+"phonetic": "[ˌdeməˈkr(tɪk]",
+"pos": "adj.",
+"meaningCn": "adj.⺠主的"
+},
+{
+"headword": "ultimate",
+"phonetic": "[ˈʌltɪmət]",
+"pos": "adj.",
+"meaningCn": "adj.最后的；最终的；终极的"
+},
+{
+"headword": "disturb",
+"phonetic": "[dɪˈstɜːb]",
+"pos": "v.",
+"meaningCn": "v.扰乱；打扰；妨碍；使不安"
+},
+{
+"headword": "frontier",
+"phonetic": "[ˈfrʌntɪə(r)]",
+"pos": "n.",
+"meaningCn": "n.边境；边疆；边界"
+},
+{
+"headword": "confront",
+"phonetic": "[kənˈfrʌnt]",
+"pos": "v.",
+"meaningCn": "v.⾯对；对抗"
+},
+{
+"headword": "withdraw",
+"phonetic": "[wɪðˈdrɔː]",
+"pos": "v.",
+"meaningCn": "v.撤回；退出；收回；提；取"
+},
+{
+"headword": "withstand",
+"phonetic": "[wɪðˈst(nd]",
+"pos": "v.",
+"meaningCn": "v.承受；经受住"
+},
+{
+"headword": "evolution",
+"phonetic": "[ˌiːvəˈluːʃn]",
+"pos": "n.",
+"meaningCn": "n.进化；演化；发展"
+},
+{
+"headword": "volume",
+"phonetic": "[ˈvɒljuːm]",
+"pos": "n.",
+"meaningCn": "n.卷；册；量；体积；⾳量"
+},
+{
+"headword": "revolution",
+"phonetic": "[ˌrevəˈluːʃn]",
+"pos": "n.",
+"meaningCn": "n.⾰命；旋转"
+},
+{
+"headword": "circumstance",
+"phonetic": "[ˈsɜːkəmst(ns]",
+"pos": "n.",
+"meaningCn": "n.条件；环境；状况"
+},
+{
+"headword": "opponent",
+"phonetic": "[əˈpəʊnənt]",
+"pos": "n.",
+"meaningCn": "n.对⼿；反对者；竞争者"
+},
+{
+"headword": "oppose",
+"phonetic": "[əˈpəʊz]",
+"pos": "v.",
+"meaningCn": "v.反对；反抗"
+},
+{
+"headword": "synthetic",
+"phonetic": "[sɪnˈθetɪk]",
+"pos": "adj.",
+"meaningCn": "adj.综合的；合成的；⼈造的n.合成物"
+},
+{
+"headword": "symptom",
+"phonetic": "[ˈsɪmptəm]",
+"pos": "n.",
+"meaningCn": "n.症状；征兆"
+},
+{
+"headword": "resemble",
+"phonetic": "[rɪˈzembl]",
+"pos": "v.",
+"meaningCn": "v.像；与...相似"
+},
+{
+"headword": "assemble",
+"phonetic": "[əˈsembl]",
+"pos": "v.",
+"meaningCn": "v.集合；装配"
+},
+{
+"headword": "capacity",
+"phonetic": "[kəˈp(səti]",
+"pos": "n.",
+"meaningCn": "n.容量；能⼒"
+},
+{
+"headword": "static",
+"phonetic": "[ˈst(tɪk]",
+"pos": "adj.",
+"meaningCn": "adj.静⽌的；静态的n.静电"
+},
+{
+"headword": "status",
+"phonetic": "[ˈsteɪtəs]",
+"pos": "n.",
+"meaningCn": "n.地位；身份；状况"
+},
+{
+"headword": "stadium",
+"phonetic": "[ˈsteɪdiəm]",
+"pos": "n.",
+"meaningCn": "n.体育场；运动场"
+},
+{
+"headword": "statistic",
+"phonetic": "[stəˈtɪstɪk]",
+"pos": "n.",
+"meaningCn": "n.统计数据；统计学（statistics）"
+},
+{
+"headword": "estate",
+"phonetic": "[ɪˈsteɪt]",
+"pos": "n.",
+"meaningCn": "n.庄园；地产；财产；遗产"
+},
+{
+"headword": "instance",
+"phonetic": "[ˈɪnstəns]",
+"pos": "n.",
+"meaningCn": "n.例⼦；实例；事例"
+},
+{
+"headword": "insist",
+"phonetic": "[ɪnˈsɪst]",
+"pos": "v.",
+"meaningCn": "v.坚持；坚持要求"
+},
+{
+"headword": "consist",
+"phonetic": "[kənˈsɪst]",
+"pos": "v.",
+"meaningCn": "v.由...组成"
+},
+{
+"headword": "resist",
+"phonetic": "[rɪˈzɪst]",
+"pos": "v.",
+"meaningCn": "v.抵抗；反抗"
+},
+{
+"headword": "resistance",
+"phonetic": "[rɪˈzɪstəns]",
+"pos": "n.",
+"meaningCn": "n.反对；抵抗"
+},
+{
+"headword": "resistant",
+"phonetic": "[rɪˈzɪstənt]",
+"pos": "adj.",
+"meaningCn": "adj.抵抗的；抗...的"
+},
+{
+"headword": "sightseeing",
+"phonetic": "[ˈsaɪtsiːɪŋ]",
+"pos": "n.",
+"meaningCn": "n.观光；游览"
+},
+{
+"headword": "surrounding",
+"phonetic": "[səˈraʊndɪŋ]",
+"pos": "adj.",
+"meaningCn": "adj.周围的"
+},
+{
+"headword": "calculating",
+"phonetic": "[ˈk(lkjuleɪtɪŋ]",
+"pos": "adj.",
+"meaningCn": "adj.精明的；有⼼计的；精于计算的"
+},
+{
+"headword": "imposing",
+"phonetic": "[ɪmˈpəʊzɪŋ]",
+"pos": "adj.",
+"meaningCn": "adj.令⼈印象深刻的；壮观的"
+},
+{
+"headword": "regarding",
+"phonetic": "[rɪˈgaːdɪŋ]",
+"pos": "prep.",
+"meaningCn": "prep.关于"
+},
+{
+"headword": "concerning",
+"phonetic": "[kənˈsɜːnɪŋ]",
+"pos": "prep.",
+"meaningCn": "prep.关于；涉及"
+},
+{
+"headword": "sophisticated",
+"phonetic": "[səˈfɪstɪkeɪtɪd]",
+"pos": "adj.",
+"meaningCn": "adj.⻅多识⼴的；⽼练的；复杂巧妙"
+},
+{
+"headword": "advanced",
+"phonetic": "[ədˈvaːnst]",
+"pos": "adj.",
+"meaningCn": "adj.先进的；⾼等的；⾼级的；年⽼的"
+},
+{
+"headword": "steady",
+"phonetic": "[ˈstedi]",
+"pos": "adj.",
+"meaningCn": "adj.稳定的；稳固的"
+},
+{
+"headword": "sticky",
+"phonetic": "[ˈstɪki]",
+"pos": "adj.",
+"meaningCn": "adj.黏性的；棘⼿的"
+},
+{
+"headword": "guilty",
+"phonetic": "[ˈgɪlti]",
+"pos": "adj.",
+"meaningCn": "adj.羞愧的；内疚的"
+},
+{
+"headword": "greedy",
+"phonetic": "[ˈgriːdi]",
+"pos": "adj.",
+"meaningCn": "adj.贪婪的；贪吃的"
+},
+{
+"headword": "rational",
+"phonetic": "[ˈr(ʃnəl]",
+"pos": "adj.",
+"meaningCn": "adj.合理的；理性的"
+},
+{
+"headword": "irrational",
+"phonetic": "[ɪˈr(ʃənl]",
+"pos": "adj.",
+"meaningCn": "adj.不合理的"
+},
+{
+"headword": "faulty",
+"phonetic": "[ˈfɔːlti]",
+"pos": "adj.",
+"meaningCn": "adj.有错误的；有缺陷的"
+},
+{
+"headword": "slippery",
+"phonetic": "[ˈslɪpəri]",
+"pos": "adj.",
+"meaningCn": "adj.滑的；油滑的"
+},
+{
+"headword": "dictate",
+"phonetic": "[dɪkˈteɪt]",
+"pos": "v.",
+"meaningCn": "v.⼝述；命令；使听写n.命令；规定"
+},
+{
+"headword": "dictation",
+"phonetic": "[dɪkˈteɪʃn]",
+"pos": "n.",
+"meaningCn": "n.听写；⼝述"
+},
+{
+"headword": "predict",
+"phonetic": "[prɪˈdɪkt]",
+"pos": "v.",
+"meaningCn": "v.预测；预⾔"
+},
+{
+"headword": "initiate",
+"phonetic": "[ɪˈnɪʃiət]",
+"pos": "v.",
+"meaningCn": "v.开始；发起"
+},
+{
+"headword": "initial",
+"phonetic": "[ɪˈnɪʃl]",
+"pos": "adj.",
+"meaningCn": "adj.最初的；开始的"
+},
+{
+"headword": "initiative",
+"phonetic": "[ɪˈnɪʃətɪv]",
+"pos": "n.",
+"meaningCn": "n.倡议；⾃发性；主动性"
+},
+{
+"headword": "ambition",
+"phonetic": "[(mˈbɪʃn]",
+"pos": "n.",
+"meaningCn": "n.雄⼼；抱负"
+},
+{
+"headword": "veteran",
+"phonetic": "[ˈvetərən]",
+"pos": "n.",
+"meaningCn": "n.⽼兵；⽼⼿"
+},
+{
+"headword": "fate",
+"phonetic": "[feɪt]",
+"pos": "n.",
+"meaningCn": "n.命运"
+},
+{
+"headword": "fatal",
+"phonetic": "[ˈfeɪtl]",
+"pos": "adj.",
+"meaningCn": "adj.致命的；灾难性的"
+},
+{
+"headword": "flame",
+"phonetic": "[fleɪm]",
+"pos": "n.",
+"meaningCn": "n.⽕焰；热情v.燃烧；发怒"
+},
+{
+"headword": "phenomenon",
+"phonetic": "[fəˈnɒmɪnən]",
+"pos": "",
+"meaningCn": "（复数phenomena）n.现象"
+},
+{
+"headword": "foundation",
+"phonetic": "[faʊnˈdeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.基础；地基；基⾦会"
+},
+{
+"headword": "fund",
+"phonetic": "[fʌnd]",
+"pos": "n.",
+"meaningCn": "n.基⾦；资⾦"
+},
+{
+"headword": "fundamental",
+"phonetic": "[ˌfʌndəˈmentl]",
+"pos": "adj.",
+"meaningCn": "adj.基础的；基本的；根本的"
+},
+{
+"headword": "alternative",
+"phonetic": "[ɔːlˈtɜːnətɪv]",
+"pos": "adj.",
+"meaningCn": "adj.供选择的；可替代的n.可供选择"
+},
+{
+"headword": "underline",
+"phonetic": "[ˌʌndəˈlaɪn]",
+"pos": "v.",
+"meaningCn": "v.强调；在...下划线"
+},
+{
+"headword": "undergo",
+"phonetic": "[ˌʌndəˈgəʊ]",
+"pos": "v.",
+"meaningCn": "v.经历；遭受"
+},
+{
+"headword": "undertake",
+"phonetic": "[ˌʌndəˈteɪk]",
+"pos": "v.",
+"meaningCn": "v.承担；从事；承诺"
+},
+{
+"headword": "jury",
+"phonetic": "[ˈdʒʊəri]",
+"pos": "n.",
+"meaningCn": "n.陪审团；评委会"
+},
+{
+"headword": "injure",
+"phonetic": "[ˈɪndʒə(r)]",
+"pos": "v.",
+"meaningCn": "v.伤害；损害；损伤"
+},
+{
+"headword": "injury",
+"phonetic": "[ˈɪndʒəri]",
+"pos": "n.",
+"meaningCn": "n.伤害；损伤"
+},
+{
+"headword": "rigid",
+"phonetic": "[ˈrɪdʒɪd]",
+"pos": "adj.",
+"meaningCn": "adj.严格的；僵硬的；刚硬的"
+},
+{
+"headword": "valid",
+"phonetic": "[ˈv(lɪd]",
+"pos": "adj.",
+"meaningCn": "adj.有效的；正当的"
+},
+{
+"headword": "acid",
+"phonetic": "[ˈ(sɪd]",
+"pos": "adj.",
+"meaningCn": "adj.酸的；酸性的n.酸"
+},
+{
+"headword": "splendid",
+"phonetic": "[ˈsplendɪd]",
+"pos": "adj.",
+"meaningCn": "adj.辉煌的；极佳的；壮丽的；豪华的"
+},
+{
+"headword": "compatible",
+"phonetic": "[kəmˈp(təbl]",
+"pos": "adj.",
+"meaningCn": "adj.兼容的；和睦共处的；志趣相投的"
+},
+{
+"headword": "neutral",
+"phonetic": "[ˈnjuːtrəl]",
+"pos": "adj.",
+"meaningCn": "adj.中⽴的；中性的"
+},
+{
+"headword": "conventional",
+"phonetic": "[kənˈvenʃənl]",
+"pos": "adj.",
+"meaningCn": "adj.传统的；依照惯例的"
+},
+{
+"headword": "typical",
+"phonetic": "[ˈtɪpɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.典型的"
+},
+{
+"headword": "arrival",
+"phonetic": "[əˈraɪvl]",
+"pos": "n.",
+"meaningCn": "n.抵达；到达"
+},
+{
+"headword": "proof",
+"phonetic": "[pruːf]",
+"pos": "n.",
+"meaningCn": "n.证明；证据adj.防...的"
+},
+{
+"headword": "waterproof",
+"phonetic": "[ˈwɔːtəpruːf]",
+"pos": "adj.",
+"meaningCn": "adj.防⽔的n.防⽔⾐物；⾬⾐v.使防⽔"
+},
+{
+"headword": "reputation",
+"phonetic": "[ˌrepjuˈteɪʃn]",
+"pos": "n.",
+"meaningCn": "n.名誉；名声"
+},
+{
+"headword": "resolution",
+"phonetic": "[ˌrezəˈluːʃn]",
+"pos": "n.",
+"meaningCn": "n.决议；决⼼；解决"
+},
+{
+"headword": "resolve",
+"phonetic": "[rɪˈzɒlv]",
+"pos": "v.",
+"meaningCn": "v.解决；决⼼"
+},
+{
+"headword": "temptation",
+"phonetic": "[tempˈteɪʃn]",
+"pos": "n.",
+"meaningCn": "n.诱惑；引诱"
+},
+{
+"headword": "vocation",
+"phonetic": "[vəʊˈkeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.职业；⼯作；使命感"
+},
+{
+"headword": "cooperation",
+"phonetic": "[kəʊˌɒpəˈreɪʃn]",
+"pos": "n.",
+"meaningCn": "n.合作；协助"
+},
+{
+"headword": "frustration",
+"phonetic": "[frʌˈstreɪʃn]",
+"pos": "n.",
+"meaningCn": "n.挫败；沮丧"
+},
+{
+"headword": "pension",
+"phonetic": "[ˈpenʃn]",
+"pos": "n.",
+"meaningCn": "n.养⽼⾦；退休⾦；补助⾦v.发给...养⽼⾦"
+},
+{
+"headword": "invasion",
+"phonetic": "[ɪnˈveɪʒn]",
+"pos": "n.",
+"meaningCn": "n.⼊侵；侵略"
+},
+{
+"headword": "institution",
+"phonetic": "[ˌɪnstɪˈtjuːʃn]",
+"pos": "n.",
+"meaningCn": "n.机构；制度；习俗"
+},
+{
+"headword": "cohesion",
+"phonetic": "[kəʊˈhiːʒn]",
+"pos": "n.",
+"meaningCn": "n.结合；凝聚性；内聚⼒"
+},
+{
+"headword": "conjunction",
+"phonetic": "[kənˈdʒʌŋkʃn]",
+"pos": "n.",
+"meaningCn": "n.连词；结合"
+},
+{
+"headword": "convention",
+"phonetic": "[kənˈvenʃn]",
+"pos": "n.",
+"meaningCn": "n.习俗；惯例；⼤会；公约"
+},
+{
+"headword": "constitution",
+"phonetic": "[ˌkɒnstɪˈtjuːʃn]",
+"pos": "n.",
+"meaningCn": "n.宪法；章程；体质；构造"
+},
+{
+"headword": "consumption",
+"phonetic": "[kənˈsʌmpʃn]",
+"pos": "n.",
+"meaningCn": "n.消耗；消费"
+},
+{
+"headword": "combination",
+"phonetic": "[ˌkɒmbɪˈneɪʃn]",
+"pos": "n.",
+"meaningCn": "n.组合；联合"
+},
+{
+"headword": "submit",
+"phonetic": "[səbˈmɪt]",
+"pos": "v.",
+"meaningCn": "v.呈递；提交；服从"
+},
+{
+"headword": "substantial",
+"phonetic": "[səbˈst(nʃl]",
+"pos": "adj.",
+"meaningCn": "adj.⼤量的；牢固的"
+},
+{
+"headword": "substitute",
+"phonetic": "[ˈsʌbstɪtjuːt]",
+"pos": "n.",
+"meaningCn": "n.代替者；替代品v.⽤...代替adj.替代"
+},
+{
+"headword": "substance",
+"phonetic": "[ˈsʌbstəns]",
+"pos": "n.",
+"meaningCn": "n.物质；实质"
+},
+{
+"headword": "subject",
+"phonetic": "[səbˈdʒekt]",
+"pos": "n.",
+"meaningCn": "n.主题；学科；实验对象adj.可能受...的影"
+},
+{
+"headword": "lessen",
+"phonetic": "[ˈlesn]",
+"pos": "v.",
+"meaningCn": "v.减少；减轻"
+},
+{
+"headword": "strengthen",
+"phonetic": "[ˈstreŋθn]",
+"pos": "v.",
+"meaningCn": "v.加强；增强"
+},
+{
+"headword": "broaden",
+"phonetic": "[ˈbrɔːdn]",
+"pos": "v.",
+"meaningCn": "v.（使）变宽；（使）扩⼤"
+},
+{
+"headword": "maiden",
+"phonetic": "[ˈmeɪdn]",
+"pos": "n.",
+"meaningCn": "n.少⼥adj.⾸次的"
+},
+{
+"headword": "submarine",
+"phonetic": "[ˌsʌbməˈriːn]",
+"pos": "adj.",
+"meaningCn": "adj.⽔下的；海底的n.潜⽔艇"
+},
+{
+"headword": "submerge",
+"phonetic": "[səbˈmɜːdʒ]",
+"pos": "v.",
+"meaningCn": "v.淹没；潜⼊⽔中"
+},
+{
+"headword": "conquer",
+"phonetic": "[ˈkɒŋkə(r)]",
+"pos": "v.",
+"meaningCn": "v.征服；克服"
+},
+{
+"headword": "conquest",
+"phonetic": "[ˈkɒŋkwest]",
+"pos": "n.",
+"meaningCn": "n.征服；克服"
+},
+{
+"headword": "threaten",
+"phonetic": "[ˈθretn]",
+"pos": "v.",
+"meaningCn": "v.威胁；恐吓"
+},
+{
+"headword": "fasten",
+"phonetic": "[ˈfaːsn]",
+"pos": "v.",
+"meaningCn": "v.系牢；扎牢"
+},
+{
+"headword": "enquire",
+"phonetic": "[ɪnˈkwaɪə(r)]",
+"pos": "",
+"meaningCn": "（亦作inquire）v.询问；打听；调查"
+},
+{
+"headword": "enquiry",
+"phonetic": "[ɪnˈkwaɪəri]",
+"pos": "",
+"meaningCn": "（亦作inquiry）n.询问；调查；探索"
+},
+{
+"headword": "essence",
+"phonetic": "[ˈesns]",
+"pos": "n.",
+"meaningCn": "n.本质；实质；精髓"
+},
+{
+"headword": "essential",
+"phonetic": "[ɪˈsenʃl]",
+"pos": "adj.",
+"meaningCn": "adj.基本的；必要的；极其重要的"
+},
+{
+"headword": "permanent",
+"phonetic": "[ˈpɜːmənənt]",
+"pos": "adj.",
+"meaningCn": "adj.永久的；⻓久的"
+},
+{
+"headword": "persist",
+"phonetic": "[pəˈsɪst]",
+"pos": "v.",
+"meaningCn": "v.坚持；执意"
+},
+{
+"headword": "persuade",
+"phonetic": "[pəˈsweɪd]",
+"pos": "v.",
+"meaningCn": "v.劝说；说服"
+},
+{
+"headword": "persevere",
+"phonetic": "[ˌpɜːsəˈvɪə(r)]",
+"pos": "v.",
+"meaningCn": "v.坚持"
+},
+{
+"headword": "perseverance",
+"phonetic": "[ˌpɜːsəˈvɪərəns]",
+"pos": "n.",
+"meaningCn": "n.毅⼒；韧性"
+},
+{
+"headword": "preserve",
+"phonetic": "[prɪˈzɜːv]",
+"pos": "v.",
+"meaningCn": "v.保护；维持；保存"
+},
+{
+"headword": "reserve",
+"phonetic": "[rɪˈzɜːv]",
+"pos": "v.",
+"meaningCn": "v.预定；保留"
+},
+{
+"headword": "deserve",
+"phonetic": "[dɪˈzɜːv]",
+"pos": "v.",
+"meaningCn": "v.值得；应受"
+},
+{
+"headword": "observe",
+"phonetic": "[əbˈzɜːv]",
+"pos": "v.",
+"meaningCn": "v.观察；看到"
+},
+{
+"headword": "conserve",
+"phonetic": "[kənˈsɜːv]",
+"pos": "v.",
+"meaningCn": "v.节约；保护"
+},
+{
+"headword": "conservative",
+"phonetic": "[kənˈsɜːvətɪv]",
+"pos": "adj.",
+"meaningCn": "adj.保守的n.保守的⼈；保守党"
+},
+{
+"headword": "mislead",
+"phonetic": "[ˌmɪsˈliːd]",
+"pos": "v.",
+"meaningCn": "v.误导"
+},
+{
+"headword": "criticize",
+"phonetic": "[ˈkrɪtɪsaɪz]",
+"pos": "v.",
+"meaningCn": "v.批评；指责；评论"
+},
+{
+"headword": "criticism",
+"phonetic": "[ˈkrɪtɪsɪzəm]",
+"pos": "n.",
+"meaningCn": "n.批评；评论"
+},
+{
+"headword": "critical",
+"phonetic": "[ˈkrɪtɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.批判的；极其重要的"
+},
+{
+"headword": "crisis",
+"phonetic": "[ˈkraɪsɪs]",
+"pos": "",
+"meaningCn": "（复数crises）n.危机；危难时刻"
+},
+{
+"headword": "criterion",
+"phonetic": "[kraɪˈtɪəriən]",
+"pos": "",
+"meaningCn": "（复数criteria）n.标准"
+},
+{
+"headword": "casual",
+"phonetic": "[ˈk(ʒuəl]",
+"pos": "adj.",
+"meaningCn": "adj.漫不经⼼的；⾮正式的；偶然的"
+},
+{
+"headword": "indifferent",
+"phonetic": "[ɪnˈdɪfrənt]",
+"pos": "adj.",
+"meaningCn": "adj.漠不关⼼的"
+},
+{
+"headword": "dissolve",
+"phonetic": "[dɪˈzɒlv]",
+"pos": "v.",
+"meaningCn": "v.使溶解；解除；消除"
+},
+{
+"headword": "awesome",
+"phonetic": "[ˈɔːsəm]",
+"pos": "adj.",
+"meaningCn": "adj.令⼈惊叹的；很好的"
+},
+{
+"headword": "modest",
+"phonetic": "[ˈmɒdɪst]",
+"pos": "adj.",
+"meaningCn": "adj.谦虚的；适中的；朴素的"
+},
+{
+"headword": "moderate",
+"phonetic": "[ˈmɒdərət]",
+"pos": "adj.",
+"meaningCn": "adj.适中的；温和的v.缓和"
+},
+{
+"headword": "commodity",
+"phonetic": "[kəˈmɒdəti]",
+"pos": "n.",
+"meaningCn": "n.商品；有⽤之物"
+},
+{
+"headword": "accommodate",
+"phonetic": "[əˈkɒmədeɪt]",
+"pos": "v.",
+"meaningCn": "v.提供住宿；容纳"
+},
+{
+"headword": "accommodation",
+"phonetic": "[əˌkɒməˈdeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.住处；住宿"
+},
+{
+"headword": "miracle",
+"phonetic": "[ˈmɪrəkl]",
+"pos": "n.",
+"meaningCn": "n.奇迹"
+},
+{
+"headword": "marvel",
+"phonetic": "[ˈmaːvl]",
+"pos": "n.",
+"meaningCn": "n.奇迹v.感到惊奇"
+},
+{
+"headword": "sew",
+"phonetic": "[səʊ]",
+"pos": "v.",
+"meaningCn": "v.缝制；缝纫"
+},
+{
+"headword": "pilot",
+"phonetic": "[ˈpaɪlət]",
+"pos": "n.",
+"meaningCn": "n.⻜⾏员v.驾驶adj.试验性的；试点的"
+},
+{
+"headword": "label",
+"phonetic": "[ˈleɪbl]",
+"pos": "n.",
+"meaningCn": "n.标签；标记v.贴标签于..."
+},
+{
+"headword": "blend",
+"phonetic": "[blend]",
+"pos": "v.",
+"meaningCn": "v.混合；融合n.混合体"
+},
+{
+"headword": "pitch",
+"phonetic": "[pɪtʃ]",
+"pos": "n.",
+"meaningCn": "n.球场；⾳调v.投；掷"
+},
+{
+"headword": "tame",
+"phonetic": "[teɪm]",
+"pos": "adj.",
+"meaningCn": "adj.驯服的；温顺的v.驯化；驯服"
+},
+{
+"headword": "pray",
+"phonetic": "[preɪ]",
+"pos": "v.",
+"meaningCn": "v.祷告；祈祷"
+},
+{
+"headword": "claim",
+"phonetic": "[kleɪm]",
+"pos": "v.",
+"meaningCn": "v./n.宣称；声称；索取"
+},
+{
+"headword": "digest",
+"phonetic": "[daɪˈdʒest ]",
+"pos": "v.",
+"meaningCn": "v.消化；领会n.摘要；⽂摘"
+},
+{
+"headword": "loan",
+"phonetic": "[ləʊn]",
+"pos": "n.",
+"meaningCn": "n.贷款；借出v.借出"
+},
+{
+"headword": "slender",
+"phonetic": "[ˈslendə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.纤细的；苗条的"
+},
+{
+"headword": "grave",
+"phonetic": "[greɪv]",
+"pos": "n.",
+"meaningCn": "n.坟墓adj.严重的；严肃的"
+},
+{
+"headword": "grand",
+"phonetic": "[gr(nd]",
+"pos": "adj.",
+"meaningCn": "adj.宏伟的；壮丽的；总结的"
+},
+{
+"headword": "chief",
+"phonetic": "[tʃiːf]",
+"pos": "adj.",
+"meaningCn": "adj.主要的；⾸席的"
+},
+{
+"headword": "former",
+"phonetic": "[ˈfɔːmə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.以前的n.模型"
+},
+{
+"headword": "latter",
+"phonetic": "[ˈl(tə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.后者的；后⾯的"
+},
+{
+"headword": "shift",
+"phonetic": "[ʃɪft]",
+"pos": "v.",
+"meaningCn": "v./n.移动；改变"
+},
+{
+"headword": "ceremony",
+"phonetic": "[ˈserəməni]",
+"pos": "n.",
+"meaningCn": "n.典礼；仪式"
+},
+{
+"headword": "patch",
+"phonetic": "[p(tʃ]",
+"pos": "n.",
+"meaningCn": "n.补丁；眼罩；⼩⽚v.修补；缝补"
+},
+{
+"headword": "steer",
+"phonetic": "[stɪə(r)]",
+"pos": "v.",
+"meaningCn": "v.驾驶；⾏驶；引导；控制"
+},
+{
+"headword": "damp",
+"phonetic": "[d(mp]",
+"pos": "adj.",
+"meaningCn": "adj.潮湿的；微湿的n.潮湿；湿⽓"
+},
+{
+"headword": "creep",
+"phonetic": "[kriːp]",
+"pos": "v.",
+"meaningCn": "v.爬⾏；匍匐；蔓延"
+},
+{
+"headword": "scratch",
+"phonetic": "[skr(tʃ]",
+"pos": "v.",
+"meaningCn": "v./n.搔；抓；划伤"
+},
+{
+"headword": "seal",
+"phonetic": "[siːl]",
+"pos": "n.",
+"meaningCn": "n.密封；印章；海豹v.密封"
+},
+{
+"headword": "rent",
+"phonetic": "[rent]",
+"pos": "v.",
+"meaningCn": "v.租⽤n.租⾦"
+},
+{
+"headword": "stir",
+"phonetic": "[stɜː(r)]",
+"pos": "v.",
+"meaningCn": "v./n.搅拌；搅和n.震动"
+},
+{
+"headword": "blank",
+"phonetic": "[bl(ŋk]",
+"pos": "adj.",
+"meaningCn": "adj.空⽩的n.空⽩"
+},
+{
+"headword": "whisper",
+"phonetic": "[ˈwɪspə(r)]",
+"pos": "n.",
+"meaningCn": "n.⽿语；谣传v.⽿语；低语"
+},
+{
+"headword": "spill",
+"phonetic": "[spɪl]",
+"pos": "v.",
+"meaningCn": "v.（使）溢出；蜂拥⽽出n.溢出（量）"
+},
+{
+"headword": "float",
+"phonetic": "[fləʊt]",
+"pos": "v.",
+"meaningCn": "v.浮动；漂浮"
+},
+{
+"headword": "plunge",
+"phonetic": "[plʌndʒ]",
+"pos": "v.",
+"meaningCn": "v.暴跌；骤降n.暴跌；猛降"
+},
+{
+"headword": "glimpse",
+"phonetic": "[glɪmps]",
+"pos": "v.",
+"meaningCn": "v.瞥⻅n.⼀瞥"
+},
+{
+"headword": "pack",
+"phonetic": "[p(k]",
+"pos": "v.",
+"meaningCn": "v.包装；（把...）打包n.包裹；捆；⼩盒；⼀伙"
+},
+{
+"headword": "court",
+"phonetic": "[kɔːt]",
+"pos": "n.",
+"meaningCn": "n.法院；法庭；球场；宫廷"
+},
+{
+"headword": "pierce",
+"phonetic": "[pɪəs]",
+"pos": "v.",
+"meaningCn": "v.刺穿；穿透"
+},
+{
+"headword": "trial",
+"phonetic": "[ˈtraɪəl]",
+"pos": "n.",
+"meaningCn": "n.审讯；试验；考验"
+},
+{
+"headword": "trail",
+"phonetic": "[treɪl]",
+"pos": "n.",
+"meaningCn": "n.痕迹；⼩径v.跟踪；拖；拉"
+},
+{
+"headword": "recognize",
+"phonetic": "[ˈrekəgnaɪz]",
+"pos": "v.",
+"meaningCn": "v.识别出；承认"
+},
+{
+"headword": "recognition",
+"phonetic": "[ˌrekəgˈnɪʃn]",
+"pos": "n.",
+"meaningCn": "n.认出；承认"
+},
+{
+"headword": "loyal",
+"phonetic": "[ˈlɔɪəl]",
+"pos": "adj.",
+"meaningCn": "adj.忠诚的；忠贞的"
+},
+{
+"headword": "loyalty",
+"phonetic": "[ˈlɔɪəlti]",
+"pos": "n.",
+"meaningCn": "n.忠诚；忠实"
+},
+{
+"headword": "dizzy",
+"phonetic": "[ˈdɪzi]",
+"pos": "adj.",
+"meaningCn": "adj.头晕⽬眩的；眩晕的"
+},
+{
+"headword": "crash",
+"phonetic": "[kr(ʃ]",
+"pos": "v.",
+"meaningCn": "v./n.碰撞；撞击"
+},
+{
+"headword": "sincere",
+"phonetic": "[sɪnˈsɪə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.真诚的；诚挚的；诚实的"
+},
+{
+"headword": "sincerely",
+"phonetic": "[sɪnˈsɪəli]",
+"pos": "adv.",
+"meaningCn": "adv.真诚地；诚实地"
+},
+{
+"headword": "famine",
+"phonetic": "[ˈf(mɪn]",
+"pos": "n.",
+"meaningCn": "n.饥荒"
+},
+{
+"headword": "choke",
+"phonetic": "[tʃəʊk]",
+"pos": "v.",
+"meaningCn": "v./n.窒息；阻塞"
+},
+{
+"headword": "mineral",
+"phonetic": "[ˈmɪnərəl]",
+"pos": "n.",
+"meaningCn": "n.矿物；矿物质"
+},
+{
+"headword": "favor",
+"phonetic": "[ˈfeɪvə]",
+"pos": "n.",
+"meaningCn": "n./v.赞同；喜爱v.有利于"
+},
+{
+"headword": "echo",
+"phonetic": "[ˈekəʊ]",
+"pos": "n.",
+"meaningCn": "n.回声；反响v.发出回声"
+},
+{
+"headword": "stretch",
+"phonetic": "[stretʃ]",
+"pos": "v.",
+"meaningCn": "v./n.伸展；张开；延伸"
+},
+{
+"headword": "glance",
+"phonetic": "[glaːns]",
+"pos": "n.",
+"meaningCn": "n.⼀瞥v.瞥⼀眼；浏览"
+},
+{
+"headword": "grant",
+"phonetic": "[graːnt]",
+"pos": "v.",
+"meaningCn": "v.授予；允许；承认n.拨款；补助⾦"
+},
+{
+"headword": "pattern",
+"phonetic": "[ˈp(tn]",
+"pos": "n.",
+"meaningCn": "n.模式；⽅式；范例；图案"
+},
+{
+"headword": "poem",
+"phonetic": "[ˈpəʊɪm]",
+"pos": "n.",
+"meaningCn": "n.诗"
+},
+{
+"headword": "poetry",
+"phonetic": "[ˈpəʊətri]",
+"pos": "n.",
+"meaningCn": "n.诗集；诗歌"
+},
+{
+"headword": "poet",
+"phonetic": "[ˈpəʊɪt]",
+"pos": "n.",
+"meaningCn": "n.诗⼈"
+},
+{
+"headword": "nuisance",
+"phonetic": "[ˈnjuːsns]",
+"pos": "n.",
+"meaningCn": "n.讨厌的⼈或⾏为；麻烦事"
+},
+{
+"headword": "fancy",
+"phonetic": "[ˈf(nsi]",
+"pos": "n.",
+"meaningCn": "n.幻想；想象⼒；喜欢；爱好v.想要；认为"
+},
+{
+"headword": "layout",
+"phonetic": "[ˈleɪaʊt]",
+"pos": "n.",
+"meaningCn": "n.布局；安排"
+},
+{
+"headword": "debt",
+"phonetic": "[det]",
+"pos": "n.",
+"meaningCn": "n.债务；⽋款"
+},
+{
+"headword": "shiver",
+"phonetic": "[ˈʃɪvə(r)]",
+"pos": "v.",
+"meaningCn": "v./n.颤抖；哆嗦"
+},
+{
+"headword": "brief",
+"phonetic": "[briːf]",
+"pos": "adj.",
+"meaningCn": "adj.简短的；简洁的；短暂的"
+},
+{
+"headword": "organ",
+"phonetic": "[ˈɔːgən]",
+"pos": "n.",
+"meaningCn": "n.器官；机构；管⻛琴"
+},
+{
+"headword": "organic",
+"phonetic": "[ɔːˈg(nɪk]",
+"pos": "adj.",
+"meaningCn": "adj.有机的；器官的；统⼀的"
+},
+{
+"headword": "board",
+"phonetic": "[bɔːd]",
+"pos": "n.",
+"meaningCn": "n.板；董事会；伙⻝;膳⻝v.登上（船、⻋、⻜机）；"
+},
+{
+"headword": "switch",
+"phonetic": "[swɪtʃ]",
+"pos": "n.",
+"meaningCn": "n.开关；电闸；转变v.转变；改变；转换"
+},
+{
+"headword": "formula",
+"phonetic": "[ˈfɔːmjələ]",
+"pos": "n.",
+"meaningCn": "n.公式；⽅程式；配⽅"
+},
+{
+"headword": "world-wide",
+"phonetic": "[wɜːld waɪd]",
+"pos": "adj.",
+"meaningCn": "adj.遍及全世界的"
+},
+{
+"headword": "queue",
+"phonetic": "[kjuː]",
+"pos": "n.",
+"meaningCn": "n.队列v.排队；排队等候"
+},
+{
+"headword": "neglect",
+"phonetic": "[nɪˈglekt]",
+"pos": "n.",
+"meaningCn": "n./v.忽略；忽视"
+},
+{
+"headword": "string",
+"phonetic": "[strɪŋ]",
+"pos": "n.",
+"meaningCn": "n.线；绳；⼀串v.系；悬挂"
+},
+{
+"headword": "fuel",
+"phonetic": "[ˈfjuːəl]",
+"pos": "n.",
+"meaningCn": "n.燃料v.（给...）提供燃料；加油；加剧"
+},
+{
+"headword": "steel",
+"phonetic": "[stiːl]",
+"pos": "n.",
+"meaningCn": "n.钢铁；钢adj.钢制的"
+},
+{
+"headword": "melt",
+"phonetic": "[melt]",
+"pos": "v.",
+"meaningCn": "v.使融化；使熔化"
+},
+{
+"headword": "cope",
+"phonetic": "[kəʊp]",
+"pos": "v.",
+"meaningCn": "v.应付"
+},
+{
+"headword": "thorough",
+"phonetic": "[ˈθʌrə]",
+"pos": "adj.",
+"meaningCn": "adj.彻底的；全⾯的"
+},
+{
+"headword": "keen",
+"phonetic": "[kiːn]",
+"pos": "adj.",
+"meaningCn": "adj.热衷的；强烈的；敏锐的；锋利的"
+},
+{
+"headword": "tidy",
+"phonetic": "[ˈtaɪdi]",
+"pos": "adj.",
+"meaningCn": "adj.整洁的；整⻬的v.整理；使整⻬"
+},
+{
+"headword": "balance",
+"phonetic": "[ˈb(ləns]",
+"pos": "n.",
+"meaningCn": "n.平衡；余额v.保持平衡"
+},
+{
+"headword": "utter",
+"phonetic": "[ˈʌtə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.完全的；彻底的v.说出；讲"
+},
+{
+"headword": "vast",
+"phonetic": "[vaːst]",
+"pos": "adj.",
+"meaningCn": "adj.巨⼤的；⼤量的；巨额的；⼴阔的"
+},
+{
+"headword": "era",
+"phonetic": "[ˈɪərə]",
+"pos": "n.",
+"meaningCn": "n.时代；年代；纪元"
+},
+{
+"headword": "scatter",
+"phonetic": "[ˈsk(tə(r)]",
+"pos": "v.",
+"meaningCn": "v.撒播；撒；驱散n.散落"
+},
+{
+"headword": "tense",
+"phonetic": "[tens]",
+"pos": "adj.",
+"meaningCn": "adj.紧张的；绷紧的v.拉紧n.时态"
+},
+{
+"headword": "tension",
+"phonetic": "[ˈtenʃn]",
+"pos": "n.",
+"meaningCn": "n.紧张；拉紧；张⼒"
+},
+{
+"headword": "intense",
+"phonetic": "[ɪnˈtens]",
+"pos": "adj.",
+"meaningCn": "adj.强烈的；激烈的"
+},
+{
+"headword": "intensive",
+"phonetic": "[ɪnˈtensɪv]",
+"pos": "adj.",
+"meaningCn": "adj.加强的；集中的"
+},
+{
+"headword": "craft",
+"phonetic": "[kraːft]",
+"pos": "n.",
+"meaningCn": "n.⼯艺；⼿艺；⻜⾏器"
+},
+{
+"headword": "spur",
+"phonetic": "[spɜː(r)]",
+"pos": "n.",
+"meaningCn": "n./v.刺激；⿎舞"
+},
+{
+"headword": "swear",
+"phonetic": "[sweə(r)]",
+"pos": "v.",
+"meaningCn": "v.发誓；宣誓；咒骂；说脏话"
+},
+{
+"headword": "dash",
+"phonetic": "[d(ʃ]",
+"pos": "v.",
+"meaningCn": "v.猛冲；使...破灭n.破折号；少量"
+},
+{
+"headword": "harsh",
+"phonetic": "[haːʃ]",
+"pos": "adj.",
+"meaningCn": "adj.严厉的；恶劣的；粗糙的"
+},
+{
+"headword": "hollow",
+"phonetic": "[ˈhɒləʊ]",
+"pos": "adj.",
+"meaningCn": "adj.空的；空⼼的；凹陷的；虚伪的"
+},
+{
+"headword": "raw",
+"phonetic": "[rɔː]",
+"pos": "adj.",
+"meaningCn": "adj.⽣的；未加⼯的；原始的"
+},
+{
+"headword": "strategy",
+"phonetic": "[ˈstr(tədʒi]",
+"pos": "n.",
+"meaningCn": "n.战略；策略"
+},
+{
+"headword": "coarse",
+"phonetic": "[kɔːs]",
+"pos": "adj.",
+"meaningCn": "adj.粗的；粗糙的；粗俗的"
+},
+{
+"headword": "deficit",
+"phonetic": "[ˈdefɪsɪt]",
+"pos": "n.",
+"meaningCn": "n.⾚字"
+},
+{
+"headword": "soak",
+"phonetic": "[səʊk]",
+"pos": "v.",
+"meaningCn": "v./n.浸泡"
+},
+{
+"headword": "dump",
+"phonetic": "[dʌmp]",
+"pos": "n.",
+"meaningCn": "n.垃圾场v.倾倒；倾销"
+},
+{
+"headword": "facilitate",
+"phonetic": "[fəˈsɪlɪteɪt]",
+"pos": "v.",
+"meaningCn": "v.促进；促使"
+},
+{
+"headword": "flesh",
+"phonetic": "[fleʃ]",
+"pos": "n.",
+"meaningCn": "n.⾁；⽪肤；果⾁"
+},
+{
+"headword": "bound",
+"phonetic": "[baʊnd]",
+"pos": "adj.",
+"meaningCn": "adj.必然的；有义务的；受约束的n.界限；跳跃"
+},
+{
+"headword": "elite",
+"phonetic": "[eɪˈliːt]",
+"pos": "n.",
+"meaningCn": "n.精英adj.精英的"
+},
+{
+"headword": "elect",
+"phonetic": "[ɪˈlekt]",
+"pos": "v.",
+"meaningCn": "v.选举"
+},
+{
+"headword": "welfare",
+"phonetic": "[ˈwelfeə(r)]",
+"pos": "n.",
+"meaningCn": "n.福利；幸福"
+},
+{
+"headword": "sorrow",
+"phonetic": "[ˈsɒrəʊ]",
+"pos": "n.",
+"meaningCn": "n.悲伤"
+},
+{
+"headword": "sorrowful",
+"phonetic": "[ˈsɒrəʊfl]",
+"pos": "adj.",
+"meaningCn": "adj.悲伤的"
+},
+{
+"headword": "drag",
+"phonetic": "[dr(g]",
+"pos": "v.",
+"meaningCn": "v.拖；拽"
+},
+{
+"headword": "faculty",
+"phonetic": "[ˈf(klti]",
+"pos": "n.",
+"meaningCn": "n.天赋；能⼒；系；院；全体教职⼈员"
+},
+{
+"headword": "nevertheless",
+"phonetic": "[ˌnevəðəˈles]",
+"pos": "adv.",
+"meaningCn": "adv./conj.然⽽；不过；尽管如此"
+},
+{
+"headword": "split",
+"phonetic": "[splɪt]",
+"pos": "v.",
+"meaningCn": "v.分裂；分开；分⼿"
+},
+{
+"headword": "cultivate",
+"phonetic": "[ˈkʌltɪveɪt]",
+"pos": "v.",
+"meaningCn": "v.耕作；培养"
+},
+{
+"headword": "foster",
+"phonetic": "[ˈfɒstə(r)]",
+"pos": "v.",
+"meaningCn": "v.促进；培养；领养adj.寄养的"
+},
+{
+"headword": "hazard",
+"phonetic": "[ˈh(zəd]",
+"pos": "n.",
+"meaningCn": "n.危险；危害"
+},
+{
+"headword": "hazardous",
+"phonetic": "[ˈh(zədəs]",
+"pos": "adj.",
+"meaningCn": "adj.危险的；有害的"
+},
+{
+"headword": "severe",
+"phonetic": "[sɪˈvɪə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.严重的；严厉的；恶劣的；严峻的"
+},
+{
+"headword": "trap",
+"phonetic": "[tr(p]",
+"pos": "n.",
+"meaningCn": "n.陷阱；圈套v.陷⼊困境；捕捉"
+},
+{
+"headword": "agriculture",
+"phonetic": "[ˈ(grɪkʌltʃə(r)]",
+"pos": "n.",
+"meaningCn": "n.农业"
+},
+{
+"headword": "sway",
+"phonetic": "[sweɪ]",
+"pos": "v.",
+"meaningCn": "v./n.摇动；摇摆；影响"
+},
+{
+"headword": "device",
+"phonetic": "[dɪˈvaɪs]",
+"pos": "n.",
+"meaningCn": "n.装置；设备；⽅法；⼿段"
+},
+{
+"headword": "ripe",
+"phonetic": "[raɪp]",
+"pos": "adj.",
+"meaningCn": "adj.成熟的；时机成熟的"
+},
+{
+"headword": "wander",
+"phonetic": "[ˈwɒndə(r)]",
+"pos": "v.",
+"meaningCn": "v.徘徊；漫步；游荡"
+},
+{
+"headword": "cast",
+"phonetic": "[kaːst]",
+"pos": "v.",
+"meaningCn": "v.投；扔；抛"
+},
+{
+"headword": "diagnose",
+"phonetic": "[ˈdaɪəgnəʊz]",
+"pos": "v.",
+"meaningCn": "v.诊断"
+},
+{
+"headword": "diagnosis",
+"phonetic": "[ˌdaɪəgˈnəʊsɪs]",
+"pos": "n.",
+"meaningCn": "n.诊断；判断"
+},
+{
+"headword": "compose",
+"phonetic": "[kəmˈpəʊz]",
+"pos": "v.",
+"meaningCn": "v.组成；创作；使镇静"
+},
+{
+"headword": "composition",
+"phonetic": "[ˌkɒmpəˈzɪʃn]",
+"pos": "n.",
+"meaningCn": "n.构成；作品；作⽂"
+},
+{
+"headword": "component",
+"phonetic": "[kəmˈpəʊnənt]",
+"pos": "n.",
+"meaningCn": "n.成分；部件"
+},
+{
+"headword": "compound",
+"phonetic": "[ˈkɒmpaʊnd]",
+"pos": "n.",
+"meaningCn": "n.化合物adj.复合的v.混合；恶化"
+},
+{
+"headword": "impose",
+"phonetic": "[ɪmˈpəʊz]",
+"pos": "v.",
+"meaningCn": "v.把...强加于；强制实⾏"
+},
+{
+"headword": "expose",
+"phonetic": "[ɪkˈspəʊz]",
+"pos": "v.",
+"meaningCn": "v.暴露；揭露"
+},
+{
+"headword": "exposure",
+"phonetic": "[ɪkˈspəʊʒə(r)]",
+"pos": "n.",
+"meaningCn": "n.⾯临；暴露；揭发"
+},
+{
+"headword": "dispose",
+"phonetic": "[dɪˈspəʊz]",
+"pos": "v.",
+"meaningCn": "v.布置；安排"
+},
+{
+"headword": "luxury",
+"phonetic": "[ˈlʌkʃəri]",
+"pos": "n.",
+"meaningCn": "n.奢侈；奢华"
+},
+{
+"headword": "luxurious",
+"phonetic": "[lʌgˈʒʊəriəs]",
+"pos": "adj.",
+"meaningCn": "adj.奢侈的"
+},
+{
+"headword": "notion",
+"phonetic": "[ˈnəʊʃn]",
+"pos": "n.",
+"meaningCn": "n.观念；概念；理解"
+},
+{
+"headword": "discipline",
+"phonetic": "[ˈdɪsəplɪn]",
+"pos": "n.",
+"meaningCn": "n.纪律；训练；科⽬v.训练；惩罚"
+},
+{
+"headword": "filter",
+"phonetic": "[ˈfɪltə(r)]",
+"pos": "v.",
+"meaningCn": "v.过滤n.过滤器"
+},
+{
+"headword": "blast",
+"phonetic": "[blaːst]",
+"pos": "n.",
+"meaningCn": "n.爆炸；突如其来的强劲⽓流v.炸毁；爆破"
+},
+{
+"headword": "postpone",
+"phonetic": "[pəˈspəʊn]",
+"pos": "v.",
+"meaningCn": "v.推迟；延迟；延期"
+},
+{
+"headword": "delay",
+"phonetic": "[dɪˈleɪ]",
+"pos": "v.",
+"meaningCn": "v./n.延迟；延期"
+},
+{
+"headword": "guarantee",
+"phonetic": "[ˌg(rənˈtiː]",
+"pos": "n.",
+"meaningCn": "n./v.保证；担保"
+},
+{
+"headword": "launch",
+"phonetic": "[lɔːntʃ]",
+"pos": "v.",
+"meaningCn": "v.发射；发起；发⾏"
+},
+{
+"headword": "identical",
+"phonetic": "[aɪˈdentɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.相同的"
+},
+{
+"headword": "transfer",
+"phonetic": "[tr(nsˈfɜː(r)]",
+"pos": "v.",
+"meaningCn": "v./n.转移；搬迁"
+},
+{
+"headword": "transmit",
+"phonetic": "[tr(nzˈmɪt]",
+"pos": "v.",
+"meaningCn": "v.传输；输送；传染"
+},
+{
+"headword": "transit",
+"phonetic": "[ˈtr(nzɪt]",
+"pos": "n.",
+"meaningCn": "n.运输；通过；交通运输体系"
+},
+{
+"headword": "transition",
+"phonetic": "[tr(nˈzɪʃn]",
+"pos": "n.",
+"meaningCn": "n.过渡；转变"
+},
+{
+"headword": "transaction",
+"phonetic": "[tr(nˈz(kʃn]",
+"pos": "n.",
+"meaningCn": "n.交易；办理"
+},
+{
+"headword": "transparent",
+"phonetic": "[tr(nsˈp(rənt]",
+"pos": "adj.",
+"meaningCn": "adj.透明的；显⽽易⻅的"
+},
+{
+"headword": "clarify",
+"phonetic": "[ˈkl(rəfaɪ]",
+"pos": "v.",
+"meaningCn": "v.阐明；澄清"
+},
+{
+"headword": "classify",
+"phonetic": "[ˈkl(sɪfaɪ]",
+"pos": "v.",
+"meaningCn": "v.把...分类"
+},
+{
+"headword": "identify",
+"phonetic": "[aɪˈdentɪfaɪ]",
+"pos": "v.",
+"meaningCn": "v.确认；认出；鉴定"
+},
+{
+"headword": "modify",
+"phonetic": "[ˈmɒdɪfaɪ]",
+"pos": "v.",
+"meaningCn": "v.修饰；修改；缓和"
+},
+{
+"headword": "specify",
+"phonetic": "[ˈspesɪfaɪ]",
+"pos": "v.",
+"meaningCn": "v.具体说明；明确指出"
+},
+{
+"headword": "verify",
+"phonetic": "[ˈverɪfaɪ]",
+"pos": "v.",
+"meaningCn": "v.核实；查证"
+},
+{
+"headword": "crucial",
+"phonetic": "[ˈkruːʃl]",
+"pos": "adj.",
+"meaningCn": "adj.关键性的；⾄关重要的"
+},
+{
+"headword": "cruise",
+"phonetic": "[kruːz]",
+"pos": "v.",
+"meaningCn": "v.巡游；巡航v./n.乘船游览"
+},
+{
+"headword": "currency",
+"phonetic": "[ˈkʌrənsi]",
+"pos": "n.",
+"meaningCn": "n.货币；通⽤"
+},
+{
+"headword": "curriculum",
+"phonetic": "[kəˈrɪkjələm]",
+"pos": "n.",
+"meaningCn": "n.课程"
+},
+{
+"headword": "amateur",
+"phonetic": "[ˈ(mətə(r)]",
+"pos": "n.",
+"meaningCn": "n.业余爱好者adj.业余的"
+},
+{
+"headword": "technique",
+"phonetic": "[tekˈniːk]",
+"pos": "n.",
+"meaningCn": "n.技巧；技能；技术"
+},
+{
+"headword": "accurate",
+"phonetic": "[ˈ(kjərət]",
+"pos": "adj.",
+"meaningCn": "adj.精确的；准确的"
+},
+{
+"headword": "overcome",
+"phonetic": "[ˌəʊvəˈkʌm]",
+"pos": "v.",
+"meaningCn": "v.战胜；克服；解决"
+},
+{
+"headword": "overlook",
+"phonetic": "[ˌəʊvəˈlʊk]",
+"pos": "v.",
+"meaningCn": "v.忽视；检查；俯瞰n.从⾼处能看到的景"
+},
+{
+"headword": "dominant",
+"phonetic": "[ˈdɒmɪnənt]",
+"pos": "adj.",
+"meaningCn": "adj.占优势的；占⽀配地位的"
+},
+{
+"headword": "defect",
+"phonetic": "[ˈdiːfekt]",
+"pos": "n.",
+"meaningCn": "n.缺陷；缺点"
+},
+{
+"headword": "incentive",
+"phonetic": "[ɪnˈsentɪv]",
+"pos": "n.",
+"meaningCn": "n.激励；动机；刺激"
+},
+{
+"headword": "liable",
+"phonetic": "[ˈlaɪəbl]",
+"pos": "adj.",
+"meaningCn": "adj.有责任的；很可能发⽣的"
+},
+{
+"headword": "considerable",
+"phonetic": "[kənˈsɪdərəbl]",
+"pos": "adj.",
+"meaningCn": "adj.相当⼤（或多）的"
+},
+{
+"headword": "applicable",
+"phonetic": "[ˈ(plɪkəbl]",
+"pos": "adj.",
+"meaningCn": "adj.适当的；可应⽤的"
+},
+{
+"headword": "application",
+"phonetic": "[ˌ(plɪˈkeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.应⽤；申请；应⽤程序"
+},
+{
+"headword": "available",
+"phonetic": "[əˈveɪləbl]",
+"pos": "adj.",
+"meaningCn": "adj.可获得的；有空的"
+},
+{
+"headword": "remarkable",
+"phonetic": "[rɪˈmaːkəbl]",
+"pos": "adj.",
+"meaningCn": "adj.引⼈注⽬的；⾮凡的"
+},
+{
+"headword": "remark",
+"phonetic": "[rɪˈmaːk]",
+"pos": "v.",
+"meaningCn": "v./n.评论"
+},
+{
+"headword": "invaluable",
+"phonetic": "[ɪnˈv(ljuəbl]",
+"pos": "adj.",
+"meaningCn": "adj.⾮常宝贵的；⽆价的"
+},
+{
+"headword": "inevitable",
+"phonetic": "[ɪnˈevɪtəbl]",
+"pos": "adj.",
+"meaningCn": "adj.不可避免的；必然发⽣的"
+},
+{
+"headword": "indispensable",
+"phonetic": "[ˌɪndɪˈspensəbl]",
+"pos": "adj.",
+"meaningCn": "adj.不可缺少的"
+},
+{
+"headword": "virtually",
+"phonetic": "[ˈvɜːtʃuəli]",
+"pos": "adv.",
+"meaningCn": "adv.实质上；事实上；⼏乎"
+},
+{
+"headword": "emerge",
+"phonetic": "[iˈmɜːdʒ]",
+"pos": "v.",
+"meaningCn": "v.出现；浮现；暴露；摆脱"
+},
+{
+"headword": "emergence",
+"phonetic": "[iˈmɜːdʒəns]",
+"pos": "n.",
+"meaningCn": "n.出现；发⽣；浮现"
+},
+{
+"headword": "emergency",
+"phonetic": "[iˈmɜːdʒənsi]",
+"pos": "n.",
+"meaningCn": "n.紧急情况；突发事件adj.紧急的"
+},
+{
+"headword": "emit",
+"phonetic": "[iˈmɪt]",
+"pos": "v.",
+"meaningCn": "v.发出；射出；散发（光、热、声⾳、⽓等）"
+},
+{
+"headword": "emission",
+"phonetic": "[iˈmɪʃn]",
+"pos": "n.",
+"meaningCn": "n.排放物；排放；（光、热、⽓等的）散发"
+},
+{
+"headword": "eliminate",
+"phonetic": "[ɪˈlɪmɪneɪt]",
+"pos": "v.",
+"meaningCn": "v.排除；消除；淘汰"
+},
+{
+"headword": "effective",
+"phonetic": "[ɪˈfektɪv]",
+"pos": "adj.",
+"meaningCn": "adj.有效的；起作⽤的"
+},
+{
+"headword": "efficient",
+"phonetic": "[ɪˈfɪʃnt]",
+"pos": "adj.",
+"meaningCn": "adj.有效率的"
+},
+{
+"headword": "evaporate",
+"phonetic": "[ɪˈv(pəreɪt]",
+"pos": "v.",
+"meaningCn": "v.蒸发；挥发；消失"
+},
+{
+"headword": "erect",
+"phonetic": "[ɪˈrekt]",
+"pos": "v.",
+"meaningCn": "v.建⽴；竖⽴；创⽴adj.直⽴的；垂直的"
+},
+{
+"headword": "evolve",
+"phonetic": "[iˈvɒlv]",
+"pos": "v.",
+"meaningCn": "v.发展；进化"
+},
+{
+"headword": "ratio",
+"phonetic": "[ˈreɪʃiəʊ]",
+"pos": "n.",
+"meaningCn": "n.⽐率；⽐例"
+},
+{
+"headword": "manner",
+"phonetic": "[ˈm(nə(r)]",
+"pos": "n.",
+"meaningCn": "n.⽅式；举⽌；礼貌"
+},
+{
+"headword": "manipulate",
+"phonetic": "[məˈnɪpjuleɪt]",
+"pos": "v.",
+"meaningCn": "v.操作；操纵"
+},
+{
+"headword": "illustrate",
+"phonetic": "[ˈɪləstreɪt]",
+"pos": "v.",
+"meaningCn": "v.阐明；说明"
+},
+{
+"headword": "comprehend",
+"phonetic": "[ˌkɒmprɪˈhend]",
+"pos": "v.",
+"meaningCn": "v.理解"
+},
+{
+"headword": "comprehension",
+"phonetic": "[ˌkɒmprɪˈhenʃn]",
+"pos": "n.",
+"meaningCn": "n.理解⼒"
+},
+{
+"headword": "comprehensive",
+"phonetic": "[ˌkɒmprɪˈhensɪv]",
+"pos": "adj.",
+"meaningCn": "adj.综合性的"
+},
+{
+"headword": "urban",
+"phonetic": "[ˈɜːbən]",
+"pos": "adj.",
+"meaningCn": "adj.城市的；城镇的；都市的"
+},
+{
+"headword": "rural",
+"phonetic": "[ˈrʊərəl]",
+"pos": "adj.",
+"meaningCn": "adj.乡村的；农村的"
+},
+{
+"headword": "awkward",
+"phonetic": "[ˈɔːkwəd]",
+"pos": "adj.",
+"meaningCn": "adj.令⼈尴尬的；笨拙的"
+},
+{
+"headword": "commerce",
+"phonetic": "[ˈkɒmɜːs]",
+"pos": "n.",
+"meaningCn": "n.商业；商务"
+},
+{
+"headword": "commercial",
+"phonetic": "[kəˈmɜːʃl]",
+"pos": "adj.",
+"meaningCn": "adj.商业的n.⼴告"
+},
+{
+"headword": "merchant",
+"phonetic": "[ˈmɜːtʃənt]",
+"pos": "n.",
+"meaningCn": "n.商⼈；批发商"
+},
+{
+"headword": "origin",
+"phonetic": "[ˈɒrɪdʒɪn]",
+"pos": "n.",
+"meaningCn": "n.起源；开端"
+},
+{
+"headword": "original",
+"phonetic": "[əˈrɪdʒənl]",
+"pos": "adj.",
+"meaningCn": "adj.原来的；⾸创的"
+},
+{
+"headword": "orient",
+"phonetic": "[ˈɔːrient]",
+"pos": "v.",
+"meaningCn": "v.朝向；⾯对；确定⽅向；适应"
+},
+{
+"headword": "oriental",
+"phonetic": "[ˌɔːriˈentl]",
+"pos": "adj.",
+"meaningCn": "adj.东⽅的；东⽅⼈的n.东⽅⼈"
+},
+{
+"headword": "dominate",
+"phonetic": "[ˈdɒmɪneɪt]",
+"pos": "v.",
+"meaningCn": "v.⽀配；占有优势"
+},
+{
+"headword": "deficient",
+"phonetic": "[dɪˈfɪʃnt]",
+"pos": "adj.",
+"meaningCn": "adj.不⾜的；有缺陷的"
+},
+{
+"headword": "sufficient",
+"phonetic": "[səˈfɪʃnt]",
+"pos": "adj.",
+"meaningCn": "adj.⾜够的；充分的"
+},
+{
+"headword": "possess",
+"phonetic": "[pəˈzes]",
+"pos": "v.",
+"meaningCn": "v.拥有；具有（品质或能⼒）"
+},
+{
+"headword": "possession",
+"phonetic": "[pəˈzeʃn]",
+"pos": "n.",
+"meaningCn": "n.拥有；个⼈财产"
+},
+{
+"headword": "settle",
+"phonetic": "[ˈsetl]",
+"pos": "v.",
+"meaningCn": "v.解决；安排；定居"
+},
+{
+"headword": "reside",
+"phonetic": "[rɪˈzaɪd]",
+"pos": "v.",
+"meaningCn": "v.居住在"
+},
+{
+"headword": "residence",
+"phonetic": "[ˈrezɪdəns]",
+"pos": "n.",
+"meaningCn": "n.住处；住宅"
+},
+{
+"headword": "resident",
+"phonetic": "[ˈrezɪdənt]",
+"pos": "n.",
+"meaningCn": "n.居⺠adj.居住的"
+},
+{
+"headword": "assess",
+"phonetic": "[əˈses]",
+"pos": "v.",
+"meaningCn": "v.评定；估价"
+},
+{
+"headword": "constant",
+"phonetic": "[ˈkɒnstənt]",
+"pos": "adj.",
+"meaningCn": "adj.不断的；恒定的"
+},
+{
+"headword": "consistent",
+"phonetic": "[kənˈsɪstənt]",
+"pos": "adj.",
+"meaningCn": "adj.⼀致的；连续的"
+},
+{
+"headword": "violent",
+"phonetic": "[ˈvaɪələnt]",
+"pos": "adj.",
+"meaningCn": "adj.暴⼒的；猛烈的"
+},
+{
+"headword": "urgent",
+"phonetic": "[ˈɜːdʒənt]",
+"pos": "adj.",
+"meaningCn": "adj.急迫的；紧急的"
+},
+{
+"headword": "innocent",
+"phonetic": "[ˈɪnəsnt]",
+"pos": "adj.",
+"meaningCn": "adj.⽆辜的；清⽩的；⽆罪的"
+},
+{
+"headword": "ingredient",
+"phonetic": "[ɪnˈgriːdiənt]",
+"pos": "n.",
+"meaningCn": "n.部分；原料"
+},
+{
+"headword": "reluctant",
+"phonetic": "[rɪˈlʌktənt]",
+"pos": "adj.",
+"meaningCn": "adj.不情愿的；勉强的"
+},
+{
+"headword": "relevant",
+"phonetic": "[ˈreləvənt]",
+"pos": "adj.",
+"meaningCn": "adj.相关的"
+},
+{
+"headword": "territory",
+"phonetic": "[ˈterətri]",
+"pos": "n.",
+"meaningCn": "n.领⼟；领域"
+},
+{
+"headword": "rotate",
+"phonetic": "[rəʊˈteɪt]",
+"pos": "v.",
+"meaningCn": "v.旋转；轮流"
+},
+{
+"headword": "automatic",
+"phonetic": "[ˌɔːtəˈm(tɪk]",
+"pos": "adj.",
+"meaningCn": "adj.⾃动的"
+},
+{
+"headword": "automate",
+"phonetic": "[ˈɔːtəmeɪt]",
+"pos": "v.",
+"meaningCn": "v.⾃动化"
+},
+{
+"headword": "betray",
+"phonetic": "[bɪˈtreɪ]",
+"pos": "v.",
+"meaningCn": "v.出卖；背叛；泄露；辜负"
+},
+{
+"headword": "motivate",
+"phonetic": "[ˈməʊtɪveɪt]",
+"pos": "v.",
+"meaningCn": "v.激励；激发；成为...的动机"
+},
+{
+"headword": "motivation",
+"phonetic": "[ˌməʊtɪˈveɪʃn]",
+"pos": "n.",
+"meaningCn": "n.动机；动⼒"
+},
+{
+"headword": "merit",
+"phonetic": "[ˈmerɪt]",
+"pos": "n.",
+"meaningCn": "n.优点；⻓处；功绩"
+},
+{
+"headword": "remote",
+"phonetic": "[rɪˈməʊt]",
+"pos": "adj.",
+"meaningCn": "adj.遥远的；偏僻的；远程的n.远程"
+},
+{
+"headword": "accustom",
+"phonetic": "[əˈkʌstəm]",
+"pos": "v.",
+"meaningCn": "v.使习惯于；使适应"
+},
+{
+"headword": "variable",
+"phonetic": "[ˈveəriəbl]",
+"pos": "n.",
+"meaningCn": "n.变量adj.多变的；易变的"
+},
+{
+"headword": "addition",
+"phonetic": "[əˈdɪʃn]",
+"pos": "n.",
+"meaningCn": "n.增加；加法"
+},
+{
+"headword": "additional",
+"phonetic": "[əˈdɪʃənl]",
+"pos": "adj.",
+"meaningCn": "adj.额外的；附加的"
+},
+{
+"headword": "maintain",
+"phonetic": "[meɪnˈteɪn]",
+"pos": "v.",
+"meaningCn": "v.保持；维持；维修"
+},
+{
+"headword": "retain",
+"phonetic": "[rɪˈteɪn]",
+"pos": "v.",
+"meaningCn": "v.保持；保留"
+},
+{
+"headword": "attain",
+"phonetic": "[əˈteɪn]",
+"pos": "v.",
+"meaningCn": "v.达到；获得"
+},
+{
+"headword": "contain",
+"phonetic": "[kənˈteɪn]",
+"pos": "v.",
+"meaningCn": "v.包含；容纳"
+},
+{
+"headword": "entertain",
+"phonetic": "[ˌentəˈteɪn]",
+"pos": "v.",
+"meaningCn": "v.娱乐；招待"
+},
+{
+"headword": "sustain",
+"phonetic": "[səˈsteɪn]",
+"pos": "v.",
+"meaningCn": "v.保持；维持（⽣命、⽣存）"
+},
+{
+"headword": "obtain",
+"phonetic": "[əbˈteɪn]",
+"pos": "v.",
+"meaningCn": "v.获得；得到"
+},
+{
+"headword": "continent",
+"phonetic": "[ˈkɒntɪnənt]",
+"pos": "n.",
+"meaningCn": "n.⼤陆；洲"
+},
+{
+"headword": "allege",
+"phonetic": "[əˈledʒ]",
+"pos": "v.",
+"meaningCn": "v.断⾔；宣称"
+},
+{
+"headword": "alleged",
+"phonetic": "[əˈledʒd]",
+"pos": "adj.",
+"meaningCn": "adj.声称的；涉嫌的"
+},
+{
+"headword": "gradual",
+"phonetic": "[ˈgr(dʒuəl]",
+"pos": "adj.",
+"meaningCn": "adj.逐渐的；逐步的"
+},
+{
+"headword": "manual",
+"phonetic": "[ˈm(njuəl]",
+"pos": "adj.",
+"meaningCn": "adj.⼿⼯的；⼿动的n.说明书"
+},
+{
+"headword": "enhance",
+"phonetic": "[ɪnˈhaːns]",
+"pos": "v.",
+"meaningCn": "v.提⾼；增强"
+},
+{
+"headword": "bacteria",
+"phonetic": "[b(kˈtɪəriə]",
+"pos": "n.",
+"meaningCn": "n.（bacterium 的复数）细菌"
+},
+{
+"headword": "virus",
+"phonetic": "[ˈvaɪrəs]",
+"pos": "n.",
+"meaningCn": "n.病毒"
+},
+{
+"headword": "trigger",
+"phonetic": "[ˈtrɪgə(r)]",
+"pos": "n.",
+"meaningCn": "n.扳机v.引发；触发"
+},
+{
+"headword": "negotiate",
+"phonetic": "[nɪˈgəʊʃieɪt]",
+"pos": "v.",
+"meaningCn": "v.谈判；协商"
+},
+{
+"headword": "ban",
+"phonetic": "[b(n]",
+"pos": "v.",
+"meaningCn": "v./n.禁⽌"
+},
+{
+"headword": "cater",
+"phonetic": "[ˈkeɪtə(r)]",
+"pos": "v.",
+"meaningCn": "v.提供饮⻝服务；迎合"
+},
+{
+"headword": "clash",
+"phonetic": "[kl(ʃ]",
+"pos": "v.",
+"meaningCn": "v./n.冲突；争论"
+},
+{
+"headword": "curb",
+"phonetic": "[kɜːb]",
+"pos": "v.",
+"meaningCn": "v./n.抑制；控制"
+},
+{
+"headword": "therapy",
+"phonetic": "[ˈθerəpi]",
+"pos": "n.",
+"meaningCn": "n.治疗；疗法"
+},
+{
+"headword": "tough",
+"phonetic": "[tʌf]",
+"pos": "adj.",
+"meaningCn": "adj.坚强的；艰难的；艰苦的"
+},
+{
+"headword": "tackle",
+"phonetic": "[ˈt(kl]",
+"pos": "v.",
+"meaningCn": "v.处理；应付"
+},
+{
+"headword": "element",
+"phonetic": "[ˈelɪmənt]",
+"pos": "n.",
+"meaningCn": "n.元素；要素"
+},
+{
+"headword": "mend",
+"phonetic": "[mend]",
+"pos": "v.",
+"meaningCn": "v.修理；修补"
+},
+{
+"headword": "coincidence",
+"phonetic": "[kəʊˈɪnsɪdəns]",
+"pos": "n.",
+"meaningCn": "n.巧合"
+},
+{
+"headword": "trace",
+"phonetic": "[treɪs]",
+"pos": "n.",
+"meaningCn": "n.痕迹v.追踪；追溯"
+},
+{
+"headword": "issue",
+"phonetic": "[ˈɪʃuː]",
+"pos": "n.",
+"meaningCn": "n.争论的问题v.公布；发⾏"
+},
+{
+"headword": "swallow",
+"phonetic": "[ˈswɒləʊ]",
+"pos": "n.",
+"meaningCn": "n.燕⼦v.公布；发⾏"
+},
+{
+"headword": "leap",
+"phonetic": "[liːp]",
+"pos": "v.",
+"meaningCn": "v.跳；跃n.跳跃；敌意"
+},
+{
+"headword": "hatred",
+"phonetic": "[ˈheɪtrɪd]",
+"pos": "n.",
+"meaningCn": "n.仇恨；憎恨；敌意"
+},
+{
+"headword": "evil",
+"phonetic": "[ˈiːvl]",
+"pos": "adj.",
+"meaningCn": "adj.坏的；邪恶的n.邪恶；祸害"
+},
+{
+"headword": "undermine",
+"phonetic": "[ˌʌndəˈmaɪn]",
+"pos": "v.",
+"meaningCn": "v.逐渐削弱；破坏；暗中损害"
+},
+{
+"headword": "highlight",
+"phonetic": "[ˈhaɪlaɪt]",
+"pos": "v.",
+"meaningCn": "v.强调；彰显n.亮点；最精彩的部分"
+},
+{
+"headword": "feedback",
+"phonetic": "[ˈfiːdb(k]",
+"pos": "n.",
+"meaningCn": "n.反馈"
+},
+{
+"headword": "framework",
+"phonetic": "[ˈfreɪmwɜːk]",
+"pos": "n.",
+"meaningCn": "n.框架；结构；体制"
+},
+{
+"headword": "fulfill",
+"phonetic": "[fʊl'fɪl]",
+"pos": "v.",
+"meaningCn": "v.履⾏；满⾜；完成；实现"
+},
+{
+"headword": "headline",
+"phonetic": "[ˈhedlaɪn]",
+"pos": "n.",
+"meaningCn": "n.标题；新闻提要v.给...加标题"
+},
+{
+"headword": "farewell",
+"phonetic": "[ˌfeəˈwel]",
+"pos": "n.",
+"meaningCn": "n.告别；欢送"
+},
+{
+"headword": "headquarters",
+"phonetic": "[ˈhedˈkwɔːtəz]",
+"pos": "n.",
+"meaningCn": "n.司令部；总部"
+},
+{
+"headword": "copyright",
+"phonetic": "[ˈkɒpiraɪt]",
+"pos": "n.",
+"meaningCn": "n.版权；著作权"
+},
+{
+"headword": "counterpart",
+"phonetic": "[ˈkaʊntəpaːt]",
+"pos": "n.",
+"meaningCn": "n.职位（或作⽤）相当的⼈；对应"
+},
+{
+"headword": "harness",
+"phonetic": "[ˈhaːnɪs]",
+"pos": "v.",
+"meaningCn": "v.利⽤；控制；给...上挽具"
+},
+{
+"headword": "tragedy",
+"phonetic": "[ˈtr(dʒədi]",
+"pos": "n.",
+"meaningCn": "n.悲剧；惨事；惨案"
+},
+{
+"headword": "wreck",
+"phonetic": "[rek]",
+"pos": "n.",
+"meaningCn": "n.失事；残骸v.破坏；毁坏"
+},
+{
+"headword": "equip",
+"phonetic": "[ɪˈkwɪp]",
+"pos": "v.",
+"meaningCn": "v.装备；配备；使有能⼒"
+},
+{
+"headword": "draft",
+"phonetic": "[draːft]",
+"pos": "n.",
+"meaningCn": "n.草稿；草案v.起草；草拟"
+},
+{
+"headword": "masterpiece",
+"phonetic": "[ˈmaːstəpiːs]",
+"pos": "n.",
+"meaningCn": "n.杰作；代表作；名著"
+},
+{
+"headword": "haste",
+"phonetic": "[heɪst]",
+"pos": "n.",
+"meaningCn": "n.急速；急忙；草率"
+},
+{
+"headword": "mercy",
+"phonetic": "[ˈmɜːsi]",
+"pos": "n.",
+"meaningCn": "n.仁慈；慈悲；恩惠"
+},
+{
+"headword": "mercifully",
+"phonetic": "[ˈmɜːsɪfəli]",
+"pos": "adv.",
+"meaningCn": "adv.（不幸中）幸运地；仁慈地"
+},
+{
+"headword": "item",
+"phonetic": "[ˈaɪtəm]",
+"pos": "n.",
+"meaningCn": "n.条款；⼀条；项⽬"
+},
+{
+"headword": "straightforward",
+"phonetic": "[ˌstreɪtˈfɔːwəd]",
+"pos": "adj.",
+"meaningCn": "adj.简单的；易懂的；坦率的"
+},
+{
+"headword": "guideline",
+"phonetic": "[ˈgaɪdlaɪn]",
+"pos": "n.",
+"meaningCn": "n.指导⽅针；指南；准则"
+},
+{
+"headword": "boast",
+"phonetic": "[bəʊst]",
+"pos": "v.",
+"meaningCn": "v.夸耀；吹嘘n.⾃夸；夸耀"
+},
+{
+"headword": "strike",
+"phonetic": "[straɪk]",
+"pos": "v.",
+"meaningCn": "v.撞击；罢⼯；突然想到"
+},
+{
+"headword": "strive",
+"phonetic": "[straɪv]",
+"pos": "v.",
+"meaningCn": "v.努⼒；奋⽃"
+},
+{
+"headword": "crude",
+"phonetic": "[kruːd]",
+"pos": "adj.",
+"meaningCn": "adj.天然的；粗略的；粗鲁的"
+},
+{
+"headword": "rouse",
+"phonetic": "[raʊz]",
+"pos": "v.",
+"meaningCn": "v.激起；使振奋；唤醒"
+},
+{
+"headword": "chill",
+"phonetic": "[tʃɪl]",
+"pos": "v.",
+"meaningCn": "v.（使）变冷；使感到害怕n.寒冷；害怕adj.寒冷的"
+},
+{
+"headword": "rear",
+"phonetic": "[rɪə(r)]",
+"pos": "n.",
+"meaningCn": "n.后部；背⾯；臀部adj.后⾯的v.抚养；饲养"
+},
+{
+"headword": "worship",
+"phonetic": "[ˈwɜːʃɪp]",
+"pos": "n.",
+"meaningCn": "n.礼拜；崇拜v.崇拜；爱慕"
+},
+{
+"headword": "horizon",
+"phonetic": "[həˈraɪzn]",
+"pos": "n.",
+"meaningCn": "n.地平线；眼界；视野"
+},
+{
+"headword": "horizontal",
+"phonetic": "[ˌhɒrɪˈzɒntl]",
+"pos": "adj.",
+"meaningCn": "adj.⽔平的；横的n.⽔平位置；⽔平线"
+},
+{
+"headword": "twist",
+"phonetic": "[twɪst]",
+"pos": "v.",
+"meaningCn": "v.扭曲；扭伤；拧n.扭曲；转动"
+},
+{
+"headword": "sting",
+"phonetic": "[stɪŋ]",
+"pos": "v.",
+"meaningCn": "v./n.刺；刺痛"
+},
+{
+"headword": "fade",
+"phonetic": "[feɪd]",
+"pos": "v.",
+"meaningCn": "v.（使）褪⾊；淡出；逐渐消失"
+},
+{
+"headword": "rival",
+"phonetic": "[ˈraɪvl]",
+"pos": "n.",
+"meaningCn": "n.对⼿；竞争者v.竞争"
+},
+{
+"headword": "fierce",
+"phonetic": "[fɪəs]",
+"pos": "adj.",
+"meaningCn": "adj.凶猛的；猛烈的；激烈的；强烈的"
+},
+{
+"headword": "grasp",
+"phonetic": "[graːsp]",
+"pos": "v.",
+"meaningCn": "v.抓紧；抓住；理解n.掌握；理解（⼒）"
+},
+{
+"headword": "dull",
+"phonetic": "[dʌl]",
+"pos": "adj.",
+"meaningCn": "adj.呆滞的；迟钝的；⽆聊的；暗淡的；阴暗的"
+},
+{
+"headword": "swell",
+"phonetic": "[swel]",
+"pos": "v.",
+"meaningCn": "v.肿胀"
+},
+{
+"headword": "weave",
+"phonetic": "[wiːv]",
+"pos": "v.",
+"meaningCn": "v.编织"
+},
+{
+"headword": "mature",
+"phonetic": "[məˈtʃʊə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.成熟的v.成熟"
+},
+{
+"headword": "fatigue",
+"phonetic": "[fəˈtiːg]",
+"pos": "n.",
+"meaningCn": "n.疲劳；劳累"
+},
+{
+"headword": "bold",
+"phonetic": "[bəʊld]",
+"pos": "adj.",
+"meaningCn": "adj.⼤胆的；英勇的；醒⽬的；粗体的；冒失的"
+},
+{
+"headword": "slide",
+"phonetic": "[slaɪd]",
+"pos": "v.",
+"meaningCn": "v.滑动；下滑；衰落n.幻灯⽚；滑动；滑梯"
+},
+{
+"headword": "render",
+"phonetic": "[ˈrendə(r)]",
+"pos": "v.",
+"meaningCn": "v.提供；翻译；表达；回报"
+},
+{
+"headword": "earnest",
+"phonetic": "[ˈɜːnɪst]",
+"pos": "adj.",
+"meaningCn": "adj.认真的；真诚的；诚挚的"
+},
+{
+"headword": "ease",
+"phonetic": "[iːz]",
+"pos": "n.",
+"meaningCn": "n.容易；安逸v.缓和；减轻"
+},
+{
+"headword": "schema",
+"phonetic": "[ˈskiːmə]",
+"pos": "n.",
+"meaningCn": "n.计划；阴谋v.密谋"
+},
+{
+"headword": "somehow",
+"phonetic": "[ˈsʌmhaʊ]",
+"pos": "adv.",
+"meaningCn": "adv.由于某种原因；不知怎么地"
+},
+{
+"headword": "breed",
+"phonetic": "[briːd]",
+"pos": "n.",
+"meaningCn": "n.品种v.繁殖；养育；引起"
+},
+{
+"headword": "banknote",
+"phonetic": "[ˈb(ŋknəʊt]",
+"pos": "n.",
+"meaningCn": "n.钞票；纸币"
+},
+{
+"headword": "thrive",
+"phonetic": "[θraɪv]",
+"pos": "v.",
+"meaningCn": "v.兴旺；繁荣；旺盛"
+},
+{
+"headword": "vain",
+"phonetic": "[veɪn]",
+"pos": "adj.",
+"meaningCn": "adj.徒劳的；⾃负的；⽆结果的"
+},
+{
+"headword": "well-off",
+"phonetic": "[ˌwel ˈɒf]",
+"pos": "adj.",
+"meaningCn": "adj.富裕的"
+},
+{
+"headword": "spoil",
+"phonetic": "[spɔɪl]",
+"pos": "v.",
+"meaningCn": "v.破坏；溺爱"
+},
+{
+"headword": "idle",
+"phonetic": "[ˈaɪdl]",
+"pos": "adj.",
+"meaningCn": "adj.空闲的；闲散的；懒散的；⽆⽤的"
+},
+{
+"headword": "realm",
+"phonetic": "[relm]",
+"pos": "n.",
+"meaningCn": "n.领域；范围；王国"
+},
+{
+"headword": "clue",
+"phonetic": "[kluː]",
+"pos": "n.",
+"meaningCn": "n.线索；提示"
+},
+{
+"headword": "stuff",
+"phonetic": "[stʌf]",
+"pos": "n.",
+"meaningCn": "n.东⻄；材料v.装；填；塞"
+},
+{
+"headword": "swing",
+"phonetic": "[swɪŋ]",
+"pos": "v.",
+"meaningCn": "v.摇摆；转向；转动n.秋千；摇摆"
+},
+{
+"headword": "crack",
+"phonetic": "[kr(k]",
+"pos": "n.",
+"meaningCn": "n.裂缝；缝隙v.（使）破裂"
+},
+{
+"headword": "virtue",
+"phonetic": "[ˈvɜːtʃuː]",
+"pos": "n.",
+"meaningCn": "n.美德；德⾏；优点"
+},
+{
+"headword": "gap",
+"phonetic": "[g(p]",
+"pos": "n.",
+"meaningCn": "n.缺⼝；差距；间隔"
+},
+{
+"headword": "brilliant",
+"phonetic": "[ˈbrɪliənt]",
+"pos": "adj.",
+"meaningCn": "adj.明亮的"
+},
+{
+"headword": "gross",
+"phonetic": "[grəʊs]",
+"pos": "adj.",
+"meaningCn": "adj.总的；粗鲁的；严重的；令⼈恶⼼的"
+},
+{
+"headword": "crush",
+"phonetic": "[krʌʃ]",
+"pos": "v.",
+"meaningCn": "v.压碎；压坏"
+},
+{
+"headword": "forthcoming",
+"phonetic": "[ˌfɔːθˈkʌmɪŋ]",
+"pos": "adj.",
+"meaningCn": "adj.即将发⽣的"
+},
+{
+"headword": "triumph",
+"phonetic": "[ˈtraɪʌmf]",
+"pos": "n.",
+"meaningCn": "n.胜利；成功v.战胜"
+},
+{
+"headword": "old-fashioned",
+"phonetic": "[ˌəʊld ˈf(ʃnd]",
+"pos": "adj.",
+"meaningCn": "adj.陈旧的；过时的；守旧的"
+},
+{
+"headword": "durable",
+"phonetic": "[ˈdjʊərəbl]",
+"pos": "adj.",
+"meaningCn": "adj.耐⽤的；持久的"
+},
+{
+"headword": "regret",
+"phonetic": "[rɪˈgret]",
+"pos": "v.",
+"meaningCn": "v.后悔；对...感到遗憾n.懊悔"
+},
+{
+"headword": "blind",
+"phonetic": "[blaɪnd]",
+"pos": "adj.",
+"meaningCn": "adj.盲的；瞎的；盲⽬的；未察觉的"
+},
+{
+"headword": "relation",
+"phonetic": "[rɪˈleɪʃn]",
+"pos": "n.",
+"meaningCn": "n.关系；联系；亲戚"
+},
+{
+"headword": "burst",
+"phonetic": "[bɜːst]",
+"pos": "v.",
+"meaningCn": "v.（使）爆裂；猛冲；突然出现n.突发；裂⼝"
+},
+{
+"headword": "scream",
+"phonetic": "[skriːm]",
+"pos": "v.",
+"meaningCn": "v.尖叫；⾼声喊；呼啸⽽过n.尖叫"
+},
+{
+"headword": "bright",
+"phonetic": "[braɪt]",
+"pos": "adj.",
+"meaningCn": "adj.明亮的；聪明的；鲜艳的"
+},
+{
+"headword": "rough",
+"phonetic": "[rʌf]",
+"pos": "adj.",
+"meaningCn": "adj.粗糙的；粗略的；粗暴的；恶劣的；艰难的"
+},
+{
+"headword": "drought",
+"phonetic": "[draʊt]",
+"pos": "n.",
+"meaningCn": "n.⼲旱；旱灾"
+},
+{
+"headword": "secretary",
+"phonetic": "[ˈsekrətri]",
+"pos": "n.",
+"meaningCn": "n.秘书；⼲事；⼤⾂"
+},
+{
+"headword": "edge",
+"phonetic": "[edʒ]",
+"pos": "n.",
+"meaningCn": "n.边缘；优势"
+},
+{
+"headword": "bench",
+"phonetic": "[bentʃ]",
+"pos": "n.",
+"meaningCn": "n.⻓凳；条凳；⼯作台"
+},
+{
+"headword": "wine",
+"phonetic": "[waɪn]",
+"pos": "n.",
+"meaningCn": "n.酒；葡萄酒"
+},
+{
+"headword": "basin",
+"phonetic": "[ˈbeɪsn]",
+"pos": "n.",
+"meaningCn": "n.盆；洗脸盆；盆地；流域"
+},
+{
+"headword": "wheel",
+"phonetic": "[wiːl]",
+"pos": "n.",
+"meaningCn": "n.轮；⻋轮"
+},
+{
+"headword": "wound",
+"phonetic": "[waʊnd]",
+"pos": "n.",
+"meaningCn": "n.（身体或⼼灵上的）伤；伤⼝"
+},
+{
+"headword": "valley",
+"phonetic": "[ˈv(li]",
+"pos": "n.",
+"meaningCn": "n.流域；⼭⾕；溪⾕"
+},
+{
+"headword": "sink",
+"phonetic": "[sɪŋk]",
+"pos": "v.",
+"meaningCn": "v.（使）下沉n.⽔池；⽔槽"
+},
+{
+"headword": "area",
+"phonetic": "[ˈeəriə]",
+"pos": "n.",
+"meaningCn": "n.区域；地区；范围；⾯积"
+},
+{
+"headword": "type",
+"phonetic": "[taɪp]",
+"pos": "n.",
+"meaningCn": "n.类型；典型v.打字"
+},
+{
+"headword": "soil",
+"phonetic": "[sɔɪl]",
+"pos": "n.",
+"meaningCn": "n.⼟壤；⼟地"
+},
+{
+"headword": "south",
+"phonetic": "[saʊθ]",
+"pos": "n.",
+"meaningCn": "n.南⽅；南部adj.南的adv.在南⽅；向南⽅"
+},
+{
+"headword": "southwest",
+"phonetic": "[ˌsaʊθˈwest]",
+"pos": "n.",
+"meaningCn": "n.⻄南⽅adj.⻄南的adv.往⻄南；来"
+},
+{
+"headword": "southern",
+"phonetic": "[ˈsʌðən]",
+"pos": "adj.",
+"meaningCn": "adj.南的；南⽅的n.南；南⽅adv.在南⽅"
+},
+{
+"headword": "southeast",
+"phonetic": "[ˌsaʊˈθːist]",
+"pos": "n.",
+"meaningCn": "n.东南；东南地区adj.东南的adv.来⾃"
+},
+{
+"headword": "prisoner",
+"phonetic": "[ˈprɪznə(r)]",
+"pos": "n.",
+"meaningCn": "n.囚犯"
+},
+{
+"headword": "wedding",
+"phonetic": "[ˈwedɪŋ]",
+"pos": "n.",
+"meaningCn": "n.婚礼"
+},
+{
+"headword": "tip",
+"phonetic": "[tɪp]",
+"pos": "n.",
+"meaningCn": "n.尖端；末端；建议；⼩费"
+},
+{
+"headword": "ordinary",
+"phonetic": "[ˈɔːdnri]",
+"pos": "adj.",
+"meaningCn": "adj.平常的；平凡的"
+},
+{
+"headword": "coal",
+"phonetic": "[kəʊl]",
+"pos": "n.",
+"meaningCn": "n.煤；煤块"
+},
+{
+"headword": "period",
+"phonetic": "[ˈpɪəriəd]",
+"pos": "n.",
+"meaningCn": "n.阶段；时期；经期"
+},
+{
+"headword": "wheat",
+"phonetic": "[wiːt]",
+"pos": "n.",
+"meaningCn": "n.⼩⻨"
+},
+{
+"headword": "century",
+"phonetic": "[ˈsentʃəri]",
+"pos": "n.",
+"meaningCn": "n.世纪；百年"
+},
+{
+"headword": "dawn",
+"phonetic": "[dɔːn]",
+"pos": "n.",
+"meaningCn": "n.黎明；拂晓；开端"
+},
+{
+"headword": "republic",
+"phonetic": "[rɪˈpʌblɪk]",
+"pos": "n.",
+"meaningCn": "n.共和国；共和政体"
+},
+{
+"headword": "bias",
+"phonetic": "[ˈbaɪəs]",
+"pos": "n.",
+"meaningCn": "n.偏⻅；偏爱v.使有偏⻅；使偏向"
+},
+{
+"headword": "dove",
+"phonetic": "[dəʊv]",
+"pos": "n.",
+"meaningCn": "n.鸽⼦；温和派⼈物"
+},
+{
+"headword": "gas",
+"phonetic": "[g(s]",
+"pos": "n.",
+"meaningCn": "n.煤⽓；⽓体；汽油；天然⽓"
+},
+{
+"headword": "dust",
+"phonetic": "[dʌst]",
+"pos": "n.",
+"meaningCn": "n.灰尘；尘⼟；粉末"
+},
+{
+"headword": "block",
+"phonetic": "[blɒk]",
+"pos": "n.",
+"meaningCn": "n.⼤块；街区；⼤楼；障碍物v.堵住；拦截"
+},
+{
+"headword": "crop",
+"phonetic": "[krɒp]",
+"pos": "n.",
+"meaningCn": "n.庄稼；作物；收成v.剪裁；剪短"
+},
+{
+"headword": "downstairs",
+"phonetic": "[ˌdaʊnˈsteəz]",
+"pos": "adv.",
+"meaningCn": "adv.在楼下；往楼下n.楼下"
+},
+{
+"headword": "ahead",
+"phonetic": "[əˈhed]",
+"pos": "adv.",
+"meaningCn": "adv.在前；向前；预先；领先"
+},
+{
+"headword": "devil",
+"phonetic": "[ˈdevl]",
+"pos": "n.",
+"meaningCn": "n.魔⻤；撒旦；淘⽓⻤"
+},
+{
+"headword": "gossip",
+"phonetic": "[ˈgɒsɪp]",
+"pos": "n.",
+"meaningCn": "n.流⾔蜚语；闲聊v.说三道四"
+},
+{
+"headword": "forest",
+"phonetic": "[ˈfɒrɪst]",
+"pos": "n.",
+"meaningCn": "n.森林；森林地带"
+},
+{
+"headword": "among",
+"phonetic": "[əˈmʌŋ]",
+"pos": "prep.",
+"meaningCn": "prep.在...中间；...之⼀"
+},
+{
+"headword": "fork",
+"phonetic": "[fɔːk]",
+"pos": "n.",
+"meaningCn": "n.餐叉；叉；岔⼝"
+},
+{
+"headword": "cave",
+"phonetic": "[keɪv]",
+"pos": "n.",
+"meaningCn": "n.⼭洞；洞⽳；窑洞"
+},
+{
+"headword": "chimney",
+"phonetic": "[ˈtʃɪmni]",
+"pos": "n.",
+"meaningCn": "n.烟囱；裂缝"
+},
+{
+"headword": "north",
+"phonetic": "[nɔːθ]",
+"pos": "n.",
+"meaningCn": "n.北；北⽅adj.北⽅的adv.向北"
+},
+{
+"headword": "northern",
+"phonetic": "[ˈnɔːðən]",
+"pos": "adj.",
+"meaningCn": "adj.北⽅的；北部的"
+},
+{
+"headword": "northwest",
+"phonetic": "[ˌnɔːθˈwest ]",
+"pos": "n.",
+"meaningCn": "n.⻄北adj.位于⻄北的adv.向⻄北"
+},
+{
+"headword": "northeast",
+"phonetic": "[ˌnɔːθˈiːst]",
+"pos": "n.",
+"meaningCn": "n.东北adj.位于东北的adv.向东北"
+},
+{
+"headword": "honest",
+"phonetic": "[ˈɒnɪst]",
+"pos": "adj.",
+"meaningCn": "adj.诚实的；正直的；坦率的"
+},
+{
+"headword": "equipment",
+"phonetic": "[ɪˈkwɪpmənt]",
+"pos": "n.",
+"meaningCn": "n.装备；设备；配备"
+},
+{
+"headword": "scold",
+"phonetic": "[skəʊld]",
+"pos": "v.",
+"meaningCn": "v.训斥；责骂"
+},
+{
+"headword": "geography",
+"phonetic": "[dʒiˈɒgrəfi]",
+"pos": "n.",
+"meaningCn": "n.地理；地理学；地形"
+},
+{
+"headword": "further",
+"phonetic": "[ˈfɜːðə(r)]",
+"pos": "adv.",
+"meaningCn": "adv.更远地；此外adj.更多的"
+},
+{
+"headword": "remove",
+"phonetic": "[rɪˈmuːv]",
+"pos": "v.",
+"meaningCn": "v.以移开；搬⾛；脱掉"
+},
+{
+"headword": "mouse",
+"phonetic": "[maʊs]",
+"pos": "n.",
+"meaningCn": "n.⽼⿏；耗⼦"
+},
+{
+"headword": "pale",
+"phonetic": "[peɪl]",
+"pos": "adj.",
+"meaningCn": "adj.苍⽩的；浅⾊的；微弱的；暗淡的"
+},
+{
+"headword": "native",
+"phonetic": "[ˈneɪtɪv]",
+"pos": "adj.",
+"meaningCn": "adj.本地的；⼟著的n.本地⼈"
+},
+{
+"headword": "cage",
+"phonetic": "[keɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.笼；⻦笼"
+},
+{
+"headword": "peasant",
+"phonetic": "[ˈpeznt]",
+"pos": "n.",
+"meaningCn": "n.农⺠"
+},
+{
+"headword": "theory",
+"phonetic": "[ˈθɪəri]",
+"pos": "n.",
+"meaningCn": "n.理论；原理"
+},
+{
+"headword": "medal",
+"phonetic": "[ˈmedl]",
+"pos": "n.",
+"meaningCn": "n.奖章；勋章"
+},
+{
+"headword": "tin",
+"phonetic": "[tɪn]",
+"pos": "n.",
+"meaningCn": "n.锡；罐；罐头"
+},
+{
+"headword": "shore",
+"phonetic": "[ʃɔː(r)]",
+"pos": "n.",
+"meaningCn": "n.岸；滨"
+},
+{
+"headword": "anyhow",
+"phonetic": "[ˈenihaʊ]",
+"pos": "adv.",
+"meaningCn": "adv.尽管如此；随便地"
+},
+{
+"headword": "anyone",
+"phonetic": "[ˈeniwʌn]",
+"pos": "pron.",
+"meaningCn": "pron.任何⼈"
+},
+{
+"headword": "anybody",
+"phonetic": "[ˈenibɒdi]",
+"pos": "pron.",
+"meaningCn": "pron.任何⼈"
+},
+{
+"headword": "anything",
+"phonetic": "[ˈeniθɪŋ]",
+"pos": "pron.",
+"meaningCn": "pron.任何事物"
+},
+{
+"headword": "anyway",
+"phonetic": "[ˈeniweɪ]",
+"pos": "adv.",
+"meaningCn": "adv.⽆论如何；反正；尽管如此；⾄少"
+},
+{
+"headword": "anywhere",
+"phonetic": "[ˈeniweə(r)]",
+"pos": "adv.",
+"meaningCn": "adv.⽆论何处；在任何地⽅"
+},
+{
+"headword": "strength",
+"phonetic": "[streŋθ]",
+"pos": "n.",
+"meaningCn": "n.⼒量；毅⼒实⼒；⻓处"
+},
+{
+"headword": "wise",
+"phonetic": "[waɪz]",
+"pos": "adj.",
+"meaningCn": "adj.明智的；充满智慧的；英明的"
+},
+{
+"headword": "peer",
+"phonetic": "[pɪə(r)]",
+"pos": "n.",
+"meaningCn": "n.同龄⼈v.盯着看；端详"
+},
+{
+"headword": "enemy",
+"phonetic": "[ˈenəmi]",
+"pos": "n.",
+"meaningCn": "n.敌⼈；仇敌"
+},
+{
+"headword": "below",
+"phonetic": "[bɪˈləʊ]",
+"pos": "prep.",
+"meaningCn": "prep.在...下⾯；低于"
+},
+{
+"headword": "collar",
+"phonetic": "[ˈkɒlə(r)]",
+"pos": "n.",
+"meaningCn": "n.⾐领；项圈v.抓住"
+},
+{
+"headword": "political",
+"phonetic": "[pəˈlɪtɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.政治的；党派的"
+},
+{
+"headword": "cow",
+"phonetic": "[kaʊ]",
+"pos": "n.",
+"meaningCn": "n.⺟⽜；奶⽜v.恐吓；胁迫"
+},
+{
+"headword": "gather",
+"phonetic": "[ˈg(ðə(r)]",
+"pos": "v.",
+"meaningCn": "v.聚集；集合v.收集"
+},
+{
+"headword": "quarrel",
+"phonetic": "[ˈkwɒrəl]",
+"pos": "n.",
+"meaningCn": "n./v.争吵"
+},
+{
+"headword": "cheque",
+"phonetic": "[tʃek]",
+"pos": "n.",
+"meaningCn": "n.⽀票"
+},
+{
+"headword": "goose",
+"phonetic": "[guːs]",
+"pos": "n.",
+"meaningCn": "n.鹅"
+},
+{
+"headword": "ham",
+"phonetic": "[h(m]",
+"pos": "n.",
+"meaningCn": "n.⽕腿"
+},
+{
+"headword": "natural",
+"phonetic": "[ˈn(tʃrəl]",
+"pos": "adj.",
+"meaningCn": "adj.⾃然界的；天然的；天⽣的；正常的"
+},
+{
+"headword": "pan",
+"phonetic": "[p(n]",
+"pos": "n.",
+"meaningCn": "n.平底锅；秤盘"
+},
+{
+"headword": "scent",
+"phonetic": "[sent]",
+"pos": "n.",
+"meaningCn": "n.⾹味；⽓息；察觉v.嗅出；察觉出"
+},
+{
+"headword": "noble",
+"phonetic": "[ˈnəʊbl]",
+"pos": "adj.",
+"meaningCn": "adj.贵族的；⾼尚的；宏伟的"
+},
+{
+"headword": "ought",
+"phonetic": "[ˈɔːt]",
+"pos": "aux.",
+"meaningCn": "aux./v.应当；应该"
+},
+{
+"headword": "sheet",
+"phonetic": "[ʃiːt]",
+"pos": "n.",
+"meaningCn": "n.被单；纸张；薄板；⼀张；⼀⼤⽚"
+},
+{
+"headword": "neat",
+"phonetic": "[niːt]",
+"pos": "adj.",
+"meaningCn": "adj.整洁的；简洁的；纯的"
+},
+{
+"headword": "pure",
+"phonetic": "[pjʊə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.纯粹的；纯的"
+},
+{
+"headword": "melon",
+"phonetic": "[ˈmelən]",
+"pos": "n.",
+"meaningCn": "n.⽠；甜⽠"
+},
+{
+"headword": "heaven",
+"phonetic": "[ˈhevn]",
+"pos": "n.",
+"meaningCn": "n.天堂；极乐世界；天空"
+},
+{
+"headword": "tailor",
+"phonetic": "[ˈteɪlə(r)]",
+"pos": "n.",
+"meaningCn": "n.裁缝v.订做"
+},
+{
+"headword": "silver",
+"phonetic": "[ˈsɪlvə(r)]",
+"pos": "n.",
+"meaningCn": "n.银；银币；银器；银⾊adj.银⾊的"
+},
+{
+"headword": "tobacco",
+"phonetic": "[təˈb(kəʊ]",
+"pos": "n.",
+"meaningCn": "n.烟草；烟叶；烟草制品"
+},
+{
+"headword": "spirit",
+"phonetic": "[ˈspɪrɪt]",
+"pos": "n.",
+"meaningCn": "n.精神；⼼灵；灵魂；志⽓"
+},
+{
+"headword": "indeed",
+"phonetic": "[ɪnˈdiːd]",
+"pos": "adv.",
+"meaningCn": "adv.真正地；的确；其实；实际上"
+},
+{
+"headword": "shrink",
+"phonetic": "[ʃrɪŋk]",
+"pos": "v.",
+"meaningCn": "v.（使）缩⼩；（使）收缩；缩⽔；退缩"
+},
+{
+"headword": "land",
+"phonetic": "[l(nd]",
+"pos": "n.",
+"meaningCn": "n.陆地；⼟地；地区v.使降落；使着陆"
+},
+{
+"headword": "willing",
+"phonetic": "[ˈwɪlɪŋ]",
+"pos": "adj.",
+"meaningCn": "adj.乐意的；⾃愿的"
+},
+{
+"headword": "pile",
+"phonetic": "[paɪl]",
+"pos": "n.",
+"meaningCn": "n.堆v.堆叠"
+},
+{
+"headword": "thick",
+"phonetic": "[θɪk]",
+"pos": "adj.",
+"meaningCn": "adj.厚的；粗的；浓密的；粘稠的"
+},
+{
+"headword": "mode",
+"phonetic": "[məʊd]",
+"pos": "n.",
+"meaningCn": "n.⽅式；模式；状态"
+},
+{
+"headword": "pork",
+"phonetic": "[pɔːk]",
+"pos": "n.",
+"meaningCn": "n.猪⾁"
+},
+{
+"headword": "cruel",
+"phonetic": "[ˈkruːəl]",
+"pos": "adj.",
+"meaningCn": "adj.残忍的；残酷的"
+},
+{
+"headword": "root",
+"phonetic": "[ruːt]",
+"pos": "n.",
+"meaningCn": "n.根；根源；根基v.⽣根"
+},
+{
+"headword": "escape",
+"phonetic": "[ɪˈskeɪp]",
+"pos": "v.",
+"meaningCn": "v./n.逃跑；漏出"
+},
+{
+"headword": "fare",
+"phonetic": "[feə(r)]",
+"pos": "n.",
+"meaningCn": "n.⻋费；船费v.进展"
+},
+{
+"headword": "forge",
+"phonetic": "[fɔːdʒ]",
+"pos": "v.",
+"meaningCn": "v.伪造；锻造；稳步前进"
+},
+{
+"headword": "cheese",
+"phonetic": "[tʃiːz]",
+"pos": "n.",
+"meaningCn": "n.乳酪；⼲酪"
+},
+{
+"headword": "percent",
+"phonetic": "[pəˈsent]",
+"pos": "n.",
+"meaningCn": "n.百分⽐；百分之..."
+},
+{
+"headword": "cotton",
+"phonetic": "[ˈkɒtn]",
+"pos": "n.",
+"meaningCn": "n.棉；棉花；棉线；棉布"
+},
+{
+"headword": "depth",
+"phonetic": "[depθ]",
+"pos": "n.",
+"meaningCn": "n.深；深度"
+},
+{
+"headword": "fault",
+"phonetic": "[fɔːlt]",
+"pos": "n.",
+"meaningCn": "n.缺点；过失；故障"
+},
+{
+"headword": "pity",
+"phonetic": "[ˈpɪti]",
+"pos": "n.",
+"meaningCn": "n.同情；怜悯；遗憾v.同情"
+},
+{
+"headword": "communism",
+"phonetic": "[ˈkɒmjunɪzəm]",
+"pos": "n.",
+"meaningCn": "n.共产主义"
+},
+{
+"headword": "communist",
+"phonetic": "[ˈkɒmjənɪst]",
+"pos": "n.",
+"meaningCn": "n.共产主义者adj.共产主义的"
+},
+{
+"headword": "advance",
+"phonetic": "[ədˈvaːns]",
+"pos": "n.",
+"meaningCn": "n./v.前进；（使）进展adj.事先的"
+},
+{
+"headword": "mad",
+"phonetic": "[m(d]",
+"pos": "adj.",
+"meaningCn": "adj.疯的；⽓愤的；极愚蠢的；痴迷的"
+},
+{
+"headword": "freeze",
+"phonetic": "[friːz]",
+"pos": "v.",
+"meaningCn": "v.（使）冻结；冷藏；（使）结冰"
+},
+{
+"headword": "brush",
+"phonetic": "[brʌʃ]",
+"pos": "n.",
+"meaningCn": "n.刷⼦；⽑刷；画笔；灌⽊丛v.刷；涂"
+},
+{
+"headword": "fridge",
+"phonetic": "[frɪdʒ]",
+"pos": "",
+"meaningCn": "（亦作refrigerator）n.电冰箱"
+},
+{
+"headword": "quarter",
+"phonetic": "[ˈkwɔːtə(r)]",
+"pos": "n.",
+"meaningCn": "n.四分之⼀；⼀刻钟；季度"
+},
+{
+"headword": "fellow",
+"phonetic": "[ˈfeləʊ]",
+"pos": "n.",
+"meaningCn": "n.男⼈；家伙；伙伴；同事"
+},
+{
+"headword": "exhibition",
+"phonetic": "[ˌeksɪˈbɪʃn]",
+"pos": "n.",
+"meaningCn": "n.展览；表现；展览会"
+},
+{
+"headword": "headache",
+"phonetic": "[ˈhedeɪk]",
+"pos": "n.",
+"meaningCn": "n.头痛；令⼈头痛的事"
+},
+{
+"headword": "row",
+"phonetic": "[rəʊ]",
+"pos": "n.",
+"meaningCn": "n.排；吵架；纠纷；⼤的噪⾳v.吵架"
+},
+{
+"headword": "scarce",
+"phonetic": "[skeəs]",
+"pos": "adj.",
+"meaningCn": "adj.缺乏的；稀少的adv.⼏乎不；简直不"
+},
+{
+"headword": "harvest",
+"phonetic": "[ˈhaːvɪst]",
+"pos": "n.",
+"meaningCn": "n.收获；收成v.收割；捕猎"
+},
+{
+"headword": "greeting",
+"phonetic": "[ˈgriːtɪŋ]",
+"pos": "n.",
+"meaningCn": "n.问候；招呼；致敬；迎接"
+},
+{
+"headword": "greet",
+"phonetic": "[griːt]",
+"pos": "v.",
+"meaningCn": "v.问候；招呼；迎接；对...作出反应"
+},
+{
+"headword": "labour",
+"phonetic": "[ˈleɪbə(r)]",
+"pos": "",
+"meaningCn": "（亦作labor）n.劳动；⼯作；劳⼯"
+},
+{
+"headword": "mirror",
+"phonetic": "[mɪrə(r)]",
+"pos": "n.",
+"meaningCn": "n.镜⼦；写照v.反映"
+},
+{
+"headword": "modern",
+"phonetic": "[ˈmɒdn]",
+"pos": "adj.",
+"meaningCn": "adj.现代的；近代的；新式的"
+},
+{
+"headword": "nut",
+"phonetic": "[nʌt]",
+"pos": "n.",
+"meaningCn": "n.坚果；螺⺟"
+},
+{
+"headword": "elegant",
+"phonetic": "[ˈelɪgənt]",
+"pos": "adj.",
+"meaningCn": "adj.优雅的；⽂雅的"
+},
+{
+"headword": "square",
+"phonetic": "[skweə(r)]",
+"pos": "n.",
+"meaningCn": "n.平⽅；⼴场；正⽅形adj.平⽅的；正⽅"
+},
+{
+"headword": "operate",
+"phonetic": "[ˈɒpəreɪt]",
+"pos": "v.",
+"meaningCn": "v.操作；运营；运转；动⼿术"
+},
+{
+"headword": "machine",
+"phonetic": "[məˈʃiːn]",
+"pos": "n.",
+"meaningCn": "n.机器；机械装置"
+},
+{
+"headword": "shallow",
+"phonetic": "[ˈʃ(ləʊ]",
+"pos": "adj.",
+"meaningCn": "adj.浅的；肤浅的；弱的"
+},
+{
+"headword": "twin",
+"phonetic": "[twɪn]",
+"pos": "n.",
+"meaningCn": "n.双胞胎中⼀⼈adj.双胞胎的；成双的"
+},
+{
+"headword": "ladder",
+"phonetic": "[ˈl(də(r)]",
+"pos": "n.",
+"meaningCn": "n.梯⼦；阶梯"
+},
+{
+"headword": "whereas",
+"phonetic": "[ˌweərˈ(z]",
+"pos": "conj.",
+"meaningCn": "conj.然⽽；但是；尽管"
+},
+{
+"headword": "international",
+"phonetic": "[ˌɪntəˈn(ʃnəl]",
+"pos": "adj.",
+"meaningCn": "adj.国际的"
+},
+{
+"headword": "penny",
+"phonetic": "[ˈpeni]",
+"pos": "n.",
+"meaningCn": "n.（英）便⼠；（美）分"
+},
+{
+"headword": "scene",
+"phonetic": "[siːn]",
+"pos": "n.",
+"meaningCn": "n.情景；景象；场⾯；⽚段"
+},
+{
+"headword": "increase",
+"phonetic": "[ɪnˈkriːs]",
+"pos": "v.",
+"meaningCn": "v.增加；（使）增加；（使）增⻓"
+},
+{
+"headword": "hole",
+"phonetic": "[həʊl]",
+"pos": "n.",
+"meaningCn": "n.洞；孔；眼；巢⽳；漏洞"
+},
+{
+"headword": "garage",
+"phonetic": "[ˈg(raːʒ]",
+"pos": "n.",
+"meaningCn": "n.⻋库；汽⻋修理⼚"
+},
+{
+"headword": "fond",
+"phonetic": "[fɒnd]",
+"pos": "adj.",
+"meaningCn": "adj.喜爱的；温情的"
+},
+{
+"headword": "destroy",
+"phonetic": "[dɪˈstrɔɪ]",
+"pos": "v.",
+"meaningCn": "v.破坏；毁坏"
+},
+{
+"headword": "energy",
+"phonetic": "[ˈenədʒi]",
+"pos": "n.",
+"meaningCn": "n.活⼒；精⼒；能源；能量"
+},
+{
+"headword": "bother",
+"phonetic": "[ˈbɒðə(r)]",
+"pos": "v.",
+"meaningCn": "v.麻烦；打扰n.麻烦；困难"
+},
+{
+"headword": "above",
+"phonetic": "[əˈbʌv]",
+"pos": "prep.",
+"meaningCn": "prep.在...上⾯；超过adv.在...上⾯adj.上述的"
+},
+{
+"headword": "honour",
+"phonetic": "[ˈɒnə(r)]",
+"pos": "",
+"meaningCn": "（亦作honor）n.荣幸；尊敬；敬意v.尊敬"
+},
+{
+"headword": "seek",
+"phonetic": "[siːk]",
+"pos": "v.",
+"meaningCn": "v.寻找；谋求；试图"
+},
+{
+"headword": "medical",
+"phonetic": "[ˈmedɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.医学的；医疗的"
+},
+{
+"headword": "wipe",
+"phonetic": "[waɪp]",
+"pos": "v.",
+"meaningCn": "v.擦；拭；抹；消除"
+},
+{
+"headword": "midday",
+"phonetic": "[ˌmɪdˈdeɪ]",
+"pos": "n.",
+"meaningCn": "n.中午；正午"
+},
+{
+"headword": "roof",
+"phonetic": "[ruːf]",
+"pos": "n.",
+"meaningCn": "n.屋顶；顶部"
+},
+{
+"headword": "quantity",
+"phonetic": "[ˈkwɒntəti]",
+"pos": "n.",
+"meaningCn": "n.数量；⼤量"
+},
+{
+"headword": "exist",
+"phonetic": "[ɪgˈzɪst]",
+"pos": "v.",
+"meaningCn": "v.存在；⽣存"
+},
+{
+"headword": "generation",
+"phonetic": "[ˌdʒenəˈreɪʃn]",
+"pos": "n.",
+"meaningCn": "n.⼀代；⼀代⼈；产⽣"
+},
+{
+"headword": "refer",
+"phonetic": "[rɪˈfɜː(r)]",
+"pos": "v.",
+"meaningCn": "v.谈及；查阅；参考；提交"
+},
+{
+"headword": "dialogue",
+"phonetic": "[ˈdaɪəlɒg]",
+"pos": "n.",
+"meaningCn": "n.对话；对⽩"
+},
+{
+"headword": "cream",
+"phonetic": "[kriːm]",
+"pos": "n.",
+"meaningCn": "n.奶油；乳脂；奶油⾊"
+},
+{
+"headword": "bone",
+"phonetic": "[bəʊn]",
+"pos": "n.",
+"meaningCn": "n.⻣头；⻣骼；⻣质"
+},
+{
+"headword": "deed",
+"phonetic": "[diːd]",
+"pos": "n.",
+"meaningCn": "n.⾏为；⾏动；契约；证书"
+},
+{
+"headword": "bury",
+"phonetic": "[ˈberi]",
+"pos": "v.",
+"meaningCn": "v.埋葬；葬n.埋葬"
+},
+{
+"headword": "cent",
+"phonetic": "[sent]",
+"pos": "n.",
+"meaningCn": "n.分；分币"
+},
+{
+"headword": "coast",
+"phonetic": "[kəʊst]",
+"pos": "n.",
+"meaningCn": "n.海岸；海滨"
+},
+{
+"headword": "inch",
+"phonetic": "[ɪntʃ]",
+"pos": "n.",
+"meaningCn": "n.英⼨；少量；短距离"
+},
+{
+"headword": "envelope",
+"phonetic": "[ˈenvələʊp]",
+"pos": "n.",
+"meaningCn": "n.信封"
+},
+{
+"headword": "handkerchief",
+"phonetic": "[ˈh(ŋkətʃɪf]",
+"pos": "n.",
+"meaningCn": "n.⼿帕；纸⼱"
+},
+{
+"headword": "regular",
+"phonetic": "[ˈregjələ(r)]",
+"pos": "adj.",
+"meaningCn": "adj.定期的；经常的n.常客"
+},
+{
+"headword": "model",
+"phonetic": "[ˈmɒdl]",
+"pos": "n.",
+"meaningCn": "n.模型；模范；模特⼉v.做模型adj.模范的"
+},
+{
+"headword": "pleasure",
+"phonetic": "[ˈpleʒə(r)]",
+"pos": "n.",
+"meaningCn": "n.愉快；快乐；乐事；满⾜；娱乐"
+},
+{
+"headword": "pot",
+"phonetic": "[pɒt]",
+"pos": "n.",
+"meaningCn": "n.锅；壶；罐"
+},
+{
+"headword": "length",
+"phonetic": "[leŋθ]",
+"pos": "n.",
+"meaningCn": "n.⻓；⻓度；⼀段；篇幅"
+},
+{
+"headword": "plain",
+"phonetic": "[pleɪn]",
+"pos": "adj.",
+"meaningCn": "adj.清楚的；朴素的；平凡的；坦诚的n.平原"
+},
+{
+"headword": "nail",
+"phonetic": "[neɪl]",
+"pos": "",
+"meaningCn": "指甲；趾甲；钉v.钉牢"
+},
+{
+"headword": "sweater",
+"phonetic": "[ˈswetə(r)]",
+"pos": "n.",
+"meaningCn": "n.⽑绒⾐；针织衫"
+},
+{
+"headword": "patent",
+"phonetic": "[ˈp(tnt]",
+"pos": "n.",
+"meaningCn": "n.专利权adj.明显的；有专利的v.获得专利权"
+},
+{
+"headword": "treasure",
+"phonetic": "[treʒə(r)]",
+"pos": "n.",
+"meaningCn": "n.珠宝；财富；宝物v.珍视；珍藏"
+},
+{
+"headword": "shade",
+"phonetic": "[ʃeɪd]",
+"pos": "n.",
+"meaningCn": "n.阴凉处；遮光物；暗部v.为...遮阳"
+},
+{
+"headword": "tale",
+"phonetic": "[teɪl]",
+"pos": "n.",
+"meaningCn": "n.故事；传说"
+},
+{
+"headword": "branch",
+"phonetic": "[braːntʃ]",
+"pos": "n.",
+"meaningCn": "n.树枝；分⽀；⽀路v.分开；分岔"
+},
+{
+"headword": "bush",
+"phonetic": "[bʊʃ]",
+"pos": "n.",
+"meaningCn": "n.灌⽊；灌⽊丛；荒野"
+},
+{
+"headword": "laboratory",
+"phonetic": "[ləˈbɒrətri]",
+"pos": "",
+"meaningCn": "（亦作lab）n.实验室；研究所"
+},
+{
+"headword": "shelf",
+"phonetic": "[ʃelf]",
+"pos": "n.",
+"meaningCn": "n.架⼦；搁板；⼤陆架"
+},
+{
+"headword": "Internet",
+"phonetic": "[ˈɪntənet]",
+"pos": "n.",
+"meaningCn": "n.互联⽹；因特⽹"
+},
+{
+"headword": "within",
+"phonetic": "[wɪˈðɪn]",
+"pos": "prep.",
+"meaningCn": "prep.在...之内adv.在内部"
+},
+{
+"headword": "temper",
+"phonetic": "[ˈtempə(r)]",
+"pos": "n.",
+"meaningCn": "n.脾⽓；怒⽓；情绪v.使缓和；使温和"
+},
+{
+"headword": "soldier",
+"phonetic": "[ˈsəʊldʒə(r)]",
+"pos": "n.",
+"meaningCn": "n.军⼈；⼠兵；战⼠"
+},
+{
+"headword": "prison",
+"phonetic": "[ˈprɪzn]",
+"pos": "n.",
+"meaningCn": "n.监狱；监禁"
+},
+{
+"headword": "medicine",
+"phonetic": "[ˈmedɪsn]",
+"pos": "n.",
+"meaningCn": "n.药；医学"
+},
+{
+"headword": "sort",
+"phonetic": "[sɔːt]",
+"pos": "n.",
+"meaningCn": "n.种类；分类v.整理；妥善处理"
+},
+{
+"headword": "throughout",
+"phonetic": "[θruːˈaʊt]",
+"pos": "prep.",
+"meaningCn": "prep./adv.贯穿；遍及；到处"
+},
+{
+"headword": "sweep",
+"phonetic": "[swiːp]",
+"pos": "v.",
+"meaningCn": "v.扫；打扫；扫过"
+},
+{
+"headword": "seize",
+"phonetic": "[siːz]",
+"pos": "v.",
+"meaningCn": "v.抓住；逮捕；夺取"
+},
+{
+"headword": "otherwise",
+"phonetic": "[ˈʌðəwaɪz]",
+"pos": "adv.",
+"meaningCn": "adv.否则；要不然；另外"
+},
+{
+"headword": "pleasant",
+"phonetic": "[ˈpleznt]",
+"pos": "adj.",
+"meaningCn": "adj.令⼈愉快的；友好的；可喜的"
+},
+{
+"headword": "needle",
+"phonetic": "[ˈniːdl]",
+"pos": "n.",
+"meaningCn": "n.针；编制针；指针；松针；针头"
+},
+{
+"headword": "proper",
+"phonetic": "[ˈprɒpə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.正确的；恰当的；合乎体统的"
+},
+{
+"headword": "mouth",
+"phonetic": "[maʊθ]",
+"pos": "n.",
+"meaningCn": "n.嘴；⼝；出⼊⼝"
+},
+{
+"headword": "sail",
+"phonetic": "[seɪl]",
+"pos": "n.",
+"meaningCn": "n.帆；船v.航⾏"
+},
+{
+"headword": "hatch",
+"phonetic": "[h(tʃ]",
+"pos": "v.",
+"meaningCn": "v.孵出；孵化；策划n.舱⼝；舱⻔"
+},
+{
+"headword": "flow",
+"phonetic": "[fləʊ]",
+"pos": "v.",
+"meaningCn": "v.流动；流通n.流动；流畅"
+},
+{
+"headword": "peach",
+"phonetic": "[piːtʃ]",
+"pos": "n.",
+"meaningCn": "n.桃⼦；桃红⾊adj.桃红⾊的"
+},
+{
+"headword": "fist",
+"phonetic": "[fɪst]",
+"pos": "n.",
+"meaningCn": "n.拳头"
+},
+{
+"headword": "lip",
+"phonetic": "[lɪp]",
+"pos": "n.",
+"meaningCn": "n.嘴唇；边沿"
+},
+{
+"headword": "seed",
+"phonetic": "[siːd]",
+"pos": "n.",
+"meaningCn": "n.种⼦；籽；萌芽；起源"
+},
+{
+"headword": "particular",
+"phonetic": "[pəˈtɪkjələ(r)]",
+"pos": "adj.",
+"meaningCn": "adj.特殊的；特定的；挑剔的"
+},
+{
+"headword": "mailbox",
+"phonetic": "[ˈmeɪlbɒks]",
+"pos": "n.",
+"meaningCn": "n.邮筒；信箱；电⼦邮箱"
+},
+{
+"headword": "code",
+"phonetic": "[kəʊd]",
+"pos": "n.",
+"meaningCn": "n.密码；道德准则；法典v.为...编码"
+},
+{
+"headword": "boil",
+"phonetic": "[bɔɪl]",
+"pos": "v.",
+"meaningCn": "v.（使）沸腾；煮沸；烧开"
+},
+{
+"headword": "district",
+"phonetic": "[ˈdɪstrɪkt]",
+"pos": "n.",
+"meaningCn": "n.区；地区；区域"
+},
+{
+"headword": "cottage",
+"phonetic": "[ˈkɒtɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.村舍；⼩屋"
+},
+{
+"headword": "hereby",
+"phonetic": "[ˌhɪəˈbaɪ]",
+"pos": "adv.",
+"meaningCn": "adv.特此；以此"
+},
+{
+"headword": "jail",
+"phonetic": "[dʒeɪl]",
+"pos": "n.",
+"meaningCn": "n.监狱v.监禁"
+},
+{
+"headword": "sketch",
+"phonetic": "[sketʃ]",
+"pos": "v.",
+"meaningCn": "v.画素描；概述n.素描；⼩品；概述"
+},
+{
+"headword": "thought",
+"phonetic": "[θɔːt]",
+"pos": "n.",
+"meaningCn": "n.思想；思考；想法；关⼼"
+},
+{
+"headword": "stair",
+"phonetic": "[steə(r)]",
+"pos": "n.",
+"meaningCn": "n.楼梯"
+},
+{
+"headword": "iron",
+"phonetic": "[ˈaɪən]",
+"pos": "n.",
+"meaningCn": "n.铁；熨⽃v.熨；烫平adj.坚强的"
+},
+{
+"headword": "tap",
+"phonetic": "[t(p]",
+"pos": "n.",
+"meaningCn": "n.⽔⻰头v.轻敲；轻拍；轻叩；开发"
+},
+{
+"headword": "upward",
+"phonetic": "[ˈʌpwəd]",
+"pos": "adj.",
+"meaningCn": "adj.向上的；上升的adv.向上"
+},
+{
+"headword": "tight",
+"phonetic": "[taɪt]",
+"pos": "adj.",
+"meaningCn": "adj.紧的；牢固的；绷紧的；严厉的"
+},
+{
+"headword": "surface",
+"phonetic": "[ˈsɜːfɪs]",
+"pos": "n.",
+"meaningCn": "n.表⾯；表层；外观"
+},
+{
+"headword": "physics",
+"phonetic": "[ˈfɪzɪks]",
+"pos": "n.",
+"meaningCn": "n.物理学"
+},
+{
+"headword": "sight",
+"phonetic": "[saɪt]",
+"pos": "n.",
+"meaningCn": "n.视⼒；视觉；情景；景点"
+},
+{
+"headword": "path",
+"phonetic": "[paːθ]",
+"pos": "n.",
+"meaningCn": "n.路径；⼩道；道路"
+},
+{
+"headword": "narrow",
+"phonetic": "[ˈn(rəʊ]",
+"pos": "adj.",
+"meaningCn": "adj.狭窄的；狭隘的；勉强的"
+},
+{
+"headword": "ceiling",
+"phonetic": "[ˈsiːlɪŋ]",
+"pos": "n.",
+"meaningCn": "n.天花板；顶棚；上限"
+},
+{
+"headword": "accept",
+"phonetic": "[əkˈsept]",
+"pos": "v.",
+"meaningCn": "v.接受；忍受；同意"
+},
+{
+"headword": "diet",
+"phonetic": "[ˈdaɪət]",
+"pos": "n.",
+"meaningCn": "n.饮⻝v.节⻝"
+},
+{
+"headword": "pledge",
+"phonetic": "[pledʒ]",
+"pos": "v.",
+"meaningCn": "v.正式承诺；使保证n.保证；誓⾔"
+},
+{
+"headword": "servant",
+"phonetic": "[ˈsɜːvənt]",
+"pos": "n.",
+"meaningCn": "n.仆⼈；佣⼈；职员"
+},
+{
+"headword": "metal",
+"phonetic": "[ˈmetl]",
+"pos": "n.",
+"meaningCn": "n.⾦属"
+},
+{
+"headword": "phrase",
+"phonetic": "[freɪz]",
+"pos": "n.",
+"meaningCn": "n.短语；词组；成语；惯⽤语"
+},
+{
+"headword": "telegram",
+"phonetic": "[ˈtelɪgr(m]",
+"pos": "n.",
+"meaningCn": "n.电报"
+},
+{
+"headword": "steak",
+"phonetic": "[steɪk]",
+"pos": "n.",
+"meaningCn": "n.⽜排；⾁排；⻥排"
+},
+{
+"headword": "ski",
+"phonetic": "[skiː]",
+"pos": "v.",
+"meaningCn": "v.滑雪"
+},
+{
+"headword": "technical",
+"phonetic": "[ˈteknɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.技术的；⼯艺的；专业的"
+},
+{
+"headword": "puzzle",
+"phonetic": "[ˈpʌzl]",
+"pos": "n.",
+"meaningCn": "n.谜；智⼒游戏；难题v.迷惑；使困惑"
+},
+{
+"headword": "spoon",
+"phonetic": "[spuːn]",
+"pos": "n.",
+"meaningCn": "n.匙；勺⼦；⼀匙的量"
+},
+{
+"headword": "pearl",
+"phonetic": "[pɜːl]",
+"pos": "n.",
+"meaningCn": "n.珍珠"
+},
+{
+"headword": "upstairs",
+"phonetic": "[ˌʌpˈsteəz]",
+"pos": "adv.",
+"meaningCn": "adv.在楼上；往楼上adj.楼上的n.楼上"
+},
+{
+"headword": "thief",
+"phonetic": "[θiːf]",
+"pos": "n.",
+"meaningCn": "n.⼩偷；贼"
+},
+{
+"headword": "pipe",
+"phonetic": "[paɪp]",
+"pos": "n.",
+"meaningCn": "n.管⼦；管道；烟⽃；管乐"
+},
+{
+"headword": "broad",
+"phonetic": "[brɔːd]",
+"pos": "adj.",
+"meaningCn": "adj.宽阔的；⼴泛的；概括的；辽阔的"
+},
+{
+"headword": "port",
+"phonetic": "[pɔːt]",
+"pos": "n.",
+"meaningCn": "n.港；港⼝；港⼝城市"
+},
+{
+"headword": "opposite",
+"phonetic": "[ˈɒpəzɪt]",
+"pos": "adj.",
+"meaningCn": "adj.对⾯的n.队⾥的⼈（物）prep.在...对⾯"
+},
+{
+"headword": "heat",
+"phonetic": "[hiːt]",
+"pos": "n.",
+"meaningCn": "n.热；温度v.变热；加热"
+},
+{
+"headword": "pupil",
+"phonetic": "[ˈpjuːpl]",
+"pos": "n.",
+"meaningCn": "n.学⽣；⼩学⽣；⻔徒；瞳孔"
+},
+{
+"headword": "saw",
+"phonetic": "[sɔː]",
+"pos": "n.",
+"meaningCn": "n./v.锯"
+},
+{
+"headword": "fair",
+"phonetic": "[feə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.公平的；公正的；适当的n.集市"
+},
+{
+"headword": "click",
+"phonetic": "[klɪk]",
+"pos": "v.",
+"meaningCn": "v.点击；（使发出）咔嗒声"
+},
+{
+"headword": "goat",
+"phonetic": "[gəʊt]",
+"pos": "n.",
+"meaningCn": "n.⼭⽺"
+},
+{
+"headword": "dozen",
+"phonetic": "[ˈdʌzn]",
+"pos": "n.",
+"meaningCn": "n.⼗⼏个；⼀打；许多"
+},
+{
+"headword": "castle",
+"phonetic": "[ˈkaːsl]",
+"pos": "n.",
+"meaningCn": "n.城堡"
+},
+{
+"headword": "camp",
+"phonetic": "[k(mp]",
+"pos": "n.",
+"meaningCn": "n.营地；兵营v.宿营"
+},
+{
+"headword": "equal",
+"phonetic": "[ˈiːkwəl]",
+"pos": "adj.",
+"meaningCn": "adj.相等的；平等的；能胜任的"
+},
+{
+"headword": "cock",
+"phonetic": "[kɒk]",
+"pos": "n.",
+"meaningCn": "n.公鸡；雄禽"
+},
+{
+"headword": "blame",
+"phonetic": "[bleɪm]",
+"pos": "v.",
+"meaningCn": "v.责怪；把...归咎于n.责任"
+},
+{
+"headword": "dial",
+"phonetic": "[ˈdaɪəl]",
+"pos": "v.",
+"meaningCn": "v.拨号；拨（电话号码）n.表盘；刻度盘"
+},
+{
+"headword": "chaos",
+"phonetic": "[ˈkeɪɒs]",
+"pos": "n.",
+"meaningCn": "n.混乱；杂乱；紊乱"
+},
+{
+"headword": "hack",
+"phonetic": "[h(k]",
+"pos": "v.",
+"meaningCn": "v.砍；劈；⾮法侵⼊n.砍；雇佣⽂⼈"
+},
+{
+"headword": "slave",
+"phonetic": "[sleɪv]",
+"pos": "n.",
+"meaningCn": "n.奴⾪v.苦⼲"
+},
+{
+"headword": "tongue",
+"phonetic": "[tʌŋ]",
+"pos": "n.",
+"meaningCn": "n.⾆头；语⾔；说话⽅式"
+},
+{
+"headword": "tire",
+"phonetic": "[ˈtaɪə(r)]",
+"pos": "v.",
+"meaningCn": "v.（使）疲劳；疲倦n.轮胎"
+},
+{
+"headword": "bitter",
+"phonetic": "[ˈbɪtə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.苦的；痛苦的；怨恨的；严寒的"
+},
+{
+"headword": "button",
+"phonetic": "[ˈbʌtn]",
+"pos": "n.",
+"meaningCn": "n.纽扣；按钮；徽章v.⽤纽扣扣上"
+},
+{
+"headword": "hall",
+"phonetic": "[hɔːl]",
+"pos": "n.",
+"meaningCn": "n.⻔厅；过道；⾛廊"
+},
+{
+"headword": "drown",
+"phonetic": "[draʊn]",
+"pos": "v.",
+"meaningCn": "v.淹死；溺死；淹没"
+},
+{
+"headword": "cell",
+"phonetic": "[sel]",
+"pos": "n.",
+"meaningCn": "n.细胞；⼩房间；牢房"
+},
+{
+"headword": "party",
+"phonetic": "[ˈpaːti]",
+"pos": "n.",
+"meaningCn": "n.聚会；党；党派"
+},
+{
+"headword": "wage",
+"phonetic": "[weɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.⼯资；⼯钱"
+},
+{
+"headword": "flight",
+"phonetic": "[flaɪt]",
+"pos": "n.",
+"meaningCn": "n.航班；⻜⾏；逃避"
+},
+{
+"headword": "fence",
+"phonetic": "[fens]",
+"pos": "n.",
+"meaningCn": "n.栅栏；障碍物"
+},
+{
+"headword": "affair",
+"phonetic": "[əˈfeə(r)]",
+"pos": "n.",
+"meaningCn": "n.事情；事件；暧昧关系"
+},
+{
+"headword": "chalk",
+"phonetic": "[tʃɔːk]",
+"pos": "n.",
+"meaningCn": "n.粉笔"
+},
+{
+"headword": "bend",
+"phonetic": "[bend]",
+"pos": "v.",
+"meaningCn": "v.（使）倾斜；弯曲；弯腰"
+},
+{
+"headword": "cough",
+"phonetic": "[kɒf]",
+"pos": "n.",
+"meaningCn": "n./v.咳嗽"
+},
+{
+"headword": "chain",
+"phonetic": "[tʃeɪn]",
+"pos": "n.",
+"meaningCn": "n.链；链条；⼀连串v.⽤锁链拴"
+},
+{
+"headword": "operation",
+"phonetic": "[ˌɒpəˈreɪʃn]",
+"pos": "n.",
+"meaningCn": "n.操作；⼿术；运算；⾏动；运转"
+},
+{
+"headword": "throw",
+"phonetic": "[θrəʊ]",
+"pos": "v.",
+"meaningCn": "v.投；抛；掷；扔"
+},
+{
+"headword": "slip",
+"phonetic": "[slɪp]",
+"pos": "v.",
+"meaningCn": "v.滑倒；脱落；下降；溜⾛；陷⼊"
+},
+{
+"headword": "disk",
+"phonetic": "[dɪsk]",
+"pos": "",
+"meaningCn": "（亦作disc）n.磁盘"
+},
+{
+"headword": "league",
+"phonetic": "[liːg]",
+"pos": "n.",
+"meaningCn": "n.同盟；联盟；联合会；级别；⽔平"
+},
+{
+"headword": "corn",
+"phonetic": "[kɔːn]",
+"pos": "n.",
+"meaningCn": "n.（英）⾕物；（美）⽟⽶"
+},
+{
+"headword": "fetch",
+"phonetic": "[fetʃ]",
+"pos": "v.",
+"meaningCn": "v.拿来；请来；接来；卖得"
+},
+{
+"headword": "haul",
+"phonetic": "[hɔːl]",
+"pos": "v.",
+"meaningCn": "v.拖；拉；⽤⼒缓慢挪动到n.⼤批赃物"
+},
+{
+"headword": "situation",
+"phonetic": "[ˌsɪtʃuˈeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.形势；情况；位置"
+},
+{
+"headword": "Olympic",
+"phonetic": "[əˈlɪmpɪk]",
+"pos": "adj.",
+"meaningCn": "adj.奥林匹克运动会的"
+},
+{
+"headword": "poll",
+"phonetic": "[pəʊl]",
+"pos": "n.",
+"meaningCn": "n.⺠意测验；计票；投票数v.获得（票数）"
+},
+{
+"headword": "haunt",
+"phonetic": "[hɔːnt]",
+"pos": "v.",
+"meaningCn": "v.出没；难以忘却n.常去的场所"
+},
+{
+"headword": "church",
+"phonetic": "[tʃɜːtʃ]",
+"pos": "n.",
+"meaningCn": "n.教堂；礼拜堂；礼拜；教派"
+},
+{
+"headword": "dare",
+"phonetic": "[deə(r)]",
+"pos": "v.",
+"meaningCn": "v./aux.敢；胆敢n.挑战；激将"
+},
+{
+"headword": "broadcast",
+"phonetic": "[ˈbrɔːdkaːst]",
+"pos": "n.",
+"meaningCn": "n.⼴播v.播送；散布"
+},
+{
+"headword": "solid",
+"phonetic": "[ˈsɒlɪd]",
+"pos": "adj.",
+"meaningCn": "adj.固体的；结实的；可靠的n.固体"
+},
+{
+"headword": "altogether",
+"phonetic": "[ˌɔːltəˈgeðə(r)]",
+"pos": "adv.",
+"meaningCn": "adv.全部地；完全地；总共；总⽽⾔"
+},
+{
+"headword": "bite",
+"phonetic": "[baɪt]",
+"pos": "v.",
+"meaningCn": "v.咬；叮；咬饵；上钩"
+},
+{
+"headword": "obey",
+"phonetic": "[əˈbeɪ]",
+"pos": "v.",
+"meaningCn": "v.服从；遵守"
+},
+{
+"headword": "plough",
+"phonetic": "[plaʊ]",
+"pos": "n.",
+"meaningCn": "n.犁v.犁；耕"
+},
+{
+"headword": "edit",
+"phonetic": "[ˈedɪt]",
+"pos": "v.",
+"meaningCn": "v.编辑；校订；剪辑；主编n.编辑"
+},
+{
+"headword": "quality",
+"phonetic": "[ˈkwɒləti]",
+"pos": "n.",
+"meaningCn": "n.质量；品质；特性"
+},
+{
+"headword": "fever",
+"phonetic": "[ˈfiːvə(r)]",
+"pos": "n.",
+"meaningCn": "n.发烧；发热；激动不安"
+},
+{
+"headword": "presently",
+"phonetic": "[ˈprezntli]",
+"pos": "adv.",
+"meaningCn": "adv.不久；⽬前"
+},
+{
+"headword": "plantation",
+"phonetic": "[plaːnˈteɪʃn]",
+"pos": "n.",
+"meaningCn": "n.种植园；⼈造林"
+},
+{
+"headword": "attic",
+"phonetic": "[ˈ(tɪk]",
+"pos": "n.",
+"meaningCn": "n.阁楼；顶楼"
+},
+{
+"headword": "bulletin",
+"phonetic": "[ˈbʊlətɪn]",
+"pos": "n.",
+"meaningCn": "n.新闻简报；公告"
+},
+{
+"headword": "discrimination",
+"phonetic": "[dɪˌskrɪmɪˈneɪʃn]",
+"pos": "n.",
+"meaningCn": "n.歧视；辨别；区别；识别"
+},
+{
+"headword": "marsh",
+"phonetic": "[maːʃ]",
+"pos": "n.",
+"meaningCn": "n.沼泽；湿地"
+},
+{
+"headword": "pine",
+"phonetic": "[paɪn]",
+"pos": "n.",
+"meaningCn": "n.松树；松⽊v.悲伤；难过"
+},
+{
+"headword": "breadth",
+"phonetic": "[bredθ]",
+"pos": "n.",
+"meaningCn": "n.宽度；阔度；⼴泛"
+},
+{
+"headword": "route",
+"phonetic": "[ruːt]",
+"pos": "n.",
+"meaningCn": "n.路线；途径"
+},
+{
+"headword": "marathon",
+"phonetic": "[ˈm(rəθən]",
+"pos": "n.",
+"meaningCn": "n.⻢拉松赛跑；⻢拉松式的活动"
+},
+{
+"headword": "ash",
+"phonetic": "[(ʃ]",
+"pos": "n.",
+"meaningCn": "n.灰；灰烬；⻣灰"
+},
+{
+"headword": "brandy",
+"phonetic": "[ˈbr(ndi]",
+"pos": "n.",
+"meaningCn": "n.⽩兰地（酒）"
+},
+{
+"headword": "lid",
+"phonetic": "[lɪd]",
+"pos": "n.",
+"meaningCn": "n.盖⼦"
+},
+{
+"headword": "brag",
+"phonetic": "[br(g]",
+"pos": "v.",
+"meaningCn": "v.吹嘘；夸耀"
+},
+{
+"headword": "column",
+"phonetic": "[ˈkɒləm]",
+"pos": "n.",
+"meaningCn": "n.柱；⽀柱；圆柱；栏；专栏"
+},
+{
+"headword": "boom",
+"phonetic": "[buːm]",
+"pos": "n.",
+"meaningCn": "n.繁荣；激增v.繁荣昌盛；轰鸣"
+},
+{
+"headword": "rumour",
+"phonetic": "[ˈruːmə(r)]",
+"pos": "",
+"meaningCn": "（亦作rumor）n.谣⾔"
+},
+{
+"headword": "tube",
+"phonetic": "[tjuːb]",
+"pos": "n.",
+"meaningCn": "n.管；管状物；软管"
+},
+{
+"headword": "colony",
+"phonetic": "[ˈkɒləni]",
+"pos": "n.",
+"meaningCn": "n.殖⺠地；群；群体"
+},
+{
+"headword": "blur",
+"phonetic": "[blɜː(r)]",
+"pos": "v.",
+"meaningCn": "v.（使）模糊不清n.模糊形状"
+},
+{
+"headword": "physicist",
+"phonetic": "[ˈfɪzɪsɪst]",
+"pos": "n.",
+"meaningCn": "n.物理学家"
+},
+{
+"headword": "arrow",
+"phonetic": "[ˈ(rəʊ]",
+"pos": "n.",
+"meaningCn": "n.箭；箭头"
+},
+{
+"headword": "terror",
+"phonetic": "[ˈterə(r)]",
+"pos": "n.",
+"meaningCn": "n.恐怖；惊骇；⼩捣蛋"
+},
+{
+"headword": "approval",
+"phonetic": "[əˈpruːvl]",
+"pos": "n.",
+"meaningCn": "n.赞成；同意；批准"
+},
+{
+"headword": "portable",
+"phonetic": "[ˈpɔːtəbl]",
+"pos": "adj.",
+"meaningCn": "adj.轻便的；⼿提的；便携式的"
+},
+{
+"headword": "trunk",
+"phonetic": "[trʌŋk]",
+"pos": "n.",
+"meaningCn": "n.树⼲；⼤⾐箱；象⿐；躯⼲"
+},
+{
+"headword": "ancestor",
+"phonetic": "[ˈ(nsestə(r)]",
+"pos": "n.",
+"meaningCn": "n.祖宗；祖先"
+},
+{
+"headword": "thunder",
+"phonetic": "[ˈθʌndə(r)]",
+"pos": "n.",
+"meaningCn": "n.雷（声）v.打雷；怒吼"
+},
+{
+"headword": "imperial",
+"phonetic": "[ɪmˈpɪriəl]",
+"pos": "adj.",
+"meaningCn": "adj.帝国的；（度量衡）英制的"
+},
+{
+"headword": "jewel",
+"phonetic": "[ˈdʒuːəl]",
+"pos": "n.",
+"meaningCn": "n.宝⽯；珠宝⾸饰；宝⻉"
+},
+{
+"headword": "insect",
+"phonetic": "[ˈɪnsekt]",
+"pos": "n.",
+"meaningCn": "n.昆⾍"
+},
+{
+"headword": "knit",
+"phonetic": "[nɪt]",
+"pos": "v.",
+"meaningCn": "v.编织；（使）紧凑"
+},
+{
+"headword": "incidence",
+"phonetic": "[ˈɪnsɪdəns]",
+"pos": "n.",
+"meaningCn": "n.发⽣率；发⽣范围"
+},
+{
+"headword": "Christ",
+"phonetic": "[kraɪst]",
+"pos": "n.",
+"meaningCn": "n.基督；耶稣基督"
+},
+{
+"headword": "Christian",
+"phonetic": "[ˈkrɪstʃən]",
+"pos": "n.",
+"meaningCn": "n.基督教徒adj.基督教的；基督教徒的"
+},
+{
+"headword": "infant",
+"phonetic": "[ˈɪnfənt]",
+"pos": "n.",
+"meaningCn": "n.婴⼉；幼⼉adj.供婴幼⼉⽤的；初期的"
+},
+{
+"headword": "troublesome",
+"phonetic": "[ˈtrʌblsəm]",
+"pos": "adj.",
+"meaningCn": "adj.令⼈烦恼的；引起麻烦的"
+},
+{
+"headword": "indication",
+"phonetic": "[ˌɪndɪˈkeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.迹象；表示；表明"
+},
+{
+"headword": "pillar",
+"phonetic": "[ˈpɪlə(r)]",
+"pos": "n.",
+"meaningCn": "n.柱⼦；核⼼；⽀柱"
+},
+{
+"headword": "industrialize",
+"phonetic": "[ɪnˈdʌstriəlaɪz]",
+"pos": "v.",
+"meaningCn": "v.（使）⼯业化"
+},
+{
+"headword": "indirect",
+"phonetic": "[ˌɪndəˈrekt]",
+"pos": "adj.",
+"meaningCn": "adj.间接的；迂回的"
+},
+{
+"headword": "gang",
+"phonetic": "[g(ŋ]",
+"pos": "n.",
+"meaningCn": "n.帮；⼀伙；⼀群"
+},
+{
+"headword": "thumb",
+"phonetic": "[θʌm]",
+"pos": "n.",
+"meaningCn": "n.拇指v.示意要求搭⻋"
+},
+{
+"headword": "decoration",
+"phonetic": "[ˌdekəˈreɪʃn]",
+"pos": "n.",
+"meaningCn": "n.装饰；装饰品"
+},
+{
+"headword": "fuss",
+"phonetic": "[fʌs]",
+"pos": "n.",
+"meaningCn": "n.⼤惊⼩怪；⼤发牢骚v.过分关⼼；瞎忙活"
+},
+{
+"headword": "deck",
+"phonetic": "[dek]",
+"pos": "n.",
+"meaningCn": "n.甲板；舱⾯；层⾯v.装饰"
+},
+{
+"headword": "portrait",
+"phonetic": "[ˈpɔːtreɪt]",
+"pos": "n.",
+"meaningCn": "n.肖像；描绘"
+},
+{
+"headword": "funeral",
+"phonetic": "[ˈfjuːnərəl]",
+"pos": "n.",
+"meaningCn": "n.葬礼；丧礼"
+},
+{
+"headword": "theoretical",
+"phonetic": "[ˌθɪəˈretɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.理论（上）的"
+},
+{
+"headword": "customs",
+"phonetic": "[ˈkʌstəmz]",
+"pos": "n.",
+"meaningCn": "n.海关；关税"
+},
+{
+"headword": "operational",
+"phonetic": "[ˌɒpəˈreɪʃənl]",
+"pos": "adj.",
+"meaningCn": "adj.操作上的；可使⽤的"
+},
+{
+"headword": "operator",
+"phonetic": "[ˈɒpəreɪtə(r)]",
+"pos": "n.",
+"meaningCn": "n.操作⼈员；接线员；经营者"
+},
+{
+"headword": "frost",
+"phonetic": "[frɒst]",
+"pos": "n.",
+"meaningCn": "n.霜；严寒天⽓；冰冻（期）v.（使）结霜"
+},
+{
+"headword": "database",
+"phonetic": "[ˈdeɪtəbeɪs]",
+"pos": "n.",
+"meaningCn": "n.资料库；数据库"
+},
+{
+"headword": "rope",
+"phonetic": "[rəʊp]",
+"pos": "n.",
+"meaningCn": "n.粗绳；绳索v.⽤绳捆"
+},
+{
+"headword": "trim",
+"phonetic": "[trɪm]",
+"pos": "adj.",
+"meaningCn": "adj.整⻬的；苗条的v./n.修剪；装饰（物）"
+},
+{
+"headword": "freight",
+"phonetic": "[freɪt]",
+"pos": "n.",
+"meaningCn": "n.货运；货物v.货运"
+},
+{
+"headword": "crown",
+"phonetic": "[kraʊn]",
+"pos": "n.",
+"meaningCn": "n.王冠；冕；花冠；桂冠；冠军"
+},
+{
+"headword": "ministry",
+"phonetic": "[ˈmɪnɪstri]",
+"pos": "n.",
+"meaningCn": "n.（政府的）部；神职；牧师职位"
+},
+{
+"headword": "clay",
+"phonetic": "[kleɪ]",
+"pos": "n.",
+"meaningCn": "n.粘⼟；泥⼟"
+},
+{
+"headword": "fortunately",
+"phonetic": "[ˈfɔːtʃənətli]",
+"pos": "adv.",
+"meaningCn": "adv.幸运地"
+},
+{
+"headword": "thrust",
+"phonetic": "[θrʌst]",
+"pos": "v.",
+"meaningCn": "v.插；刺；猛推n.插；戳；推⼒；要点"
+},
+{
+"headword": "claw",
+"phonetic": "[klɔː]",
+"pos": "n.",
+"meaningCn": "n.⽖；脚⽖；蝥"
+},
+{
+"headword": "flock",
+"phonetic": "[flɒk]",
+"pos": "n.",
+"meaningCn": "n.群；⼀⼤群v.群集；聚集；蜂拥"
+},
+{
+"headword": "basically",
+"phonetic": "[ˈbeɪsɪkli]",
+"pos": "adv.",
+"meaningCn": "adv.基本上；从根本上说"
+},
+{
+"headword": "banquet",
+"phonetic": "[ˈb(ŋkwɪt]",
+"pos": "n.",
+"meaningCn": "n.宴会"
+},
+{
+"headword": "classification",
+"phonetic": "[ˌkl(sɪfɪˈkeɪʃn]",
+"pos": "n.",
+"meaningCn": "n.分类；分级；类别；等级分类法"
+},
+{
+"headword": "zone",
+"phonetic": "[zəʊn]",
+"pos": "n.",
+"meaningCn": "n.地区；区域"
+},
+{
+"headword": "explosive",
+"phonetic": "[ɪkˈspləʊsɪv]",
+"pos": "adj.",
+"meaningCn": "adj.易爆炸的；猛增的；暴躁的n.炸药"
+},
+{
+"headword": "beard",
+"phonetic": "[bɪəd]",
+"pos": "n.",
+"meaningCn": "n.胡须；络腮胡⼦"
+},
+{
+"headword": "pad",
+"phonetic": "[p(d]",
+"pos": "n.",
+"meaningCn": "n.垫；⽖垫；便笺本v.填充；轻步⾏为"
+},
+{
+"headword": "experimental",
+"phonetic": "[ɪkˌsperɪˈmentl]",
+"pos": "adj.",
+"meaningCn": "adj.实验性的；试验性的"
+},
+{
+"headword": "belly",
+"phonetic": "[ˈbeli]",
+"pos": "n.",
+"meaningCn": "n.腹部；肚⼦v.隆起；⿎起"
+},
+{
+"headword": "trifle",
+"phonetic": "[ˈtraɪfl]",
+"pos": "n.",
+"meaningCn": "n.琐事；有点⼉；稍微"
+},
+{
+"headword": "mainland",
+"phonetic": "[ˈmeɪnl(nd]",
+"pos": "n.",
+"meaningCn": "n.⼤陆"
+},
+{
+"headword": "aside",
+"phonetic": "[əˈsaɪd]",
+"pos": "adv.",
+"meaningCn": "adv.在旁边；撇开n.旁⽩"
+},
+{
+"headword": "marshal",
+"phonetic": "[ˈmaːʃl]",
+"pos": "n.",
+"meaningCn": "n.元帅；司仪；执⾏官v.安排"
+},
+{
+"headword": "chop",
+"phonetic": "[tʃɒp]",
+"pos": "v.",
+"meaningCn": "v.砍；劈；切碎；削减；降低"
+},
+{
+"headword": "revolutionary",
+"phonetic": "[ˌrevəˈluːʃənəri]",
+"pos": "adj.",
+"meaningCn": "adj.⾰命的n.⾰命者"
+},
+{
+"headword": "exceedingly",
+"phonetic": "[ɪkˈsiːdɪŋli]",
+"pos": "adv.",
+"meaningCn": "adv.⾮常；极其"
+},
+{
+"headword": "Bible",
+"phonetic": "[ˈbaɪbl]",
+"pos": "n.",
+"meaningCn": "n.基督教的《圣经》"
+},
+{
+"headword": "naturally",
+"phonetic": "[ˈn(tʃrəli]",
+"pos": "adv.",
+"meaningCn": "adv.⾃然地；天然地；⼤⽅地"
+},
+{
+"headword": "altitude",
+"phonetic": "[ˈ(ltɪtjuːd]",
+"pos": "n.",
+"meaningCn": "n.海拔；⾼度；⾼处"
+},
+{
+"headword": "emperor",
+"phonetic": "[empərə(r)]",
+"pos": "n.",
+"meaningCn": "n.皇帝"
+},
+{
+"headword": "mystery",
+"phonetic": "[ˈmɪstri]",
+"pos": "n.",
+"meaningCn": "n.神秘（性）；神秘的事物；悬疑（故事）"
+},
+{
+"headword": "ridiculous",
+"phonetic": "[rɪˈdɪkjələs]",
+"pos": "adj.",
+"meaningCn": "adj.荒谬的；可笑的"
+},
+{
+"headword": "lord",
+"phonetic": "[lɔːd]",
+"pos": "n.",
+"meaningCn": "n.贵族；上帝；（尊称）⼤⼈；阁下"
+},
+{
+"headword": "alley",
+"phonetic": "[ˈ(li]",
+"pos": "n.",
+"meaningCn": "n.⼩街；⼩巷；胡同"
+},
+{
+"headword": "parcel",
+"phonetic": "[ˈpaːsl]",
+"pos": "n.",
+"meaningCn": "n.包裹；邮包；⼀块地"
+},
+{
+"headword": "philosopher",
+"phonetic": "[fəˈlɒsəfə(r)]",
+"pos": "n.",
+"meaningCn": "n.哲学家"
+},
+{
+"headword": "elbow",
+"phonetic": "[ˈelbəʊ]",
+"pos": "n.",
+"meaningCn": "n.肘；肘部v.⽤肘推"
+},
+{
+"headword": "psychological",
+"phonetic": "[ˌsaɪkəˈlɒdʒɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.⼼理的；⼼理学上的"
+},
+{
+"headword": "psychology",
+"phonetic": "[saɪˈkɒlədʒi]",
+"pos": "n.",
+"meaningCn": "n.⼼理学；⼼理"
+},
+{
+"headword": "mushroom",
+"phonetic": "[ˈmʌʃrʊm]",
+"pos": "n.",
+"meaningCn": "n.蘑菇v.迅速发展；快速增⻓"
+},
+{
+"headword": "loop",
+"phonetic": "[luːp]",
+"pos": "n.",
+"meaningCn": "n.圈；环；循环；环线"
+},
+{
+"headword": "alert",
+"phonetic": "[əˈlɜːt]",
+"pos": "adj.",
+"meaningCn": "adj.警惕的；机敏的n.警戒v.使警觉"
+},
+{
+"headword": "yawn",
+"phonetic": "[jɔːn]",
+"pos": "v.",
+"meaningCn": "v.打哈⽋n.哈⽋"
+},
+{
+"headword": "dusk",
+"phonetic": "[dʌsk]",
+"pos": "n.",
+"meaningCn": "n.傍晚；⻩昏"
+},
+{
+"headword": "muscle",
+"phonetic": "[ˈmʌsl]",
+"pos": "n.",
+"meaningCn": "n.肌⾁；体⼒；影响⼒"
+},
+{
+"headword": "lobby",
+"phonetic": "[ˈlɒbi]",
+"pos": "n.",
+"meaningCn": "n.⼤厅；游说（团体）v.游说"
+},
+{
+"headword": "drawer",
+"phonetic": "[drɔː(r)]",
+"pos": "n.",
+"meaningCn": "n.抽屉；开票⼈；出票⼈"
+},
+{
+"headword": "multiple",
+"phonetic": "[ˈmʌltɪpl]",
+"pos": "adj.",
+"meaningCn": "adj.多个的；多种的"
+},
+{
+"headword": "treaty",
+"phonetic": "[ˈtriːti]",
+"pos": "n.",
+"meaningCn": "n.条约；协议；协定"
+},
+{
+"headword": "liquor",
+"phonetic": "[ˈlɪkə(r)]",
+"pos": "n.",
+"meaningCn": "n.烈酒"
+},
+{
+"headword": "quotation",
+"phonetic": "[kwəʊˈteɪʃn]",
+"pos": "n.",
+"meaningCn": "n.报价；引⽤；引⽂"
+},
+{
+"headword": "donkey",
+"phonetic": "[ˈdɒŋki]",
+"pos": "n.",
+"meaningCn": "n.驴；笨蛋"
+},
+{
+"headword": "mop",
+"phonetic": "[mɒp]",
+"pos": "n.",
+"meaningCn": "n.拖把；墩布v.⽤布擦掉；⽤拖把擦⼲净"
+},
+{
+"headword": "likewise",
+"phonetic": "[ˈlaɪkwaɪz]",
+"pos": "adv.",
+"meaningCn": "adv.同样地；也"
+},
+{
+"headword": "dirt",
+"phonetic": "[dɜːt]",
+"pos": "n.",
+"meaningCn": "n.尘⼟；污物；污垢"
+},
+{
+"headword": "resume",
+"phonetic": "[rɪˈzjuːm]",
+"pos": "v.",
+"meaningCn": "v.重新开始"
+},
+{
+"headword": "lick",
+"phonetic": "[lɪk]",
+"pos": "v.",
+"meaningCn": "v.舔n.少量"
+},
+{
+"headword": "noticeable",
+"phonetic": "[ˈnəʊtɪsəbl]",
+"pos": "adj.",
+"meaningCn": "adj.显⽽易⻅的；显著的"
+},
+{
+"headword": "dialect",
+"phonetic": "[ˈdaɪəlekt]",
+"pos": "n.",
+"meaningCn": "n.⽅⾔；⼟语；地⽅话"
+},
+{
+"headword": "restless",
+"phonetic": "[ˈrestləs]",
+"pos": "adj.",
+"meaningCn": "adj.坐⽴不安的；不耐烦的"
+},
+{
+"headword": "leisure",
+"phonetic": "[ˈleʒə(r)]",
+"pos": "n.",
+"meaningCn": "n.空闲；闲暇adj.空闲的；闲暇的"
+},
+{
+"headword": "normally",
+"phonetic": "[ˈnɔːməli]",
+"pos": "adv.",
+"meaningCn": "adv.通常地；正常地；平常地"
+},
+{
+"headword": "wrist",
+"phonetic": "[rɪst]",
+"pos": "n.",
+"meaningCn": "n.⼿腕；腕关节"
+},
+{
+"headword": "costly",
+"phonetic": "[ˈkɒstli]",
+"pos": "adj.",
+"meaningCn": "adj.昂贵的；价钱⾼的；代价⾼的；损失⼤的"
+},
+{
+"headword": "religious",
+"phonetic": "[rɪˈlɪdʒəs]",
+"pos": "adj.",
+"meaningCn": "adj.宗教的；虔诚的"
+},
+{
+"headword": "lease",
+"phonetic": "[liːs]",
+"pos": "n.",
+"meaningCn": "n.租约v.出租；租⽤"
+},
+{
+"headword": "nonsense",
+"phonetic": "[ˈnɒnsns]",
+"pos": "n.",
+"meaningCn": "n.胡说；废话；愚蠢的⾏为"
+},
+{
+"headword": "cop",
+"phonetic": "[kɒp]",
+"pos": "n.",
+"meaningCn": "n.警察v.遭受；抓住"
+},
+{
+"headword": "lane",
+"phonetic": "[leɪn]",
+"pos": "n.",
+"meaningCn": "n.（乡间）⼩路；跑道；泳道；⻋道；⼩巷"
+},
+{
+"headword": "nightmare",
+"phonetic": "[naɪtmeə(r)]",
+"pos": "n.",
+"meaningCn": "n.噩梦；可怕的事物"
+},
+{
+"headword": "commander",
+"phonetic": "[kəˈmaːndə(r)]",
+"pos": "n.",
+"meaningCn": "n.司令官；指挥官"
+},
+{
+"headword": "proportional",
+"phonetic": "[prəˈpɔːʃənl]",
+"pos": "adj.",
+"meaningCn": "adj.成⽐例的；相称的"
+},
+{
+"headword": "landlord",
+"phonetic": "[ˈl(ndlɔːd]",
+"pos": "n.",
+"meaningCn": "n.地主；房东；店主；业主"
+},
+{
+"headword": "undergraduate",
+"phonetic": "[ˌʌndəˈgr(dʒuət]",
+"pos": "n.",
+"meaningCn": "n.⼤学本科⽣"
+},
+{
+"headword": "chew",
+"phonetic": "[tʃuː]",
+"pos": "v.",
+"meaningCn": "v.咀嚼；嚼碎"
+},
+{
+"headword": "visa",
+"phonetic": "[ˈviːzə]",
+"pos": "n.",
+"meaningCn": "n.签证"
+},
+{
+"headword": "parliament",
+"phonetic": "[ˈpaːləmənt]",
+"pos": "n.",
+"meaningCn": "n.议会；国会"
+},
+{
+"headword": "knot",
+"phonetic": "[nɒt]",
+"pos": "n.",
+"meaningCn": "n.绳结；痉挛v.把...打成结"
+},
+{
+"headword": "underneath",
+"phonetic": "[ˌʌndəˈniːθ]",
+"pos": "prep.",
+"meaningCn": "prep.在...下⾯；在...底下"
+},
+{
+"headword": "champagne",
+"phonetic": "[ʃ(mˈpeɪn]",
+"pos": "n.",
+"meaningCn": "n.⾹槟酒"
+},
+{
+"headword": "vitamin",
+"phonetic": "[ˈvɪtəmɪn]",
+"pos": "n.",
+"meaningCn": "n.维⽣素；维他命"
+},
+{
+"headword": "hence",
+"phonetic": "[hens]",
+"pos": "adv.",
+"meaningCn": "adv.因此；由此"
+},
+{
+"headword": "upper",
+"phonetic": "[ˈʌpə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.上⾯的；较⾼的"
+},
+{
+"headword": "unconscious",
+"phonetic": "[ʌnˈkɒnʃəs]",
+"pos": "adj.",
+"meaningCn": "adj.不省⼈事的；⽆意识的"
+},
+{
+"headword": "bunch",
+"phonetic": "[bʌntʃ]",
+"pos": "n.",
+"meaningCn": "n.串；束；扎v.（使）打褶；（使得）变紧"
+},
+{
+"headword": "wicked",
+"phonetic": "[ˈwɪkɪd]",
+"pos": "adj.",
+"meaningCn": "adj.邪恶的；淘⽓的"
+},
+{
+"headword": "hell",
+"phonetic": "[hel]",
+"pos": "n.",
+"meaningCn": "n.地狱；苦难的经历；该死"
+},
+{
+"headword": "utmost",
+"phonetic": "[ˈʌtməʊst]",
+"pos": "",
+"meaningCn": "（亦作uttermost）adj.最⼤的；极度的n.极"
+},
+{
+"headword": "priest",
+"phonetic": "[priːst]",
+"pos": "n.",
+"meaningCn": "n.牧师；神⽗；祭司"
+},
+{
+"headword": "bully",
+"phonetic": "[ˈbʊli]",
+"pos": "n.",
+"meaningCn": "n.横⾏霸道者v.恐吓；伤害；胁迫"
+},
+{
+"headword": "worm",
+"phonetic": "[wɜːm]",
+"pos": "n.",
+"meaningCn": "n.蠕⾍；可怜⾍"
+},
+{
+"headword": "pea",
+"phonetic": "[piː]",
+"pos": "n.",
+"meaningCn": "n.豌⾖"
+},
+{
+"headword": "hardware",
+"phonetic": "[haːdweə(r)]",
+"pos": "n.",
+"meaningCn": "n.硬件；设备；⼯具"
+},
+{
+"headword": "viewpoint",
+"phonetic": "[ˈvjuːpɔɪnt]",
+"pos": "n.",
+"meaningCn": "n.观点；意⻅；⻆度"
+},
+{
+"headword": "bullet",
+"phonetic": "[ˈbʊlɪt]",
+"pos": "n.",
+"meaningCn": "n.枪弹；⼦弹；弹丸"
+},
+{
+"headword": "troop",
+"phonetic": "[truːp]",
+"pos": "n.",
+"meaningCn": "n.⼀群⼠兵；群v.成群地⾛"
+},
+{
+"headword": "platform",
+"phonetic": "[ˈpl(tfɔːm]",
+"pos": "n.",
+"meaningCn": "n.平台；站台；讲台；纲领"
+},
+{
+"headword": "hardship",
+"phonetic": "[ˈhaːdʃɪp]",
+"pos": "n.",
+"meaningCn": "n.艰难；困苦"
+},
+{
+"headword": "mechanical",
+"phonetic": "[məˈk(nɪkl]",
+"pos": "adj.",
+"meaningCn": "adj.机械（驱动）的；机械般的"
+},
+{
+"headword": "paste",
+"phonetic": "[peɪst]",
+"pos": "n.",
+"meaningCn": "n.酱；糨糊；⾯团v.粘贴"
+},
+{
+"headword": "budget",
+"phonetic": "[ˈbʌdʒɪt]",
+"pos": "n.",
+"meaningCn": "n.预算v.把...编⼊预算adj.价格低廉的"
+},
+{
+"headword": "oval",
+"phonetic": "[ˈəʊvl]",
+"pos": "adj.",
+"meaningCn": "adj.卵形的；椭圆的n.椭圆形；卵形"
+},
+{
+"headword": "gulf",
+"phonetic": "[gʌlf]",
+"pos": "n.",
+"meaningCn": "n.鸿沟；分歧；隔阂"
+},
+{
+"headword": "measurement",
+"phonetic": "[ˈmeʒəmənt]",
+"pos": "n.",
+"meaningCn": "n.测量；尺⼨"
+},
+{
+"headword": "buddy",
+"phonetic": "[ˈbʌdi]",
+"pos": "n.",
+"meaningCn": "n.朋友；同伴"
+},
+{
+"headword": "outer",
+"phonetic": "[aʊtə(r)]",
+"pos": "adj.",
+"meaningCn": "adj.远离中⼼的；外⾯的"
+},
+{
+"headword": "grin",
+"phonetic": "[grɪn]",
+"pos": "v.",
+"meaningCn": "v./n.咧着嘴笑"
+},
+{
+"headword": "maximum",
+"phonetic": "[ˈm(ksɪməm]",
+"pos": "n.",
+"meaningCn": "n.最⼤量（值）adj.最⼤量（值）的"
+},
+{
+"headword": "bubble",
+"phonetic": "[ˈbʌbl]",
+"pos": "n.",
+"meaningCn": "n.泡v.冒泡；沸腾；充满"
+},
+{
+"headword": "ounce",
+"phonetic": "[aʊns]",
+"pos": "n.",
+"meaningCn": "n.盎司；⼀点点"
+},
+{
+"headword": "grief",
+"phonetic": "[griːf]",
+"pos": "n.",
+"meaningCn": "n.悲伤；悲痛⼼事；忧虑"
+},
+{
+"headword": "mat",
+"phonetic": "[m(t]",
+"pos": "n.",
+"meaningCn": "n.⼩地毯；垫⼦"
+},
+{
+"headword": "bang",
+"phonetic": "[b(ŋ]",
+"pos": "n.",
+"meaningCn": "n.巨响；猛击v.猛敲；猛摔"
+},
+{
+"headword": "governor",
+"phonetic": "[gʌvənə(r)]",
+"pos": "n.",
+"meaningCn": "n.主管；董事；总裁"
+},
+{
+"headword": "Marxist",
+"phonetic": "[ˈmaːksɪst]",
+"pos": "n.",
+"meaningCn": "n.⻢克思主义者adj.⻢克思主义的"
+},
+{
+"headword": "bandage",
+"phonetic": "[ˈb(ndɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.绷带v.⽤绷带包扎"
+},
+{
+"headword": "oral",
+"phonetic": "[ˈɔːrəl]",
+"pos": "adj.",
+"meaningCn": "adj.⼝头的；⼝腔的n.⼝试"
+},
+{
+"headword": "goodness",
+"phonetic": "[ˈgʊdnəs]",
+"pos": "int.",
+"meaningCn": "int.天哪n.善良；美德；精华"
+},
+{
+"headword": "trash",
+"phonetic": "[tr(ʃ]",
+"pos": "n.",
+"meaningCn": "n.垃圾；劣质品v.捣⿎"
+},
+{
+"headword": "baggage",
+"phonetic": "[ˈb(gɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.⾏李"
+},
+{
+"headword": "relativity",
+"phonetic": "[ˌreləˈtɪvəti]",
+"pos": "n.",
+"meaningCn": "n.相对论；相对性"
+},
+{
+"headword": "ghost",
+"phonetic": "[gəʊst]",
+"pos": "n.",
+"meaningCn": "n.⻤；⻤魂；记忆"
+},
+{
+"headword": "trademark",
+"phonetic": "[ˈtreɪdmaːk]",
+"pos": "n.",
+"meaningCn": "n.商标；特征；标记"
+},
+{
+"headword": "badge",
+"phonetic": "[b(dʒ]",
+"pos": "n.",
+"meaningCn": "n.徽章；标记；象征"
+},
+{
+"headword": "rat",
+"phonetic": "[r(t]",
+"pos": "n.",
+"meaningCn": "n.⽼⿏；卑鄙⼩⼈"
+},
+{
+"headword": "germ",
+"phonetic": "[dʒɜːm]",
+"pos": "n.",
+"meaningCn": "n.细菌；微⽣物；萌芽；胚胎"
+},
+{
+"headword": "toss",
+"phonetic": "[tɒs]",
+"pos": "v.",
+"meaningCn": "v.扔；抛；投；颠簸"
+},
+{
+"headword": "auxiliary",
+"phonetic": "[ɔːgˈzɪliəri]",
+"pos": "adj.",
+"meaningCn": "adj.辅助的；备⽤的"
+},
+{
+"headword": "ridge",
+"phonetic": "[rɪdʒ]",
+"pos": "n.",
+"meaningCn": "n.脊；⼭脉；垄"
+},
+{
+"headword": "railroad",
+"phonetic": "[ˈreɪlrəʊd]",
+"pos": "n.",
+"meaningCn": "n.铁路v.迫使...做"
+},
+{
+"headword": "generator",
+"phonetic": "[dʒenəreɪtə(r)]",
+"pos": "n.",
+"meaningCn": "n.发电机；发⽣器；电⼒公司"
+},
+{
+"headword": "tunnel",
+"phonetic": "[ˈtʌnl]",
+"pos": "n.",
+"meaningCn": "n.隧道；坑道；地道"
+},
+{
+"headword": "torch",
+"phonetic": "[tɔːtʃ]",
+"pos": "n.",
+"meaningCn": "n.⽕炬；⽕把；⼿电筒"
+},
+{
+"headword": "authentic",
+"phonetic": "[ɔːˈθentɪk]",
+"pos": "adj.",
+"meaningCn": "adj.真正的；可靠的"
+},
+{
+"headword": "moreover",
+"phonetic": "[mɔːrˈəʊvə(r)]",
+"pos": "adv.",
+"meaningCn": "adv.⽽且；此外"
+},
+{
+"headword": "rag",
+"phonetic": "[r(g]",
+"pos": "n.",
+"meaningCn": "n.破布；抹布"
+},
+{
+"headword": "forum",
+"phonetic": "[ˈfɔːrəm]",
+"pos": "n.",
+"meaningCn": "n.论坛；讨论会"
+},
+{
+"headword": "paw",
+"phonetic": "[pɔː]",
+"pos": "n.",
+"meaningCn": "n.⽖v.⽤⽖；抓"
+},
+{
+"headword": "token",
+"phonetic": "[ˈtəʊkən]",
+"pos": "n.",
+"meaningCn": "n.代币；象征adj.装样⼦的"
+},
+{
+"headword": "attorney",
+"phonetic": "[əˈtɜːni]",
+"pos": "n.",
+"meaningCn": "n.律师"
+},
+{
+"headword": "throat",
+"phonetic": "[θrəʊt]",
+"pos": "n.",
+"meaningCn": "n.咽喉；喉咙"
+},
+{
+"headword": "racial",
+"phonetic": "[ˈreɪʃl]",
+"pos": "adj.",
+"meaningCn": "adj.种族的；⼈种的"
+},
+{
+"headword": "oven",
+"phonetic": "[ˈʌvn]",
+"pos": "n.",
+"meaningCn": "n.烤箱"
+},
+{
+"headword": "microphone",
+"phonetic": "[ˈmaɪkrəfəʊn]",
+"pos": "n.",
+"meaningCn": "n.话筒；⻨克⻛；传声器"
+},
+{
+"headword": "microscope",
+"phonetic": "[ˈmaɪkrəskəʊp]",
+"pos": "n.",
+"meaningCn": "n.显微镜"
+},
+{
+"headword": "microwave",
+"phonetic": "[ˈmaɪkrəweɪv]",
+"pos": "n.",
+"meaningCn": "n.微波炉"
+}
+]
+}

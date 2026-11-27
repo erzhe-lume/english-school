@@ -1,0 +1,211 @@
+{
+  "note": "音频不入库（版权与体积），本清单用于核对缺哪些文件；详见 README.md。",
+  "count": 29,
+  "uniqueCount": 29,
+  "duplicates": [],
+  "items": [
+    {
+      "file": "cet4-2022-06-set-01.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2022-06-set-01",
+      "bytes": 18745895,
+      "sha256": "59d026012a24daeb"
+    },
+    {
+      "file": "cet4-2022-09-set-01.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2022-09-set-01",
+      "bytes": 18227526,
+      "sha256": "d8926620b69ed65e"
+    },
+    {
+      "file": "cet4-2022-12-set-01.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2022-12-set-01",
+      "bytes": 17182063,
+      "sha256": "dbc699bd96ccd067"
+    },
+    {
+      "file": "cet4-2022-12-set-02.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2022-12-set-02",
+      "bytes": 16610823,
+      "sha256": "5af1591347dcf885"
+    },
+    {
+      "file": "cet4-2023-03-set-01.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2023-03-set-01",
+      "bytes": 16909320,
+      "sha256": "fe9b19114ea17f1d"
+    },
+    {
+      "file": "cet4-2023-06-set-01.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2023-06-set-01",
+      "bytes": 17433846,
+      "sha256": "3808cc88faa3ab03"
+    },
+    {
+      "file": "cet4-2023-06-set-02.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2023-06-set-02",
+      "bytes": 17366304,
+      "sha256": "cd9a1521a33fa280"
+    },
+    {
+      "file": "cet4-2024-06-set-01.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2024-06-set-01",
+      "bytes": 22562096,
+      "sha256": "3138dd4a84c4d9cf"
+    },
+    {
+      "file": "cet4-2024-06-set-02.mp3",
+      "level": "cet4",
+      "paperId": "cet4-2024-06-set-02",
+      "bytes": 22652772,
+      "sha256": "1afc96eae88670d9"
+    },
+    {
+      "file": "cet6-2021-06-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2021-06-set-01",
+      "bytes": 27047573,
+      "sha256": "8f56380da5fac8c9"
+    },
+    {
+      "file": "cet6-2021-06-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2021-06-set-02",
+      "bytes": 20430918,
+      "sha256": "5503a6d98a89d96a"
+    },
+    {
+      "file": "cet6-2021-12-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2021-12-set-01",
+      "bytes": 25222150,
+      "sha256": "e706266638ff98ae"
+    },
+    {
+      "file": "cet6-2021-12-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2021-12-set-02",
+      "bytes": 25885869,
+      "sha256": "280d97492cf27359"
+    },
+    {
+      "file": "cet6-2022-06-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2022-06-set-01",
+      "bytes": 27331591,
+      "sha256": "80963e4b205cbdcc"
+    },
+    {
+      "file": "cet6-2022-12-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2022-12-set-01",
+      "bytes": 19911175,
+      "sha256": "3c44ab29e498f31d"
+    },
+    {
+      "file": "cet6-2022-12-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2022-12-set-02",
+      "bytes": 19307494,
+      "sha256": "765025e97ae8a086"
+    },
+    {
+      "file": "cet6-2023-06-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2023-06-set-01",
+      "bytes": 20119016,
+      "sha256": "2cf3e68b98488d9f"
+    },
+    {
+      "file": "cet6-2023-06-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2023-06-set-02",
+      "bytes": 20119815,
+      "sha256": "ec04e996cc9f92d1"
+    },
+    {
+      "file": "cet6-2023-12-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2023-12-set-01",
+      "bytes": 25037186,
+      "sha256": "6052ef47f32eb126"
+    },
+    {
+      "file": "cet6-2023-12-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2023-12-set-02",
+      "bytes": 26782296,
+      "sha256": "bae36904fedd45ca"
+    },
+    {
+      "file": "cet6-2024-06-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2024-06-set-01",
+      "bytes": 26042619,
+      "sha256": "dd8da03f9db85775"
+    },
+    {
+      "file": "cet6-2024-06-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2024-06-set-02",
+      "bytes": 25051663,
+      "sha256": "567dbc02bd43db06"
+    },
+    {
+      "file": "cet6-2024-12-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2024-12-set-01",
+      "bytes": 28292271,
+      "sha256": "1819b568e67c6a2d"
+    },
+    {
+      "file": "cet6-2024-12-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2024-12-set-02",
+      "bytes": 25607208,
+      "sha256": "9af5da63ad6bb54d"
+    },
+    {
+      "file": "cet6-2025-06-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2025-06-set-01",
+      "bytes": 18857236,
+      "sha256": "d25f3a382724492d"
+    },
+    {
+      "file": "cet6-2025-06-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2025-06-set-02",
+      "bytes": 18973052,
+      "sha256": "7b5f38f7046286f2"
+    },
+    {
+      "file": "cet6-2025-12-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2025-12-set-01",
+      "bytes": 37060775,
+      "sha256": "7da0ff4ec10d0ac8"
+    },
+    {
+      "file": "cet6-2025-12-set-02.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2025-12-set-02",
+      "bytes": 25163452,
+      "sha256": "902d5075868b3386"
+    },
+    {
+      "file": "cet6-2026-06-set-01.mp3",
+      "level": "cet6",
+      "paperId": "cet6-2026-06-set-01",
+      "bytes": 30338244,
+      "sha256": "2720344ca7871a03"
+    }
+  ]
+}

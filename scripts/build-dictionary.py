@@ -7,6 +7,7 @@ Usage:
 The generated data/seed/dictionary.json is committed; the 63 MB source CSV is not.
 """
 import csv
+import datetime
 import json
 import os
 import re
@@ -150,7 +151,8 @@ def main():
     out = {
         'source': 'ECDICT (npm package ecdict 0.0.4; https://github.com/skywind3000/ECDICT)',
         'license': 'MIT',
-        'generatedAt': '2026-11-27',
+        # 写死的日期会让产物看起来永远同一天；用环境变量固定构建时间，缺省取当天
+        'generatedAt': os.environ.get('ECDICT_DATE') or datetime.date.today().isoformat(),
         'entries': entries,
         'forms': dict(sorted(forms.items())),
     }

@@ -121,22 +121,6 @@ function cleanLine(line) {
   return line.replace(/^\s*\[[A-Z-]+\]\s*/, '').replace(/\s+$/g, '').trim()
 }
 
-function parseOptions(lines) {
-  const options = []
-  let current = null
-  for (const line of lines) {
-    const match = line.match(/^\s*([A-D])[.)]\s*(.*)$/)
-    if (match) {
-      if (current) options.push(current)
-      current = { id: match[1], text: match[2].trim() }
-    } else if (current) {
-      const text = line.trim()
-      if (text && !text.startsWith('[') && !/^###|^####/.test(text)) current.text += ` ${text}`
-    }
-  }
-  if (current) options.push(current)
-  return options
-}
 
 function parseListening(lines, answers) {
   if (!answers) return null

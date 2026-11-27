@@ -76,7 +76,7 @@ for (const paper of papers) {
 
   for (const sentence of sentences) {
     if (sentence.length < 30 || sentence.length > 220) continue
-    if (!/^[A-Z0-9“‘\"'(]/.test(sentence)) continue
+    if (!/^[A-Z0-9“‘"'(]/.test(sentence)) continue
     if ((sentence.match(/[“”]/g) || []).length % 2 !== 0) continue
     if (/[[\]]/.test(sentence)) continue
     const tokens = sentence.match(/[A-Za-z][A-Za-z'’-]*/g) || []
