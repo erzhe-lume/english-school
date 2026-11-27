@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 代码规范
+        run: npm run lint
+
+      - name: 类型检查
+        run: npm run typecheck
+
+      - name: 单元测试（纯逻辑）
+        run: npm run test:unit
+
+      - name: API 回归（临时库 + 随机端口）
+        run: npm test
+
+      - name: 生产构建
+        run: npm run build
+
+      # 前端 E2E 需要本机浏览器，CI 里用 puppeteer-core 找不到 Chrome；
+      # 有需要的仓库可以改成 `npx puppeteer browsers install chrome` 后启用。
+      # - name: 前端 E2E
+      #   run: npm run test:e2e

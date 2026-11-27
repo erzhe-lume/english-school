@@ -1,0 +1,8 @@
+dist
+node_modules
+data
+.tmp
+backups
+server/data
+*.md
+package-lock.json
