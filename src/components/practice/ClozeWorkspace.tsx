@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { CardHead } from '../ui'
 import type { ReactNode } from 'react'
 import type { ParagraphPair, QuestionPractice, SectionPractice } from '../../../shared/types'
 import { IconArrowRight, IconEye } from '../Icons'
@@ -6,8 +7,7 @@ import { WordTokens } from '../PassageReader'
 
 function explainLine(explanation: QuestionPractice['explanation']): string[] {
   if (!explanation) return []
-  const item = explanation as unknown as Record<string, string>
-  return [item.why, item.trap].filter(Boolean)
+  return [explanation.why, explanation.trap].filter((line): line is string => Boolean(line))
 }
 
 export function ClozeWorkspace({
@@ -30,7 +30,8 @@ export function ClozeWorkspace({
     () => new Map(section.questions.map((question) => [question.no, question])),
     [section.questions],
   )
-  const bank = section.meta.bank || []
+  // meta.bank 缺省时 || [] 每次渲染都会造新数组，直接当依赖会让 Map 每帧重建
+  const bank = useMemo(() => section.meta.bank ?? [], [section.meta.bank])
   const bankById = useMemo(() => new Map(bank.map((option) => [option.id, option])), [bank])
   const answered = section.questions.filter((question) => question.selected).length
   const paragraphs = useMemo<ParagraphPair[]>(() => {
@@ -157,26 +158,28 @@ export function ClozeWorkspace({
   return (
     <div className="cloze-workspace">
       <article className="card cloze-passage-card">
-        <div className="card-topline">
-          <span className="eyebrow">CLOZE · 10 BLANKS</span>
-          <span className="cloze-head-tools">
-            <span className="muted small">
-              {section.submitted
-                ? `答对 ${section.correctCount} / ${section.totalCount}`
-                : `${answered} / ${section.questions.length} 已选`}
-            </span>
-            {section.submitted && hasTranslation ? (
-              <button
-                type="button"
-                className="text-link"
-                onClick={() => setShowTranslation((value) => !value)}
-              >
-                <IconEye />
-                {showTranslation ? '收起句译' : '精读 · 句译'}
-              </button>
-            ) : null}
-          </span>
-        </div>
+        <CardHead
+          eyebrow="CLOZE · 10 BLANKS"
+          aside={
+            <span className="cloze-head-tools">
+                        <span className="muted small">
+                          {section.submitted
+                            ? `答对 ${section.correctCount} / ${section.totalCount}`
+                            : `${answered} / ${section.questions.length} 已选`}
+                        </span>
+                        {section.submitted && hasTranslation ? (
+                          <button
+                            type="button"
+                            className="text-link"
+                            onClick={() => setShowTranslation((value) => !value)}
+                          >
+                            <IconEye />
+                            {showTranslation ? '收起句译' : '精读 · 句译'}
+                          </button>
+                        ) : null}
+                      </span>
+          }
+        />
         <p className="cloze-instructions">
           {section.instructions}
           <span className="muted"> 点击单词查义；提交后可划选整句看中文对照。</span>
@@ -222,10 +225,7 @@ export function ClozeWorkspace({
       </article>
 
       <aside className="card cloze-bank-card">
-        <div className="card-topline">
-          <span className="eyebrow">WORD BANK</span>
-          <span className="muted small">每个词最多用一次</span>
-        </div>
+        <CardHead eyebrow="WORD BANK" aside={<span className="muted small">每个词最多用一次</span>} />
         <div className="cloze-bank">
           {bank.map((option) => (
             <span

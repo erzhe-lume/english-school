@@ -6,6 +6,7 @@ import { AuthProvider } from './auth'
 import { ToastProvider } from './toast'
 import './styles.css'
 import './styles-practice.css'
+import './styles-tablet.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,5 +1,14 @@
 import type { Quadrants, WeekPoint } from '../../shared/types'
 
+/**
+ * 0 就是 0：以前用 Math.max(3, ...) 给零值留了一小截，看起来像「有数据」。
+ * 非零值才保留 3% 的最小可见高度。
+ */
+function barHeight(value: number, max: number): string {
+  if (value <= 0) return '0%'
+  return `${Math.max(3, (value / max) * 100)}%`
+}
+
 export function WeekChart({ data }: { data: WeekPoint[] }) {
   const max = Math.max(1, ...data.map((point) => Math.max(point.words, point.questions)))
   const hasData = data.some((point) => point.words > 0 || point.questions > 0)
@@ -16,12 +25,12 @@ export function WeekChart({ data }: { data: WeekPoint[] }) {
             <div className="bar-pair">
               <span
                 className="bar bar-words"
-                style={{ height: `${Math.max(3, (point.words / max) * 100)}%` }}
+                style={{ height: barHeight(point.words, max) }}
                 title={`${point.words} 个单词`}
               />
               <span
                 className="bar bar-questions"
-                style={{ height: `${Math.max(3, (point.questions / max) * 100)}%` }}
+                style={{ height: barHeight(point.questions, max) }}
                 title={`${point.questions} 道题`}
               />
             </div>

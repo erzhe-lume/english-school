@@ -7,8 +7,8 @@ accountRouter.use(requireUser)
 
 accountRouter.get('/export', (_req, res) => {
   const user = currentUser(res)
-  const settingsRow = db.prepare('SELECT daily_goal FROM users WHERE id = ?').get(user.id) as
-    | { daily_goal: number }
+  const settingsRow = db.prepare('SELECT daily_goal, active_book FROM users WHERE id = ?').get(user.id) as
+    | { daily_goal: number; active_book: string }
     | undefined
   const reviews = (db.prepare(`
     SELECT wr.word_id, w.headword, wr.box, wr.due_at, wr.last_result,
@@ -212,7 +212,7 @@ accountRouter.get('/export', (_req, res) => {
       nickname: user.nickname,
       isGuest: user.isGuest,
     },
-    settings: { dailyGoal: settingsRow?.daily_goal ?? 20 },
+    settings: { dailyGoal: settingsRow?.daily_goal ?? 20, activeBook: settingsRow?.active_book ?? '2026-06' },
     wordReviews: reviews,
     wordLogs: logs,
     notebook,

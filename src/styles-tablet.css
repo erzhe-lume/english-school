@@ -1,0 +1,410 @@
+/* ---------- 平板（触屏，641–1200px 宽且 641px 以上高）调节层 ----------
+   这一段伺候的是 10 英寸上下的平板：竖屏 768 / 810 / 820 / 834，横屏 1024 / 1080 / 1180 / 1194。
+   手机横屏（高 375–430）被 min-height 挡在手机断点里；桌面小窗落到这里也不会走样，
+   只是字大一号、按钮厚一点。
+
+   为什么单独一个文件、并且必须在 styles.css 与 styles-practice.css 之后加载：
+   - `.theme-toggle` 的定义其实写在 styles-practice.css（顶栏样式放错了文件，但先不动它）；
+   - 页面里另有 `.words-daily-actions .btn`、`.year-select select` 这类「两类选择器」的局部覆盖，
+     只改原始数值要翻十几个位置，统一在这里按加载顺序压过去更省事。
+
+   又为什么每条都加 `.app-shell` 前缀：媒体查询不改变优先级，`.btn{min-height}` 会被
+   `.words-daily-actions .btn{min-height:38px}` 这种更具体的选择器压掉。加上 `.app-shell`
+   后变成两类选择器，与它们同级、靠加载顺序取胜。
+
+   只做三件事：正文抬一档、装饰性小字抬一档、点按目标抬到 44px 起步——
+   原来 27–36px 的按钮、8.5–11.5px 的标签，在平板上点不准、也读不清。 */
+
+@media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
+  .app-shell {
+    font-size: 16px;
+  }
+
+  /* —— 顶栏与底部标签栏 —— */
+  .app-shell .brand {
+    min-height: 44px;
+  }
+
+  .app-shell .brand-copy small {
+    font-size: 12px;
+  }
+
+  .app-shell .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .app-shell .theme-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .app-shell .account-chip {
+    min-height: 44px;
+    padding: 9px 14px;
+    font-size: 13.5px;
+  }
+
+  .app-shell .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .app-shell .mobile-nav {
+    padding: 6px 8px max(6px, env(safe-area-inset-bottom));
+  }
+
+  .app-shell .mobile-nav-link {
+    min-height: 50px;
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+
+  .app-shell .mobile-nav-link svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  /* —— 按钮与可点区域：44px 是触屏可用的下限 —— */
+  .app-shell .btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 14.5px;
+  }
+
+  .app-shell .btn.small {
+    min-height: 44px;
+    padding: 9px 14px;
+  }
+
+  .app-shell .back-link {
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .app-shell .skip-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .app-shell .segmented a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13.5px;
+  }
+
+  .app-shell .sound-toggle {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .app-shell .speaker-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .app-shell .choice-chip {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+  }
+
+  .app-shell .accent-switch-label {
+    font-size: 12px;
+  }
+
+  .app-shell .accent-switch button {
+    min-width: 52px;
+    min-height: 44px;
+    font-size: 12.5px;
+  }
+
+  .app-shell .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 13.5px;
+  }
+
+  .app-shell .word-book-delete {
+    width: 44px;
+    height: 44px;
+  }
+
+  .app-shell select,
+  .app-shell .settings-input {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  /* 每日目标那种「label 包着 input」的结构，量到的是里面的 input */
+  .app-shell .settings-input input {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .app-shell .year-select select {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .app-shell .cloze-blank select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  /* —— 题目导航：25 个点原来被挤成 24px，允许换行并放大一圈 —— */
+  .app-shell .question-panel-head {
+    flex-wrap: wrap;
+  }
+
+  .app-shell .question-navigator {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .app-shell .question-dot {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
+
+  .app-shell .listening-nav {
+    max-width: 520px;
+  }
+
+  .app-shell .listening-nav .question-dot {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  /* —— 答题正文：平板一行能多放几个词，字可以再大一点 —— */
+  .app-shell .passage-text {
+    font-size: 17.5px;
+  }
+
+  .app-shell .question-stem {
+    font-size: 20.5px;
+  }
+
+  .app-shell .question-stem-zh {
+    font-size: 13px;
+  }
+
+  .app-shell .option-row {
+    padding: 12px 13px;
+  }
+
+  .app-shell .option-text {
+    font-size: 16.5px;
+  }
+
+  .app-shell .option-letter {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .app-shell .cloze-passage,
+  .app-shell .translation-source,
+  .app-shell .subjective-prompt {
+    font-size: 17px;
+  }
+
+  .app-shell .subjective-editor {
+    min-height: 420px;
+    font-size: 17px;
+  }
+
+  .app-shell .subjective-status {
+    font-size: 12px;
+  }
+
+  .app-shell .writing-materials {
+    font-size: 13px;
+  }
+
+  .app-shell .keypad-key {
+    min-height: 54px;
+    font-size: 16px;
+  }
+
+  .app-shell .spell-slot {
+    width: 42px;
+    height: 54px;
+    font-size: 26px;
+  }
+
+  .app-shell .practice-timer {
+    font-size: 12.5px;
+  }
+
+  .app-shell .section-tab {
+    min-height: 44px;
+    font-size: 13.5px;
+  }
+
+  /* 整卷 7 个小节标签原来排成一行、把页面顶宽了 88px：
+     平板竖屏放不下 7+1 个标签，改成占满一行 + 横向滚动（和 ≤640 的处理一致） */
+  .app-shell .practice-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .app-shell .section-tabs {
+    order: 5;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-shell .section-tabs .section-tab {
+    flex: 0 0 auto;
+  }
+
+  /* —— 结果页题目行：35px 的行高在平板上点不准 —— */
+  .app-shell .result-question {
+    min-height: 44px;
+  }
+
+  .app-shell .result-question-no {
+    font-size: 12px;
+  }
+
+  .app-shell .result-question-state {
+    font-size: 12px;
+  }
+
+  /* —— 装饰性小字统一抬一档：9–11.5px 在 10 英寸屏上是米粒 —— */
+  .app-shell small {
+    font-size: 12px;
+  }
+
+  .app-shell .eyebrow {
+    font-size: 12px;
+  }
+
+  .app-shell .tag {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  .app-shell .micro-note,
+  .app-shell .muted {
+    font-size: 12.5px;
+  }
+
+  .app-shell .stat-label,
+  .app-shell .stat-hint,
+  .app-shell .chart-legend {
+    font-size: 12px;
+  }
+
+  .app-shell .chart-empty,
+  .app-shell .quadrant-note,
+  .app-shell .quadrant-unanswered,
+  .app-shell .week-label {
+    font-size: 12px;
+  }
+
+  .app-shell .paper-time,
+  .app-shell .filter-note {
+    font-size: 12px;
+  }
+
+  .app-shell .outline-index {
+    font-size: 12px;
+  }
+
+  .app-shell .outline-count {
+    font-size: 12.5px;
+  }
+
+  .app-shell .site-footer {
+    font-size: 12.5px;
+  }
+
+  .app-shell .session-count,
+  .app-shell .session-timer {
+    font-size: 13px;
+  }
+
+  .app-shell .word-book-meta,
+  .app-shell .word-book-total {
+    font-size: 12.5px;
+  }
+
+  .app-shell .word-book-level,
+  .app-shell .mastery-badge,
+  .app-shell .mastery-count {
+    font-size: 12px;
+  }
+
+  .app-shell .deck-stats {
+    font-size: 12.5px;
+  }
+
+  .app-shell .word-pos {
+    font-size: 12px;
+  }
+
+  .app-shell .study-phonetic,
+  .app-shell .word-phonetic {
+    font-size: 12.5px;
+  }
+
+  .app-shell .keyboard-help,
+  .app-shell .keyboard-mini-help {
+    font-size: 12px;
+  }
+
+  /* 纯触屏平板没有 Tab / R / S 键，那行提示只会误导；
+     带键盘壳或指针对的设备（hover 可用）仍然保留 */
+  @media (hover: none) and (pointer: coarse) {
+    .app-shell .keyboard-help,
+    .app-shell .keyboard-mini-help {
+      display: none;
+    }
+  }
+
+  .app-shell .save-indicator,
+  .app-shell .toolbar-status {
+    font-size: 12px;
+  }
+
+  .app-shell .question-meta {
+    font-size: 12px;
+  }
+
+  .app-shell .book-choice-meta {
+    font-size: 12.5px;
+  }
+
+  .app-shell .book-choice-badge {
+    font-size: 12px;
+  }
+
+  /* 没有 class 的那几个数字／提示，按所在容器点出来（原来 9–10.5px） */
+  .app-shell .paper-stamp span,
+  .app-shell .paper-meta span,
+  .app-shell .how-list li > span,
+  .app-shell .notebook-path span,
+  .app-shell .notebook-path-arrow,
+  .app-shell .words-daily-goal span,
+  .app-shell .words-daily-stat span,
+  .app-shell .plan-numbers span,
+  .app-shell .practice-progress-copy span,
+  .app-shell .study-word-meta span {
+    font-size: 12px;
+  }
+}

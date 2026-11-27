@@ -1,20 +1,10 @@
 import { db } from './db'
 import { HttpError } from './http'
+import { intervalForBox, nextBox } from './srs-schedule'
 import type { WordResult, WordReviewResponse } from '../shared/types'
 
-const MINUTE = 60 * 1000
-const DAY = 24 * 60 * MINUTE
-const INTERVALS = [10 * MINUTE, DAY, 2 * DAY, 4 * DAY, 7 * DAY, 15 * DAY]
-
-export function intervalForBox(box: number): number {
-  return INTERVALS[Math.max(0, Math.min(5, box))]
-}
-
-export function nextBox(currentBox: number, result: WordResult): number {
-  if (result === 'known') return Math.min(5, currentBox + 1)
-  if (result === 'fuzzy') return currentBox
-  return 0
-}
+// 纯计算在 server/srs-schedule.ts（有单测），这里转出去方便既有 import 保持不变。
+export { intervalForBox, nextBox } from './srs-schedule'
 
 interface ReviewRow {
   box: number
@@ -41,31 +31,34 @@ export function reviewWord(
   const correctCount = (existing?.correct_count ?? 0) + (result === 'known' ? 1 : 0)
   const wrongCount = (existing?.wrong_count ?? 0) + (result === 'unknown' ? 1 : 0)
 
-  db.prepare(`
-    INSERT INTO word_reviews (user_id, word_id, box, due_at, last_result, correct_count, wrong_count, updated_at)
-    VALUES (@userId, @wordId, @box, @dueAt, @result, @correctCount, @wrongCount, @now)
-    ON CONFLICT (user_id, word_id) DO UPDATE SET
-      box = excluded.box,
-      due_at = excluded.due_at,
-      last_result = excluded.last_result,
-      correct_count = excluded.correct_count,
-      wrong_count = excluded.wrong_count,
-      updated_at = excluded.updated_at
-  `).run({
-    userId,
-    wordId,
-    box,
-    dueAt,
-    result,
-    correctCount,
-    wrongCount,
-    now: new Date().toISOString(),
-  })
+  // 排程与流水必须同时落地：只写一半会让「今日学习数」与实际箱位不同步。
+  db.transaction(() => {
+    db.prepare(`
+      INSERT INTO word_reviews (user_id, word_id, box, due_at, last_result, correct_count, wrong_count, updated_at)
+      VALUES (@userId, @wordId, @box, @dueAt, @result, @correctCount, @wrongCount, @now)
+      ON CONFLICT (user_id, word_id) DO UPDATE SET
+        box = excluded.box,
+        due_at = excluded.due_at,
+        last_result = excluded.last_result,
+        correct_count = excluded.correct_count,
+        wrong_count = excluded.wrong_count,
+        updated_at = excluded.updated_at
+    `).run({
+      userId,
+      wordId,
+      box,
+      dueAt,
+      result,
+      correctCount,
+      wrongCount,
+      now: new Date().toISOString(),
+    })
 
-  db.prepare(`
-    INSERT INTO word_logs (user_id, word_id, mode, result, errors, duration_ms, created_at)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
-  `).run(userId, wordId, mode, result, errors, durationMs, new Date().toISOString())
+    db.prepare(`
+      INSERT INTO word_logs (user_id, word_id, mode, result, errors, duration_ms, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `).run(userId, wordId, mode, result, errors, durationMs, new Date().toISOString())
+  })()
 
   return { box, dueAt, correctCount, wrongCount }
 }

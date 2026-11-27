@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { QuestionPractice, SectionPractice } from '../../../shared/types'
 import { OptionRow } from './OptionRow'
 import { IconChevronLeft, IconChevronRight } from '../Icons'
+import { CardHead } from '../ui'
 
 function formatTime(value: number | null): string {
   if (value === null || !Number.isFinite(value)) return '--:--'
@@ -42,6 +43,7 @@ export function ListeningWorkspace({
     ? `/api/media/listening/${encodeURIComponent(section.audioFile)}`
     : ''
   const groups = section.meta.groups || []
+  const transcripts = section.meta.transcripts || []
   const loopActive = loopA !== null && loopB !== null && loopB > loopA
 
   useEffect(() => {
@@ -58,7 +60,25 @@ export function ListeningWorkspace({
     setLoopA(null)
     setLoopB(null)
     setLoopError('')
+    // 换小节要把上一节的录音停掉：A/B 循环状态已经重置，声音还在播就会
+    // 变成「看写作题时耳边还在放听力」。
+    const audio = audioRef.current
+    if (audio) {
+      audio.pause()
+      audio.currentTime = 0
+    }
   }, [section.id])
+
+  useEffect(() => {
+    // 离开页面（组件卸载）时也要停：从练习页跳到 /words、/result 时
+    // <audio> 节点被移除，但播放状态在部分浏览器里会延续，用户会听到
+    // 词库页继续放听力。上面那个 effect 只管「换小节」，管不到卸载。
+    const audio = audioRef.current
+    return () => {
+      audio?.pause()
+      if (audio) audio.currentTime = 0
+    }
+  }, [])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -101,10 +121,10 @@ export function ListeningWorkspace({
   return (
     <div className="listening-workspace">
       <article className="card listening-audio-card">
-        <div className="card-topline">
-          <span className="eyebrow">LISTENING · {section.questions.length} QUESTIONS</span>
-          <span className="muted small">原始录音</span>
-        </div>
+        <CardHead
+          eyebrow={<>LISTENING · {section.questions.length} QUESTIONS</>}
+          aside={<span className="muted small">原始录音</span>}
+        />
         {audioUrl ? (
           <>
             <audio
@@ -291,6 +311,25 @@ export function ListeningWorkspace({
           ) : null}
         </div>
       </article>
+
+      {section.submitted && transcripts.length ? (
+        <article className="card listening-transcript-card">
+          <CardHead eyebrow="LISTENING SCRIPT" aside={<span className="muted small">提交后可对照原文</span>} />
+          <details>
+            <summary>展开听力原文</summary>
+            {transcripts.map((group) => (
+              <section key={group.label} className="transcript-group">
+                <h4>{group.label}</h4>
+                {group.transcript
+                  .split(/\n{2,}/)
+                  .map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+              </section>
+            ))}
+          </details>
+        </article>
+      ) : null}
     </div>
   )
 }

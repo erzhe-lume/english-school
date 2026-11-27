@@ -1,10 +1,35 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
 import { localTodayLabel } from '../lib/format'
 import { WeekChart, QuadrantGrid } from '../components/Charts'
-import { ErrorState, LoadingBlock, PageHeader, StatTile, Tag } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, PageHeader, StatTile, Tag } from '../components/ui'
 import { IconArrowRight, IconBook, IconNotebook, IconPaper } from '../components/Icons'
+
+/** 首页底部的三个快捷入口：结构一致，只在图标与文案上不同。 */
+function QuickLink({
+  to,
+  icon,
+  title,
+  note,
+}: {
+  to: string
+  icon: ReactNode
+  title: string
+  note: string
+}) {
+  return (
+    <Link className="quick-link" to={to}>
+      {icon}
+      <span>
+        <strong>{title}</strong>
+        <small>{note}</small>
+      </span>
+      <IconArrowRight />
+    </Link>
+  )
+}
 
 export function TodayPage() {
   const { data, loading, error, reload } = useAsync(
@@ -34,10 +59,10 @@ export function TodayPage() {
 
       <section className="today-grid">
         <article className="card plan-card">
-          <div className="card-topline">
-            <span className="eyebrow">DAILY PLAN</span>
-            <Tag tone="warm">{data.streak > 0 ? `连续 ${data.streak} 天` : '今天开始'}</Tag>
-          </div>
+          <CardHead
+            eyebrow="DAILY PLAN"
+            aside={<Tag tone="warm">{data.streak > 0 ? `连续 ${data.streak} 天` : '今天开始'}</Tag>}
+          />
           <h2>今天的词</h2>
           <div className="plan-numbers">
             <div>
@@ -80,10 +105,7 @@ export function TodayPage() {
 
         <div className="today-side">
           <article className="card continue-card">
-            <div className="card-topline">
-              <span className="eyebrow">PAPER</span>
-              <IconPaper className="card-icon" />
-            </div>
+            <CardHead eyebrow="PAPER" aside={<IconPaper className="card-icon" />} />
             {lastAttempt ? (
               <>
                 <h2>{lastAttempt.paperTitle}</h2>
@@ -124,7 +146,9 @@ export function TodayPage() {
             ) : (
               <>
                 <h2>从一套真题开始</h2>
-                <p className="muted">2021–2026 年六级真题；阅读、听力、写作、翻译和整卷都能练。</p>
+                <p className="muted">
+                  共 {data.library.total} 套四六级真题；阅读、听力、写作、翻译和整卷都能练。
+                </p>
                 <Link className="text-link" to="/papers">
                   选一套真题 <IconArrowRight />
                 </Link>
@@ -133,10 +157,7 @@ export function TodayPage() {
           </article>
 
           <article className="card notebook-hint-card">
-            <div className="card-topline">
-              <span className="eyebrow">NOTEBOOK</span>
-              <IconNotebook className="card-icon" />
-            </div>
+            <CardHead eyebrow="NOTEBOOK" aside={<IconNotebook className="card-icon" />} />
             <h2>{data.notebookCount} 个生词</h2>
             <p className="muted">从真题解析里点关键词，它们会回到你的拼写队列。</p>
             <Link className="text-link" to="/notebook">
@@ -148,10 +169,7 @@ export function TodayPage() {
 
       <section className="today-lower">
         <article className="card chart-card">
-          <div className="card-topline">
-            <span className="eyebrow">LAST 7 DAYS</span>
-            <span className="muted small">单词与题目</span>
-          </div>
+          <CardHead eyebrow="LAST 7 DAYS" aside={<span className="muted small">单词与题目</span>} />
           <WeekChart data={data.week} />
         </article>
 
@@ -172,32 +190,27 @@ export function TodayPage() {
       </section>
 
       <section className="card confidence-card">
-        <div className="card-topline">
-          <span className="eyebrow">CONFIDENCE</span>
-          <span className="muted small">你标过的「不确定」</span>
-        </div>
+        <CardHead eyebrow="CONFIDENCE" aside={<span className="muted small">你标过的「不确定」</span>} />
         <QuadrantGrid quadrants={data.papers.quadrants} />
         <p className="micro-note">
           「稳错」最值得回看；「蒙对」是边界题，下一次还会摇摆。
         </p>
       </section>
 
-      <section className="today-links">
-        <Link className="quick-link" to="/words">
-          <IconBook />
-          <span><strong>单词</strong><small>两本词书与真题生词</small></span>
-          <IconArrowRight />
-        </Link>
-        <Link className="quick-link" to="/papers">
-          <IconPaper />
-          <span><strong>真题</strong><small>2021–2026 · 32 套</small></span>
-          <IconArrowRight />
-        </Link>
-        <Link className="quick-link" to="/notebook">
-          <IconNotebook />
-          <span><strong>生词本</strong><small>带着原句回来复习</small></span>
-          <IconArrowRight />
-        </Link>
+      <section className="today-links" aria-label="快捷入口">
+        <QuickLink
+          to="/words"
+          icon={<IconBook />}
+          title="单词"
+          note={`${data.wordBook?.title ?? '词书'} · ${data.dueWords + data.newWords} 词待学`}
+        />
+        <QuickLink
+          to="/papers"
+          icon={<IconPaper />}
+          title="真题"
+          note={`六级 ${data.library.cet6} 套 · 四级 ${data.library.cet4} 套`}
+        />
+        <QuickLink to="/notebook" icon={<IconNotebook />} title="生词本" note="带着原句回来复习" />
       </section>
     </div>
   )

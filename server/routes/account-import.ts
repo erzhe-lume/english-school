@@ -17,6 +17,34 @@ function integer(value: unknown, fallback = 0): number {
   return Number.isFinite(number) ? Math.trunc(number) : fallback
 }
 
+/**
+ * 时间戳只接受能被 Date 解析的字符串。
+ * 备份文件是用户上传的，一个乱写的 started_at 会让 ORDER BY started_at 与
+ * 连续打卡统计错乱，所以解析不了就退回当前时间。
+ */
+function stamp(value: unknown, fallback: string): string {
+  if (typeof value !== 'string') return fallback
+  const parsed = Date.parse(value)
+  if (Number.isNaN(parsed)) return fallback
+  return new Date(parsed).toISOString()
+}
+
+function stampOrNull(value: unknown): string | null {
+  if (typeof value !== 'string' || !value) return null
+  const parsed = Date.parse(value)
+  return Number.isNaN(parsed) ? null : new Date(parsed).toISOString()
+}
+/** 单类记录上限：备份是 10MB 的 JSON，没有上限就能一次灌进几万行。 */
+const MAX_RECORDS = {
+  attempts: 2000,
+  answers: 60000,
+  wordReviews: 20000,
+  wordLogs: 60000,
+  notebook: 20000,
+  annotations: 5000,
+  customWordbooks: 200,
+}
+
 export const accountImportRouter = Router()
 accountImportRouter.use(requireUser)
 
@@ -39,6 +67,19 @@ accountImportRouter.post('/import', (req, res) => {
   const hiddenSystemBooks = Array.isArray(backup.hiddenSystemBooks)
     ? backup.hiddenSystemBooks.filter((item): item is string => typeof item === 'string')
     : []
+  const oversized = Object.entries(MAX_RECORDS).find(([key, max]) => {
+    const list = key === 'hiddenSystemBooks' ? hiddenSystemBooks : asArray(backup[key])
+    return list.length > max
+  })
+  if (oversized) {
+    res.status(400).json({
+      error: {
+        code: 'BACKUP_TOO_LARGE',
+        message: `备份里的 ${oversized[0]} 条数超出上限（${oversized[1]}）`,
+      },
+    })
+    return
+  }
   const now = new Date().toISOString()
   const imported = {
     attempts: 0,
@@ -89,6 +130,13 @@ accountImportRouter.post('/import', (req, res) => {
       db.prepare('UPDATE users SET daily_goal = ? WHERE id = ?').run(dailyGoal, user.id)
     }
 
+    // 当前词书也随备份一起恢复；但只在书仍存在时写入，避免旧备份里的书 id 指向已删除的词书。
+    const activeBook = typeof backupSettings?.activeBook === 'string' ? backupSettings.activeBook.trim() : ''
+    if (activeBook) {
+      const known = db.prepare('SELECT 1 FROM system_wordbooks WHERE id = ?').get(activeBook)
+      if (known) db.prepare('UPDATE users SET active_book = ? WHERE id = ?').run(activeBook, user.id)
+    }
+
     for (const review of wordReviews) {
       const id = wordId(review)
       if (!id) continue
@@ -100,11 +148,11 @@ accountImportRouter.post('/import', (req, res) => {
         user.id,
         id,
         Math.min(5, Math.max(0, integer(review.box))),
-        text(review.dueAt, now),
+        stamp(review.dueAt, now),
         text(review.lastResult) || null,
         Math.max(0, integer(review.correctCount)),
         Math.max(0, integer(review.wrongCount)),
-        text(review.updatedAt, now),
+        stamp(review.updatedAt, now),
       )
       imported.wordReviews += 1
     }
@@ -122,7 +170,7 @@ accountImportRouter.post('/import', (req, res) => {
         text(log.result, 'known'),
         Math.max(0, integer(log.errors)),
         Math.max(0, integer(log.durationMs)),
-        text(log.createdAt, now),
+        stamp(log.createdAt, now),
       )
       imported.wordLogs += 1
     }
@@ -145,7 +193,7 @@ accountImportRouter.post('/import', (req, res) => {
         text(item.contextEn),
         text(item.wordForm || item.exampleForm || item.headword),
         sourceQuestionId,
-        text(item.createdAt, now),
+        stamp(item.createdAt, now),
       )
       imported.notebook += 1
     }
@@ -163,7 +211,7 @@ accountImportRouter.post('/import', (req, res) => {
         title,
         text(book.description),
         text(book.source),
-        text(book.createdAt, now),
+        stamp(book.createdAt, now),
       )
       const words = asArray(book.words)
       words.forEach((word, index) => {
@@ -177,9 +225,7 @@ accountImportRouter.post('/import', (req, res) => {
       imported.customWordbooks += 1
     }
 
-    const systemBookExists = db.prepare(
-      'SELECT 1 FROM words WHERE is_core = 1 AND book = ? LIMIT 1',
-    )
+    const systemBookExists = db.prepare('SELECT 1 FROM system_wordbooks WHERE id = ?')
     for (const bookId of hiddenSystemBooks) {
       if (!systemBookExists.get(bookId)) continue
       db.prepare(`
@@ -210,8 +256,8 @@ accountImportRouter.post('/import', (req, res) => {
         status,
         Math.max(0, integer(attempt.correctCount)),
         Math.max(0, integer(attempt.totalCount)),
-        text(attempt.startedAt, now),
-        status === 'finished' ? text(attempt.finishedAt, now) : null,
+        stamp(attempt.startedAt, now),
+        status === 'finished' ? stamp(attempt.finishedAt, now) : null,
       )
       attemptIdMap.set(oldId, newId)
       imported.attempts += 1
@@ -228,7 +274,7 @@ accountImportRouter.post('/import', (req, res) => {
       `).run(
         attemptId,
         sectionId,
-        text(section.submittedAt, now),
+        stamp(section.submittedAt, now),
         Math.max(0, integer(section.correctCount)),
         Math.max(0, integer(section.totalCount)),
       )
@@ -249,7 +295,7 @@ accountImportRouter.post('/import', (req, res) => {
         text(answer.uncertain) || null,
         answer.isCorrect === null || answer.isCorrect === undefined ? null : answer.isCorrect ? 1 : 0,
         Math.max(0, integer(answer.timeMs)),
-        text(answer.checkedAt) || null,
+        stampOrNull(answer.checkedAt),
       )
       imported.answers += 1
     }
@@ -272,7 +318,7 @@ accountImportRouter.post('/import', (req, res) => {
         text(response.content),
         Math.max(0, integer(response.wordCount)),
         self,
-        text(response.updatedAt, now),
+        stamp(response.updatedAt, now),
       )
       imported.responses += 1
     }
@@ -290,7 +336,7 @@ accountImportRouter.post('/import', (req, res) => {
         targetType,
         targetId,
         JSON.stringify(annotation.data ?? {}),
-        text(annotation.updatedAt, now),
+        stamp(annotation.updatedAt, now),
       )
       imported.annotations += 1
     }

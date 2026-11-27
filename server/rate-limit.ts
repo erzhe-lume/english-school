@@ -47,3 +47,13 @@ export const authRateLimit = createRateLimit({
   max: 12,
   message: '登录/注册尝试太频繁，请十分钟后再试。',
 })
+
+/**
+ * 游客账号是「无凭证可创造」的资源：不设限的话，一个脚本就能把 users 表刷满。
+ * 上限按小时计，正常用户（清 cookie、换设备）碰不到。
+ */
+export const guestRateLimit = createRateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 30,
+  message: '创建游客账号太频繁，请稍后再试。',
+})

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
@@ -6,7 +6,7 @@ import { useToast } from '../toast'
 import { masteryLabel } from '../lib/format'
 import { getAccent, setAccent, speak, speechAvailable, type Accent } from '../lib/speech'
 import { MasteryBars } from '../components/Charts'
-import { ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
 import { WordSpeaker } from '../components/WordSpeaker'
 import {
   IconArrowRight,
@@ -18,19 +18,12 @@ import {
   IconSpeaker,
   IconTrash,
 } from '../components/Icons'
-import type { WordSessionItem } from '../../shared/types'
+import type { SystemWordBook, WordSessionItem } from '../../shared/types'
 import { parseWordbookFile, type ImportedWordBook } from '../lib/wordbook-import'
-
-const BOOK_META: Record<string, { title: string; level: string; meta: string }> = {
-  '2026-06': { title: '本套核心词', level: 'CET-6', meta: '2026-06 · 三套阅读' },
-  'all-papers': { title: '全题库高频词', level: 'CET-6', meta: '2021–2026 · 32 套真题' },
-}
-
-const BOOK_ORDER = ['2026-06', 'all-papers']
 
 export function WordsPage() {
   const dashboardState = useAsync(() => api.dashboard.get().then((result) => result.dashboard), [])
-  const wordsState = useAsync(() => api.words.list('cet6', 'core').then((result) => result.items), [])
+  const systemBooksState = useAsync(() => api.wordbooks.system().then((result) => result.items), [])
   const customBooksState = useAsync(async () => {
     const list = await api.wordbooks.list()
     const books = await Promise.all(
@@ -53,11 +46,11 @@ export function WordsPage() {
   const [importing, setImporting] = useState(false)
   const importInputRef = useRef<HTMLInputElement>(null)
 
-  const words = wordsState.data ?? []
+  const systemBooks = systemBooksState.data ?? []
   const customBooks = customBooksState.data?.books ?? []
   const hiddenSystem = customBooksState.data?.hiddenSystem ?? []
-  const loading = dashboardState.loading || wordsState.loading || customBooksState.loading
-  const error = dashboardState.error || wordsState.error || customBooksState.error
+  const loading = dashboardState.loading || systemBooksState.loading || customBooksState.loading
+  const error = dashboardState.error || systemBooksState.error || customBooksState.error
 
   if (loading) return <LoadingBlock lines={6} />
   if (error) {
@@ -66,7 +59,7 @@ export function WordsPage() {
         message={error}
         onRetry={() => {
           dashboardState.reload()
-          wordsState.reload()
+          systemBooksState.reload()
           customBooksState.reload()
         }}
       />
@@ -91,33 +84,43 @@ export function WordsPage() {
   }
 
   const now = Date.now()
-  const systemBooks = [...new Set(words.map((word) => word.book || '2026-06'))]
-    .sort((a, b) => {
-      const indexA = BOOK_ORDER.indexOf(a)
-      const indexB = BOOK_ORDER.indexOf(b)
-      return (indexA < 0 ? 99 : indexA) - (indexB < 0 ? 99 : indexB) || a.localeCompare(b)
-    })
-    .map((id) => {
-      const bookWords = words.filter((word) => (word.book || '2026-06') === id)
-      const meta = BOOK_META[id] || { title: id, level: 'CET-6', meta: '真题词书' }
-      return { id, ...meta, words: bookWords, custom: false }
-    })
   const hiddenSystemSet = new Set(hiddenSystem)
-  const visibleSystemBooks = systemBooks.filter((book) => !hiddenSystemSet.has(book.id))
-  const removedSystemBooks = systemBooks.filter((book) => hiddenSystemSet.has(book.id))
+  const toRow = (book: SystemWordBook) => ({
+    id: book.id,
+    title: book.title,
+    level: book.level === 'cet4' ? 'CET-4' : 'CET-6',
+    meta: book.subtitle,
+    count: book.wordCount,
+    due: book.dueCount,
+    fresh: book.newCount,
+    active: book.active,
+    custom: false,
+  })
+  const visibleSystemBooks = systemBooks.filter((book) => !hiddenSystemSet.has(book.id)).map(toRow)
+  const removedSystemBooks = systemBooks.filter((book) => hiddenSystemSet.has(book.id)).map(toRow)
   const customBookRows = customBooks.map((book) => ({
     id: book.id,
     title: book.title,
     level: '自定义',
     meta: book.source ? `导入 · ${book.source}` : '外部词书',
-    words: book.words,
-    custom: true,
-  }))
-  const wordBooks = [...visibleSystemBooks, ...customBookRows].map((book) => ({
-    ...book,
+    count: book.words.length,
     due: book.words.filter((word) => word.dueAt && Date.parse(word.dueAt) <= now).length,
     fresh: book.words.filter((word) => !word.dueAt && !word.box).length,
+    active: false,
+    custom: true,
   }))
+  const wordBooks = [...visibleSystemBooks, ...customBookRows]
+
+  const activateBook = async (bookId: string, title: string) => {
+    try {
+      await api.wordbooks.setActive(bookId)
+      show(`已切换到「${title}」`, 'info')
+      systemBooksState.reload()
+      dashboardState.reload()
+    } catch (cause) {
+      show(cause instanceof Error ? cause.message : '切换失败', 'error')
+    }
+  }
 
   const chooseImportFile = async (file: File | null) => {
     if (!file) return
@@ -350,7 +353,8 @@ export function WordsPage() {
           </div>
           <h2>真题核心词</h2>
           <p className="muted">
-            {words.length} 个词 · {systemBooks.length} 本系统词书。待复习 {dashboard.coreDueWords} · 未学 {dashboard.newWords}
+            当前词书 {dashboard.wordBook ? `「${dashboard.wordBook.title}」${dashboard.wordBook.total} 词` : '未选择'} ·
+            待复习 {dashboard.coreDueWords} · 未学 {dashboard.newWords}
           </p>
           <div className="deck-stats">
             <span><strong>{learned}</strong> 已学</span>
@@ -451,7 +455,7 @@ export function WordsPage() {
                   <button
                     type="button"
                     className="word-book-toggle"
-                    aria-label={`${book.title}，${book.level}，${book.meta}，${book.words.length} 个词`}
+                    aria-label={`${book.title}，${book.level}，${book.meta}，${book.count} 个词`}
                     aria-expanded={open}
                     aria-controls={open ? panelId : undefined}
                     onClick={() => setOpenBookId(open ? null : book.id)}
@@ -464,12 +468,13 @@ export function WordsPage() {
                       <span className="word-book-title-row">
                         <span className="word-book-title">{book.title}</span>
                         <span className="word-book-level">{book.level}</span>
+                        {book.active ? <span className="word-book-active">当前</span> : null}
                       </span>
                       <span className="word-book-meta">{book.meta}</span>
                     </span>
                     <span className="word-book-side">
                       <span className="word-book-total">
-                        <strong>{book.words.length}</strong>
+                        <strong>{book.count}</strong>
                         <small>词</small>
                       </span>
                       <span className="word-book-chevron" aria-hidden="true">
@@ -496,10 +501,15 @@ export function WordsPage() {
                     id={panelId}
                     label={`${book.title}词表`}
                     bookTitle={book.title}
-                    words={book.words}
+                    bookId={book.id}
+                    total={book.count}
                     due={book.due}
                     fresh={book.fresh}
-                    bookId={book.id}
+                    custom={book.custom}
+                    active={book.active}
+                    onActivate={
+                      book.custom ? undefined : () => activateBook(book.id, book.title)
+                    }
                     onDelete={() =>
                       book.custom
                         ? removeCustomBook(book.id, book.title)
@@ -537,10 +547,7 @@ export function WordsPage() {
 
       <section className="two-column-lower">
         <article className="card mastery-card">
-          <div className="card-topline">
-            <span className="eyebrow">MASTERY</span>
-            <span className="muted small">五个盒子，间隔复习</span>
-          </div>
+          <CardHead eyebrow="MASTERY" aside={<span className="muted small">五个盒子，间隔复习</span>} />
           <MasteryBars mastery={dashboard.mastery} newWords={dashboard.newWords} />
           <p className="micro-note">
             一次拼对 → 进下一盒；有错误或提示 → 留在原盒；查看答案 → 回到待复习。
@@ -548,9 +555,7 @@ export function WordsPage() {
         </article>
 
         <article className="card how-card">
-          <div className="card-topline">
-            <span className="eyebrow">HOW IT WORKS</span>
-          </div>
+          <CardHead eyebrow="HOW IT WORKS" />
           <ol className="how-list">
             <li><span>01</span><p><strong>先看释义</strong>中文、词性和例句一起出现，先知道这个词在说什么。</p></li>
             <li><span>02</span><p><strong>再敲字母</strong>拼错不会前进，三次错误自动给一个字母；Tab 也可以提示。</p></li>
@@ -630,26 +635,74 @@ function WordBookPanel({
   id,
   label,
   bookTitle,
-  words,
+  bookId,
+  total,
   due,
   fresh,
-  bookId,
+  custom,
+  active,
+  onActivate,
   onDelete,
 }: {
   id: string
   label: string
   bookTitle: string
-  words: WordSessionItem[]
+  bookId: string
+  total: number
   due: number
   fresh: number
-  bookId: string
+  custom: boolean
+  active: boolean
+  onActivate?: () => void
   onDelete?: () => void
 }) {
+  const PAGE = 200
   const [query, setQuery] = useState('')
-  const [expanded, setExpanded] = useState(false)
+  const [debounced, setDebounced] = useState('')
+  const [words, setWords] = useState<WordSessionItem[]>([])
+  const [loading, setLoading] = useState(true)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [failed, setFailed] = useState('')
+  // 分页游标单独记：拿 words.length 当 offset，列表被去重过就会重复追加
+  const loadedOffset = useRef(0)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebounced(query.trim()), 260)
+    return () => window.clearTimeout(timer)
+  }, [query])
+
+  useEffect(() => {
+    let alive = true
+    setLoading(true)
+    setFailed('')
+    const job = custom
+      ? api.wordbooks.get(bookId).then((result) => result.words)
+      : api.wordbooks.systemPage(bookId, { limit: PAGE, q: debounced }).then((result) => result.words)
+    loadedOffset.current = 0
+    job
+      .then((rows) => {
+        if (alive) {
+          setWords(rows)
+          loadedOffset.current = rows.length
+        }
+      })
+      .catch((cause: unknown) => {
+        if (alive) {
+          setWords([])
+          setFailed(cause instanceof Error ? cause.message : '词表加载失败')
+        }
+      })
+      .finally(() => {
+        if (alive) setLoading(false)
+      })
+    return () => {
+      alive = false
+    }
+  }, [bookId, custom, debounced])
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    if (!custom) return words
+    const q = debounced.toLowerCase()
     if (!q) return words
     return words.filter(
       (word) =>
@@ -657,9 +710,30 @@ function WordBookPanel({
         word.meaningCn.includes(q) ||
         word.pos.toLowerCase().includes(q),
     )
-  }, [words, query])
+  }, [words, debounced, custom])
 
-  const visible = query ? filtered : expanded ? filtered : filtered.slice(0, 18)
+  const visible = filtered
+  const canLoadMore = !custom && !debounced && words.length < total
+
+  const loadMore = async () => {
+    setLoadingMore(true)
+    try {
+      const result = await api.wordbooks.systemPage(bookId, {
+        limit: PAGE,
+        offset: loadedOffset.current,
+      })
+      // 按 id 去重：服务端排序在数据变更后可能让同一条回到上一页
+      setWords((prev) => {
+        const seen = new Set(prev.map((word) => word.id))
+        return [...prev, ...result.words.filter((word) => !seen.has(word.id))]
+      })
+      loadedOffset.current += result.words.length
+    } catch (cause) {
+      setFailed(cause instanceof Error ? cause.message : '加载失败')
+    } finally {
+      setLoadingMore(false)
+    }
+  }
 
   return (
     <div className="word-book-panel" id={id} role="region" aria-label={label}>
@@ -668,6 +742,13 @@ function WordBookPanel({
           待复习 {due} · 未学 {fresh}
         </span>
         <div className="word-book-panel-links">
+          {active ? (
+            <span className="word-book-panel-note">当前词书</span>
+          ) : onActivate ? (
+            <button type="button" className="btn btn-ghost small" onClick={onActivate}>
+              设为当前词书
+            </button>
+          ) : null}
           <Link
             className="btn btn-primary small"
             to={`/words/session?deck=core&book=${encodeURIComponent(bookId)}&label=${encodeURIComponent(bookTitle)}&mode=spell`}
@@ -720,15 +801,19 @@ function WordBookPanel({
             </span>
           </div>
         ))}
-        {visible.length === 0 ? <p className="muted empty-inline">没有匹配的词。</p> : null}
+        {loading ? <p className="muted empty-inline">正在加载词表…</p> : null}
+        {!loading && visible.length === 0 ? (
+          <p className="muted empty-inline">{failed || '没有匹配的词。'}</p>
+        ) : null}
       </div>
-      {!query && filtered.length > 18 ? (
+      {canLoadMore ? (
         <button
           type="button"
           className="text-link list-toggle"
-          onClick={() => setExpanded((value) => !value)}
+          disabled={loadingMore}
+          onClick={loadMore}
         >
-          {expanded ? '收起词表' : `显示全部 ${filtered.length} 个词`}
+          {loadingMore ? '加载中…' : `加载更多（已显示 ${words.length} / ${total}）`}
         </button>
       ) : null}
     </div>

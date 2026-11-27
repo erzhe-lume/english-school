@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { CardHead } from '../ui'
 import type { ReactNode } from 'react'
 import type { ParagraphPair, QuestionPractice, SectionPractice } from '../../../shared/types'
 import { IconArrowRight, IconEye } from '../Icons'
@@ -92,26 +93,28 @@ export function MatchingWorkspace({
   return (
     <div className="matching-workspace">
       <article className="card matching-passage-card">
-        <div className="card-topline">
-          <span className="eyebrow">MATCHING · A–{paragraphs[paragraphs.length - 1]?.id || 'P'}</span>
-          <span className="cloze-head-tools">
-            <span className="muted small">
-              {section.submitted
-                ? `答对 ${section.correctCount} / ${section.totalCount}`
-                : `${answered} / ${section.questions.length} 已选`}
-            </span>
-            {section.submitted && hasTranslation ? (
-              <button
-                type="button"
-                className="text-link"
-                onClick={() => setShowTranslation((value) => !value)}
-              >
-                <IconEye />
-                {showTranslation ? '收起段译' : '精读 · 段译'}
-              </button>
-            ) : null}
-          </span>
-        </div>
+        <CardHead
+          eyebrow={<>MATCHING · A–{paragraphs[paragraphs.length - 1]?.id || 'P'}</>}
+          aside={
+            <span className="cloze-head-tools">
+                        <span className="muted small">
+                          {section.submitted
+                            ? `答对 ${section.correctCount} / ${section.totalCount}`
+                            : `${answered} / ${section.questions.length} 已选`}
+                        </span>
+                        {section.submitted && hasTranslation ? (
+                          <button
+                            type="button"
+                            className="text-link"
+                            onClick={() => setShowTranslation((value) => !value)}
+                          >
+                            <IconEye />
+                            {showTranslation ? '收起段译' : '精读 · 段译'}
+                          </button>
+                        ) : null}
+                      </span>
+          }
+        />
         <p className="cloze-instructions">
           {section.instructions}
           <span className="muted">
@@ -147,10 +150,7 @@ export function MatchingWorkspace({
       </article>
 
       <aside className="card matching-statements-card">
-        <div className="card-topline">
-          <span className="eyebrow">STATEMENTS</span>
-          <span className="muted small">选择对应段落</span>
-        </div>
+        <CardHead eyebrow="STATEMENTS" aside={<span className="muted small">选择对应段落</span>} />
         <div className="matching-statements">
           {section.questions.map((question) => {
             const selected = question.selected || ''

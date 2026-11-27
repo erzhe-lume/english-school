@@ -1,9 +1,15 @@
 import { Router } from 'express'
 import { z } from 'zod'
 import { currentUser, requireUser } from '../auth'
-import { db } from '../db'
+import { db, getActiveBook, setActiveBook } from '../db'
 import { badRequest, notFound } from '../http'
-import type { CustomWordBook, Level, WordSessionItem } from '../../shared/types'
+import type {
+  CustomWordBook,
+  Level,
+  SystemWordBook,
+  WordBookKind,
+  WordSessionItem,
+} from '../../shared/types'
 
 interface BookRow {
   id: string
@@ -117,12 +123,122 @@ function listHiddenSystemBooks(userId: string): string[] {
 }
 
 function isSystemBook(bookId: string): boolean {
-  return Boolean(
-    db
-      .prepare('SELECT 1 FROM words WHERE is_core = 1 AND book = ? LIMIT 1')
-      .get(bookId),
-  )
+  return Boolean(db.prepare('SELECT 1 FROM system_wordbooks WHERE id = ?').get(bookId))
 }
+
+interface SystemBookRow {
+  id: string
+  title: string
+  subtitle: string
+  level: Level
+  kind: WordBookKind
+  sort_order: number
+  source: string
+  word_count: number
+  due_count: number
+  new_count: number
+}
+
+function listSystemBooks(userId: string): SystemWordBook[] {
+  const now = new Date().toISOString()
+  const activeBook = getActiveBook(userId)
+  const hidden = new Set(listHiddenSystemBooks(userId))
+  const rows = db.prepare(`
+    SELECT b.id, b.title, b.subtitle, b.level, b.kind, b.sort_order, b.source,
+           COUNT(m.word_id) AS word_count,
+           COALESCE(SUM(CASE WHEN wr.word_id IS NOT NULL AND wr.due_at <= ? THEN 1 ELSE 0 END), 0) AS due_count,
+           COALESCE(SUM(CASE WHEN wr.word_id IS NULL THEN 1 ELSE 0 END), 0) AS new_count
+    FROM system_wordbooks b
+    LEFT JOIN wordbook_membership m ON m.book_id = b.id
+    LEFT JOIN word_reviews wr ON wr.user_id = ? AND wr.word_id = m.word_id
+    GROUP BY b.id
+    ORDER BY b.sort_order ASC, b.id ASC
+  `).all(now, userId) as SystemBookRow[]
+  return rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    subtitle: row.subtitle,
+    level: row.level,
+    kind: row.kind,
+    sortOrder: row.sort_order,
+    source: row.source,
+    wordCount: row.word_count,
+    dueCount: row.due_count,
+    newCount: row.new_count,
+    hidden: hidden.has(row.id),
+    active: row.id === activeBook,
+  }))
+}
+
+wordbooksRouter.get('/system', (_req, res) => {
+  const user = currentUser(res)
+  res.json({ items: listSystemBooks(user.id) })
+})
+
+const systemPageSchema = z.object({
+  offset: z.coerce.number().int().min(0).default(0),
+  limit: z.coerce.number().int().min(1).max(500).default(100),
+  q: z.string().trim().max(80).default(''),
+})
+
+wordbooksRouter.get('/system/:id', (req, res) => {
+  const user = currentUser(res)
+  const book = db
+    .prepare('SELECT id, title, subtitle FROM system_wordbooks WHERE id = ?')
+    .get(req.params.id) as { id: string; title: string; subtitle: string } | undefined
+  if (!book) notFound('词书不存在')
+  const query = systemPageSchema.parse(req.query)
+  const hasQuery = query.q.length > 0
+  const like = `%${query.q.replace(/[%_]/g, (m) => `\\${m}`)}%`
+  // 具名参数：过去主查询与 count 查询靠「多两个 user.id」的位置关系共享一个数组
+  // （params.slice(2)），谁给主查询再加一个 JOIN 参数就会静默把 total 算成 0。
+  const filter = hasQuery
+    ? `AND (w.headword LIKE @like ESCAPE '\\' OR w.meaning_cn LIKE @like ESCAPE '\\')`
+    : ''
+  const binder: Record<string, string | number> = hasQuery
+    ? { userId: user.id, bookId: book.id, like }
+    : { userId: user.id, bookId: book.id }
+  const rows = db.prepare(`
+    SELECT w.*, wr.box, wr.due_at,
+           CASE WHEN n.word_id IS NULL THEN 0 ELSE 1 END AS in_notebook
+    FROM wordbook_membership wbw
+    JOIN words w ON w.id = wbw.word_id
+    LEFT JOIN word_reviews wr ON wr.user_id = @userId AND wr.word_id = w.id
+    LEFT JOIN notebook n ON n.user_id = @userId AND n.word_id = w.id
+    WHERE wbw.book_id = @bookId ${filter}
+    ORDER BY wbw.position ASC, w.headword COLLATE NOCASE ASC
+    LIMIT @limit OFFSET @offset
+  `).all({ ...binder, limit: query.limit, offset: query.offset }) as CustomWordRow[]
+  const total = (
+    db.prepare(`
+      SELECT COUNT(*) AS n
+      FROM wordbook_membership wbw
+      JOIN words w ON w.id = wbw.word_id
+      WHERE wbw.book_id = @bookId ${filter}
+    `).get(binder) as { n: number }
+  ).n
+  res.json({
+    book: { id: book.id, title: book.title, subtitle: book.subtitle },
+    total,
+    offset: query.offset,
+    limit: query.limit,
+    words: rows.map((row) => mapWord(row, book.id)),
+  })
+})
+
+wordbooksRouter.post('/system/:id/active', (req, res) => {
+  const user = currentUser(res)
+  if (!isSystemBook(req.params.id)) notFound('词书不存在')
+  // 设为当前词书的同时取消隐藏：不然会出现「正在学的书在自己的列表里看不到」。
+  db.transaction(() => {
+    setActiveBook(user.id, req.params.id)
+    db.prepare('DELETE FROM hidden_system_wordbooks WHERE user_id = ? AND book_id = ?').run(
+      user.id,
+      req.params.id,
+    )
+  })()
+  res.json({ activeBook: req.params.id })
+})
 
 wordbooksRouter.get('/', (_req, res) => {
   const user = currentUser(res)
@@ -136,6 +252,9 @@ wordbooksRouter.post('/hidden', (req, res) => {
   const user = currentUser(res)
   const { bookId } = hideSystemSchema.parse(req.body)
   if (!isSystemBook(bookId)) notFound('本地词书不存在')
+  if (getActiveBook(user.id) === bookId) {
+    badRequest('不能隐藏正在使用的词书，请先切换到其他词书')
+  }
   db.prepare(`
     INSERT OR IGNORE INTO hidden_system_wordbooks (user_id, book_id, created_at)
     VALUES (?, ?, ?)
@@ -169,7 +288,17 @@ wordbooksRouter.post('/import', (req, res) => {
 
   const id = crypto.randomUUID()
   const now = new Date().toISOString()
-  const findWord = db.prepare('SELECT id FROM words WHERE headword = ? COLLATE NOCASE')
+  const findWord = db
+    .prepare('SELECT id, phonetic, pos, meaning_cn, example_en, example_cn FROM words WHERE headword = ? COLLATE NOCASE')
+  const fillWord = db.prepare(`
+    UPDATE words SET
+      phonetic = CASE WHEN COALESCE(phonetic, '') = '' THEN ? ELSE phonetic END,
+      pos = CASE WHEN COALESCE(pos, '') = '' THEN ? ELSE pos END,
+      meaning_cn = CASE WHEN COALESCE(meaning_cn, '') IN ('', '—') THEN ? ELSE meaning_cn END,
+      example_en = CASE WHEN COALESCE(example_en, '') = '' THEN ? ELSE example_en END,
+      example_cn = CASE WHEN COALESCE(example_cn, '') = '' THEN ? ELSE example_cn END
+    WHERE id = ?
+  `)
   const insertWord = db.prepare(`
     INSERT INTO words
       (headword, phonetic, pos, meaning_cn, example_en, example_cn, example_form, level, is_core, book)
@@ -180,13 +309,23 @@ wordbooksRouter.post('/import', (req, res) => {
     VALUES (?, ?, ?)
   `)
   let count = 0
+  let skipped = 0
   db.transaction(() => {
     db.prepare(`
       INSERT INTO custom_wordbooks (id, user_id, title, description, source, created_at)
       VALUES (?, ?, ?, ?, ?, ?)
     `).run(id, user.id, input.title, input.description, input.source, now)
     cleaned.forEach((word, index) => {
-      const existing = findWord.get(word.headword) as { id: number } | undefined
+      const existing = findWord.get(word.headword) as
+        | {
+            id: number
+            phonetic: string | null
+            pos: string | null
+            meaning_cn: string | null
+            example_en: string | null
+            example_cn: string | null
+          }
+        | undefined
       let wordId = existing?.id
       if (!wordId) {
         const result = insertWord.run(
@@ -199,14 +338,26 @@ wordbooksRouter.post('/import', (req, res) => {
           word.headword,
         )
         wordId = Number(result.lastInsertRowid)
+      } else {
+        // 词条已存在时不能把用户这次导入的释义/例句丢掉：只在原字段为空时补齐。
+        fillWord.run(
+          word.phonetic,
+          word.pos,
+          word.meaningCn || null,
+          word.exampleEn,
+          word.exampleCn,
+          wordId,
+        )
       }
       const inserted = insertMapping.run(id, wordId, index)
       if (inserted.changes) count += 1
+      else skipped += 1
     })
+    // 校验必须留在事务内：抛出即 ROLLBACK，不会留下一本 0 词的空书。
+    if (!count) badRequest('没有可导入的单词：这些词都已在本书或库里')
   })()
-  if (!count) badRequest('没有可导入的单词')
   const book = listBooks(user.id).find((item) => item.id === id)
-  res.status(201).json({ book, imported: count })
+  res.status(201).json({ book, imported: count, skipped })
 })
 
 wordbooksRouter.get('/:id', (req, res) => {
@@ -232,6 +383,21 @@ wordbooksRouter.delete('/:id', (req, res) => {
     .prepare('SELECT id FROM custom_wordbooks WHERE id = ? AND user_id = ?')
     .get(req.params.id, user.id)
   if (!book) notFound('词书不存在')
-  db.prepare('DELETE FROM custom_wordbooks WHERE id = ? AND user_id = ?').run(req.params.id, user.id)
+  // 删掉词书本身，同时清理它留下、又没被任何地方引用的自定义词条。
+  // 只删真正没人用的行：还在别的词书、生词本或复习记录里的词条必须留着。
+  db.transaction(() => {
+    db.prepare('DELETE FROM custom_wordbooks WHERE id = ? AND user_id = ?').run(
+      req.params.id,
+      user.id,
+    )
+    db.prepare(`
+      DELETE FROM words
+      WHERE book = 'custom'
+        AND NOT EXISTS (SELECT 1 FROM wordbook_words wbw WHERE wbw.word_id = words.id)
+        AND NOT EXISTS (SELECT 1 FROM wordbook_membership m WHERE m.word_id = words.id)
+        AND NOT EXISTS (SELECT 1 FROM notebook n WHERE n.word_id = words.id)
+        AND NOT EXISTS (SELECT 1 FROM word_reviews wr WHERE wr.word_id = words.id)
+    `).run()
+  })()
   res.status(204).end()
 })

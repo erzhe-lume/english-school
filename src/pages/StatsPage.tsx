@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
 import { MasteryBars, QuadrantGrid, WeekChart } from '../components/Charts'
-import { ErrorState, LoadingBlock, PageHeader, StatTile } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, PageHeader, StatTile } from '../components/ui'
 import { IconArrowRight } from '../components/Icons'
 
 export function StatsPage() {
@@ -43,25 +43,18 @@ export function StatsPage() {
 
       <section className="stats-two-column">
         <article className="card">
-          <div className="card-topline">
-            <span className="eyebrow">RHYTHM · 7 DAYS</span>
-          </div>
+          <CardHead eyebrow="RHYTHM · 7 DAYS" />
           <WeekChart data={data.week} />
         </article>
         <article className="card">
-          <div className="card-topline">
-            <span className="eyebrow">MASTERY</span>
-          </div>
+          <CardHead eyebrow="MASTERY" />
           <MasteryBars mastery={data.mastery} newWords={data.newWords} />
           <p className="micro-note">五档盒子 + 未学，比一个“已掌握”总数更有用。</p>
         </article>
       </section>
 
       <section className="card stats-confidence">
-        <div className="card-topline">
-          <span className="eyebrow">CONFIDENCE CALIBRATION</span>
-          <span className="muted small">只统计已完成的真题</span>
-        </div>
+        <CardHead eyebrow="CONFIDENCE CALIBRATION" aside={<span className="muted small">只统计已完成的真题</span>} />
         <QuadrantGrid quadrants={data.papers.quadrants} />
         <div className="insight-line">
           <p>

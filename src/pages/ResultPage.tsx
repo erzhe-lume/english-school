@@ -6,7 +6,7 @@ import { formatDate } from '../lib/format'
 import { useToast } from '../toast'
 import type { QuestionPractice, ResultSection } from '../../shared/types'
 import { QuadrantGrid } from '../components/Charts'
-import { ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
 import {
   IconArrowRight,
   IconCheck,
@@ -242,10 +242,7 @@ export function ResultPage() {
 
       {reviewQueue.length ? (
         <section className="card priority-card">
-          <div className="card-topline">
-            <span className="eyebrow">FIRST TO REVIEW</span>
-            <span className="muted small">确定却答错，最值得回看</span>
-          </div>
+          <CardHead eyebrow="FIRST TO REVIEW" aside={<span className="muted small">确定却答错，最值得回看</span>} />
           <div className="priority-list">
             {reviewQueue.map((question) => {
               const section = data.sections.find((item) =>
@@ -275,9 +272,7 @@ export function ResultPage() {
       </section>
 
       <section className="card confidence-card result-note">
-        <div className="card-topline">
-          <span className="eyebrow">HOW TO READ THIS</span>
-        </div>
+        <CardHead eyebrow="HOW TO READ THIS" />
         <p>
           {data.scope === 'writing' || data.scope === 'translation'
             ? '主观题没有自动分数，写完只是第一步。回看作答，检查开头句、连接词和关键表达，再写一遍会更稳。'

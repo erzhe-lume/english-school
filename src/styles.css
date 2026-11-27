@@ -20,6 +20,19 @@
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --radius: 4px;
   --header-h: 70px;
+
+  /* 版式刻度：外壳宽度、栅格间距、卡片内边距、行宽上限。
+     页面里所有「差不多但不一样」的 22px / 20px / 14px 都从这里取，
+     改一处即可全站同频。媒体查询只覆盖 --shell-max 与 --shell-gutter。 */
+  --shell-max: 1180px;
+  --shell-gutter: 32px;
+  --gap-page: 26px;
+  --gap-block: 20px;
+  --gap-tight: 12px;
+  --pad-card: 22px;
+  --pad-card-lg: 26px;
+  --measure: 720px;
+  --measure-body: 66ch;
 }
 
 * {
@@ -41,7 +54,9 @@ body {
     repeating-linear-gradient(0deg, rgba(30, 27, 23, 0.018) 0 1px, transparent 1px 32px);
   font-family: var(--font-ui);
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.7;
+  line-break: strict;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -78,6 +93,27 @@ ul {
 
 p + p {
   margin-top: 0.7em;
+}
+
+/* 中文标题断行：避免最后一行只剩一两个字；正文用 pretty 减少孤行。 */
+h1,
+h2,
+h3,
+h4,
+legend {
+  text-wrap: balance;
+}
+
+p,
+li,
+blockquote,
+dd {
+  text-wrap: pretty;
+}
+
+/* 数字统一等宽，表格与统计数字才能上下对齐。 */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 svg {
@@ -170,7 +206,7 @@ code {
   display: flex;
   align-items: center;
   gap: 32px;
-  width: min(1180px, calc(100% - 64px));
+  width: min(var(--shell-max), 100% - var(--shell-gutter) * 2);
   min-height: var(--header-h);
   margin: 0 auto;
 }
@@ -307,7 +343,7 @@ code {
 }
 
 .site-main {
-  width: min(1180px, calc(100% - 64px));
+  width: min(var(--shell-max), 100% - var(--shell-gutter) * 2);
   margin: 0 auto;
   padding: 38px 0 88px;
 }
@@ -316,7 +352,7 @@ code {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  width: min(1180px, calc(100% - 64px));
+  width: min(var(--shell-max), 100% - var(--shell-gutter) * 2);
   margin: 0 auto;
   padding: 22px 0 34px;
   border-top: 1px solid var(--line);
@@ -426,7 +462,7 @@ code {
 .page {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: var(--gap-page);
   animation: page-in 260ms ease;
 }
 
@@ -458,10 +494,10 @@ code {
 }
 
 .page-description {
-  max-width: 720px;
+  max-width: var(--measure);
   margin-top: 10px;
   color: var(--ink-soft);
-  font-size: 14.5px;
+  font-size: 15px;
 }
 
 .page-actions {
@@ -517,19 +553,35 @@ code {
 
 .card {
   position: relative;
-  padding: 22px;
+  padding: var(--pad-card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper-raised);
   box-shadow: var(--shadow);
 }
 
+/* 卡片顶部一行：左边小标（eyebrow），右边状态/图标/按钮。
+   由 src/components/ui.tsx 的 CardHead 渲染。 */
+.card-head,
 .card-topline {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
+}
+
+.card-head > .eyebrow,
+.card-topline > .eyebrow {
+  min-width: 0;
+}
+
+/* 右侧状态/图标/按钮：不参与压缩，靠右对齐 */
+.card-head-aside {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
 }
 
 .card-icon {
@@ -547,6 +599,40 @@ code {
   font-family: var(--font-serif);
   font-size: 19px;
   font-weight: 600;
+}
+
+/* 卡片标题紧跟正文时补一档空隙，标题与说明不再贴在一起。 */
+.card > h2 + p,
+.card > h3 + p,
+.card > h2 + .muted,
+.card > h3 + .muted {
+  margin-top: 6px;
+}
+
+/* 卡片里的长段落收一下行宽，避免 1180px 容器里一行 70+ 字。 */
+.card > p,
+.card > ul,
+.card > ol,
+.state-panel > p,
+.priority-card > p {
+  max-width: var(--measure-body);
+}
+
+/* 数字等宽：统计大数、时间、计数上下对齐 */
+.plan-numbers strong,
+.plan-total strong,
+.words-daily-stat strong,
+.words-daily-goal strong,
+.stat-value,
+.stat-hint,
+.paper-stamp strong,
+.paper-time,
+.mastery-count,
+.quadrant-count,
+.practice-timer,
+.session-timer,
+.session-count {
+  font-variant-numeric: tabular-nums;
 }
 
 .button-row {
@@ -1108,12 +1194,35 @@ code {
   font-size: 10.5px;
 }
 
+/* ---------- Layout ---------- */
+
+/* 全站栅格只在这里写 display 与间距，各页面只声明自己的列宽。
+   原先 9 处栅格各自写 gap: 20 / 16 / 14 / 28px，视觉节奏对不齐。 */
+.today-grid,
+.today-lower,
+.stats-two-column,
+.two-column-lower,
+.deck-grid,
+.settings-grid,
+.notebook-grid,
+.paper-overview,
+.today-links {
+  display: grid;
+  gap: var(--gap-block);
+}
+
+.today-links,
+.notebook-grid {
+  gap: var(--gap-tight);
+}
+
+/* 纵向栈（.today-side / .result-sections）留在各自页面段里：它们只有一处使用，
+   收进通用层反而更难找。 */
+
 /* ---------- Today ---------- */
 
 .today-grid {
-  display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
-  gap: 20px;
   align-items: stretch;
 }
 
@@ -1121,7 +1230,7 @@ code {
   display: flex;
   flex-direction: column;
   min-height: 350px;
-  padding: 26px;
+  padding: var(--pad-card-lg);
   background:
     linear-gradient(135deg, rgba(192, 138, 46, 0.055), transparent 38%),
     var(--paper-raised);
@@ -1201,7 +1310,7 @@ code {
 .today-side {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--gap-block);
 }
 
 .continue-card,
@@ -1229,9 +1338,7 @@ code {
 }
 
 .today-lower {
-  display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 20px;
 }
 
 .chart-card {
@@ -1266,9 +1373,7 @@ code {
 }
 
 .today-links {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .quick-link {
@@ -1414,16 +1519,14 @@ code {
 }
 
 .deck-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .deck-card {
   display: flex;
   flex-direction: column;
   min-height: 254px;
-  padding: 24px;
+  padding: var(--pad-card-lg);
 }
 
 .core-deck {
@@ -1515,9 +1618,7 @@ code {
 }
 
 .two-column-lower {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 }
 
 .mastery-card,
@@ -1559,7 +1660,7 @@ code {
 }
 
 .word-books-card {
-  padding: 24px;
+  padding: var(--pad-card-lg);
 }
 
 .word-books-head {
@@ -2097,9 +2198,7 @@ code {
 }
 
 .paper-overview {
-  display: grid;
   grid-template-columns: minmax(280px, 0.8fr) minmax(320px, 1.2fr);
-  gap: 20px;
 }
 
 .paper-info-card {
@@ -2682,9 +2781,7 @@ code {
 }
 
 .notebook-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .notebook-card {
@@ -4121,7 +4218,7 @@ code {
 .result-sections {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: var(--gap-tight);
 }
 
 .result-section {
@@ -4248,9 +4345,7 @@ code {
 }
 
 .stats-two-column {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 }
 
 .stats-confidence {
@@ -4446,10 +4541,11 @@ code {
 }
 
 @media (max-width: 900px) {
-  .site-header-inner,
-  .site-main,
-  .site-footer {
-    width: min(100% - 36px, 760px);
+  :root {
+    --shell-max: 760px;
+    --shell-gutter: 18px;
+    --gap-page: 22px;
+    --gap-block: 16px;
   }
 
   .site-header-inner {
@@ -4759,16 +4855,14 @@ code {
 @media (max-width: 640px) {
   :root {
     --header-h: 60px;
+    --shell-gutter: 14px;
+    --gap-page: 18px;
+    --gap-block: 14px;
+    --pad-card: 18px;
   }
 
   body {
     font-size: 14px;
-  }
-
-  .site-header-inner,
-  .site-main,
-  .site-footer {
-    width: calc(100% - 28px);
   }
 
   .site-main {
@@ -4794,10 +4888,6 @@ code {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .page {
-    gap: 18px;
   }
 
   .page-header h1 {
@@ -5233,16 +5323,14 @@ code {
 /* ---------- Settings ---------- */
 
 .settings-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .settings-card {
   display: flex;
   flex-direction: column;
   min-height: 238px;
-  padding: 24px;
+  padding: var(--pad-card-lg);
 }
 
 .settings-card h2 {
@@ -5287,6 +5375,56 @@ code {
   border-color: var(--vermilion);
   background: var(--vermilion-wash);
   color: var(--vermilion-deep);
+}
+
+.book-choice-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.book-choice {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.book-choice:hover {
+  border-color: var(--line-strong);
+}
+
+.book-choice.active {
+  border-color: var(--vermilion);
+  background: var(--vermilion-wash);
+}
+
+.book-choice-title {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.book-choice-meta {
+  grid-column: 1 / -1;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+
+.book-choice-badge {
+  align-self: center;
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: var(--vermilion-deep);
+}
+
+.book-choice:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .choice-chip.unlimited {

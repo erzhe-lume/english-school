@@ -3,6 +3,8 @@ import { z } from 'zod'
 import { db } from '../db'
 import { currentUser, requireUser } from '../auth'
 import { HttpError, notFound } from '../http'
+import { SCOPE_DURATION, SCOPE_TYPES, isScope, placeholders, sectionTypes } from '../scopes'
+import { isSelectionCorrect, normalizeOption, tallyQuadrants, type QuadrantTally } from '../scoring'
 import type {
   AttemptBrief,
   AttemptDetail,
@@ -14,28 +16,7 @@ import type {
   Scope,
   SectionPractice,
   SectionType,
-  Quadrants,
 } from '../../shared/types'
-
-const SCOPE_TYPES: Record<Scope, SectionType[]> = {
-  reading: ['cloze', 'matching', 'reading'],
-  listening: ['listening'],
-  writing: ['writing'],
-  translation: ['translation'],
-  full: ['writing', 'listening', 'cloze', 'matching', 'reading', 'translation'],
-}
-
-const SCOPE_DURATION: Record<Scope, number> = {
-  reading: 40,
-  listening: 30,
-  writing: 30,
-  translation: 30,
-  full: 130,
-}
-
-function sectionTypes(scope: Scope): SectionType[] {
-  return SCOPE_TYPES[scope]
-}
 
 interface PaperRow {
   id: string
@@ -111,8 +92,21 @@ interface ResponseRow {
   updated_at: string
 }
 
+// 答案解析/选项/关键词都是历史导入的文本列：一行脏 JSON 不该让整卷 500。
+// 与 sectionParagraphs / parseSelfAssessment 保持同一处理口径：坏数据退回空值。
+function parseJson<T>(raw: string | null | undefined, fallback: T): T {
+  if (!raw) return fallback
+  try {
+    const parsed = JSON.parse(raw) as T
+    return parsed ?? fallback
+  } catch {
+    return fallback
+  }
+}
+
 function optionId(value: string | null | undefined): OptionId | null {
-  return value && /^[A-P]$/.test(value) ? value : null
+  // 归一化逻辑（去空格、转大写、A–P 白名单）在 server/scoring.ts，单测覆盖。
+  return normalizeOption(value) as OptionId | null
 }
 
 function getPaper(paperId: string): PaperRow {
@@ -123,10 +117,10 @@ function getPaper(paperId: string): PaperRow {
 
 function getSectionsForScope(paperId: string, scope: Scope): SectionRow[] {
   const types = sectionTypes(scope)
-  const placeholders = types.map(() => '?').join(', ')
+  const marks = placeholders(types.length)
   return db
     .prepare(
-      `SELECT * FROM sections WHERE paper_id = ? AND type IN (${placeholders}) ORDER BY order_no ASC`,
+      `SELECT * FROM sections WHERE paper_id = ? AND type IN (${marks}) ORDER BY order_no ASC`,
     )
     .all(paperId, ...types) as SectionRow[]
 }
@@ -170,11 +164,11 @@ function getResponses(attemptId: string): Map<string, ResponseRow> {
 
 function countScopeSections(paperId: string, scope: Scope): number {
   const types = sectionTypes(scope)
-  const placeholders = types.map(() => '?').join(', ')
+  const marks = placeholders(types.length)
   return (
     db
       .prepare(
-        `SELECT COUNT(*) AS n FROM sections WHERE paper_id = ? AND type IN (${placeholders})`,
+        `SELECT COUNT(*) AS n FROM sections WHERE paper_id = ? AND type IN (${marks})`,
       )
       .get(paperId, ...types) as { n: number }
   ).n
@@ -236,7 +230,7 @@ function buildQuestion(
     id: row.id,
     no: row.no,
     stem: row.stem,
-    options: JSON.parse(row.options_json) as QuestionPractice['options'],
+    options: parseJson<QuestionPractice['options']>(row.options_json, []),
     groupLabel: row.group_label || '',
     selected: optionId(answer?.selected),
     uncertain: optionId(answer?.uncertain),
@@ -248,8 +242,8 @@ function buildQuestion(
   return {
     ...base,
     correctAnswer: row.answer as OptionId,
-    explanation: JSON.parse(row.explanation_json) as QuestionPractice['explanation'],
-    keyWords: JSON.parse(row.key_words_json) as string[],
+    explanation: parseJson<QuestionPractice['explanation'] | undefined>(row.explanation_json, undefined),
+    keyWords: parseJson<string[]>(row.key_words_json, []),
   }
 }
 
@@ -321,7 +315,8 @@ function buildAttemptDetail(attempt: AttemptRow): AttemptDetail {
     paperTitle: paper.title,
     level: paper.level,
     scope: attempt.scope,
-    durationMin: SCOPE_DURATION[attempt.scope],
+    // scope 来自历史数据，脏值会让倒计时变 NaN，这里退回默认时长
+    durationMin: isScope(attempt.scope) ? SCOPE_DURATION[attempt.scope] : SCOPE_DURATION.reading,
     status: attempt.status,
     startedAt: attempt.started_at,
     finishedAt: attempt.finished_at,
@@ -331,38 +326,18 @@ function buildAttemptDetail(attempt: AttemptRow): AttemptDetail {
   }
 }
 
-function sumQuadrants(sections: SectionPractice[]): {
-  quadrants: Quadrants
-  correct: number
-  total: number
-} {
-  const quadrants: Quadrants = {
-    confidentCorrect: 0,
-    uncertainCorrect: 0,
-    confidentWrong: 0,
-    uncertainWrong: 0,
-    unanswered: 0,
-  }
-  let correct = 0
-  let total = 0
-  for (const section of sections) {
-    if (!section.submitted) continue
-    for (const question of section.questions) {
-      total += 1
-      if (!question.selected) {
-        quadrants.unanswered += 1
-      } else if (question.isCorrect) {
-        correct += 1
-        if (question.uncertain === question.selected) quadrants.uncertainCorrect += 1
-        else quadrants.confidentCorrect += 1
-      } else if (question.uncertain === question.selected) {
-        quadrants.uncertainWrong += 1
-      } else {
-        quadrants.confidentWrong += 1
-      }
-    }
-  }
-  return { quadrants, correct, total }
+function sumQuadrants(sections: SectionPractice[]): QuadrantTally {
+  const items = sections
+    .filter((section) => section.submitted)
+    .flatMap((section) =>
+      section.questions.map((question) => ({
+        selected: question.selected,
+        uncertain: question.uncertain,
+        isCorrect: question.isCorrect,
+      })),
+    )
+  // 计数逻辑在 server/scoring.ts（tallyQuadrants），这里只负责挑出「已提交小节」的题。
+  return tallyQuadrants(items)
 }
 
 function resultSummary(attempt: AttemptRow): ResultSummary {
@@ -425,8 +400,11 @@ const responseSchema = z.object({
   content: z.string().max(30000).default(''),
 })
 
+const SCOPE_KEYS = Object.keys(SCOPE_TYPES) as [Scope, ...Scope[]]
+
+/** scope 的合法值只有一处定义（server/scopes.ts），这里只负责校验与默认值。 */
 function scopeSchema() {
-  return z.enum(['reading', 'listening', 'writing', 'translation', 'full']).default('reading')
+  return z.enum(SCOPE_KEYS).default('reading')
 }
 
 const createAttemptSchema = z.object({
@@ -441,35 +419,117 @@ papersRouter.get('/', (req, res) => {
   const user = currentUser(res)
   const scope = scopeSchema().parse(req.query.scope)
   const types = sectionTypes(scope)
-  const placeholders = types.map(() => '?').join(', ')
+  const marks = placeholders(types.length)
   const papers = db
     .prepare(`
       SELECT DISTINCT p.* FROM papers p
       JOIN sections s ON s.paper_id = p.id
-      WHERE s.type IN (${placeholders})
+      WHERE s.type IN (${marks})
       ORDER BY p.order_no ASC
     `)
     .all(...types) as PaperRow[]
+
+  // 列表页曾经是「每卷 6–8 次查询」的 N+1（32 卷 ≈ 200 次同步 SQLite 调用，
+  // 实测 p95 400–500ms）。这里改成三条聚合查询 + 一次方法，结果完全一致。
+  const sectionStats = new Map(
+    (
+      db
+        .prepare(`
+          SELECT s.paper_id AS paperId,
+                 COUNT(*) AS sectionCount,
+                 SUM(CASE WHEN s.type = 'listening' THEN 1 ELSE 0 END) AS listeningCount,
+                 SUM(CASE WHEN s.type = 'listening' AND s.audio_file IS NOT NULL AND s.audio_file <> ''
+                          THEN 1 ELSE 0 END) AS audioCount
+          FROM sections s
+          WHERE s.type IN (${marks})
+          GROUP BY s.paper_id
+        `)
+        .all(...types) as Array<{
+        paperId: string
+        sectionCount: number
+        listeningCount: number
+        audioCount: number
+      }>
+    ).map((row) => [row.paperId, row]),
+  )
+
+  const questionStats = new Map(
+    (
+      db
+        .prepare(`
+          SELECT s.paper_id AS paperId, COUNT(q.id) AS questionCount
+          FROM sections s
+          JOIN questions q ON q.section_id = s.id
+          WHERE s.type IN (${marks})
+            AND s.type NOT IN ('writing', 'translation')
+          GROUP BY s.paper_id
+        `)
+        .all(...types) as Array<{ paperId: string; questionCount: number }>
+    ).map((row) => [row.paperId, row.questionCount]),
+  )
+
+  const attemptRows = db
+    .prepare(`
+      SELECT * FROM (
+        SELECT a.*, ROW_NUMBER() OVER (PARTITION BY a.paper_id ORDER BY a.started_at DESC) AS rn
+        FROM attempts a
+        WHERE a.user_id = ? AND a.scope = ?
+      ) WHERE rn = 1
+    `)
+    .all(user.id, scope) as AttemptRow[]
+  const attemptByPaper = new Map(attemptRows.map((row) => [row.paper_id, row]))
+  const attemptSummaries = new Map<
+    string,
+    { correct: number; total: number; submitted: number }
+  >()
+  if (attemptRows.length) {
+    const ids = attemptRows.map((row) => row.id)
+    const rows = db
+      .prepare(`
+        SELECT attempt_id AS attemptId,
+               COALESCE(SUM(correct_count), 0) AS correct,
+               COALESCE(SUM(total_count), 0) AS total,
+               COUNT(*) AS submitted
+        FROM attempt_sections
+        WHERE attempt_id IN (${ids.map(() => '?').join(', ')})
+        GROUP BY attempt_id
+      `)
+      .all(...ids) as Array<{
+      attemptId: string
+      correct: number
+      total: number
+      submitted: number
+    }>
+    for (const row of rows) attemptSummaries.set(row.attemptId, row)
+  }
+
   const items = papers.map((paper) => {
-    const sections = getSectionsForScope(paper.id, scope)
-    const questionCount = sections.reduce(
-      (sum, section) => sum + (section.type === 'writing' || section.type === 'translation'
-        ? 0
-        : getQuestions(section.id).length),
-      0,
-    )
-    const attempt = latestAttempt(user.id, paper.id, scope)
+    const stats = sectionStats.get(paper.id)
+    const attempt = attemptByPaper.get(paper.id) ?? null
+    const summary = attempt ? attemptSummaries.get(attempt.id) : undefined
     return {
       id: paper.id,
       title: paper.title,
       level: paper.level,
       sourceNote: paper.source_note,
       durationMin: SCOPE_DURATION[scope],
-      questionCount,
-      sectionCount: sections.length,
-      hasListening: sections.some((section) => section.type === 'listening'),
-      hasAudio: sections.some((section) => section.type === 'listening' && section.audio_file),
-      lastAttempt: attempt ? attemptBrief(attempt) : null,
+      questionCount: questionStats.get(paper.id) ?? 0,
+      sectionCount: stats?.sectionCount ?? 0,
+      hasListening: (stats?.listeningCount ?? 0) > 0,
+      hasAudio: (stats?.audioCount ?? 0) > 0,
+      lastAttempt: attempt
+        ? {
+            id: attempt.id,
+            status: attempt.status,
+            correctCount:
+              attempt.status === 'finished' ? attempt.correct_count : (summary?.correct ?? 0),
+            totalCount: attempt.status === 'finished' ? attempt.total_count : (summary?.total ?? 0),
+            submittedSections: summary?.submitted ?? 0,
+            sectionCount: stats?.sectionCount ?? 0,
+            startedAt: attempt.started_at,
+            finishedAt: attempt.finished_at,
+          }
+        : null,
     }
   })
   res.json({ items })
@@ -585,12 +645,18 @@ attemptsRouter.put('/:id/answers/:questionId', (req, res) => {
 
   const question = db
     .prepare(`
-      SELECT q.id, q.section_id FROM questions q
+      SELECT q.id, q.section_id, s.type AS section_type FROM questions q
       JOIN sections s ON s.id = q.section_id
       WHERE q.id = ? AND s.paper_id = ?
     `)
-    .get(questionId, attempt.paper_id) as { id: number; section_id: string } | undefined
+    .get(questionId, attempt.paper_id) as
+    | { id: number; section_id: string; section_type: SectionType }
+    | undefined
   if (!question) notFound('题目不属于这份试卷')
+  // 只校验「属于本卷」不够：本次作答若只做了阅读，就不能顺手把听力节的题写进去。
+  if (!sectionTypes(attempt.scope).includes(question.section_type)) {
+    throw new HttpError(400, 'OUT_OF_SCOPE', '这道题不在本次作答的题型范围内')
+  }
 
   const submitted = db
     .prepare('SELECT 1 FROM attempt_sections WHERE attempt_id = ? AND section_id = ?')
@@ -622,6 +688,9 @@ attemptsRouter.put('/:id/sections/:sectionId/response', (req, res) => {
     .prepare("SELECT * FROM sections WHERE id = ? AND paper_id = ? AND type IN ('writing', 'translation')")
     .get(req.params.sectionId, attempt.paper_id) as SectionRow | undefined
   if (!section) notFound('主观题小节不存在')
+  if (!sectionTypes(attempt.scope).includes(section.type as SectionType)) {
+    throw new HttpError(400, 'OUT_OF_SCOPE', '这一节不在本次作答的题型范围内')
+  }
   const submitted = db
     .prepare('SELECT 1 FROM attempt_sections WHERE attempt_id = ? AND section_id = ?')
     .get(attempt.id, section.id)
@@ -706,7 +775,7 @@ attemptsRouter.post('/:id/sections/:sectionId/submit', (req, res) => {
           const answer = answers.get(question.id)
           const selected = answer?.selected ?? null
           const uncertain = answer?.uncertain ?? null
-          const isCorrect = selected === question.answer
+          const isCorrect = isSelectionCorrect(selected, question.answer)
           if (isCorrect) correctCount += 1
           db.prepare(`
             INSERT INTO answers (attempt_id, question_id, selected, uncertain, is_correct, time_ms, checked_at)

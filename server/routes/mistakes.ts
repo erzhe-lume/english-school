@@ -63,5 +63,21 @@ mistakesRouter.get('/', (_req, res) => {
     })
     if (items.length >= 200) break
   }
-  res.json({ items, total: seen.size })
+
+  // 总数单独查：上面那 400 行是「最近错题」的取样，直接拿 seen.size 当总数，
+  // 错题超过 400 条之后就会停在 400 上不再增长。
+  const total = (
+    db
+      .prepare(`
+        SELECT COUNT(DISTINCT a.question_id) AS n
+        FROM answers a
+        JOIN attempts at ON at.id = a.attempt_id AND at.user_id = ?
+        WHERE a.checked_at IS NOT NULL
+          AND a.is_correct = 0
+          AND a.selected IS NOT NULL
+      `)
+      .get(user.id) as { n: number }
+  ).n
+
+  res.json({ items, total })
 })

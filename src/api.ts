@@ -16,6 +16,7 @@ import type {
   ResultSummary,
   Scope,
   SectionPractice,
+  SystemWordBook,
   User,
   WordEntry,
   WordMode,
@@ -38,7 +39,14 @@ export class ApiError extends Error {
 interface RequestOptions {
   method?: string
   body?: unknown
+  /** 期望 204/空响应：这类接口的调用方不会去读返回值 */
+  expect?: 'json' | 'empty'
+  signal?: AbortSignal
+  /** 毫秒；0 表示不限时（上传/导入这类长请求自己传） */
+  timeoutMs?: number
 }
+
+const DEFAULT_TIMEOUT = 15_000
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const init: RequestInit = {
@@ -50,8 +58,26 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     init.headers = { 'content-type': 'application/json' }
     init.body = JSON.stringify(options.body)
   }
-  const res = await fetch(`/api${path}`, init)
-  if (res.status === 204) return undefined as T
+  // 没超时的 fetch 会在弱网/进程挂起时永远挂着，调用方的 loading 状态也就永远转。
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT
+  const controller = new AbortController()
+  const timer = timeoutMs > 0 ? window.setTimeout(() => controller.abort(), timeoutMs) : null
+  if (options.signal) {
+    if (options.signal.aborted) controller.abort()
+    else options.signal.addEventListener('abort', () => controller.abort(), { once: true })
+  }
+  let res: Response
+  try {
+    res = await fetch(`/api${path}`, { ...init, signal: controller.signal })
+  } catch (err) {
+    if (controller.signal.aborted) {
+      throw new ApiError(0, 'TIMEOUT', options.signal?.aborted ? '请求已取消' : '请求超时，请检查网络后重试')
+    }
+    throw err
+  } finally {
+    if (timer !== null) window.clearTimeout(timer)
+  }
+  if (res.status === 204 || options.expect === 'empty') return undefined as T
   const text = await res.text()
   let data: unknown = null
   try {
@@ -62,6 +88,10 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   if (!res.ok) {
     const error = (data as { error?: { code?: string; message?: string } })?.error
     throw new ApiError(res.status, error?.code || 'REQUEST_FAILED', error?.message || '请求失败')
+  }
+  // 接口声称是 JSON 却给了空响应：明确报错，别把 null 当成对象扔给调用方解构。
+  if (data === null) {
+    throw new ApiError(res.status, 'EMPTY_RESPONSE', '服务端返回了空响应')
   }
   return data as T
 }
@@ -74,7 +104,7 @@ export interface WordSessionResponse {
 
 export const api = {
   auth: {
-    me: () => request<{ user: User }>('/auth/me'),
+    me: () => request<{ user: User | null }>('/auth/me'),
     guest: () => request<{ user: User }>('/auth/guest', { method: 'POST' }),
     register: (input: { email: string; password: string; nickname: string }) =>
       request<{ user: User }>('/auth/register', { method: 'POST', body: input }),
@@ -96,14 +126,39 @@ export const api = {
     ) => request<WordReviewResponse>(`/words/${wordId}/review`, { method: 'POST', body: input }),
     lookup: (q: string) =>
       request<{ entry: LookupEntry }>(`/words/dict/lookup?q=${encodeURIComponent(q)}`),
-    list: (level = 'cet6', deck = 'core', q = '') =>
-      request<{ items: WordSessionItem[] }>(
-        `/words?level=${level}&deck=${deck}&q=${encodeURIComponent(q)}`,
+    list: (level = 'cet6', deck = 'core', q = '', book?: string, offset = 0, limit = 200) =>
+      request<{
+        items: WordSessionItem[]
+        book: string | null
+        total: number
+        offset: number
+        limit: number
+      }>(
+        `/words?level=${level}&deck=${deck}&q=${encodeURIComponent(q)}&offset=${offset}&limit=${limit}${book ? `&book=${encodeURIComponent(book)}` : ''}`,
       ),
   },
   wordbooks: {
     list: () =>
       request<{ items: CustomWordBook[]; hiddenSystem: string[] }>('/wordbooks'),
+    system: () => request<{ items: SystemWordBook[] }>('/wordbooks/system'),
+    systemPage: (bookId: string, opts: { offset?: number; limit?: number; q?: string } = {}) => {
+      const params = new URLSearchParams()
+      if (opts.offset) params.set('offset', String(opts.offset))
+      if (opts.limit) params.set('limit', String(opts.limit))
+      if (opts.q) params.set('q', opts.q)
+      const suffix = params.toString()
+      return request<{
+        book: { id: string; title: string; subtitle: string }
+        total: number
+        offset: number
+        limit: number
+        words: WordSessionItem[]
+      }>(`/wordbooks/system/${encodeURIComponent(bookId)}${suffix ? `?${suffix}` : ''}`)
+    },
+    setActive: (bookId: string) =>
+      request<{ activeBook: string }>(`/wordbooks/system/${encodeURIComponent(bookId)}/active`, {
+        method: 'POST',
+      }),
     get: (bookId: string) =>
       request<{ book: CustomWordBook; words: WordSessionItem[] }>(
         `/wordbooks/${encodeURIComponent(bookId)}`,
@@ -197,8 +252,9 @@ export const api = {
   },
   settings: {
     get: () => request<{ settings: UserSettings }>('/settings'),
-    update: (input: UserSettings) =>
+    update: (input: Partial<UserSettings>) =>
       request<{ settings: UserSettings }>('/settings', { method: 'PUT', body: input }),
+    books: () => request<{ items: Array<{ id: string; title: string }> }>('/settings/books'),
   },
   account: {
     export: () => request<Record<string, unknown>>('/account/export'),

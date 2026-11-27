@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
-import { formatDate } from '../lib/format'
+import { formatDate, levelLabel } from '../lib/format'
 import type { Scope } from '../../shared/types'
-import { ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
 import { IconArrowRight, IconClock, IconPaper } from '../components/Icons'
 
 const SCOPE_META: Record<
@@ -51,18 +51,38 @@ export function PapersPage() {
     : 'reading'
   const [scope, setScope] = useState<Scope>(initialScope)
   const [year, setYear] = useState<string>('all')
+  const [level, setLevel] = useState<string>('all')
   const { data, loading, error, reload } = useAsync(() => api.papers.list(scope), [scope])
 
   const years = useMemo(
     () => [...new Set((data?.items || []).map((paper) => paper.title.slice(0, 4)))].sort().reverse(),
     [data],
   )
+  const levels = useMemo(
+    () => [...new Set((data?.items || []).map((paper) => paper.level))].sort(),
+    [data],
+  )
   const items = useMemo(
     () =>
-      (data?.items || []).filter((paper) => year === 'all' || paper.title.startsWith(year)),
-    [data, year],
+      (data?.items || []).filter(
+        (paper) =>
+          (year === 'all' || paper.title.startsWith(year)) &&
+          (level === 'all' || paper.level === level),
+      ),
+    [data, year, level],
   )
   const meta = SCOPE_META[scope]
+  const scopeCounts = useMemo(() => {
+    const list = data?.items || []
+    const years = list.map((paper) => paper.title.slice(0, 4)).sort()
+    return {
+      total: list.length,
+      cet6: list.filter((paper) => paper.level === 'cet6').length,
+      cet4: list.filter((paper) => paper.level === 'cet4').length,
+      from: years[0] ?? '',
+      to: years[years.length - 1] ?? '',
+    }
+  }, [data])
 
   if (loading) return <LoadingBlock lines={5} />
   if (error) return <ErrorState message={error} onRetry={reload} />
@@ -71,9 +91,9 @@ export function PapersPage() {
   return (
     <div className="page papers-page">
       <PageHeader
-        eyebrow="PAPERS · 2021—2026"
+        eyebrow={scopeCounts.total ? `PAPERS · ${scopeCounts.from}—${scopeCounts.to}` : 'PAPERS'}
         title="真题，慢慢读。"
-        description="2021 年至 2026 年六级真题，按阅读、听力、写作、翻译或整卷进入。"
+        description={`${scopeCounts.from} 至 ${scopeCounts.to} 年四六级真题，本分类共 ${scopeCounts.total} 套（六级 ${scopeCounts.cet6} / 四级 ${scopeCounts.cet4}）。按阅读、听力、写作、翻译或整卷进入。`}
         actions={<Tag tone="warm">本地真题 · 个人练习</Tag>}
       />
 
@@ -90,8 +110,10 @@ export function PapersPage() {
           {(Object.keys(SCOPE_META) as Scope[]).map((item) => (
             <button
               key={item}
+              id={`scope-tab-${item}`}
               role="tab"
               aria-selected={scope === item}
+              aria-controls="papers-panel"
               className={`category-tab${scope === item ? ' active' : ''}`}
               onClick={() => {
                 setScope(item)
@@ -104,6 +126,17 @@ export function PapersPage() {
             </button>
           ))}
         </div>
+        {levels.length > 1 ? (
+          <label className="year-select">
+            <span className="sr-only">按级别筛选</span>
+            <select value={level} onChange={(event) => setLevel(event.target.value)}>
+              <option value="all">全部级别</option>
+              {levels.map((item) => (
+                <option key={item} value={item}>{levelLabel(item)}</option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <label className="year-select">
           <span className="sr-only">按年份筛选</span>
           <select value={year} onChange={(event) => setYear(event.target.value)}>
@@ -115,83 +148,89 @@ export function PapersPage() {
         </label>
       </div>
 
-      {items.length === 0 ? (
-        <div className="state-panel empty-state">
-          <span className="eyebrow">NO PAPERS</span>
-          <h2>这个分类暂时没有内容。</h2>
-          <p>换一个分类或年份看看。</p>
-        </div>
-      ) : (
-        <section className="paper-grid">
-          {items.map((paper, index) => {
-            const last = paper.lastAttempt
-            const submitted = last?.submittedSections ?? 0
-            const progress = last
-              ? Math.round((submitted / Math.max(1, paper.sectionCount)) * 100)
-              : 0
-            const subjective = scope === 'writing' || scope === 'translation'
-            return (
-              <article className="paper-card" key={paper.id}>
-                <div className="paper-stamp" aria-hidden="true">
-                  <span>{paper.title.slice(0, 4)}</span>
-                  <strong>{String(index + 1).padStart(2, '0')}</strong>
-                  <span>{paper.title.slice(5, 7)}月</span>
-                </div>
-                <div className="paper-card-body">
-                  <div className="card-topline">
-                    <span className="eyebrow">
-                      {paper.level.toUpperCase()} · {meta.eyebrow}
-                    </span>
-                    <span className="paper-time"><IconClock /> {paper.durationMin} 分钟</span>
+      <div
+        id="papers-panel"
+        role="tabpanel"
+        aria-labelledby={`scope-tab-${scope}`}
+        tabIndex={-1}
+        className="papers-panel"
+      >
+        {items.length === 0 ? (
+          <div className="state-panel empty-state">
+            <span className="eyebrow">NO PAPERS</span>
+            <h2>这个分类暂时没有内容。</h2>
+            <p>换一个分类或年份看看。</p>
+          </div>
+        ) : (
+          <section className="paper-grid">
+            {items.map((paper, index) => {
+              const last = paper.lastAttempt
+              const submitted = last?.submittedSections ?? 0
+              const progress = last
+                ? Math.round((submitted / Math.max(1, paper.sectionCount)) * 100)
+                : 0
+              const subjective = scope === 'writing' || scope === 'translation'
+              return (
+                <article className="paper-card" key={paper.id}>
+                  <div className="paper-stamp" aria-hidden="true">
+                    <span>{paper.title.slice(0, 4)}</span>
+                    <strong>{String(index + 1).padStart(2, '0')}</strong>
+                    <span>{paper.title.slice(5, 7)}月</span>
                   </div>
-                  <h2>{paper.title}</h2>
-                  <p className="muted">{paper.sourceNote}</p>
-                  <div className="paper-meta">
-                    <span>{paper.sectionCount} 节</span>
-                    <span>{subjective ? '主观题' : `${paper.questionCount} 题`}</span>
-                    <span>{meta.label}</span>
-                    {scope === 'listening' ? <span>{paper.hasAudio ? '含音频' : '无音频'}</span> : null}
-                  </div>
-                  {last ? (
-                    <div className="attempt-strip">
-                      <div className="mini-progress">
-                        <span style={{ width: `${progress}%` }} />
-                      </div>
-                      <div className="attempt-strip-copy">
-                        <span>
-                          {last.status === 'in_progress'
-                            ? `已完成 ${submitted} / ${paper.sectionCount} 节`
-                            : subjective
-                              ? '已提交，可回看'
-                              : `上次 ${last.correctCount} / ${last.totalCount} 题`}
-                        </span>
-                        <small>{formatDate(last.startedAt)}</small>
-                      </div>
+                  <div className="paper-card-body">
+                    <CardHead
+                      eyebrow={<>{levelLabel(paper.level)} · {meta.eyebrow}</>}
+                      aside={<span className="paper-time"><IconClock /> {paper.durationMin} 分钟</span>}
+                    />
+                    <h2>{paper.title}</h2>
+                    <p className="muted">{paper.sourceNote}</p>
+                    <div className="paper-meta">
+                      <span>{paper.sectionCount} 节</span>
+                      <span>{subjective ? '主观题' : `${paper.questionCount} 题`}</span>
+                      <span>{meta.label}</span>
+                      {scope === 'listening' ? <span>{paper.hasAudio ? '含音频' : '无音频'}</span> : null}
                     </div>
-                  ) : null}
-                  <div className="button-row">
-                    <Link className="btn btn-primary" to={`/papers/${paper.id}?scope=${scope}`}>
-                      {last?.status === 'in_progress'
-                        ? '查看并继续'
-                        : last?.status === 'finished'
-                          ? subjective
-                            ? '回看 / 重写'
-                            : '再练一次'
-                          : `开始${meta.label}`}
-                      <IconArrowRight />
-                    </Link>
-                    {last?.status === 'finished' ? (
-                      <Link className="btn btn-ghost" to={`/result/${last.id}`}>
-                        看结果
-                      </Link>
+                    {last ? (
+                      <div className="attempt-strip">
+                        <div className="mini-progress">
+                          <span style={{ width: `${progress}%` }} />
+                        </div>
+                        <div className="attempt-strip-copy">
+                          <span>
+                            {last.status === 'in_progress'
+                              ? `已完成 ${submitted} / ${paper.sectionCount} 节`
+                              : subjective
+                                ? '已提交，可回看'
+                                : `上次 ${last.correctCount} / ${last.totalCount} 题`}
+                          </span>
+                          <small>{formatDate(last.startedAt)}</small>
+                        </div>
+                      </div>
                     ) : null}
+                    <div className="button-row">
+                      <Link className="btn btn-primary" to={`/papers/${paper.id}?scope=${scope}`}>
+                        {last?.status === 'in_progress'
+                          ? '查看并继续'
+                          : last?.status === 'finished'
+                            ? subjective
+                              ? '回看 / 重写'
+                              : '再练一次'
+                            : `开始${meta.label}`}
+                        <IconArrowRight />
+                      </Link>
+                      {last?.status === 'finished' ? (
+                        <Link className="btn btn-ghost" to={`/result/${last.id}`}>
+                          看结果
+                        </Link>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
-              </article>
-            )
-          })}
-        </section>
-      )}
+                </article>
+              )
+            })}
+          </section>
+        )}
+      </div>
     </div>
   )
 }

@@ -1,6 +1,12 @@
-export function formatDate(value: string | null): string {
-  if (!value) return '—'
+function toDate(value: string | null): Date | null {
+  if (!value) return null
   const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
+export function formatDate(value: string | null): string {
+  const date = toDate(value)
+  if (!date) return '—'
   return new Intl.DateTimeFormat('zh-CN', {
     month: 'long',
     day: 'numeric',
@@ -19,8 +25,8 @@ export function formatDuration(ms: number): string {
 }
 
 export function dueLabel(value: string | null): string {
-  if (!value) return '未安排'
-  const date = new Date(value)
+  const date = toDate(value)
+  if (!date) return '未安排'
   const diff = date.getTime() - Date.now()
   if (diff <= 0) return '现在'
   const minutes = Math.round(diff / 60000)
@@ -46,4 +52,9 @@ export function localTodayLabel(): string {
     day: 'numeric',
     weekday: 'long',
   }).format(new Date())
+}
+/** 把 level 值转成展示用的标签：cet4 → CET-4，cet6 → CET-6。 */
+export function levelLabel(level: string): string {
+  const match = /^cet([46])$/i.exec(level)
+  return match ? `CET-${match[1]}` : level.toUpperCase()
 }

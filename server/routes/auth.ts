@@ -5,14 +5,12 @@ import { db } from '../db'
 import {
   clearSession,
   createGuest,
-  currentUser,
   optionalUser,
   readSessionUser,
-  requireUser,
   setSession,
 } from '../auth'
 import { asyncHandler, HttpError } from '../http'
-import { authRateLimit } from '../rate-limit'
+import { authRateLimit, guestRateLimit } from '../rate-limit'
 import type { User } from '../../shared/types'
 
 interface UserRow {
@@ -39,11 +37,14 @@ function rowToUser(row: UserRow): User {
 
 export const authRouter = Router()
 
-authRouter.get('/me', requireUser, (_req, res) => {
-  res.json({ user: currentUser(res) })
+// 「我是谁」是探针不是受保护资源：未登录返回 200 + user:null，
+// 前端据此决定要不要建游客。返回 401 会让每次首屏在控制台留一条红色的失败请求。
+authRouter.get('/me', (req, res) => {
+  const user = optionalUser(req, res)
+  res.json({ user: user ?? null })
 })
 
-authRouter.post('/guest', (req, res) => {
+authRouter.post('/guest', guestRateLimit, (req, res) => {
   const existing = optionalUser(req, res)
   if (existing) {
     res.json({ user: existing })

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { api, ApiError } from './api'
+import { api } from './api'
 import type { User } from '../shared/types'
 
 interface AuthContextValue {
@@ -22,17 +22,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     setBootError(null)
-    try {
-      const result = await api.auth.me()
+    // /auth/me 未登录时返回 200 + user:null，这里直接补建游客会话，
+    // 不再靠 401 当信号（那会让首屏每次都留一条失败请求）。
+    const result = await api.auth.me()
+    if (result.user) {
       setUser(result.user)
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) {
-        const result = await api.auth.guest()
-        setUser(result.user)
-      } else {
-        throw error
-      }
+      return
     }
+    const guest = await api.auth.guest()
+    setUser(guest.user)
   }, [])
 
   useEffect(() => {

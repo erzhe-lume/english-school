@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { CardHead } from '../ui'
 import type { SelfAssessment, SectionPractice } from '../../../shared/types'
 import { IconArrowRight, IconCheck, IconClock } from '../Icons'
 
@@ -73,13 +74,15 @@ export function SubjectiveWorkspace({
   return (
     <div className="subjective-workspace">
       <article className="card subjective-prompt-card">
-        <div className="card-topline">
-          <span className="eyebrow">{isWriting ? 'WRITING · 30 MINUTES' : 'TRANSLATION · 30 MINUTES'}</span>
-          <span className="subjective-status">
-            {status === 'saved' ? <IconCheck /> : <IconClock />}
-            {statusText}
-          </span>
-        </div>
+        <CardHead
+          eyebrow={<>{isWriting ? 'WRITING · 30 MINUTES' : 'TRANSLATION · 30 MINUTES'}</>}
+          aside={
+            <span className="subjective-status">
+                        {status === 'saved' ? <IconCheck /> : <IconClock />}
+                        {statusText}
+                      </span>
+          }
+        />
         {isWriting ? (
           <>
             {section.meta.title ? <h2>{section.meta.title}</h2> : null}
@@ -140,8 +143,8 @@ export function SubjectiveWorkspace({
           <p className="micro-note">
             本节已经提交。
             {isWriting
-              ? section.meta.reference
-                ? '下方是参考资料，可以对照。'
+              ? section.meta.model
+                ? '下方是参考范文，可以对照结构与用词。'
                 : '原始资料未提供范文，可以回看自己的作文。'
               : section.meta.reference
                 ? '下方是参考译文，可以逐句对照。'
@@ -152,10 +155,7 @@ export function SubjectiveWorkspace({
 
       {submitted ? (
         <article className="card self-review-card">
-          <div className="card-topline">
-            <span className="eyebrow">SELF REVIEW</span>
-            <span className="muted small">不自动评分，自己核对</span>
-          </div>
+          <CardHead eyebrow="SELF REVIEW" aside={<span className="muted small">不自动评分，自己核对</span>} />
           <h3>给自己打个分</h3>
           <p className="muted small">按 1–5 分评价这次{isWriting ? '作文' : '翻译'}，保存后会留在这次作答里。</p>
           <div className="self-review-rows">
@@ -217,11 +217,23 @@ export function SubjectiveWorkspace({
         </article>
       ) : null}
 
+      {submitted && isWriting && section.meta.model ? (
+        <article className="card reference-card">
+          <CardHead
+            eyebrow="MODEL ESSAY"
+            aside={
+              <span className="muted small">
+                            {section.meta.model.split(/\s+/).filter(Boolean).length} words
+                          </span>
+            }
+          />
+          <p>{section.meta.model}</p>
+        </article>
+      ) : null}
+
       {submitted && !isWriting && section.meta.reference ? (
         <article className="card reference-card">
-          <div className="card-topline">
-            <span className="eyebrow">REFERENCE TRANSLATION</span>
-          </div>
+          <CardHead eyebrow="REFERENCE TRANSLATION" />
           <p>{section.meta.reference}</p>
           {section.meta.keyPoints?.length ? (
             <div className="key-points">

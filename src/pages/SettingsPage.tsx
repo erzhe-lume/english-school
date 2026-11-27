@@ -5,7 +5,7 @@ import { useAuth } from '../auth'
 import { useAsync } from '../lib/useAsync'
 import { getAccent, setAccent, speak, speechAvailable, type Accent } from '../lib/speech'
 import { useToast } from '../toast'
-import { ErrorState, LoadingBlock, Modal, PageHeader } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, Modal, PageHeader } from '../components/ui'
 import { IconArrowRight, IconSettings, IconTrash, IconUser } from '../components/Icons'
 
 const GOAL_OPTIONS = [10, 20, 30, 40]
@@ -14,7 +14,10 @@ export function SettingsPage() {
   const { user, logout } = useAuth()
   const { show } = useToast()
   const settingsState = useAsync(() => api.settings.get(), [])
+  const booksState = useAsync(() => api.wordbooks.system(), [])
   const [goal, setGoal] = useState(20)
+  const [activeBook, setActiveBook] = useState('')
+  const [switchingBook, setSwitchingBook] = useState('')
   const [saving, setSaving] = useState(false)
   const [accent, setAccentState] = useState<Accent>(getAccent())
   const [exporting, setExporting] = useState(false)
@@ -29,8 +32,26 @@ export function SettingsPage() {
   const importInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    if (settingsState.data) setGoal(settingsState.data.settings.dailyGoal)
+    if (settingsState.data) {
+      setGoal(settingsState.data.settings.dailyGoal)
+      setActiveBook(settingsState.data.settings.activeBook)
+    }
   }, [settingsState.data])
+
+  const chooseBook = async (bookId: string) => {
+    if (bookId === activeBook || switchingBook) return
+    setSwitchingBook(bookId)
+    try {
+      const result = await api.wordbooks.setActive(bookId)
+      setActiveBook(result.activeBook)
+      booksState.reload()
+      show('当前词书已切换', 'success')
+    } catch (error) {
+      show(error instanceof Error ? error.message : '切换失败', 'error')
+    } finally {
+      setSwitchingBook('')
+    }
+  }
 
   if (settingsState.loading) return <LoadingBlock lines={5} />
   if (settingsState.error) {
@@ -152,10 +173,7 @@ export function SettingsPage() {
 
       <section className="settings-grid">
         <article className="card settings-card">
-          <div className="card-topline">
-            <span className="eyebrow">ACCOUNT</span>
-            <IconUser className="card-icon" />
-          </div>
+          <CardHead eyebrow="ACCOUNT" aside={<IconUser className="card-icon" />} />
           <h2>{user?.isGuest ? '游客模式' : user?.nickname}</h2>
           <p className="muted">
             {user?.isGuest
@@ -176,10 +194,7 @@ export function SettingsPage() {
         </article>
 
         <article className="card settings-card">
-          <div className="card-topline">
-            <span className="eyebrow">DAILY GOAL</span>
-            <IconSettings className="card-icon" />
-          </div>
+          <CardHead eyebrow="DAILY GOAL" aside={<IconSettings className="card-icon" />} />
           <h2>每天想学多少个词？</h2>
           <p className="muted">控制每日目标和一次单词练习的上限；选「不限制」就不截断，到期复习仍优先。</p>
           <div className="goal-chips" role="group" aria-label="每日目标">
@@ -228,9 +243,35 @@ export function SettingsPage() {
         </article>
 
         <article className="card settings-card">
-          <div className="card-topline">
-            <span className="eyebrow">PRONUNCIATION</span>
+          <CardHead eyebrow="WORD BOOK" aside={<IconSettings className="card-icon" />} />
+          <h2>当前词书</h2>
+          <p className="muted">
+            词书决定「待复习 / 未学」从哪本词表里统计，也决定单词练习默认抽哪本。切换不会清除已学记录。
+          </p>
+          <div className="book-choice-list" role="radiogroup" aria-label="当前词书">
+            {(booksState.data?.items || []).map((book) => (
+              <button
+                key={book.id}
+                type="button"
+                role="radio"
+                aria-checked={book.id === activeBook}
+                className={`book-choice${book.id === activeBook ? ' active' : ''}`}
+                onClick={() => chooseBook(book.id)}
+                disabled={Boolean(switchingBook)}
+              >
+                <span className="book-choice-title">{book.title}</span>
+                <span className="book-choice-meta">
+                  {book.subtitle} · {book.wordCount} 词
+                </span>
+                {book.id === activeBook ? <span className="book-choice-badge">当前</span> : null}
+              </button>
+            ))}
           </div>
+          {booksState.error ? <p className="micro-note">词书列表加载失败：{booksState.error}</p> : null}
+        </article>
+
+        <article className="card settings-card">
+          <CardHead eyebrow="PRONUNCIATION" />
           <h2>单词发音</h2>
           <p className="muted">使用系统语音合成；选择口音后会影响单词卡和练习里的自动发音。</p>
           <div className="accent-chips" role="group" aria-label="发音口音">
@@ -259,10 +300,7 @@ export function SettingsPage() {
         </article>
 
         <article className="card settings-card settings-data-card">
-          <div className="card-topline">
-            <span className="eyebrow">DATA</span>
-            <IconTrash className="card-icon" />
-          </div>
+          <CardHead eyebrow="DATA" aside={<IconTrash className="card-icon" />} />
           <h2>备份与清空</h2>
           <p className="muted">
             导出包含单词复习、生词本、作答、草稿和批注的 JSON。清空学习数据会移除这些记录，但保留账号。

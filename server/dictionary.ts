@@ -223,7 +223,6 @@ export function ensureWordForLookup(
   const existing = coreWordForUser(userId, lookup.headword)
   if (existing) return { id: existing.id, headword: existing.headword }
 
-  const now = new Date().toISOString()
   const info = db
     .prepare(`
       INSERT INTO words

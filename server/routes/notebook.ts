@@ -59,7 +59,7 @@ const addSchema = z.object({
 
 const selectSql = `
   SELECT w.id, w.headword, w.phonetic, w.pos, w.meaning_cn,
-         w.example_en, w.example_cn, w.example_form, w.level,
+         w.example_en, w.example_cn, w.example_form, w.level, w.book,
          n.context_en, n.source_question_id, n.created_at,
          q.no AS source_no,
          p.id AS source_paper_id, p.title AS source_paper_title,
@@ -79,20 +79,22 @@ notebookRouter.use(requireUser)
 notebookRouter.get('/', (req, res) => {
   const user = currentUser(res)
   const q = String(req.query.q || '').trim()
-  const level = req.query.level === 'cet4' ? 'cet4' : 'cet6'
-  const rows = db
-    .prepare(`
-      ${selectSql}
-        AND w.level = ?
-        ${q ? 'AND (w.headword LIKE ? OR w.meaning_cn LIKE ? OR n.context_en LIKE ?)' : ''}
-      ORDER BY n.created_at DESC
-      LIMIT 300
-    `)
-    .all(
-      ...(q
-        ? [user.id, level, `%${q}%`, `%${q}%`, `%${q}%`]
-        : [user.id, level]),
-    ) as NotebookRow[]
+  // 生词本跨级别：默认「全部」，只有明确传 cet4/cet6 才过滤。
+  // 以前默认 cet6，四级词存进去了却永远不显示。
+  const levelParam = String(req.query.level || 'all')
+  const level = levelParam === 'cet4' || levelParam === 'cet6' ? levelParam : null
+  const params: Array<string | number> = [user.id]
+  let sql = selectSql
+  if (level) {
+    sql += ' AND w.level = ?'
+    params.push(level)
+  }
+  if (q) {
+    sql += ' AND (w.headword LIKE ? OR w.meaning_cn LIKE ? OR n.context_en LIKE ?)'
+    params.push(`%${q}%`, `%${q}%`, `%${q}%`)
+  }
+  sql += ' ORDER BY n.created_at DESC LIMIT 300'
+  const rows = db.prepare(sql).all(...params) as NotebookRow[]
   res.json({ items: rows.map(mapItem) })
 })
 

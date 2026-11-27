@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { api } from '../api'
+import { api, ApiError } from '../api'
 import { useToast } from '../toast'
 import type {
   AttemptDetail,
@@ -83,7 +83,9 @@ export function PracticePage() {
   const [draggingLookup, setDraggingLookup] = useState(false)
   const [responseDraft, setResponseDraft] = useState('')
   const [responseStatus, setResponseStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
-  const [clockNow, setClockNow] = useState(Date.now())
+  // 只在整卷倒计时真的归零时置一次 true：秒级重绘交给 <PracticeTimer> 自己做，
+  // 不能让整页（正文、题目、批注层）跟着每秒重渲染。
+  const [timerExpired, setTimerExpired] = useState(false)
   const lookupRef = useRef<HTMLDivElement>(null)
   const lookupDrag = useRef<{ pointerId: number; offsetX: number; offsetY: number } | null>(null)
   const lookupDragMoved = useRef(false)
@@ -95,16 +97,23 @@ export function PracticePage() {
   const saveTimers = useRef(new Map<number, number>())
   const saveGeneration = useRef(0)
 
+  const loadGeneration = useRef(0)
+
   const load = useCallback(async () => {
+    // 连点不同作答 / 弱网重试时，先发后到的响应会把已切走的数据写回来
+    // （表现为「切过去又跳回来」）。用代数守卫丢弃过期结果。
+    const generation = ++loadGeneration.current
     setLoading(true)
     setError(null)
     try {
       const result = await api.attempts.get(attemptId)
+      if (generation !== loadGeneration.current) return
       setAttempt(result.attempt)
     } catch (err) {
+      if (generation !== loadGeneration.current) return
       setError(err instanceof Error ? err.message : '加载作答失败')
     } finally {
-      setLoading(false)
+      if (generation === loadGeneration.current) setLoading(false)
     }
   }, [attemptId])
 
@@ -162,11 +171,6 @@ export function PracticePage() {
   }, [activeSectionIndex, questionIndex, attemptId])
 
   useEffect(() => {
-    const timer = window.setInterval(() => setClockNow(Date.now()), 1000)
-    return () => window.clearInterval(timer)
-  }, [])
-
-  useEffect(() => {
     if (!section) return
     if (section.type === 'writing' || section.type === 'translation') {
       setResponseDraft(section.response || '')
@@ -176,14 +180,43 @@ export function PracticePage() {
       window.clearTimeout(responseTimer.current)
       responseTimer.current = null
     }
+    // 只在换小节时清定时器；这里读的是 ref，不需要把 section 整个塞进依赖
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [section?.id])
 
   useEffect(() => {
+    // 卸载时统一清定时器。saveTimers 这个 ref 的 .current 从不被替换（只会 set/delete），
+    // 所以 setup 阶段取到的就是卸载时那一份 Map。
+    const timers = saveTimers.current
     return () => {
-      for (const timer of saveTimers.current.values()) window.clearTimeout(timer)
-      saveTimers.current.clear()
+      for (const timer of timers.values()) window.clearTimeout(timer)
+      timers.clear()
     }
   }, [])
+
+  const flushOnLeave = useCallback(() => {
+    if (!attempt || !section || section.submitted) return
+    if (section.type !== 'writing' && section.type !== 'translation') return
+    const content = responseDraft.slice(0, 30000)
+    if (!content || content === (section.response || '')) return
+    // 草稿还没写完就离开页面时，用 keepalive 请求补一次保存；
+    // 走 PUT 而不是 sendBeacon，因为 beacon 只能发 POST。
+    void fetch(
+      `/api/attempts/${encodeURIComponent(attempt.id)}/sections/${encodeURIComponent(section.id)}/response`,
+      {
+        method: 'PUT',
+        keepalive: true,
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content }),
+      },
+    ).catch(() => undefined)
+  }, [attempt, section, responseDraft])
+
+  useEffect(() => {
+    window.addEventListener('pagehide', flushOnLeave)
+    return () => window.removeEventListener('pagehide', flushOnLeave)
+  }, [flushOnLeave])
 
   const queueSave = useCallback(
     (next: QuestionPractice) => {
@@ -269,6 +302,9 @@ export function PracticePage() {
           )
           if (generation === responseGeneration.current) setResponseStatus('saved')
         } catch (err) {
+          // 提交与自动保存天然会撞：这一节刚被提交，迟到的保存请求拿到 409。
+          // 这是正常竞态，静默忽略即可，不该弹提示、也不该在控制台留下红色请求。
+          if (err instanceof ApiError && err.status === 409) return
           if (generation === responseGeneration.current) setResponseStatus('error')
           show(err instanceof Error ? err.message : '草稿保存失败', 'error')
         }
@@ -284,12 +320,24 @@ export function PracticePage() {
 
   const flushResponse = async () => {
     if (!attempt || !section) return
+    // 已提交的小节不能再写入，接口会返回 409 SECTION_LOCKED；
+    // 切小节时 goToSection 也会调这里，必须先挡掉，否则每次切换都发一次无效请求。
+    if (section.submitted) return
     if (responseTimer.current) {
       window.clearTimeout(responseTimer.current)
       responseTimer.current = null
     }
     setResponseStatus('saving')
-    await api.attempts.saveResponse(attempt.id, section.id, responseDraft.slice(0, 30000))
+    try {
+      await api.attempts.saveResponse(attempt.id, section.id, responseDraft.slice(0, 30000))
+    } catch (err) {
+      // 别的标签页/设备刚提交了这一节：本地再存是无效的，静默收尾即可。
+      if (err instanceof ApiError && err.status === 409) {
+        setResponseStatus('saved')
+        return
+      }
+      throw err
+    }
     setAttempt((previous) =>
       previous
         ? {
@@ -660,21 +708,8 @@ export function PracticePage() {
         : saveState === 'error'
           ? '保存失败'
           : '已保存'
-  const timerEnd = attempt.finishedAt ? Date.parse(attempt.finishedAt) : clockNow
-  const elapsedSeconds = Math.max(0, Math.floor((timerEnd - Date.parse(attempt.startedAt)) / 1000))
   const countdown = attempt.scope === 'full'
-  const timerSeconds = countdown
-    ? Math.max(0, attempt.durationMin * 60 - elapsedSeconds)
-    : elapsedSeconds
-  const timerExpired = countdown && timerSeconds === 0
-  const timerClock =
-    timerSeconds >= 3600
-      ? `${String(Math.floor(timerSeconds / 3600)).padStart(2, '0')}:${String(
-          Math.floor((timerSeconds % 3600) / 60),
-        ).padStart(2, '0')}:${String(timerSeconds % 60).padStart(2, '0')}`
-      : `${String(Math.floor(timerSeconds / 60)).padStart(2, '0')}:${String(
-          timerSeconds % 60,
-        ).padStart(2, '0')}`
+  const onTimerExpire = () => setTimerExpired(true)
   const paragraphs: Array<{ en: string; zh: string }> =
     section.paragraphs?.length
       ? section.paragraphs
@@ -715,10 +750,13 @@ export function PracticePage() {
           <h1>{attempt.paperTitle}</h1>
         </div>
         <div className="practice-header-tools">
-          <span className={`practice-timer${countdown && timerSeconds < 300 ? ' warning' : ''}`}>
-            <IconClock />
-            {timerExpired ? '时间到' : `${countdown ? '剩余' : '用时'} ${timerClock}`}
-          </span>
+          <PracticeTimer
+            startedAt={attempt.startedAt}
+            finishedAt={attempt.finishedAt}
+            durationMin={attempt.durationMin}
+            countdown={countdown}
+            onExpire={onTimerExpire}
+          />
           <span className={`save-indicator ${displaySaveState}`}>
             <i />
             {saveLabel}
@@ -738,7 +776,9 @@ export function PracticePage() {
       {timerExpired && !allSubmitted ? (
         <div className="timeup-banner" role="status">
           <IconClock />
-          <p>130 分钟计时已到；计时停止，请手动提交各小节，全部提交后再看总结果。</p>
+          <p>
+            {attempt.durationMin} 分钟计时已到；计时停止，请手动提交各小节，全部提交后再看总结果。
+          </p>
         </div>
       ) : null}
 
@@ -1301,5 +1341,58 @@ export function PracticePage() {
         {submitError ? <p className="form-error" role="alert">{submitError}</p> : null}
       </Modal>
     </div>
+  )
+}
+
+function formatClock(seconds: number): string {
+  if (seconds >= 3600) {
+    return `${String(Math.floor(seconds / 3600)).padStart(2, '0')}:${String(
+      Math.floor((seconds % 3600) / 60),
+    ).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
+  }
+  return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
+}
+
+/**
+ * 只让这一个小节点每秒重渲染。整页（正文、题目、批注层）跟秒针一起重绘
+ * 会白白吃掉长文页面的帧时间，所以 clock 的 state 留在这里，不放到页面里。
+ */
+function PracticeTimer({
+  startedAt,
+  finishedAt,
+  durationMin,
+  countdown,
+  onExpire,
+}: {
+  startedAt: string
+  finishedAt: string | null
+  durationMin: number
+  countdown: boolean
+  onExpire: () => void
+}) {
+  const [now, setNow] = useState(() => Date.now())
+  const expireRef = useRef(onExpire)
+  expireRef.current = onExpire
+
+  useEffect(() => {
+    if (finishedAt) return
+    const timer = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(timer)
+  }, [finishedAt])
+
+  const end = finishedAt ? Date.parse(finishedAt) : now
+  const elapsedSeconds = Math.max(0, Math.floor((end - Date.parse(startedAt)) / 1000))
+  const timerSeconds = countdown ? Math.max(0, durationMin * 60 - elapsedSeconds) : elapsedSeconds
+  const expired = countdown && timerSeconds === 0
+
+  useEffect(() => {
+    if (expired) expireRef.current()
+  }, [expired])
+
+  return (
+    <span className={`practice-timer${countdown && timerSeconds < 300 ? ' warning' : ''}`}>
+      <IconClock />
+      {expired ? '时间到' : `${countdown ? '剩余' : '用时'} ${formatClock(timerSeconds)}`}
+    </span>
   )
 }

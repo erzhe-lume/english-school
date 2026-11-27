@@ -32,11 +32,18 @@ function parseDoc(raw: string | undefined): AnnotationDoc | null {
 export const annotationsRouter = Router()
 annotationsRouter.use(requireUser)
 
+/** targetId 是「小节 id」或「题目 id」，都远短于 120；超长说明是垃圾请求。 */
+function readTargetId(value: unknown): string {
+  const id = String(value ?? '').trim()
+  if (!id) throw new HttpError(400, 'BAD_REQUEST', '缺少 targetId')
+  if (id.length > 120) throw new HttpError(400, 'BAD_REQUEST', 'targetId 过长')
+  return id
+}
+
 annotationsRouter.get('/', (req, res) => {
   const user = currentUser(res)
   const targetType = targetSchema.parse(req.query.targetType)
-  const targetId = String(req.query.targetId || '')
-  if (!targetId) throw new HttpError(400, 'BAD_REQUEST', '缺少 targetId')
+  const targetId = readTargetId(req.query.targetId)
   const row = db
     .prepare(
       'SELECT data_json, updated_at FROM annotations WHERE user_id = ? AND target_type = ? AND target_id = ?',
@@ -52,7 +59,7 @@ annotationsRouter.get('/', (req, res) => {
 annotationsRouter.put('/:targetType/:targetId', (req, res) => {
   const user = currentUser(res)
   const targetType = targetSchema.parse(req.params.targetType)
-  const targetId = req.params.targetId
+  const targetId = readTargetId(req.params.targetId)
   const input = saveSchema.parse(req.body)
   const dataJson = JSON.stringify(input.data)
   if (Buffer.byteLength(dataJson, 'utf8') > 200 * 1024) {
@@ -72,7 +79,7 @@ annotationsRouter.put('/:targetType/:targetId', (req, res) => {
 annotationsRouter.delete('/:targetType/:targetId', (req, res) => {
   const user = currentUser(res)
   const targetType = targetSchema.parse(req.params.targetType)
-  const targetId = req.params.targetId
+  const targetId = readTargetId(req.params.targetId)
   db.prepare(
     'DELETE FROM annotations WHERE user_id = ? AND target_type = ? AND target_id = ?',
   ).run(user.id, targetType, targetId)

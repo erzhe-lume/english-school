@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth'
+import { readSetting, writeSetting } from '../lib/storage'
 import { useToast } from '../toast'
 import {
   IconBook,
@@ -39,12 +40,12 @@ export function Layout() {
   const hasPracticeBar = location.pathname.startsWith('/practice/')
   const hasStudyPage = location.pathname.startsWith('/words/session')
   const [theme, setTheme] = useState<'day' | 'night'>(() =>
-    typeof window !== 'undefined' && localStorage.getItem('es:theme') === 'night' ? 'night' : 'day',
+    readSetting('es:theme') === 'night' ? 'night' : 'day',
   )
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    localStorage.setItem('es:theme', theme)
+    writeSetting('es:theme', theme)
   }, [theme])
 
   const retry = async () => {
@@ -164,7 +165,7 @@ export function Layout() {
       </main>
 
       <footer className="site-footer">
-        <span>题库：2021–2026 年大学英语六级真题 · 本地个人练习</span>
+        <span>题库：四六级历年真题 · 本地个人练习</span>
         <span>读一页，记一个词。</span>
       </footer>
 

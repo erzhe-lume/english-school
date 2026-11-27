@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { api } from '../api'
+import { clampPoint, strokeNear } from '../lib/pen-geometry'
 import type { AnnotationDoc, AnnotationTargetType, Stroke } from '../../shared/types'
 import {
   IconEraser,
@@ -125,23 +126,6 @@ function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke, width: number
   ctx.restore()
 }
 
-function strokeNear(
-  stroke: Stroke,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  threshold: number,
-) {
-  const thresholdSq = threshold * threshold
-  for (const point of stroke.points) {
-    const dx = (point[0] - x) * width
-    const dy = (point[1] - y) * height
-    if (dx * dx + dy * dy <= thresholdSq) return true
-  }
-  return false
-}
-
 function localKey(targetType: AnnotationTargetType, targetId: string) {
   return `es:annotation:${targetType}:${targetId}`
 }
@@ -262,6 +246,16 @@ export function PenCanvas({
     [scheduleRedraw],
   )
 
+  // 用 ref 持有最新的 applyStrokes，加载 effect 就不必把 size 相关的依赖算进去，
+  // 否则窗口一 resize（redraw→scheduleRedraw→applyStrokes 身份变化）就会重跑加载、
+  // 清空笔画、清空撤销栈，还可能丢掉刚画的未保存内容。
+  const applyStrokesRef = useRef(applyStrokes)
+  useEffect(() => {
+    applyStrokesRef.current = applyStrokes
+  }, [applyStrokes])
+
+  const pendingSaveRef = useRef<AnnotationDoc | null>(null)
+
   const scheduleSave = useCallback(
     (next: Stroke[]) => {
       const data: AnnotationDoc = {
@@ -277,8 +271,10 @@ export function PenCanvas({
         // Private modes may block storage; server sync is still attempted.
       }
       setStatus('saving')
+      pendingSaveRef.current = data
       if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current)
       saveTimerRef.current = window.setTimeout(() => {
+        pendingSaveRef.current = null
         api.annotations
           .save(targetType, targetId, data)
           .then(() => setStatus('saved'))
@@ -328,11 +324,13 @@ export function PenCanvas({
 
   useEffect(() => {
     let alive = true
+    // 这里不要提前把 applyStrokes 取出来：它是闭包，闭包里带着当时的 size。
+    // 服务端响应回来时窗口可能已经 resize 过，必须用调用当下的最新版本。
     undoRef.current = []
     redoRef.current = []
     setUndoDepth(0)
     setRedoDepth(0)
-    applyStrokes([])
+    applyStrokesRef.current([])
     setStatus('loading')
 
     let local: StoredAnnotation | null = null
@@ -343,7 +341,7 @@ export function PenCanvas({
       local = null
     }
     if (local?.data?.version === 1 && Array.isArray(local.data.strokes)) {
-      applyStrokes(local.data.strokes)
+      applyStrokesRef.current(local.data.strokes)
       setStatus('saved')
     }
 
@@ -353,7 +351,7 @@ export function PenCanvas({
         if (!alive) return
         const serverTime = response.updatedAt ? Date.parse(response.updatedAt) : 0
         if (response.data && (!local || serverTime > local.savedAt)) {
-          applyStrokes(response.data.strokes)
+          applyStrokesRef.current(response.data.strokes)
           try {
             localStorage.setItem(key, JSON.stringify({ savedAt: serverTime, data: response.data }))
           } catch {
@@ -376,23 +374,26 @@ export function PenCanvas({
     return () => {
       alive = false
       if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current)
+      saveTimerRef.current = null
+      // 切换批注目标或卸载时，把还在防抖窗口里的未保存笔画立刻补发一次，
+      // 不然最后几笔只落在 localStorage，服务端会丢。
+      const pending = pendingSaveRef.current
+      pendingSaveRef.current = null
+      if (pending) {
+        api.annotations.save(targetType, targetId, pending).catch(() => undefined)
+      }
     }
-  }, [applyStrokes, key, targetId, targetType])
+  }, [key, targetId, targetType])
 
   const pointFromClient = (clientX: number, clientY: number) => {
     const element = wrapRef.current
     if (!element) return null
-    const rect = element.getBoundingClientRect()
-    if (!rect.width || !rect.height) return null
-    return {
-      x: Math.min(1, Math.max(0, (clientX - rect.left) / rect.width)),
-      y: Math.min(1, Math.max(0, (clientY - rect.top) / rect.height)),
-    }
+    return clampPoint(clientX, clientY, element.getBoundingClientRect())
   }
 
   const eraseAt = (x: number, y: number) => {
     const current = strokesRef.current
-    const next = current.filter((stroke) => !strokeNear(stroke, x, y, size.w, size.h, 13))
+    const next = current.filter((stroke) => !strokeNear(stroke.points, x, y, size.w, size.h, 13))
     if (next.length === current.length) return
     if (drawingRef.current && !drawingRef.current.changed) {
       pushUndo(drawingRef.current.snapshot)

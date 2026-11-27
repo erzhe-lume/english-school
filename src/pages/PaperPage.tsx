@@ -4,7 +4,7 @@ import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
 import { useToast } from '../toast'
 import type { Scope } from '../../shared/types'
-import { ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
 import { IconArrowRight, IconChevronLeft, IconClock, IconPaper } from '../components/Icons'
 
 const SCOPE_LABELS: Record<Scope, string> = {
@@ -133,10 +133,7 @@ export function PaperPage() {
       </section>
 
       <section className="card section-outline">
-        <div className="card-topline">
-          <span className="eyebrow">SECTIONS</span>
-          <IconPaper className="card-icon" />
-        </div>
+        <CardHead eyebrow="SECTIONS" aside={<IconPaper className="card-icon" />} />
         {data.sections.map((section) => (
           <div className="outline-row" key={section.id}>
             <span className="outline-index">{String(section.orderNo).padStart(2, '0')}</span>

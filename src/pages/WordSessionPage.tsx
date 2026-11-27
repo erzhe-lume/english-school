@@ -2,8 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import { useToast } from '../toast'
+import { useAsync } from '../lib/useAsync'
 import { speak, speechAvailable } from '../lib/speech'
 import { playKeySound, primeSound } from '../lib/sound'
+import { readSetting, writeSetting } from '../lib/storage'
 import type { WordMode, WordResult, WordSessionItem } from '../../shared/types'
 import { ErrorState, LoadingBlock, Tag } from '../components/ui'
 import { WordSpeaker } from '../components/WordSpeaker'
@@ -90,9 +92,12 @@ export function WordSessionPage() {
     deckParam === 'notebook' ? 'notebook' : deckParam === 'all' ? 'all' : 'core'
   const mode: WordMode = params.get('mode') === 'recall' ? 'recall' : 'spell'
   const book = params.get('book') || ''
+  const bookListState = useAsync(() => api.wordbooks.system().then((result) => result.items), [])
+  const bookTitle = book
+    ? (bookListState.data?.find((row) => row.id === book)?.title ?? '')
+    : ''
   const bookLabel =
-    params.get('label')?.trim() ||
-    (book === 'all-papers' ? '全题库高频词' : book === '2026-06' ? '本套核心词' : '核心词')
+    params.get('label')?.trim() || bookTitle || (book ? book : '核心词')
 
   const [items, setItems] = useState<WordSessionItem[] | null>(null)
   const [loading, setLoading] = useState(true)
@@ -116,15 +121,14 @@ export function WordSessionPage() {
       ? false
       : window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 640,
   )
-  const [soundOn, setSoundOn] = useState(() =>
-    typeof window === 'undefined' ? true : localStorage.getItem('es:sound') !== 'off',
-  )
+  const [soundOn, setSoundOn] = useState(() => readSetting('es:sound') !== 'off')
   const [visualWord, setVisualWord] = useState(false)
   const [elapsed, setElapsed] = useState(0)
 
   const inputRef = useRef<HTMLInputElement>(null)
   const startedAt = useRef(Date.now())
   const reviewSent = useRef(false)
+  const inFlight = useRef(false)
 
   useEffect(() => {
     const timer = window.setInterval(() => setElapsed((value) => value + 1), 1000)
@@ -182,12 +186,14 @@ export function WordSessionPage() {
       if (speechAvailable()) speak(current.headword)
     }, 260)
     return () => window.clearTimeout(timer)
+    // 播报只需要在换词时触发：依赖 id 而不是整个 current 对象
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current?.id, mode, soundOn])
 
   const toggleSound = () => {
     setSoundOn((value) => {
       const next = !value
-      localStorage.setItem('es:sound', next ? 'on' : 'off')
+      writeSetting('es:sound', next ? 'on' : 'off')
       if (next) {
         primeSound()
         playKeySound('key')
@@ -239,18 +245,12 @@ export function WordSessionPage() {
   }, [mode, recallRevealed, completed, current, isDone])
 
   async function completeWord(result: WordResult, errorCount = errors) {
-    if (!current || completed || reviewSent.current) return
-    reviewSent.current = true
-    setCompleted(result)
-    setStats((previous) => ({ ...previous, [result]: previous[result] + 1 }))
+    // inFlight 拦住连点；reviewSent 只在服务端确认后才置位 ——
+    // 否则请求失败时这个词会被永久锁死、按钮消失、统计已经 +1，
+    // 而库里没有这次复习记录，两边永久不一致。
+    if (!current || completed || reviewSent.current || inFlight.current) return
+    inFlight.current = true
     setSaving(true)
-    if (soundOn) {
-      playKeySound('done')
-      window.setTimeout(() => {
-        if (speechAvailable()) speak(current.headword)
-      }, 160)
-    }
-    if (mode === 'spell') window.setTimeout(() => focusSpellInput(), 0)
     try {
       await api.words.review(current.id, {
         result,
@@ -258,6 +258,16 @@ export function WordSessionPage() {
         errors: errorCount,
         durationMs: Math.min(10 * 60 * 1000, Date.now() - startedAt.current),
       })
+      reviewSent.current = true
+      setCompleted(result)
+      setStats((previous) => ({ ...previous, [result]: previous[result] + 1 }))
+      if (soundOn) {
+        playKeySound('done')
+        window.setTimeout(() => {
+          if (speechAvailable()) speak(current.headword)
+        }, 160)
+      }
+      if (mode === 'spell') window.setTimeout(() => focusSpellInput(), 0)
       setFeedback(
         result === 'known'
           ? '很好，一次通过。'
@@ -266,8 +276,10 @@ export function WordSessionPage() {
             : '先看会，稍后会再出现。',
       )
     } catch (err) {
+      // 状态一律不动：completed 没置位、统计没加、reviewSent 仍是 false，用户可以再点一次
       show(err instanceof Error ? err.message : '复习结果保存失败', 'error')
     } finally {
+      inFlight.current = false
       setSaving(false)
     }
   }
@@ -346,8 +358,36 @@ export function WordSessionPage() {
     const target = event.currentTarget
     const value = target.value
     target.value = ''
-    const ch = value.slice(-1)
-    if (ch && /[a-z]/i.test(ch)) handleLetter(ch)
+    if (!value) return
+    // 输入框是隐藏的收字符器：正常敲键一次一个字符，但系统输入法、粘贴、
+    // 以及部分安卓键盘会一次塞进多个字符。以前只取最后一个，粘贴 "hello"
+    // 只会输入 o，看起来像「粘贴没反应」。
+    const chars = Array.from(value).filter((ch) => /[a-z]/i.test(ch))
+    if (chars.length === 0) return
+    if (chars.length === 1) {
+      handleLetter(chars[0])
+      return
+    }
+    // 多字符：先在本地缓冲里按顺序对齐，能对上的都算输入，
+    // 第一个对不上的交给 handleLetter 走正常的三次提示逻辑。
+    let buffer = typed
+    let mismatch: string | null = null
+    for (const ch of chars) {
+      const expected = wordLower[buffer.length]
+      if (!expected) break
+      if (ch.toLowerCase() === expected) {
+        buffer += expected
+        continue
+      }
+      mismatch = ch
+      break
+    }
+    if (buffer !== typed) setTyped(buffer)
+    if (mismatch !== null) {
+      setFeedback(`整段粘贴里有一处对不上，从「${buffer.length + 1}」位继续。`)
+      return
+    }
+    if (buffer.length === wordLower.length) finishSpell(buffer, errors, hinted)
   }
 
   const onSpellKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -514,10 +554,10 @@ export function WordSessionPage() {
                 ? 'FROM PAPERS'
                 : deck === 'all'
                   ? 'TODAY REVIEW'
-                  : book === 'all-papers'
-                    ? 'ALL PAPERS'
+                  : book === '2026-06'
+                    ? 'CORE'
                     : book
-                      ? 'CUSTOM'
+                      ? 'WORD BOOK'
                       : 'CORE'} ·{' '}
               {mode === 'spell' ? 'SPELL' : 'RECALL'}
             </span>

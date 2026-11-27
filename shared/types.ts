@@ -9,6 +9,7 @@ export type AttemptStatus = 'in_progress' | 'finished'
 
 export interface UserSettings {
   dailyGoal: number
+  activeBook: string
 }
 
 export interface User {
@@ -75,10 +76,10 @@ export interface QuestionOption {
 }
 
 export interface QuestionExplanation {
-  stemZh: string
-  locate: string
-  why: string
-  trap: string
+  stemZh?: string
+  locate?: string
+  why?: string
+  trap?: string
 }
 
 export interface SectionMeta {
@@ -92,6 +93,29 @@ export interface SectionMeta {
   materials?: string[]
   reference?: string
   keyPoints?: string[]
+  transcript?: string
+  transcriptZh?: string
+  transcripts?: Array<{ label: string; transcript: string }>
+  model?: string
+  modelZh?: string
+  modelKeyWords?: string[]
+}
+
+export type WordBookKind = 'exam' | 'outline' | 'core'
+
+export interface SystemWordBook {
+  id: string
+  title: string
+  subtitle: string
+  level: Level
+  kind: WordBookKind
+  sortOrder: number
+  source: string
+  wordCount: number
+  dueCount: number
+  newCount: number
+  hidden: boolean
+  active: boolean
 }
 
 export interface QuestionPractice {
@@ -292,6 +316,14 @@ export interface DashboardData {
   notebookCount: number
   todayWords: number
   dailyGoal: number
+  wordBook: {
+    id: string
+    title: string
+    total: number
+    learned: number
+    due: number
+    fresh: number
+  } | null
   streak: number
   mastery: number[]
   week: WeekPoint[]
@@ -308,6 +340,11 @@ export interface DashboardData {
     startedAt: string
     finishedAt: string | null
   } | null
+  library: {
+    total: number
+    cet6: number
+    cet4: number
+  }
   papers: {
     finishedAttempts: number
     averageAccuracy: number

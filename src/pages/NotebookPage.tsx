@@ -21,7 +21,7 @@ export function NotebookPage() {
   const [removing, setRemoving] = useState(false)
   const { show } = useToast()
 
-  const items = data?.items ?? []
+  const items = useMemo(() => data?.items ?? [], [data?.items])
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return items
