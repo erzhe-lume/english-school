@@ -1,0 +1,122 @@
+import bcrypt from 'bcryptjs'
+import { Router } from 'express'
+import { z } from 'zod'
+import { db } from '../db'
+import {
+  clearSession,
+  createGuest,
+  currentUser,
+  optionalUser,
+  readSessionUser,
+  requireUser,
+  setSession,
+} from '../auth'
+import { asyncHandler, HttpError } from '../http'
+import { authRateLimit } from '../rate-limit'
+import type { User } from '../../shared/types'
+
+interface UserRow {
+  id: string
+  email: string | null
+  nickname: string
+  is_guest: number
+}
+
+const registerSchema = z.object({
+  email: z.string().trim().email('请输入有效邮箱').max(120),
+  password: z.string().min(8, '密码至少 8 位').max(100),
+  nickname: z.string().trim().min(1, '请填写昵称').max(20),
+})
+
+const loginSchema = z.object({
+  email: z.string().trim().email('请输入有效邮箱').max(120),
+  password: z.string().min(1, '请输入密码').max(100),
+})
+
+function rowToUser(row: UserRow): User {
+  return { id: row.id, email: row.email, nickname: row.nickname, isGuest: Boolean(row.is_guest) }
+}
+
+export const authRouter = Router()
+
+authRouter.get('/me', requireUser, (_req, res) => {
+  res.json({ user: currentUser(res) })
+})
+
+authRouter.post('/guest', (req, res) => {
+  const existing = optionalUser(req, res)
+  if (existing) {
+    res.json({ user: existing })
+    return
+  }
+  const user = createGuest()
+  setSession(res, user.id)
+  res.status(201).json({ user })
+})
+
+authRouter.post(
+  '/register',
+  authRateLimit,
+  asyncHandler(async (req, res) => {
+    const input = registerSchema.parse(req.body)
+    const email = input.email.toLowerCase()
+    const current = readSessionUser(req)
+    if (current && !current.isGuest) {
+      throw new HttpError(409, 'ALREADY_REGISTERED', '当前账号已注册')
+    }
+    const existing = db.prepare('SELECT id FROM users WHERE lower(email) = ?').get(email) as
+      | { id: string }
+      | undefined
+    if (existing && existing.id !== current?.id) {
+      throw new HttpError(409, 'EMAIL_TAKEN', '这个邮箱已经注册过了')
+    }
+
+    const passwordHash = await bcrypt.hash(input.password, 10)
+    const now = new Date().toISOString()
+    let userId: string
+
+    if (current?.isGuest) {
+      db.prepare(
+        'UPDATE users SET email = ?, password_hash = ?, nickname = ?, is_guest = 0 WHERE id = ?',
+      ).run(email, passwordHash, input.nickname, current.id)
+      userId = current.id
+    } else {
+      userId = crypto.randomUUID()
+      db.prepare(
+        'INSERT INTO users (id, email, password_hash, nickname, is_guest, created_at) VALUES (?, ?, ?, ?, 0, ?)',
+      ).run(userId, email, passwordHash, input.nickname, now)
+    }
+
+    setSession(res, userId)
+    const row = db
+      .prepare('SELECT id, email, nickname, is_guest FROM users WHERE id = ?')
+      .get(userId) as UserRow
+    res.status(201).json({ user: rowToUser(row) })
+  }),
+)
+
+authRouter.post(
+  '/login',
+  authRateLimit,
+  asyncHandler(async (req, res) => {
+    const input = loginSchema.parse(req.body)
+    const email = input.email.toLowerCase()
+    const row = db
+      .prepare('SELECT id, email, nickname, is_guest, password_hash FROM users WHERE lower(email) = ?')
+      .get(email) as (UserRow & { password_hash: string | null }) | undefined
+    if (!row || !row.password_hash) {
+      throw new HttpError(401, 'INVALID_CREDENTIALS', '邮箱或密码不正确')
+    }
+    const valid = await bcrypt.compare(input.password, row.password_hash)
+    if (!valid) {
+      throw new HttpError(401, 'INVALID_CREDENTIALS', '邮箱或密码不正确')
+    }
+    setSession(res, row.id)
+    res.json({ user: rowToUser(row) })
+  }),
+)
+
+authRouter.post('/logout', (_req, res) => {
+  clearSession(res)
+  res.status(204).end()
+})

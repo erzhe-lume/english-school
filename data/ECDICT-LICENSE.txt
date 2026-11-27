@@ -1,0 +1,5 @@
+Dictionary data source: ECDICT (MIT License)
+Upstream: https://github.com/skywind3000/ECDICT
+npm wrapper: https://www.npmjs.com/package/ecdict (MIT)
+Packed for this project on 2026-11-27; subset: CET-4/CET-6/KY/IELTS/TOEFL + article vocabulary.
+MIT License text: https://github.com/skywind3000/ECDICT/blob/master/LICENSE

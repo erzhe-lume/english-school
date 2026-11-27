@@ -1,0 +1,49 @@
+export function formatDate(value: string | null): string {
+  if (!value) return '—'
+  const date = new Date(value)
+  return new Intl.DateTimeFormat('zh-CN', {
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(date)
+}
+
+export function formatDuration(ms: number): string {
+  if (!ms) return '0 秒'
+  const totalSeconds = Math.floor(ms / 1000)
+  if (totalSeconds < 60) return `${totalSeconds} 秒`
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = totalSeconds % 60
+  return seconds ? `${minutes} 分 ${seconds} 秒` : `${minutes} 分钟`
+}
+
+export function dueLabel(value: string | null): string {
+  if (!value) return '未安排'
+  const date = new Date(value)
+  const diff = date.getTime() - Date.now()
+  if (diff <= 0) return '现在'
+  const minutes = Math.round(diff / 60000)
+  if (minutes < 60) return `${minutes} 分钟后`
+  const hours = Math.round(minutes / 60)
+  if (hours < 24) return `${hours} 小时后`
+  const days = Math.round(hours / 24)
+  return `${days} 天后`
+}
+
+export function masteryLabel(box: number): string {
+  if (box <= 0) return '待复习'
+  if (box === 1) return '刚记住'
+  if (box === 2) return '有印象'
+  if (box === 3) return '较熟'
+  if (box === 4) return '熟'
+  return '很熟'
+}
+
+export function localTodayLabel(): string {
+  return new Intl.DateTimeFormat('zh-CN', {
+    month: 'long',
+    day: 'numeric',
+    weekday: 'long',
+  }).format(new Date())
+}

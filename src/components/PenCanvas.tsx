@@ -1,0 +1,688 @@
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
+import { api } from '../api'
+import type { AnnotationDoc, AnnotationTargetType, Stroke } from '../../shared/types'
+import {
+  IconEraser,
+  IconHighlighter,
+  IconPen,
+  IconRedo,
+  IconTrash,
+  IconUndo,
+} from './Icons'
+
+type Tool = 'pen' | 'highlighter' | 'eraser'
+type SaveStatus = 'idle' | 'loading' | 'saving' | 'saved' | 'offline'
+type PenColorMode = 'vermilion' | 'ink'
+
+const PEN_WIDTHS = [2, 3, 5] as const
+const PEN_WIDTH_LABELS: Record<number, string> = { 2: '细', 3: '中', 5: '粗' }
+
+const TOOL_META: Record<Exclude<Tool, 'eraser'>, { color: string; width: number }> = {
+  pen: { color: '#b4432f', width: 2.4 },
+  highlighter: { color: '#c08a2e', width: 16 },
+}
+
+function readPenColor(): PenColorMode {
+  try {
+    return localStorage.getItem('es:penColor') === 'ink' ? 'ink' : 'vermilion'
+  } catch {
+    return 'vermilion'
+  }
+}
+
+function readPenWidth(): number {
+  try {
+    const stored = Number(localStorage.getItem('es:penWidth'))
+    return PEN_WIDTHS.includes(stored as (typeof PEN_WIDTHS)[number]) ? stored : 2
+  } catch {
+    return 2
+  }
+}
+
+function penColorValue(mode: PenColorMode): string {
+  if (mode === 'ink') {
+    return document.documentElement.dataset.theme === 'night' ? '#e6ddce' : '#1e1b17'
+  }
+  return '#b4432f'
+}
+
+interface PenStyleState {
+  colorMode: PenColorMode
+  width: number
+}
+
+let penStyleState: PenStyleState = {
+  colorMode: readPenColor(),
+  width: readPenWidth(),
+}
+const penStyleListeners = new Set<() => void>()
+
+function subscribePenStyle(listener: () => void) {
+  penStyleListeners.add(listener)
+  return () => {
+    penStyleListeners.delete(listener)
+  }
+}
+
+function getPenStyle(): PenStyleState {
+  return penStyleState
+}
+
+function updatePenStyle(next: Partial<PenStyleState>) {
+  penStyleState = { ...penStyleState, ...next }
+  if (next.colorMode) {
+    try {
+      localStorage.setItem('es:penColor', next.colorMode)
+    } catch {
+      // The current session still uses the new choice.
+    }
+  }
+  if (next.width) {
+    try {
+      localStorage.setItem('es:penWidth', String(next.width))
+    } catch {
+      // The current session still uses the new choice.
+    }
+  }
+  penStyleListeners.forEach((listener) => listener())
+}
+
+
+function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke, width: number, height: number) {
+  if (!stroke.points.length) return
+  const points = stroke.points
+  ctx.save()
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.strokeStyle = stroke.tool === 'highlighter' ? 'rgba(192, 138, 46, 0.26)' : stroke.color
+  ctx.fillStyle = stroke.tool === 'highlighter' ? 'rgba(192, 138, 46, 0.26)' : stroke.color
+  ctx.lineWidth = stroke.tool === 'highlighter' ? Math.max(10, stroke.width) : Math.max(1.2, stroke.width)
+  if (stroke.tool === 'highlighter') ctx.globalCompositeOperation = 'multiply'
+
+  const pointAt = (point: number[]) => [point[0] * width, point[1] * height] as const
+
+  if (points.length === 1) {
+    const [x, y] = pointAt(points[0])
+    ctx.beginPath()
+    ctx.arc(x, y, ctx.lineWidth / 2, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+    return
+  }
+
+  ctx.beginPath()
+  const [startX, startY] = pointAt(points[0])
+  ctx.moveTo(startX, startY)
+  for (let index = 1; index < points.length - 1; index += 1) {
+    const [x, y] = pointAt(points[index])
+    const [nextX, nextY] = pointAt(points[index + 1])
+    ctx.quadraticCurveTo(x, y, (x + nextX) / 2, (y + nextY) / 2)
+  }
+  const [lastX, lastY] = pointAt(points[points.length - 1])
+  ctx.lineTo(lastX, lastY)
+  ctx.stroke()
+  ctx.restore()
+}
+
+function strokeNear(
+  stroke: Stroke,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  threshold: number,
+) {
+  const thresholdSq = threshold * threshold
+  for (const point of stroke.points) {
+    const dx = (point[0] - x) * width
+    const dy = (point[1] - y) * height
+    if (dx * dx + dy * dy <= thresholdSq) return true
+  }
+  return false
+}
+
+function localKey(targetType: AnnotationTargetType, targetId: string) {
+  return `es:annotation:${targetType}:${targetId}`
+}
+
+interface StoredAnnotation {
+  savedAt: number
+  data: AnnotationDoc
+}
+
+export function PenCanvas({
+  targetType,
+  targetId,
+  className = '',
+  requireActivation = false,
+  active: controlledActive,
+  onActiveChange,
+  showTrigger = true,
+  children,
+}: {
+  targetType: AnnotationTargetType
+  targetId: string
+  className?: string
+  requireActivation?: boolean
+  active?: boolean
+  onActiveChange?: (active: boolean) => void
+  showTrigger?: boolean
+  children: ReactNode
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const toolbarWrapRef = useRef<HTMLDivElement>(null)
+  const [strokes, setStrokes] = useState<Stroke[]>([])
+  const strokesRef = useRef<Stroke[]>([])
+  const liveRef = useRef<Stroke | null>(null)
+  const undoRef = useRef<Stroke[][]>([])
+  const redoRef = useRef<Stroke[][]>([])
+  const [undoDepth, setUndoDepth] = useState(0)
+  const [redoDepth, setRedoDepth] = useState(0)
+  const [size, setSize] = useState({ w: 0, h: 0 })
+  const [internalActive, setInternalActive] = useState(false)
+  const active = controlledActive ?? internalActive
+  const changeActive = (next: boolean) => {
+    if (controlledActive === undefined) setInternalActive(next)
+    onActiveChange?.(next)
+  }
+  const [tool, setTool] = useState<Tool>('pen')
+  const [status, setStatus] = useState<SaveStatus>('loading')
+  const [hasLocal, setHasLocal] = useState(false)
+  const { colorMode: penColorMode, width: penWidth } = useSyncExternalStore(
+    subscribePenStyle,
+    getPenStyle,
+    getPenStyle,
+  )
+  const [penOptionsOpen, setPenOptionsOpen] = useState(false)
+  const drawingRef = useRef<{
+    pointerId: number
+    eraser: boolean
+    changed: boolean
+    snapshot: Stroke[]
+  } | null>(null)
+  const rafRef = useRef(false)
+  const saveTimerRef = useRef<number | null>(null)
+  const suppressClickRef = useRef(false)
+  const key = useMemo(() => localKey(targetType, targetId), [targetType, targetId])
+
+  useEffect(() => {
+    if (!penOptionsOpen) return
+    const closeOnOutside = (event: PointerEvent) => {
+      if (!toolbarWrapRef.current?.contains(event.target as Node)) setPenOptionsOpen(false)
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPenOptionsOpen(false)
+    }
+    document.addEventListener('pointerdown', closeOnOutside)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutside)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [penOptionsOpen])
+
+  useEffect(() => {
+    if (!active) setPenOptionsOpen(false)
+  }, [active])
+
+  const redraw = useCallback(() => {
+    const canvas = canvasRef.current
+    if (!canvas || !size.w || !size.h) return
+    const dpr = window.devicePixelRatio || 1
+    const pixelWidth = Math.max(1, Math.round(size.w * dpr))
+    const pixelHeight = Math.max(1, Math.round(size.h * dpr))
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.clearRect(0, 0, size.w, size.h)
+    for (const stroke of strokesRef.current) drawStroke(ctx, stroke, size.w, size.h)
+    if (liveRef.current) drawStroke(ctx, liveRef.current, size.w, size.h)
+  }, [size])
+
+  const scheduleRedraw = useCallback(() => {
+    if (rafRef.current) return
+    rafRef.current = true
+    requestAnimationFrame(() => {
+      rafRef.current = false
+      redraw()
+    })
+  }, [redraw])
+
+  const applyStrokes = useCallback(
+    (next: Stroke[]) => {
+      strokesRef.current = next
+      setStrokes(next)
+      setHasLocal(next.length > 0)
+      scheduleRedraw()
+    },
+    [scheduleRedraw],
+  )
+
+  const scheduleSave = useCallback(
+    (next: Stroke[]) => {
+      const data: AnnotationDoc = {
+        version: 1,
+        size: { w: Math.max(1, Math.round(size.w)), h: Math.max(1, Math.round(size.h)) },
+        strokes: next,
+      }
+      try {
+        const stored: StoredAnnotation = { savedAt: Date.now(), data }
+        localStorage.setItem(key, JSON.stringify(stored))
+        setHasLocal(next.length > 0)
+      } catch {
+        // Private modes may block storage; server sync is still attempted.
+      }
+      setStatus('saving')
+      if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current)
+      saveTimerRef.current = window.setTimeout(() => {
+        api.annotations
+          .save(targetType, targetId, data)
+          .then(() => setStatus('saved'))
+          .catch(() => setStatus('offline'))
+      }, 650)
+    },
+    [key, size.h, size.w, targetId, targetType],
+  )
+
+  const pushUndo = useCallback((snapshot: Stroke[]) => {
+    undoRef.current.push(snapshot)
+    if (undoRef.current.length > 40) undoRef.current.shift()
+    redoRef.current = []
+    setUndoDepth(undoRef.current.length)
+    setRedoDepth(0)
+  }, [])
+
+  const commit = useCallback(
+    (next: Stroke[], record = true) => {
+      if (record) pushUndo(strokesRef.current)
+      applyStrokes(next)
+      scheduleSave(next)
+    },
+    [applyStrokes, pushUndo, scheduleSave],
+  )
+
+  useEffect(() => {
+    strokesRef.current = strokes
+    scheduleRedraw()
+  }, [strokes, scheduleRedraw])
+
+  useEffect(() => {
+    const element = wrapRef.current
+    if (!element) return
+    const update = () => {
+      const width = Math.max(1, element.clientWidth)
+      const height = Math.max(1, element.scrollHeight)
+      setSize((current) =>
+        current.w === width && current.h === height ? current : { w: width, h: height },
+      )
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    let alive = true
+    undoRef.current = []
+    redoRef.current = []
+    setUndoDepth(0)
+    setRedoDepth(0)
+    applyStrokes([])
+    setStatus('loading')
+
+    let local: StoredAnnotation | null = null
+    try {
+      const raw = localStorage.getItem(key)
+      if (raw) local = JSON.parse(raw) as StoredAnnotation
+    } catch {
+      local = null
+    }
+    if (local?.data?.version === 1 && Array.isArray(local.data.strokes)) {
+      applyStrokes(local.data.strokes)
+      setStatus('saved')
+    }
+
+    api.annotations
+      .get(targetType, targetId)
+      .then((response) => {
+        if (!alive) return
+        const serverTime = response.updatedAt ? Date.parse(response.updatedAt) : 0
+        if (response.data && (!local || serverTime > local.savedAt)) {
+          applyStrokes(response.data.strokes)
+          try {
+            localStorage.setItem(key, JSON.stringify({ savedAt: serverTime, data: response.data }))
+          } catch {
+            // ignore
+          }
+          setStatus('saved')
+        } else if (local?.data && (!response.data || local.savedAt > serverTime)) {
+          api.annotations
+            .save(targetType, targetId, local.data)
+            .then(() => setStatus('saved'))
+            .catch(() => setStatus('offline'))
+        } else {
+          setStatus('saved')
+        }
+      })
+      .catch(() => {
+        if (alive) setStatus(local ? 'offline' : 'idle')
+      })
+
+    return () => {
+      alive = false
+      if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current)
+    }
+  }, [applyStrokes, key, targetId, targetType])
+
+  const pointFromClient = (clientX: number, clientY: number) => {
+    const element = wrapRef.current
+    if (!element) return null
+    const rect = element.getBoundingClientRect()
+    if (!rect.width || !rect.height) return null
+    return {
+      x: Math.min(1, Math.max(0, (clientX - rect.left) / rect.width)),
+      y: Math.min(1, Math.max(0, (clientY - rect.top) / rect.height)),
+    }
+  }
+
+  const eraseAt = (x: number, y: number) => {
+    const current = strokesRef.current
+    const next = current.filter((stroke) => !strokeNear(stroke, x, y, size.w, size.h, 13))
+    if (next.length === current.length) return
+    if (drawingRef.current && !drawingRef.current.changed) {
+      pushUndo(drawingRef.current.snapshot)
+      drawingRef.current.changed = true
+    }
+    applyStrokes(next)
+    scheduleSave(next)
+  }
+
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const target = event.target as HTMLElement
+    if (target.closest('[data-no-annotate]')) return
+    if (!active && (requireActivation || event.pointerType !== 'pen')) return
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    const point = pointFromClient(event.clientX, event.clientY)
+    if (!point) return
+
+    event.preventDefault()
+    event.stopPropagation()
+    suppressClickRef.current = true
+    wrapRef.current?.setPointerCapture(event.pointerId)
+
+    if (tool === 'eraser') {
+      drawingRef.current = {
+        pointerId: event.pointerId,
+        eraser: true,
+        changed: false,
+        snapshot: strokesRef.current,
+      }
+      eraseAt(point.x, point.y)
+      return
+    }
+
+    const meta =
+      tool === 'pen'
+        ? { color: penColorValue(penColorMode), width: penWidth }
+        : TOOL_META[tool]
+    const stroke: Stroke = {
+      id: `s_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      tool,
+      color: meta.color,
+      width: meta.width,
+      points: [[point.x, point.y]],
+    }
+    liveRef.current = stroke
+    drawingRef.current = {
+      pointerId: event.pointerId,
+      eraser: false,
+      changed: true,
+      snapshot: strokesRef.current,
+    }
+    scheduleRedraw()
+  }
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drawing = drawingRef.current
+    if (!drawing || drawing.pointerId !== event.pointerId) return
+    event.preventDefault()
+    event.stopPropagation()
+    const native = event.nativeEvent
+    const events =
+      typeof native.getCoalescedEvents === 'function' ? native.getCoalescedEvents() : [native]
+    for (const item of events) {
+      const point = pointFromClient(item.clientX, item.clientY)
+      if (!point) continue
+      if (drawing.eraser) {
+        eraseAt(point.x, point.y)
+      } else if (liveRef.current) {
+        liveRef.current.points.push([point.x, point.y])
+      }
+    }
+    scheduleRedraw()
+  }
+
+  const finishPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drawing = drawingRef.current
+    if (!drawing || drawing.pointerId !== event.pointerId) return
+    if (!drawing.eraser && liveRef.current) {
+      const stroke = liveRef.current
+      liveRef.current = null
+      commit([...strokesRef.current, stroke])
+    }
+    drawingRef.current = null
+    if (wrapRef.current?.hasPointerCapture(event.pointerId)) {
+      wrapRef.current.releasePointerCapture(event.pointerId)
+    }
+    scheduleRedraw()
+    window.setTimeout(() => {
+      suppressClickRef.current = false
+    }, 120)
+  }
+
+  const choosePenColor = (mode: PenColorMode) => {
+    updatePenStyle({ colorMode: mode })
+  }
+
+  const choosePenWidth = (width: number) => {
+    updatePenStyle({ width })
+  }
+
+  const undo = () => {
+    const previous = undoRef.current.pop()
+    if (!previous) return
+    redoRef.current.push(strokesRef.current)
+    setUndoDepth(undoRef.current.length)
+    setRedoDepth(redoRef.current.length)
+    applyStrokes(previous)
+    scheduleSave(previous)
+  }
+
+  const redo = () => {
+    const next = redoRef.current.pop()
+    if (!next) return
+    undoRef.current.push(strokesRef.current)
+    setUndoDepth(undoRef.current.length)
+    setRedoDepth(redoRef.current.length)
+    applyStrokes(next)
+    scheduleSave(next)
+  }
+
+  const clear = () => {
+    if (!strokesRef.current.length) return
+    if (!window.confirm('清空这一块的批注？这个动作可以撤销。')) return
+    commit([], true)
+    setHasLocal(false)
+  }
+
+  const statusLabel =
+    status === 'saving'
+      ? '保存中…'
+      : status === 'offline'
+        ? '离线保存'
+        : status === 'loading'
+          ? '载入中…'
+          : hasLocal
+            ? '已保存'
+            : ''
+
+  return (
+    <div
+      ref={wrapRef}
+      className={`pen-area${active ? ' is-annotating' : ''}${showTrigger ? '' : ' no-trigger'} ${className}`}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={finishPointer}
+      onPointerCancel={finishPointer}
+      onClickCapture={(event) => {
+        const target = event.target as HTMLElement
+        if (target.closest('[data-no-annotate]')) return
+        if (active || suppressClickRef.current) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+      }}
+      style={{ touchAction: active ? 'none' : undefined }}
+    >
+      <canvas ref={canvasRef} className="pen-canvas" aria-hidden="true" />
+      {children}
+
+      <div className="pen-toolbar-wrap" data-no-annotate ref={toolbarWrapRef}>
+        {active ? (
+          <>
+            <div className="pen-toolbar" role="toolbar" aria-label="批注工具">
+              <button
+                className={`tool-button${tool === 'pen' ? ' active' : ''}`}
+                onClick={() => setTool('pen')}
+                aria-label="钢笔"
+                title="钢笔"
+              >
+                <IconPen />
+              </button>
+              <button
+                className={`tool-button highlight${tool === 'highlighter' ? ' active' : ''}`}
+                onClick={() => setTool('highlighter')}
+                aria-label="荧光笔"
+                title="荧光笔"
+              >
+                <IconHighlighter />
+              </button>
+              <button
+                className={`tool-button${tool === 'eraser' ? ' active' : ''}`}
+                onClick={() => setTool('eraser')}
+                aria-label="橡皮"
+                title="橡皮"
+              >
+                <IconEraser />
+              </button>
+              <button
+                type="button"
+                className={`tool-button pen-style-trigger${penOptionsOpen ? ' active' : ''}`}
+                onClick={() => setPenOptionsOpen((value) => !value)}
+                aria-label="钢笔颜色和粗细"
+                aria-expanded={penOptionsOpen}
+                title="钢笔颜色和粗细"
+              >
+                <span
+                  className="pen-style-swatch"
+                  style={{
+                    background: penColorValue(penColorMode),
+                    width: `${6 + penWidth}px`,
+                    height: `${6 + penWidth}px`,
+                  }}
+                />
+              </button>
+              <span className="tool-divider" />
+              <button className="tool-button" onClick={undo} disabled={!undoDepth} aria-label="撤销" title="撤销">
+                <IconUndo />
+              </button>
+              <button className="tool-button" onClick={redo} disabled={!redoDepth} aria-label="重做" title="重做">
+                <IconRedo />
+              </button>
+              <button className="tool-button danger" onClick={clear} disabled={!strokes.length} aria-label="清空批注" title="清空">
+                <IconTrash />
+              </button>
+              <span className="toolbar-status">{statusLabel}</span>
+              <button className="tool-done" onClick={() => changeActive(false)}>
+                完成
+              </button>
+            </div>
+            {penOptionsOpen ? (
+              <div className="pen-options" role="group" aria-label="钢笔颜色和粗细">
+                <div className="pen-option-row">
+                  <span className="pen-option-label">颜色</span>
+                  <div className="pen-option-group">
+                    <button
+                      type="button"
+                      className={`pen-color-chip${penColorMode === 'vermilion' ? ' active' : ''}`}
+                      onClick={() => choosePenColor('vermilion')}
+                      aria-pressed={penColorMode === 'vermilion'}
+                    >
+                      <span className="pen-color-dot" style={{ background: '#b4432f' }} />
+                      朱红
+                    </button>
+                    <button
+                      type="button"
+                      className={`pen-color-chip${penColorMode === 'ink' ? ' active' : ''}`}
+                      onClick={() => choosePenColor('ink')}
+                      aria-pressed={penColorMode === 'ink'}
+                      title="随主题墨色"
+                    >
+                      <span
+                        className="pen-color-dot"
+                        style={{ background: penColorValue('ink') }}
+                      />
+                      墨色
+                    </button>
+                  </div>
+                </div>
+                <div className="pen-option-row">
+                  <span className="pen-option-label">粗细</span>
+                  <div className="pen-option-group">
+                    {PEN_WIDTHS.map((value) => (
+                      <button
+                        type="button"
+                        className={`pen-width-chip${penWidth === value ? ' active' : ''}`}
+                        key={value}
+                        onClick={() => choosePenWidth(value)}
+                        aria-pressed={penWidth === value}
+                        aria-label={`${PEN_WIDTH_LABELS[value]}笔`}
+                        title={`${PEN_WIDTH_LABELS[value]}笔`}
+                      >
+                        <span
+                          className="pen-width-line"
+                          style={{ height: `${value}px` }}
+                        />
+                        {PEN_WIDTH_LABELS[value]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <p className="pen-options-note">只影响之后画下的钢笔。</p>
+              </div>
+            ) : null}
+          </>
+        ) : (
+          showTrigger ? (
+            <button className="pen-toggle" onClick={() => changeActive(true)} aria-pressed={false}>
+              <IconPen />
+              <span>批注</span>
+              {strokes.length ? <em>{strokes.length}</em> : null}
+            </button>
+          ) : null
+        )}
+      </div>
+
+      {active ? (
+        <div className="pen-mode-hint" data-no-annotate>
+          批注中 · 完成后可作答
+        </div>
+      ) : null}
+    </div>
+  )
+}

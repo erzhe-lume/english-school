@@ -1,0 +1,12 @@
+node_modules
+dist
+.screenshots*/
+.notes/
+.tmp-dict/
+server/data/*.db
+server/data/*.db-*
+data/source/*.txt
+data/source/*.html
+data/source/*.pdf
+.env
+*.local
