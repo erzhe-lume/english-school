@@ -146,6 +146,8 @@ export const api = {
     login: (input: { email: string; password: string }) =>
       request<{ user: User }>('/auth/login', { method: 'POST', body: input }),
     logout: () => request<void>('/auth/logout', { method: 'POST' }),
+    // 让所有已登录设备失效（令牌版本 +1），当前这台随后切回游客
+    logoutAll: () => request<void>('/auth/logout-all', { method: 'POST' }),
   },
   dashboard: {
     get: () => request<{ dashboard: DashboardData }>('/dashboard'),

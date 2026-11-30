@@ -19,6 +19,7 @@ interface UserRow {
   email: string | null
   nickname: string
   is_guest: number
+  token_version: number
 }
 
 function toUser(row: UserRow): User {
@@ -30,8 +31,17 @@ function toUser(row: UserRow): User {
   }
 }
 
+/** 读当前令牌版本；账号不存在时按 0 处理（新注册的账号就是 0）。 */
+function tokenVersionOf(userId: string): number {
+  const row = db.prepare('SELECT token_version FROM users WHERE id = ?').get(userId) as
+    | { token_version: number }
+    | undefined
+  return row?.token_version ?? 0
+}
+
 export function setSession(res: Response, userId: string) {
-  const token = jwt.sign({ uid: userId }, SECRET, { expiresIn: '30d' })
+  // 把版本号签进 token：只要库里 +1，所有旧 cookie 立刻失效（「退出所有设备」）。
+  const token = jwt.sign({ uid: userId, v: tokenVersionOf(userId) }, SECRET, { expiresIn: '30d' })
   res.cookie(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
@@ -39,6 +49,15 @@ export function setSession(res: Response, userId: string) {
     maxAge: MAX_AGE,
     path: '/',
   })
+}
+
+/**
+ * 让这个账号所有已签发的会话失效（改密码、「退出所有设备」时调用）。
+ * 返回新版本号，调用方可以据此重新签发当前设备的 cookie。
+ */
+export function bumpTokenVersion(userId: string): number {
+  db.prepare('UPDATE users SET token_version = token_version + 1 WHERE id = ?').run(userId)
+  return tokenVersionOf(userId)
 }
 
 export function clearSession(res: Response) {
@@ -49,12 +68,15 @@ export function readSessionUser(req: Request): User | null {
   const token = req.cookies?.[SESSION_COOKIE] as string | undefined
   if (!token) return null
   try {
-    const payload = jwt.verify(token, SECRET) as { uid?: string }
+    const payload = jwt.verify(token, SECRET) as { uid?: string; v?: number }
     if (!payload.uid) return null
     const row = db
-      .prepare('SELECT id, email, nickname, is_guest FROM users WHERE id = ?')
+      .prepare('SELECT id, email, nickname, is_guest, token_version FROM users WHERE id = ?')
       .get(payload.uid) as UserRow | undefined
-    return row ? toUser(row) : null
+    if (!row) return null
+    // 升级前签发的 token 没有 v 字段，按 0 处理：只要账号没被 +1 就继续有效。
+    if ((payload.v ?? 0) !== row.token_version) return null
+    return toUser(row)
   } catch {
     return null
   }

@@ -1,37 +1,12 @@
-import type { ReactNode } from 'react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
 import { localTodayLabel } from '../lib/format'
 import { readSetting, writeSetting } from '../lib/storage'
-import { WeekChart, QuadrantGrid } from '../components/Charts'
-import { CardHead, ErrorState, LoadingBlock, PageHeader, StatTile, Tag } from '../components/ui'
-import { IconArrowRight, IconBook, IconCheck, IconNotebook, IconPaper } from '../components/Icons'
-
-/** 首页底部的三个快捷入口：结构一致，只在图标与文案上不同。 */
-function QuickLink({
-  to,
-  icon,
-  title,
-  note,
-}: {
-  to: string
-  icon: ReactNode
-  title: string
-  note: string
-}) {
-  return (
-    <Link className="quick-link" to={to}>
-      {icon}
-      <span>
-        <strong>{title}</strong>
-        <small>{note}</small>
-      </span>
-      <IconArrowRight />
-    </Link>
-  )
-}
+import { WeekChart } from '../components/Charts'
+import { CardHead, ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
+import { IconArrowRight, IconCheck, IconNotebook, IconPaper } from '../components/Icons'
 
 /** 首页的「起步三步」只看这三件事有没有做过，不记录更多状态。 */
 const ONBOARDING_KEY = 'es:onboardingDismissed'
@@ -147,7 +122,7 @@ export function TodayPage() {
                     : '把日期改成下一次考试，倒计时会重新开始'}
             </span>
           </div>
-          <Link className="btn btn-ghost small" to="/settings">
+          <Link className="btn btn-ghost small" to="/me">
             改日期
           </Link>
         </section>
@@ -190,8 +165,8 @@ export function TodayPage() {
           </p>
           <p className="micro-note">
             每天能复习多少由「复习配额」（现在 {data.reviewQuota.cap} 个）决定，
-            <Link className="text-link" to="/settings">
-              去设置里改
+            <Link className="text-link" to="/me">
+              去「我的」里改
             </Link>
             ；生词本里加的也会自动排进这条队列。
           </p>
@@ -284,50 +259,16 @@ export function TodayPage() {
         </div>
       </section>
 
-      <section className="today-lower">
-        <article className="card chart-card">
-          <CardHead eyebrow="LAST 7 DAYS" aside={<span className="muted small">单词与题目</span>} />
-          <WeekChart data={data.week} />
-        </article>
-
-        <aside className="today-stats">
-          <StatTile label="连续学习" value={`${data.streak} 天`} hint="今天做一题也算" accent />
-          <StatTile
-            label="今日单词"
-            value={data.todayWords}
-            hint={unlimitedGoal ? '目标不限' : `目标 ${data.dailyGoal}`}
-          />
-          <StatTile
-            label="真题完成"
-            value={data.papers.finishedAttempts}
-            hint={`平均正确率 ${data.papers.averageAccuracy}%`}
-          />
-          <StatTile label="生词本" value={data.notebookCount} hint="来自真题" />
-        </aside>
-      </section>
-
-      <section className="card confidence-card">
-        <CardHead eyebrow="CONFIDENCE" aside={<span className="muted small">你标过的「不确定」</span>} />
-        <QuadrantGrid quadrants={data.papers.quadrants} />
-        <p className="micro-note">
-          「稳错」最值得回看；「蒙对」是边界题，下一次还会摇摆。
-        </p>
-      </section>
-
-      <section className="today-links" aria-label="快捷入口">
-        <QuickLink
-          to="/words"
-          icon={<IconBook />}
-          title="单词"
-          note={`${data.wordBook?.title ?? '词书'} · ${data.dueWords + data.newWords} 词待学`}
+      <section className="card chart-card today-chart">
+        <CardHead
+          eyebrow="LAST 7 DAYS"
+          aside={
+            <span className="muted small">
+              连续 {data.streak} 天 · 真题 {data.papers.finishedAttempts} 套 · 生词 {data.notebookCount} 个
+            </span>
+          }
         />
-        <QuickLink
-          to="/papers"
-          icon={<IconPaper />}
-          title="真题"
-          note={`六级 ${data.library.cet6} 套 · 四级 ${data.library.cet4} 套`}
-        />
-        <QuickLink to="/notebook" icon={<IconNotebook />} title="生词本" note="带着原句回来复习" />
+        <WeekChart data={data.week} />
       </section>
     </div>
   )

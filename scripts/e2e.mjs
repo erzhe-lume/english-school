@@ -168,6 +168,14 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
 async function run(browser, base, dbPath) {
   const page = await browser.newPage()
+  // 开始页只在「第一次打开」时出现；用例每次都连新 context，所以先标成已进过。
+  await page.evaluateOnNewDocument(() => {
+    try {
+      localStorage.setItem('es:entered', '1')
+    } catch {
+      /* 隐私模式下写不进就算了 */
+    }
+  })
   await page.setViewport({ width: 1280, height: 900 })
   const consoleErrors = []
   const unauthorized = []
@@ -193,8 +201,45 @@ async function run(browser, base, dbPath) {
   await page.waitForSelector('.page-header h1', { timeout: 15_000 })
   const heading = await page.$eval('.page-header h1', (el) => (el.textContent || '').trim())
   check('首页标题非空', heading.length > 0, heading)
-  const quickLinks = await page.$$eval('.quick-link', (nodes) => nodes.length).catch(() => 0)
-  check('首页快捷入口 ≥ 3', quickLinks >= 3, `实际 ${quickLinks}`)
+  // 首页已经收掉了那排快捷入口（导航里都有），改为验收现在的三段结构：
+  // 今日计划 + 继续上次、7 天趋势卡，并且四象限移到了统计页。
+  const homeShape = await page.evaluate(() => ({
+    grid: document.querySelectorAll('.today-grid .card').length,
+    chart: Boolean(document.querySelector('.today-chart')),
+    quadrant: Boolean(document.querySelector('.confidence-card')),
+    onboarding: Boolean(document.querySelector('.onboarding-card')),
+  }))
+  check('首页有今日计划与继续上次', homeShape.grid >= 2, String(homeShape.grid))
+  check('首页保留 7 天趋势', homeShape.chart)
+  check('首页不再放四象限', !homeShape.quadrant)
+
+  // 我的：四张入口卡 + 账号卡；旧址 /settings 重定向过来
+  await page.goto(`${base}/me`, { waitUntil: 'networkidle2' })
+  await page.waitForSelector('.me-links', { timeout: 15_000 })
+  const meShape = await page.evaluate(() => ({
+    links: document.querySelectorAll('.me-link').length,
+    donate: Boolean(document.querySelector('.me-donate-card .donate-qr')),
+    title: (document.querySelector('.page-header h1')?.textContent || '').trim(),
+  }))
+  check('我的页有四张入口卡', meShape.links === 4, String(meShape.links))
+  check('我的页有赞赏码位', meShape.donate)
+  check('我的页标题是「我的」', meShape.title === '我的', meShape.title)
+
+  await page.goto(`${base}/settings`, { waitUntil: 'networkidle2' })
+  await page.waitForSelector('.me-links', { timeout: 15_000 })
+  check('/settings 重定向到 /me', page.url().endsWith('/me'), page.url())
+
+  // 开始页：只拦第一次；这个用例里已预置 es:entered，所以直接打开 /welcome 看版式
+  await page.goto(`${base}/welcome`, { waitUntil: 'networkidle2' })
+  await page.waitForSelector('.landing', { timeout: 15_000 })
+  const landing = await page.evaluate(() => ({
+    h1: (document.querySelector('.landing h1')?.textContent || '').replace(/\s+/g, ''),
+    facts: document.querySelectorAll('.landing-facts strong').length,
+    nav: document.querySelectorAll('.mobile-nav, .side-nav').length,
+  }))
+  check('开始页标题在', landing.h1.includes('把真题做穿'), landing.h1)
+  check('开始页四个数字位', landing.facts === 4, String(landing.facts))
+  check('开始页不带应用外框', landing.nav === 0, String(landing.nav))
 
   console.log('\n[2] 单词会话能进入')
   await page.goto(`${base}/words`, { waitUntil: 'networkidle2' })

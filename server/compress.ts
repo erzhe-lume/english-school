@@ -68,14 +68,14 @@ export function cacheHeaders(req: Request, res: Response, next: NextFunction): v
   const url = req.path
   if (url.startsWith('/api/')) {
     res.setHeader('Cache-Control', 'no-store')
-  } else if (url.startsWith('/assets/')) {
-    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
   } else if (url === '/sw.js') {
     res.setHeader('Cache-Control', 'no-cache')
   } else if (url === '/' || url === '/index.html' || !path.extname(url)) {
     // SPA 入口与其回退：手动带 hash 的资源可以长缓存，入口必须回源校验
     res.setHeader('Cache-Control', 'no-cache')
   }
+  // /assets/* 的 immutable 由挂载点自己给（server/index.ts），不在这里统一发：
+  // 这一层无法判断文件是否真的存在，缺文件时会连 404 一起缓存一年。
   next()
 }
 

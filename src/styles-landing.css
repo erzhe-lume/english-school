@@ -1,0 +1,308 @@
+/* 开始页 ---------------------------------------------------------------
+   这一页在 <Layout> 之外（没有侧栏、没有底部导航），所以选择器统一带 .landing
+   前缀，避免和主界面的卡片样式互相污染。颜色一律取主题变量，夜间模式自动跟随。 */
+
+.landing {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 520px at 12% -8%, var(--vermilion-wash), transparent 62%),
+    radial-gradient(900px 480px at 92% 4%, var(--amber-wash), transparent 58%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+.landing-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 26px clamp(20px, 5vw, 40px) 56px;
+}
+
+.landing-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.landing-seal {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+  background: var(--vermilion);
+  color: #fdf8ef;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1;
+  transform: rotate(-3deg);
+  box-shadow: 0 2px 6px rgba(143, 47, 34, 0.28);
+}
+
+.landing-brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+}
+
+.landing-brand-text em {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: var(--sz-10);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.landing-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.landing-textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-soft);
+  font-size: var(--sz-125);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.landing-textlink:hover {
+  color: var(--accent-text);
+  border-bottom-color: currentColor;
+}
+
+.landing-eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: var(--sz-10);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.landing-hero {
+  padding: clamp(40px, 9vh, 96px) 0 clamp(28px, 5vh, 48px);
+  max-width: 780px;
+}
+
+.landing-hero h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6.2vw, 4rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.landing-lede {
+  margin: 22px 0 0;
+  max-width: 40em;
+  font-size: var(--sz-15);
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.landing-cta {
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: var(--sz-14);
+}
+
+.landing-fine {
+  margin: 16px 0 0;
+  font-size: var(--sz-12);
+  color: var(--ink-faint);
+}
+
+.landing-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.landing-facts > div {
+  display: grid;
+  gap: 4px;
+}
+
+.landing-facts strong {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-facts span {
+  font-size: var(--sz-12);
+  color: var(--ink-faint);
+}
+
+.landing-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 34px);
+  padding: clamp(30px, 6vh, 54px) 0;
+}
+
+.landing-notes h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: var(--sz-17);
+  font-weight: 600;
+}
+
+.landing-notes p {
+  margin: 0;
+  font-size: var(--sz-125);
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.landing-donate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px clamp(20px, 3vw, 30px);
+  border: 1px dashed var(--line-strong);
+  border-radius: 6px;
+  background: var(--paper-raised);
+}
+
+.landing-donate-copy {
+  max-width: 34em;
+}
+
+.landing-donate-copy h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: var(--sz-19);
+  font-weight: 600;
+}
+
+.landing-donate-copy p {
+  margin: 0;
+  font-size: var(--sz-125);
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.landing-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: var(--sz-11);
+  color: var(--ink-faint);
+}
+
+/* 赞赏码（开始页与「我的」共用） */
+.donate-qr {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.donate-qr img,
+.donate-qr-empty {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.donate-qr-empty {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: var(--paper-deep);
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.donate-qr-empty span {
+  font-family: var(--font-serif);
+  font-size: var(--sz-15);
+  letter-spacing: 0.14em;
+}
+
+.donate-qr-empty small {
+  font-size: var(--sz-10);
+}
+
+.donate-qr figcaption {
+  font-size: var(--sz-11);
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  /* 手机层（.app-shell）管不到开始页，这里单独把 10px 的几个小字抬到 11px */
+  .landing .landing-eyebrow,
+  .landing .landing-fine,
+  .landing .landing-facts span,
+  .landing .landing-foot,
+  .landing .donate-qr figcaption,
+  .landing .donate-qr-empty small,
+  .landing .landing-brand-text em {
+    font-size: var(--sz-11);
+  }
+}
+
+@media (max-width: 720px) {
+  .landing-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  .landing-notes {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .landing-hero h1 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .landing-actions .landing-cta {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .landing-donate {
+    justify-content: center;
+    text-align: center;
+  }
+}

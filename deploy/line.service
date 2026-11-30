@@ -1,0 +1,33 @@
+[Unit]
+Description=过线 The Line（Node + SQLite）
+Documentation=file:///srv/english/docs/部署.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=line
+Group=line
+WorkingDirectory=/srv/english
+EnvironmentFile=/srv/english/.env
+Environment=NODE_ENV=production
+# 直接跑 node + tsx，不套 npm：npm 不转发信号，SIGTERM 时会硬杀，WAL 来不及收尾
+ExecStart=/usr/bin/node --import tsx /srv/english/server/index.ts
+Restart=always
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+# 只允许写库目录、备份目录和音频目录（单词录音脚本会写 data/audio/words）
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+ReadWritePaths=/srv/english/server/data /srv/english/backups /srv/english/data/audio
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=line
+
+[Install]
+WantedBy=multi-user.target

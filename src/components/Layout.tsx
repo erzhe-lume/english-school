@@ -14,7 +14,6 @@ import {
   IconNotebook,
   IconPaper,
   IconSearch,
-  IconSettings,
   IconSun,
   IconUser,
 } from './Icons'
@@ -27,7 +26,7 @@ const NAV: Array<{ to: string; label: string; icon: typeof IconHome; end?: boole
   { to: '/mistakes', label: '错题', icon: IconFlame },
   { to: '/notebook', label: '生词本', icon: IconNotebook },
   { to: '/stats', label: '统计', icon: IconChart },
-  { to: '/settings', label: '设置', icon: IconSettings },
+  { to: '/me', label: '我的', icon: IconUser },
 ]
 
 // 手机底部只有 7 格：词典留在单词页里作二级入口，其余七个一级页各占一格。
@@ -181,7 +180,7 @@ export function Layout() {
       </main>
 
       <footer className="site-footer">
-        <span>题库：四六级历年真题 · 本地个人练习</span>
+        <span>过线 · The Line</span>
         <span>读一页，记一个词。</span>
       </footer>
 

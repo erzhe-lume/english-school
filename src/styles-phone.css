@@ -1,0 +1,101 @@
+/*
+ * 手机（≤640px）单文件调节层。
+ *
+ * 只在窄屏生效，靠加载顺序压过 styles.css / styles-practice.css 里的同名规则；
+ * 每条规则都带 `.app-shell` 前缀，避免与桌面样式同权重打架（媒体查询不改变优先级）。
+ *
+ * 做两件事：
+ * 1. 把「微字」那几档刻度在手机上抬到 11px —— 因为字号已经全部收进 `--sz-*`，
+ *    这里改一次就等于改全站的 9px / 9.5px / 8.5px 说明文字。
+ * 2. 点按目标抬到 44px（Apple HIG / Material 的下限），原来主题切换只有 32×32、
+ *    引导卡的「现在做」只有 22px 高，手指很难点中。
+ */
+@media (max-width: 640px) {
+  .app-shell {
+    --sz-8: 0.6875rem; /* 11px */
+    --sz-85: 0.6875rem;
+    --sz-9: 0.6875rem;
+    --sz-95: 0.6875rem;
+    --sz-10: 0.6875rem;
+    --sz-105: 0.6875rem;
+  }
+
+  /* 主按钮与小控件抬到可点面积；`.small` 是表格行里的内联按钮，保持原样 */
+  .app-shell .btn:not(.small) {
+    min-height: 44px;
+  }
+
+  .app-shell .dict-search input,
+  .app-shell .dict-search .btn {
+    min-height: 40px;
+  }
+
+  .app-shell .accent-switch button {
+    min-height: 36px;
+  }
+
+  .app-shell .theme-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-shell .brand {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .app-shell .account-chip {
+    min-height: 44px;
+    padding-inline: 10px;
+  }
+
+  .app-shell .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    padding-inline: 4px;
+  }
+
+  /* 引导卡的三步：右侧动作与左侧说明不挤成两行 */
+  .app-shell .onboarding-steps li {
+    align-items: flex-start;
+    row-gap: 2px;
+  }
+
+  .app-shell .onboarding-actions {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  /* 表格类事实区在 390px 下允许换行，不再横向顶出 */
+  .app-shell .paper-facts {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+
+/* 我的：手机上入口改一列，每张卡 60px 高（含 44px 点按下限） */
+@media (max-width: 640px) {
+  .app-shell .me-links {
+    grid-template-columns: 1fr;
+    gap: var(--gap-tight);
+  }
+
+  .app-shell .choice-chip {
+    min-height: 40px;
+  }
+
+  .app-shell .btn.small {
+    min-height: 40px;
+  }
+
+  .app-shell .me-link {
+    min-height: 60px;
+    padding: 14px 16px;
+  }
+}

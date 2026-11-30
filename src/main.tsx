@@ -9,6 +9,8 @@ import { ToastProvider } from './toast'
 import './styles.css'
 import './styles-practice.css'
 import './styles-tablet.css'
+import './styles-phone.css'
+import './styles-landing.css'
 import './theme.css'
 
 // 首屏之前先把上次选的字号挂到 <html> 上，避免刷新时正文先按默认档渲染再跳一下。

@@ -338,6 +338,8 @@ export function ensureSchema() {
   ensureColumn('users', 'active_book', "TEXT NOT NULL DEFAULT '2026-06'")
   ensureColumn('users', 'exam_date', "TEXT NOT NULL DEFAULT ''")
   // 到期复习的日配额由用户自己定（默认 60）：攒了几百个到期词时，一次全推不是「复习」是「劝退」。
+  // 令牌版本：改密码 / 点「退出所有设备」时 +1，旧 cookie 立刻失效
+  ensureColumn('users', 'token_version', 'INTEGER NOT NULL DEFAULT 0')
   ensureColumn('users', 'review_cap', 'INTEGER NOT NULL DEFAULT 60')
   ensureColumn('responses', 'self_json', "TEXT NOT NULL DEFAULT '{}'")
 }

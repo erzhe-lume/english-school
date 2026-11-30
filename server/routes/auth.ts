@@ -3,6 +3,7 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { db } from '../db'
 import {
+  bumpTokenVersion,
   clearSession,
   createGuest,
   optionalUser,
@@ -120,6 +121,14 @@ authRouter.post(
     res.json({ user: rowToUser(row), merged })
   }),
 )
+
+// 「退出所有设备」：把令牌版本 +1，别的设备下次请求就 401。
+authRouter.post('/logout-all', (req, res) => {
+  const user = readSessionUser(req)
+  if (user) bumpTokenVersion(user.id)
+  clearSession(res)
+  res.status(204).end()
+})
 
 authRouter.post('/logout', (_req, res) => {
   clearSession(res)

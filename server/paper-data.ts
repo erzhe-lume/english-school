@@ -22,79 +22,27 @@ import type {
  */
 
 
-export interface PaperRow {
-  id: string
-  title: string
-  level: 'cet4' | 'cet6'
-  source_note: string
-  duration_min: number
-  order_no: number
-}
+// 表行类型统一在 `server/rows.ts`（跟 DDL 对着看）；这里 import 一份自己用、
+// 再 re-export 一份给外部，`../paper-data` 这个既有导入路径继续可用。
+import type {
+  AnswerRow,
+  AttemptRow,
+  AttemptSectionRow,
+  PaperRow,
+  QuestionRow,
+  ResponseRow,
+  SectionRow,
+} from './rows'
 
-export interface SectionRow {
-  id: string
-  paper_id: string
-  order_no: number
-  title: string
-  passage_title: string
-  passage: string
-  translation: string
-  paragraphs_json: string
-  instructions: string
-  type: SectionType
-  audio_file: string
-  duration_min: number
-  meta_json: string
-}
-
-export interface QuestionRow {
-  id: number
-  section_id: string
-  order_no: number
-  no: number
-  stem: string
-  options_json: string
-  answer: string
-  explanation_json: string
-  key_words_json: string
-  group_label: string
-}
-
-export interface AttemptRow {
-  id: string
-  user_id: string
-  paper_id: string
-  scope: Scope
-  status: 'in_progress' | 'finished'
-  correct_count: number
-  total_count: number
-  started_at: string
-  finished_at: string | null
-}
-
-export interface AnswerRow {
-  question_id: number
-  selected: string | null
-  uncertain: string | null
-  is_correct: number | null
-  time_ms: number
-  checked_at: string | null
-}
-
-export interface AttemptSectionRow {
-  section_id: string
-  submitted_at: string
-  correct_count: number
-  total_count: number
-}
-
-export interface ResponseRow {
-  section_id: string
-  content: string
-  word_count: number
-  self_json: string
-  updated_at: string
-}
+export type {
+  AnswerRow,
+  AttemptRow,
+  AttemptSectionRow,
+  PaperRow,
+  QuestionRow,
+  ResponseRow,
+  SectionRow,
+} from './rows'
 
 // 答案解析/选项/关键词都是历史导入的文本列：一行脏 JSON 不该让整卷 500。
 // 与 sectionParagraphs / parseSelfAssessment 保持同一处理口径：坏数据退回空值。

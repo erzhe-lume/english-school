@@ -17,7 +17,7 @@
 
 @media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
   .app-shell {
-    font-size: 16px;
+    font-size: var(--sz-16);
   }
 
   /* —— 顶栏与底部标签栏 —— */
@@ -26,7 +26,7 @@
   }
 
   .app-shell .brand-copy small {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .theme-toggle {
@@ -42,7 +42,7 @@
   .app-shell .account-chip {
     min-height: 44px;
     padding: 9px 14px;
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 
   .app-shell .nav-link {
@@ -50,7 +50,7 @@
     align-items: center;
     min-height: 44px;
     padding: 10px 14px;
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   .app-shell .mobile-nav {
@@ -60,7 +60,7 @@
   .app-shell .mobile-nav-link {
     min-height: 50px;
     padding: 6px 2px;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .mobile-nav-link svg {
@@ -72,7 +72,7 @@
   .app-shell .btn {
     min-height: 44px;
     padding: 10px 18px;
-    font-size: 14.5px;
+    font-size: var(--sz-145);
   }
 
   .app-shell .btn.small {
@@ -82,7 +82,7 @@
 
   .app-shell .back-link {
     min-height: 44px;
-    font-size: 14px;
+    font-size: var(--sz-14);
   }
 
   .app-shell .skip-link {
@@ -95,13 +95,13 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 
   .app-shell .sound-toggle {
     min-height: 44px;
     padding: 8px 12px;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .speaker-button {
@@ -112,24 +112,24 @@
   .app-shell .choice-chip {
     min-height: 44px;
     padding: 10px 16px;
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 
   .app-shell .accent-switch-label {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .accent-switch button {
     min-width: 52px;
     min-height: 44px;
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .text-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 
   .app-shell .word-book-delete {
@@ -140,18 +140,18 @@
   .app-shell select,
   .app-shell .settings-input {
     min-height: 44px;
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   /* 每日目标那种「label 包着 input」的结构，量到的是里面的 input */
   .app-shell .settings-input input {
     min-height: 44px;
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   .app-shell .year-select select {
     min-height: 44px;
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   /* 筛选片与视图切换：平板是手指直接点，按 44px 走（手机端仍 40px，空间紧） */
@@ -159,7 +159,7 @@
   .app-shell .view-switch-btn {
     min-height: 44px;
     padding: 9px 15px;
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 
   .app-shell .view-switch {
@@ -181,7 +181,7 @@
 
   .app-shell .paper-row-index {
     display: block;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .paper-row-stat {
@@ -189,7 +189,7 @@
     align-items: flex-end;
     gap: 2px;
     text-align: right;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .paper-row-stat small {
@@ -197,15 +197,15 @@
   }
 
   .app-shell .paper-row-title {
-    font-size: 15.5px;
+    font-size: var(--sz-155);
   }
 
   .app-shell .paper-row-level {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .paper-row-meta {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .paper-row-actions .btn {
@@ -214,32 +214,32 @@
 
   /* 卷面卡的四格读数：标签原来 11px，平板上统一抬到 12px */
   .app-shell .paper-fact-label {
-    font-size: 12px;
+    font-size: var(--sz-12);
     letter-spacing: 0.08em;
   }
 
   .app-shell .paper-fact-value {
-    font-size: 16px;
+    font-size: var(--sz-16);
   }
 
   .app-shell .paper-fact-value em {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .filter-label {
-    font-size: 12px;
+    font-size: var(--sz-12);
     letter-spacing: 0.1em;
   }
 
   .app-shell .passage-looked-up-chip {
     min-height: 40px;
     padding: 7px 12px;
-    font-size: 14px;
+    font-size: var(--sz-14);
   }
 
   .app-shell .cloze-blank select {
     min-height: 44px;
-    font-size: 16px;
+    font-size: var(--sz-16);
   }
 
   /* —— 题目导航：25 个点原来被挤成 24px，允许换行并放大一圈 —— */
@@ -256,7 +256,7 @@
     width: 34px;
     height: 34px;
     flex: 0 0 auto;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .listening-nav {
@@ -266,7 +266,7 @@
   .app-shell .listening-nav .question-dot {
     width: 36px;
     height: 36px;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   /* —— 答题正文：跟着阅读刻度走，只在原值上再 +0.5px 补齐平板观看距离 —— */
@@ -276,11 +276,11 @@
   }
 
   .app-shell .question-stem {
-    font-size: 20.5px;
+    font-size: var(--sz-205);
   }
 
   .app-shell .question-stem-zh {
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .option-row {
@@ -288,13 +288,13 @@
   }
 
   .app-shell .option-text {
-    font-size: 16.5px;
+    font-size: var(--sz-165);
   }
 
   .app-shell .option-letter {
     width: 28px;
     height: 28px;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .cloze-passage,
@@ -310,35 +310,35 @@
 
   .app-shell .subjective-editor {
     min-height: 420px;
-    font-size: 17px;
+    font-size: var(--sz-17);
   }
 
   .app-shell .subjective-status {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .writing-materials {
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .keypad-key {
     min-height: 54px;
-    font-size: 16px;
+    font-size: var(--sz-16);
   }
 
   .app-shell .spell-slot {
     width: 42px;
     height: 54px;
-    font-size: 26px;
+    font-size: var(--sz-26);
   }
 
   .app-shell .practice-timer {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .section-tab {
     min-height: 44px;
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 
   /* 整卷 7 个小节标签原来排成一行、把页面顶宽了 88px：
@@ -367,94 +367,94 @@
   }
 
   .app-shell .result-question-no {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .result-question-state {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   /* —— 装饰性小字统一抬一档：9–11.5px 在 10 英寸屏上是米粒 —— */
   .app-shell small {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .eyebrow {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .tag {
     padding: 4px 9px;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .micro-note,
   .app-shell .muted {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .stat-label,
   .app-shell .stat-hint,
   .app-shell .chart-legend {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .chart-empty,
   .app-shell .quadrant-note,
   .app-shell .quadrant-unanswered,
   .app-shell .week-label {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .paper-time,
   .app-shell .filter-note {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .outline-index {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .outline-count {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .site-footer {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .session-count,
   .app-shell .session-timer {
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .word-book-meta,
   .app-shell .word-book-total {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .word-book-level,
   .app-shell .mastery-badge,
   .app-shell .mastery-count {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .deck-stats {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .word-pos {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .study-phonetic,
   .app-shell .word-phonetic {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .keyboard-help,
   .app-shell .keyboard-mini-help {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   /* 纯触屏平板没有 Tab / R / S 键，那行提示只会误导；
@@ -468,19 +468,19 @@
 
   .app-shell .save-indicator,
   .app-shell .toolbar-status {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .question-meta {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .book-choice-meta {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .book-choice-badge {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   /* 没有 class 的那几个数字／提示，按所在容器点出来（原来 9–10.5px） */
@@ -494,7 +494,7 @@
   .app-shell .plan-numbers span,
   .app-shell .practice-progress-copy span,
   .app-shell .study-word-meta span {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 }
 
@@ -515,7 +515,7 @@
   /* 选项字母徽标里的字母原来 9px，放大到 13px 与徽标 28px 匹配 */
   .app-shell .option-letter,
   .app-shell .option-letter strong {
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   /* 结果页「优先复习」列表：行高与两行小字都抬到 44px / 12px */
@@ -526,16 +526,16 @@
 
   .app-shell .priority-number,
   .app-shell .priority-answer {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   /* 真题卡下方的上次成绩两行 */
   .app-shell .attempt-strip-copy {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .attempt-strip-copy small {
-    font-size: 11.5px;
+    font-size: var(--sz-115);
   }
 
   /* 正文里的词是行内点击目标（和行内链接同理），不给 44px 方框，
@@ -543,7 +543,7 @@
   .app-shell .word-token {
     min-height: 28px;
     padding: 2px 1px;
-    font-size: 17px;
+    font-size: var(--sz-17);
   }
 }
 
@@ -552,30 +552,30 @@
   .app-shell .group-chip {
     min-height: 44px;
     padding: 9px 14px;
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .uncertain-chip {
     min-height: 40px;
     padding: 8px 12px;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .blank-uncertain {
     min-width: 32px;
     min-height: 32px;
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .paragraph-label {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .passage-reading-hint,
   .app-shell .passage-footnote,
   .app-shell .question-tip,
   .app-shell .attempt-strip-copy small {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 }
 
@@ -584,45 +584,45 @@
   .app-shell .bank-item {
     min-height: 40px;
     padding: 6px 10px;
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 
   .app-shell .bank-item strong {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 }
 
 /* 作答后的解析折叠条（选词填空每题一条）原来 11.5px */
 @media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
   .app-shell .cloze-explanations summary {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
     padding: 10px 0;
   }
 
   .app-shell .cloze-explanations > details > p {
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 }
 
 /* 长篇阅读（匹配题）：题干正文 11.5px、序号 strong 9px 太小 */
 @media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
   .app-shell .matching-statement p {
-    font-size: 14px;
+    font-size: var(--sz-14);
     line-height: 1.6;
   }
 
   .app-shell .matching-statement p strong {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .matching-title {
-    font-size: 17px;
+    font-size: var(--sz-17);
   }
 
   /* 768 竖屏时底部的「文章 / 题目 / 提交」切换条 */
   .app-shell .mobile-tab,
   .app-shell .mobile-submit {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 }
 
@@ -631,11 +631,11 @@
   .app-shell .transcript-zh-toggle {
     min-height: 40px;
     padding: 8px 14px;
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .transcript-zh {
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   /* 平板：逐句原文要够高，手指才点得准 */
@@ -647,41 +647,41 @@
 
   .app-shell .scoring-row p,
   .app-shell .translation-glossary li {
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   .app-shell .tp-back-input {
     min-height: 44px;
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   .app-shell .transcript-line {
     min-height: 44px;
     grid-template-columns: 60px minmax(0, 1fr);
     padding: 8px 10px;
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   .app-shell .transcript-time {
-    font-size: 12px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .transcript-line-zh {
-    font-size: 13.5px;
+    font-size: var(--sz-135);
   }
 
   /* 错题重做：选项与按钮都要能吃下 44px 的点按。 */
   .app-shell .drill-option {
     padding: 13px 15px;
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   .app-shell .drill-option-id {
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .drill-stem {
-    font-size: 17px;
+    font-size: var(--sz-17);
   }
 
   .app-shell .drill-actions .btn {
@@ -689,50 +689,50 @@
   }
 
   .app-shell .exam-banner strong {
-    font-size: 21px;
+    font-size: var(--sz-21);
   }
 
   .app-shell .dict-letter {
     min-width: 34px;
     min-height: 34px;
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .dict-search input {
-    font-size: 16px;
+    font-size: var(--sz-16);
   }
 
   .app-shell .dict-word strong {
-    font-size: 19px;
+    font-size: var(--sz-19);
   }
 
   .app-shell .dict-meaning {
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   .app-shell .word-book-open,
   .app-shell .book-word-add {
     min-height: 40px;
     padding: 0 12px;
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .book-word-page {
     min-width: 40px;
     height: 40px;
-    font-size: 14px;
+    font-size: var(--sz-14);
   }
 
   .app-shell .book-word-title strong {
-    font-size: 19px;
+    font-size: var(--sz-19);
   }
 
   .app-shell .book-word-meaning {
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
 
   .app-shell .book-word-example {
-    font-size: 14.5px;
+    font-size: var(--sz-145);
   }
 
 .app-shell .dict-pager .btn {
@@ -740,14 +740,14 @@
   }
 
   .app-shell .dict-level {
-    font-size: 11px;
+    font-size: var(--sz-11);
     padding: 2px 8px;
   }
 
   .app-shell .dict-add {
     min-height: 36px;
     padding: 0 8px;
-    font-size: 13px;
+    font-size: var(--sz-13);
     display: inline-flex;
     align-items: center;
   }
@@ -755,23 +755,23 @@
   .app-shell .example-speak {
     min-height: 38px;
     padding: 0 12px;
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .session-quota {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   /* 错题册 */
   .app-shell .unit-head h3 {
-    font-size: 21px;
+    font-size: var(--sz-21);
   }
   .app-shell .unit-paragraph {
-    font-size: 16px;
+    font-size: var(--sz-16);
     line-height: 1.9;
   }
   .app-shell .unit-question-stem {
-    font-size: 15px;
+    font-size: var(--sz-15);
   }
   .app-shell .unit-passage-toggle,
   .app-shell .mistake-view-switch .filter-chip {
@@ -786,7 +786,7 @@
   }
 
   .app-shell .unit-note-input {
-    font-size: 15px;
+    font-size: var(--sz-15);
     min-height: 40px;
   }
 
@@ -795,22 +795,22 @@
   }
 
   .app-shell .group-main strong {
-    font-size: 18px;
+    font-size: var(--sz-18);
   }
 
   .app-shell .group-type,
   .app-shell .group-missing,
   .app-shell .group-badge {
-    font-size: 12.5px;
+    font-size: var(--sz-125);
   }
 
   .app-shell .mistake-search input {
-    font-size: 16px;
+    font-size: var(--sz-16);
     min-height: 44px;
   }
 
   .app-shell .collection-pin {
-    font-size: 13px;
+    font-size: var(--sz-13);
   }
 
   .app-shell .collection-chips .filter-chip {
@@ -818,8 +818,15 @@
   }
 
   .app-shell .collection-field input {
-    font-size: 16px;
+    font-size: var(--sz-16);
     min-height: 44px;
   }
 
+}
+
+/* 我的：四个入口在 641–1200px 排两列，四列会把说明文字挤成两行 */
+@media (min-width: 641px) and (max-width: 1200px) {
+  .app-shell .me-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { playWordAudio, speak, speechAvailable } from '../lib/speech'
+import { speakOrPlay } from '../lib/speech'
 import { useToast } from '../toast'
 import { IconSpeaker } from './Icons'
 
@@ -16,8 +16,8 @@ export function WordSpeaker({
   const [speaking, setSpeaking] = useState(false)
 
   /**
-   * 顺序：系统语音 → 失败（没语音包 / 不 onstart）再走词典音频兜底。
-   * 两者都失败才提示，否则手机上会出现「点了没反应也不报错」。
+   * 主路是预生成的单词录音（data/audio/words），任何浏览器都放得出来；
+   * 录音缺失时才退回系统语音合成。两条路都不通才提示。
    */
   const play = async (event: React.MouseEvent) => {
     event.stopPropagation()
@@ -25,21 +25,13 @@ export function WordSpeaker({
     if (speaking) return
     setSpeaking(true)
 
-    const local = speechAvailable() ? await speak(word) : 'unsupported'
-    if (local === 'started') {
+    const ok = await speakOrPlay(word)
+    if (ok) {
       window.setTimeout(() => setSpeaking(false), 900)
       return
     }
-
-    const remote = await playWordAudio(word)
     setSpeaking(false)
-    if (remote) return
-    show(
-      local === 'silent'
-        ? '这台设备没能出声：检查一下静音键，或在系统设置里装一个英文语音包。'
-        : '当前浏览器没有语音合成，也没能取到联网发音。',
-      'error',
-    )
+    show('这个单词没有录音，设备也没有可用的英文语音包。', 'error')
   }
 
   return (

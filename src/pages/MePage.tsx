@@ -7,7 +7,17 @@ import { useAsync } from '../lib/useAsync'
 import { getAccent, setAccent, speak, speechAvailable, type Accent } from '../lib/speech'
 import { useToast } from '../toast'
 import { CardHead, ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
-import { IconArrowRight, IconSettings, IconTrash, IconUser } from '../components/Icons'
+import { DonateQr } from '../components/DonateQr'
+import {
+  IconArrowRight,
+  IconBook,
+  IconChart,
+  IconFlame,
+  IconNotebook,
+  IconSettings,
+  IconTrash,
+  IconUser,
+} from '../components/Icons'
 
 const GOAL_OPTIONS = [10, 20, 30, 40]
 
@@ -22,8 +32,8 @@ function examDaysLabel(date: string): string {
   return '已过去'
 }
 
-export function SettingsPage() {
-  const { user, logout } = useAuth()
+export function MePage() {
+  const { user, logout, logoutEverywhere } = useAuth()
   const { show } = useToast()
   const settingsState = useAsync(() => api.settings.get(), [])
   const booksState = useAsync(() => api.wordbooks.system(), [])
@@ -207,6 +217,15 @@ export function SettingsPage() {
     }
   }
 
+  const handleLogoutAll = async () => {
+    try {
+      await logoutEverywhere()
+      show('已让所有设备退出，这台回到游客模式', 'success')
+    } catch (error) {
+      show(error instanceof Error ? error.message : '退出失败', 'error')
+    }
+  }
+
   const handleLogout = async () => {
     try {
       await logout()
@@ -220,10 +239,45 @@ export function SettingsPage() {
   return (
     <div className="page settings-page">
       <PageHeader
-        eyebrow="SETTINGS"
-        title="把自己的书桌调顺。"
-        description="每日目标、发音口音和数据都放在这里；更改只影响你自己的这份记录。"
+        eyebrow="ME"
+        title="我的"
+        description="账号、学习记录和偏好都在这；下面每一块都能点进去。"
       />
+
+      <section className="me-links" aria-label="我的入口">
+        <Link className="me-link" to="/stats">
+          <IconChart />
+          <span>
+            <strong>学习画像</strong>
+            <small>正确率 · 薄弱题型 · 30 天趋势</small>
+          </span>
+          <IconArrowRight />
+        </Link>
+        <Link className="me-link" to="/mistakes">
+          <IconFlame />
+          <span>
+            <strong>错题本</strong>
+            <small>按篇章聚合，整篇回看</small>
+          </span>
+          <IconArrowRight />
+        </Link>
+        <Link className="me-link" to="/notebook">
+          <IconNotebook />
+          <span>
+            <strong>生词本</strong>
+            <small>带着原句回来复习</small>
+          </span>
+          <IconArrowRight />
+        </Link>
+        <Link className="me-link" to="/words">
+          <IconBook />
+          <span>
+            <strong>我的词书</strong>
+            <small>切换词书，看每天该背哪些</small>
+          </span>
+          <IconArrowRight />
+        </Link>
+      </section>
 
       <section className="settings-grid">
         <article className="card settings-card">
@@ -240,9 +294,14 @@ export function SettingsPage() {
                 注册 / 登录 <IconArrowRight />
               </Link>
             ) : (
-              <button className="btn btn-ghost" onClick={handleLogout}>
-                退出账号
-              </button>
+              <>
+                <button className="btn btn-ghost" onClick={handleLogoutAll} title="其他设备上的登录会立即失效">
+                  退出所有设备
+                </button>
+                <button className="btn btn-ghost" onClick={handleLogout}>
+                  退出账号
+                </button>
+              </>
             )}
           </div>
         </article>
@@ -456,6 +515,15 @@ export function SettingsPage() {
               清空学习数据
             </button>
           </div>
+        </article>
+
+        <article className="card settings-card me-donate-card">
+          <CardHead eyebrow="SUPPORT" aside={<Tag>随缘</Tag>} />
+          <h2>赞赏码</h2>
+          <p className="muted">
+            这里没有广告，也没有会员墙，所有功能都开着。如果它帮你省下一点时间，可以扫这里；不打赏也一直能用。
+          </p>
+          <DonateQr size={150} />
         </article>
       </section>
 

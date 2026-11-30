@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { api } from '../api'
 import { useToast } from '../toast'
 import type { AttemptDetail, OptionId, QuestionPractice, SectionPractice } from '../../shared/types'
@@ -15,6 +15,7 @@ import { translationCoverage, translationHint } from '../lib/translationState'
 import { SubjectiveWorkspace } from '../components/practice/SubjectiveWorkspace'
 import { countWords, useResponseAutosave } from '../components/practice/useResponseAutosave'
 import { useAttemptLoader } from '../components/practice/useAttemptLoader'
+import { usePracticeNav } from '../components/practice/usePracticeNav'
 import { useSectionSubmit } from '../components/practice/useSectionSubmit'
 import { useAnswerSaver } from '../components/practice/useAnswerSaver'
 import { PracticeTimer } from '../components/practice/PracticeTimer'
@@ -57,35 +58,42 @@ function updateQuestion(
 
 export function PracticePage() {
   const { attemptId = '' } = useParams()
-  const [searchParams, setSearchParams] = useSearchParams()
   const { show } = useToast()
   const { attempt, setAttempt, loading, error, reload } = useAttemptLoader(attemptId)
-  const [activeSectionIndex, setActiveSectionIndex] = useState(0)
-  const [questionIndex, setQuestionIndex] = useState(0)
+  // 导航（当前节 / 当前题 / 手机 tab / URL 同步）收在 hook 里。
+  // 换节前要先补存主观题草稿、收起译文、关掉查词面板 —— 用 ref 递进去，
+  // 因为那些状态在文件更下面才算得出来。
+  const sectionChangeRef = useRef<() => void>(() => {})
+  const {
+    activeSectionIndex,
+    activeSectionId,
+    activeSectionSubmitted,
+    section,
+    question,
+    questionIndex,
+    readingOrdinal,
+    mobileTab,
+    setMobileTab,
+    switchMobileTab,
+    goPrev,
+    goNext,
+    goToQuestion,
+    goToSection,
+    scrollPracticeTop,
+  } = usePracticeNav({
+    attempt,
+    attemptId,
+    reloadKey: reload,
+    onSectionChange: () => sectionChangeRef.current(),
+  })
+
   const [showTranslation, setShowTranslation] = useState(false)
   // 段落译文只在提交后可见。依赖必须从 attempt 里派生：section 在 early return 之后才算得出来，
   // 把 effect 放到那儿会让两次渲染的 hook 数量不一致（React 会直接报 hooks 顺序错误）。
-  const activeSectionId = attempt?.sections[activeSectionIndex]?.id ?? ''
-  // 仔细阅读有两小节，passageTitle 缺失时按卷内顺序编号，别让 tab 只剩一个 "0 / 5"。
-  const readingOrdinal = new Map<string, number>()
-  if (attempt) {
-    let seen = 0
-    for (const item of attempt.sections) {
-      if (item.type !== 'reading') continue
-      seen += 1
-      readingOrdinal.set(item.id, seen)
-    }
-  }
-  const activeSectionSubmitted = attempt?.sections[activeSectionIndex]?.submitted ?? false
-  useEffect(() => {
-    setShowTranslation(activeSectionSubmitted)
-  }, [activeSectionId, activeSectionSubmitted])
-  const [mobileTab, setMobileTab] = useState<'passage' | 'question'>('passage')
   const [annotationActive, setAnnotationActive] = useState(false)
   // 只在整卷倒计时真的归零时置一次 true：秒级重绘交给 <PracticeTimer> 自己做，
   // 不能让整页（正文、题目、批注层）跟着每秒重渲染。
   const [timerExpired, setTimerExpired] = useState(false)
-  const initialized = useRef(false)
   const questionStart = useRef(Date.now())
 
   // 查词 / 句译 / 拖动这一整套状态本来长在页面里（5 个 state + 4 个 ref + 160 行），
@@ -114,21 +122,20 @@ export function PracticePage() {
   })
 
   useEffect(() => {
-    initialized.current = false
-  }, [reload])
-
-  useEffect(() => {
     resetLookup()
     setAnnotationActive(false)
     // resetLookup 只碰 setter，引用稳定；这里刻意只跟 key 走。
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attemptId, activeSectionIndex])
 
-  const section = attempt?.sections[activeSectionIndex] ?? null
+  useEffect(() => {
+    setShowTranslation(activeSectionSubmitted)
+  }, [activeSectionId, activeSectionSubmitted])
+
   useEffect(() => {
     if (mobileTab === 'question' && section?.type === 'reading') setAnnotationActive(false)
   }, [mobileTab, section?.type])
-  const question = section?.questions[questionIndex] ?? section?.questions[0] ?? null
+
   const allSubmitted = Boolean(attempt?.sections.every((item) => item.submitted))
 
   // 主观题草稿的自动保存单独收成一个 hook（防抖、409 竞态、离开页面补存都在里面）。
@@ -138,36 +145,6 @@ export function PracticePage() {
     setAttempt,
     show,
   })
-  useEffect(() => {
-    if (!attempt || initialized.current) return
-    const wantedSection = searchParams.get('section')
-    const wantedQuestion = searchParams.get('question')
-    let nextSection = attempt.sections.findIndex((item) => item.id === wantedSection)
-    if (nextSection < 0) {
-      nextSection = attempt.sections.findIndex((item) => !item.submitted)
-    }
-    if (nextSection < 0) nextSection = 0
-    const targetSection = attempt.sections[nextSection]
-    let nextQuestion = 0
-    if (targetSection && wantedQuestion) {
-      const found = targetSection.questions.findIndex(
-        (item) => String(item.id) === wantedQuestion || String(item.no) === wantedQuestion,
-      )
-      if (found >= 0) nextQuestion = found
-    }
-    setActiveSectionIndex(nextSection)
-    setQuestionIndex(nextQuestion)
-    initialized.current = true
-  }, [attempt, searchParams])
-
-  useEffect(() => {
-    if (!attempt || !section || !question) return
-    if (searchParams.get('section') === section.id && searchParams.get('question') === String(question.id)) {
-      return
-    }
-    setSearchParams({ section: section.id, question: String(question.id) }, { replace: true })
-  }, [attempt, section, question, searchParams, setSearchParams])
-
   useEffect(() => {
     questionStart.current = Date.now()
   }, [activeSectionIndex, questionIndex, attemptId])
@@ -214,46 +191,16 @@ export function PracticePage() {
     if (question) toggleUncertain(question, option)
   }
 
-  const scrollPracticeTop = () => {
-    if (window.matchMedia('(max-width: 900px)').matches) {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  // 换节前要做的事：主观题还有没存的草稿就先补存，然后收起译文、关掉查词面板。
+  useEffect(() => {
+    sectionChangeRef.current = () => {
+      if (section && (section.type === 'writing' || section.type === 'translation') && responseDraft) {
+        void flushResponse()
+      }
+      setShowTranslation(false)
+      resetLookup()
     }
-  }
-
-  const goPrev = () => {
-    if (!section) return
-    setQuestionIndex((value) => Math.max(0, value - 1))
-    scrollPracticeTop()
-  }
-
-  const goNext = () => {
-    if (!section) return
-    setQuestionIndex((value) => Math.min(section.questions.length - 1, value + 1))
-    scrollPracticeTop()
-  }
-
-  const goToQuestion = (index: number) => {
-    setQuestionIndex(index)
-    setMobileTab('question')
-    scrollPracticeTop()
-  }
-
-  const goToSection = (index: number) => {
-    if (section && (section.type === 'writing' || section.type === 'translation') && responseDraft) {
-      void flushResponse()
-    }
-    setActiveSectionIndex(index)
-    setQuestionIndex(0)
-    setShowTranslation(false)
-    resetLookup()
-    setMobileTab('passage')
-    scrollPracticeTop()
-  }
-
-  const switchMobileTab = (tab: 'passage' | 'question') => {
-    setMobileTab(tab)
-    scrollPracticeTop()
-  }
+  }, [section, responseDraft, flushResponse, resetLookup])
 
   const toggleAnnotation = () => {
     if (annotationActive) {

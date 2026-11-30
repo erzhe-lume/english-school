@@ -16,7 +16,7 @@
 - **中 → 英反查**：翻译题给的是中文，写不出来时在题干下方输入中文（如「缓解」「提高」），按词典释义反查英文词条。
 - **两种看法**：题库可以切「卡片」与「行视图」。卡片看细节（来源、时长、上次成绩）；行视图一行一套，45 行扫完一个分类（行高 67–89px，卡片 268–317px）。选择记在本机，下次进来还是上次的视图。筛选从两个下拉换成级别/年份按片，当前条件一眼可见。
 - **内容覆盖**：128 套写作都有参考范文、128 套翻译都有参考译文与讲解要点；**128 套听力全部有原文**（932 个分组 / 22,315 句，其中 124 套带中文对照与逐句时间戳），最后 4 套的原文由资料包 PDF 抽出、界面标注「原文由 PDF 识别补出」。阅读类（仔细阅读 / 选词填空 / 长篇阅读）共 512 节，**全部有中文**：段落 3,909 / 4,026、句子 6,612 / 7,224，其余 612 句是模型译文校验判废后故意留空，界面上直接说「这句还没有译文」。原文、范文、译文与讲评只在提交后展开。
-- **听力音频**：128 套音频放在 `data/audio/`（约 1.74 GB，每套整卷一个 mp3），按 `cet6-` / `cet4-` + `YYYY-MM-set-0N.mp3` 命名，支持 Range 拖动与倍速。地址由服务端现签（`?e=&t=`，12 小时有效，裸地址一律 403），静态资源走一年 `immutable` 缓存、API 走 `no-store`，文本响应有 gzip。`data/audio/inventory.json` 里逐套记录了校验值、时长与分组切点。
+- **听力音频**：128 套音频放在 `data/audio/`（约 1.24 GB / 1,267 MB，每套整卷一个 mp3），按 `cet6-` / `cet4-` + `YYYY-MM-set-0N.mp3` 命名，支持 Range 拖动与倍速。地址由服务端现签（`?e=&t=`，12 小时有效，裸地址一律 403），静态资源走一年 `immutable` 缓存、API 走 `no-store`，文本响应有 gzip。`data/audio/inventory.json` 里逐套记录了校验值、时长与分组切点。
 - **听力原文**：128 套都带原文（共 932 个分组、22,315 句），其中 124 套有**中文对照**（提交本节后可展开，右上角「中文对照」按钮切换）。原文按录音分段：**一段录音一张卡**（组名 + 题号区间 + 该组全部题目 + 该组原文），提交后每段原文就在自己那组题目下面展开，不用滚到页底找；顶部 25 个题号圆点可以直接跳到某一题，「播这一组」按该段起点起播并只循环这一段。**124 / 128 套的原文带逐句时间戳**：点一句就把播放收到这一句循环，按住 Shift 再点后一句，两句连起来循环；每句左侧显示 `mm:ss`，中文按句跟在下面，句子里每个词都能点开查词（`stopPropagation`，只查词不会顺带重播）。剩下 4 套（`cet6-2016-12-set-01/03`、`cet6-2019-06-set-01/03`）在线题库里原文是空数组，已用资料包里的「听力原文」PDF 补出（界面标「原文由 PDF 识别补出，个别单词可能有识别误差」），这 4 套没有逐句时间码，只能按整段音频听。
 - **作答**：选项、选词填空下拉、长篇匹配、主观题写作/翻译都在同一套作答壳里；每题可单独标「不确定」，提交前可改，提交后锁定。
 - **结算**：提交后回填正确答案与解析，答对绿色下划线、答错朱砂下划线、跳过的空是虚线；解析里的「定位句」如果是按词面重合度自动找的，旁边会挂一个虚线「自动」小标（现在 67 条）。写作提交后还会给一张**三维参考分**（内容完成 / 结构连贯 / 语言表达，各 1–5，附锚点与证据），卡上写明「不是阅卷结论」；客观题自动计分，主观题按内容/结构/语言或准确/通顺自评。
@@ -39,7 +39,7 @@
 - **间隔复习**：按艾宾浩斯曲线排十阶 —— 5 分钟、30 分钟、12 小时、1/2/4/7/15/30/60 天。认识升一阶（连着三次都对且一次没记错，可以一次跳两阶），模糊留在原阶，不认识归零、当天 5 分钟后重来。**阶梯还看回忆耗时**：3.5 秒内答对额外多升一阶，9 秒以上答对只保住原位（数据来自 `word_logs.duration_ms`），反馈里会直说「答得很快，这一阶还额外跳了一步」。复习记录按 headword 落库，到期优先；**到期复习一天最多 60 个**，攒下几百个时剩下那批排到明天（单词页与今日计划都会写明）。今日页合并到期词与新词，进度跟随每日目标；词卡上写着「第 N 阶」和「下次复习：30 分钟后」。
 - **生词本**：文章里加进来的词保留原句与原词形，作为非核心词单独成册；词卡优先显示真题原句，下面标出处（如「真题原句 · 2024年12月六级第2套 · 仔细阅读」）。
 - **真题例句**：从 7,040 道题的正文反抽出 11,899 条例句（33,673 句语料），**7 本系统词书的 5,954 个词条 100% 有例句**（5,446 条是真题原句、出处到月与题型，5,100 条带中文）。另外 611 个在题库里一次都没出现的词做了两级兜底：先扫资料包 849 份 PDF 找到 138 个词的原文句子，剩下 473 个按词性生成骨架句并标「非真题例句」——**绝不冒充真题**，词卡上这类出处用虚线「示范」样式显示；展开释义后例句旁有「听例句」（浏览器语音合成，不需要音频文件）。
-- **发音**：美音 / 英音切换，单词卡、认词、拼写共用同一设置。优先用系统语音合成（不联网）；手机上系统没有英文语音包时，自动退到一次联网发音（`VITE_PRONOUNCE_BASE`，默认词典发音，只发单词本身），两条路都失败才提示。
+- **单词发音不依赖手机语音包**：5,877 个常用词自带录音（29.7 MB，`npm run words:audio` 重新生成），手机没装英文语音也能出声；短语与没录音的词退回系统合成，两样都没有时明确提示。
 
 ### 记录与工具
 
@@ -72,7 +72,7 @@ npm run dev               # 前端 5180 + API 8787
 
 词书与题库的种子数据随仓库保存（`data/seed/*.json`、`data/seed/vocab/*.json`），`npm run seed` 会一并导入，不需要重新跑抽取脚本。
 
-**听力音频不在仓库里**：128 份整卷 mp3 共约 1.62 GB，版权与体积都不适合进 Git，仓库只跟踪 `data/audio/inventory.json`（文件名、字节数、内容指纹）。clone 之后先跑一次体检：
+**听力音频不在仓库里**：128 份整卷 mp3 共约 1.24 GB（1,267 MB），版权与体积都不适合进 Git，仓库只跟踪 `data/audio/inventory.json`（文件名、字节数、内容指纹）。clone 之后先跑一次体检：
 
 ```bash
 npm run audio:check        # 对着 inventory.json 核对缺哪几份、字节数对不对
@@ -174,7 +174,7 @@ English/
 │   └── styles-tablet.css  平板调节层（641–1200px），styles.css / styles-practice.css 不动
 ├── data/
 │   ├── seed/           papers.json、dictionary.json、words*.json、vocab/*.json（4 本词表）
-│   ├── audio/          29 套听力 mp3（六级 20 + 四级 9，不入库，按 AUDIO_DIR 流式读取）
+│   ├── audio/          128 套听力 mp3（六级 64 + 四级 64，约 1.24 GB，不入库，按 AUDIO_DIR 流式读取）
 │   └── source/extracted/  听力原文、写作范文、参考译文、四级真题抽取结果
 ├── scripts/            import-vocab / import-audio / import-cet4 / import-cet4-audio / enrich-vocab /
 │                       fetch-cet46 / ocr-cet46 / extract-cet46 / import-cet46 / fetch-bili-audio /
@@ -266,9 +266,9 @@ English/
 ```bash
 npm run typecheck                # tsc -b
 npm run build                    # 类型检查 + 打包
-npm run test:unit                # 75 条纯逻辑单测（评分归一化、710 估分边界、四象限、SRS 排程、听力分段、译文对齐、游客合并、批注几何、格式化、拼写）
-npm test                         # 239 条 API 断言，自己起临时服务 + 临时库，跑完自动清理
-npm run test:e2e                 # 58 条真浏览器 E2E（Chrome/Edge headless，跑构建产物）
+npm run test:unit                # 115 条纯逻辑单测（写作体检与三维参考分、评分归一化、710 估分边界、四象限、SRS 排程、听力分段、译文对齐、游客合并、备份导入、批注几何、格式化、拼写）
+npm test                         # 253 条 API 断言，自己起临时服务 + 临时库，跑完自动清理
+npm run test:e2e                 # 67 条真浏览器 E2E（Chrome/Edge headless，跑构建产物）
 npm run check                    # lint + typecheck + test:unit + test（CI 同一条链）
 npm run lint                     # ESLint（flat config，只查会出错的规则）
 npm run format                   # Prettier 格式化（风格约定见 .prettierrc.json）
@@ -278,9 +278,12 @@ npm run format                   # Prettier 格式化（风格约定见 .prettie
 
 E2E 依赖 `puppeteer-core`（不下载浏览器，用系统已装的 Chrome 或 Edge；可用 `E2E_BROWSER` 指定路径）。它验的是「页面真的能点」：首页渲染、进单词会话、写作草稿刷新后还在、选项选中态刷新后还在、批注画一笔能落盘、390px 窄屏无横向溢出。
 
-## 运维
+## 运维与部署
 
 ```bash
+npm run deploy:check             # 上线预检：密钥、dist、音频、库文件、目录可写；有 ✗ 退出码 1
+npm run start:prod               # 生产模式启动（先预检，再把 SIGTERM 转发给 Node）
+SMOKE_URL=https://你的域名 node scripts/smoke-prod.mjs   # 上线后验收：20 项（缓存头/404/cookie/音频 Range/跨站）
 npm run backup                   # 备份 SQLite（在线备份 API，WAL 下也一致），默认留最近 7 份到 backups/
 npm run backup:list              # 看现有备份
 curl localhost:8787/api/health   # 库可读性、各表计数、WAL 大小、音频目录与文件数、内存
@@ -288,7 +291,9 @@ npm run reset:password -- --list-users              # 忘记密码：列出注�
 npm run reset:password -- --email me@x.com          # 生成随机新密码并打印
 ```
 
-`/api/health` 返回 `ok:false` + HTTP 503 表示数据库读不了，可以直接挂探针。完整的上线前检查（换 JWT_SECRET、反代限流、HTTPS、定时备份、恢复演练、什么时候该换 Postgres）写在 [`docs/上线检查清单.md`](docs/上线检查清单.md)；内容版权与再分发边界写在 [`NOTICE.md`](NOTICE.md)。
+完整的服务器部署（Ubuntu + Node 20、systemd 单元、Nginx 与 TLS、音频同步、备份 cron、升级与回滚、故障排查表）写在 [`docs/部署.md`](docs/部署.md)，配套文件在 `deploy/`（`line.service`、`nginx.conf`、`env.production.example`）。
+
+`/api/health` 返回 `ok:false` + HTTP 503 表示数据库读不了，可以直接挂探针。上线前逐项打勾的版本在 [`docs/上线检查清单.md`](docs/上线检查清单.md)；内容版权与再分发边界写在 [`NOTICE.md`](NOTICE.md)。
 
 手机上练：`HOST=0.0.0.0 npm start`（Windows：`$env:HOST='0.0.0.0'; npm start`），启动日志会列出局域网地址，手机同 Wi-Fi 直接打开；PWA 的清单与 Service Worker 只在生产构建里生效，`npm run dev` 下不会注册。
 
@@ -313,5 +318,12 @@ npm run reset:password -- --email me@x.com          # 生成随机新密码并�
 - SQLite 单文件写入，适合单机与小规模并发；公开部署前应先给试卷列表/详情加分页或缓存。
 - 备份导入是「覆盖学习数据」，不是合并；自定义词书、系统词书显示状态与当前词书一并恢复。
 - 游客账号会长期堆积：`npm run clean:guests` 预览、加 `--apply` 真删「创建超过 30 天」的游客（`--days=60` 可调），级联带走作答、生词与笔记，正式账号不碰。上线后建议进 cron。
-- 工程规范：ESLint 9（flat config）+ Prettier + `.editorconfig` + GitHub Actions，`npm run check` 一条命令跑完 lint → CSS 结构门禁 → 契约门禁 → typecheck → 单测 → API 断言。仍没有组件级测试与视觉回归；`PracticePage.tsx` 1115 行，提交流程已抽成 `useSectionSubmit`。
+- 分享卡：`public/og.png`（1200×630）由 `npm run og:image` 渲染，`index.html` 里的 `og:*` / `twitter:*` 都指向它。
+- 后端分层：`server/dashboard-data.ts`、`server/account-data.ts`、`server/routes/mistakes-*.ts`、`server/rows.ts` —— 路由只负责 HTTP，SQL 与行类型各有归属。
+- 响应式三层：`styles.css`（基础）→ `styles-tablet.css`（641–1200px）→ `styles-phone.css`（≤640px，点按目标 44px、最小字号 11px）；字号全部来自 `:root` 的 `--sz-*` 刻度（rem），改一处即可整体缩放。
+- 三个入口页：`/welcome` 开始页（首次进入，四个数字读 `/api/health`）→ `/` 今日 → `/me` 我的；`/settings` 会重定向到 `/me`。
+- 赞赏码：把图片命名为 `public/donate-qr.png` 放进去即可，开始页与「我的」页同时生效；没有图片时显示虚线占位。
+- 工程规范：ESLint 9（flat config）+ Prettier + `.editorconfig` + GitHub Actions，`npm run check` 一条命令跑完 lint → CSS 结构门禁 → 契约门禁 → typecheck → 单测 → API 断言。仍没有组件级测试与视觉回归；每个响应都带 `x-request-id`，日志一行一个 JSON（`LOG_LEVEL=debug` 能看到每条请求，超过 `SLOW_SQL_MS` 的语句另记一条 `slow-sql`）；设置页的「退出所有设备」靠 `users.token_version` 让旧令牌失效，写接口另有同源校验（`Sec-Fetch-Site` / `Origin`，失败返回 403 `CROSS_ORIGIN`）；`PracticePage.tsx` 1062 行，提交流程与节/题导航已抽成 `useSectionSubmit` / `usePracticeNav`。
 - 首屏主题引导已外置成 `public/theme-init.js`，CSP 的 `script-src` 是 `'self'`（`style-src` 仍留 `unsafe-inline`，因为组件用 `style={{…}}`）。
+
+数据访问收在 `server/*-data.ts`（词书 / 词表 / 作答 / 提交判定 / 生词本 / 设置 / 错题册 / 列表读模型）；`server/routes/` 只做入参校验与响应，16 个文件合计约 1,500 行；表行类型统一收在 `server/rows.ts`（DDL 在 `server/schema.ts`，两边对着看）。

@@ -14,7 +14,7 @@ const ROUTE_IMPORTS: Array<() => Promise<unknown>> = [
   () => import('../pages/PaperPage'),
   () => import('../pages/NotebookPage'),
   () => import('../pages/StatsPage'),
-  () => import('../pages/SettingsPage'),
+  () => import('../pages/MePage'),
   () => import('../pages/DictionaryPage'),
   () => import('../pages/MistakesPage'),
   () => import('../pages/WordBookPage'),

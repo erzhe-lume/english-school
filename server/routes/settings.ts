@@ -1,9 +1,8 @@
 import { Router } from 'express'
 import { z } from 'zod'
+
 import { currentUser, requireUser } from '../auth'
-import { db, getActiveBook } from '../db'
-import { badRequest } from '../http'
-import type { UserSettings } from '../../shared/types'
+import { listBookOptions, readSettings, updateSettings } from '../settings-data'
 
 const settingsSchema = z
   .object({
@@ -28,18 +27,6 @@ const settingsSchema = z
   .partial()
   .refine((value) => Object.keys(value).length > 0, '没有需要更新的设置')
 
-function readSettings(userId: string): UserSettings {
-  const row = db.prepare('SELECT daily_goal, exam_date, review_cap FROM users WHERE id = ?').get(userId) as
-    | { daily_goal: number; exam_date: string; review_cap: number }
-    | undefined
-  return {
-    dailyGoal: row?.daily_goal ?? 20,
-    activeBook: getActiveBook(userId),
-    examDate: row?.exam_date ?? '',
-    reviewCap: row?.review_cap ?? 60,
-  }
-}
-
 export const settingsRouter = Router()
 settingsRouter.use(requireUser)
 
@@ -49,29 +36,9 @@ settingsRouter.get('/', (_req, res) => {
 
 settingsRouter.put('/', (req, res) => {
   const user = currentUser(res)
-  const input = settingsSchema.parse(req.body)
-  if (input.dailyGoal !== undefined) {
-    db.prepare('UPDATE users SET daily_goal = ? WHERE id = ?').run(input.dailyGoal, user.id)
-  }
-  if (input.examDate !== undefined) {
-    db.prepare('UPDATE users SET exam_date = ? WHERE id = ?').run(input.examDate, user.id)
-  }
-  if (input.reviewCap !== undefined) {
-    db.prepare('UPDATE users SET review_cap = ? WHERE id = ?').run(input.reviewCap, user.id)
-  }
-  if (input.activeBook !== undefined) {
-    const book = db
-      .prepare('SELECT id FROM system_wordbooks WHERE id = ?')
-      .get(input.activeBook) as { id: string } | undefined
-    if (!book) badRequest('词书不存在')
-    db.prepare('UPDATE users SET active_book = ? WHERE id = ?').run(input.activeBook, user.id)
-  }
-  res.json({ settings: readSettings(user.id) })
+  res.json({ settings: updateSettings(user.id, settingsSchema.parse(req.body)) })
 })
 
 settingsRouter.get('/books', (_req, res) => {
-  const rows = db
-    .prepare('SELECT id, title FROM system_wordbooks ORDER BY sort_order ASC, id ASC')
-    .all() as Array<{ id: string; title: string }>
-  res.json({ items: rows })
+  res.json({ items: listBookOptions() })
 })

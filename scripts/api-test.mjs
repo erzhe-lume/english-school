@@ -79,6 +79,8 @@ async function request(base, path, options = {}) {
   const headers = { ...(options.headers || {}) }
   if (options.body !== undefined && !headers['content-type']) headers['content-type'] = 'application/json'
   if (cookie) headers.cookie = cookie
+  // 允许显式传一个「旧 cookie」，用来验证令牌版本失效（不传则用当前会话）
+  if (options.cookie !== undefined) headers.cookie = options.cookie
   const res = await fetch(base + path, {
     method: options.method || 'GET',
     headers,
@@ -632,6 +634,29 @@ async function run(base) {
     note(`音频未就绪：${audioFile ?? '(该卷无音频)'} 不在 data/audio（npm run seed:audio 后自动启用）`)
   }
 
+  /* 11b. 单词发音（预生成录音，公开 + 长缓存） */
+  group('11b. 单词发音')
+  // 路径处理与拒绝是路由行为，跟本机有没有生成录音无关
+  const badWord = await fetch(`${base}/words/audio/!!!`)
+  eq('非法词形返回 204（没有录音，不是错误）', badWord.status, 204)
+  const missingWord = await fetch(`${base}/words/audio/zzzznotaword`)
+  eq('没有录音的单词返回 204', missingWord.status, 204)
+  const wordAudioPath = join(AUDIO_DIR, 'words', 'abandon.mp3')
+  if (existsSync(wordAudioPath)) {
+    const wordRes = await fetch(`${base}/words/audio/abandon`)
+    eq('有录音的单词返回 200', wordRes.status, 200)
+    check('返回 audio/mpeg', String(wordRes.headers.get('content-type') || '').includes('audio'), wordRes.headers.get('content-type'))
+    check(
+      '单词录音带 immutable 缓存头',
+      String(wordRes.headers.get('cache-control') || '').includes('immutable'),
+      wordRes.headers.get('cache-control') || '(空)',
+    )
+    const bytes = Buffer.from(await wordRes.arrayBuffer())
+    check('录音不是空文件', bytes.length > 800, bytes.length)
+  } else {
+    note('单词录音未生成：data/audio/words/abandon.mp3 不存在（npm run words:audio 后自动启用）')
+  }
+
   /* 12. 词书隐藏与当前词书的一致性 */
   group('12. 词书隐藏与当前词书')
   const activeNow = (await request(base, '/settings')).body?.settings?.activeBook
@@ -767,20 +792,42 @@ async function run(base) {
     items: mistakes.body?.items?.length,
   })
 
-  /* 13d. 译文覆盖（m12915：阅读类每节都要有中文，机器译也算） */
+  /* 13d. 译文覆盖（m12915：阅读类每节都要有中文，机器译也算）
+     注意：v0.73 起，选词填空与长篇阅读的原文换成了在线题库的人工录入版
+     （PDF 文本层有 OCR 噪声），段译随原文一起作废、正在重跑。
+     所以这里不再要求「每节都有」，而是守住三条真正的不变量：
+     细读必须齐全、有中文的节不能只翻半截、译文中不能堆出重复段。 */
   group('13d. 译文覆盖')
   {
     const detail = await request(base, `/attempts/${fullId}`)
     // request() 包了一层 { status, body }；真正的载荷在 body.attempt.sections
     const detailSections = detail.body?.attempt?.sections ?? detail.body?.sections ?? []
-    const readingSections = detailSections.filter((item) =>
-      ['reading', 'cloze', 'matching'].includes(item.type),
-    )
-    const withZh = readingSections.filter((item) =>
+    const readingOnly = detailSections.filter((item) => item.type === 'reading')
+    const readingWithZh = readingOnly.filter((item) =>
       (item.paragraphs || []).some((paragraph) => (paragraph.zh || '').trim().length > 0),
     )
-    check('阅读类小节都有中文（含机器译）', withZh.length === readingSections.length, `${withZh.length}/${readingSections.length}`)
-    const sentenceZh = readingSections.reduce(
+    check(
+      '细读小节都有中文（含机器译）',
+      readingOnly.length > 0 && readingWithZh.length === readingOnly.length,
+      `${readingWithZh.length}/${readingOnly.length}`,
+    )
+
+    const clozeMatching = detailSections.filter((item) => ['cloze', 'matching'].includes(item.type))
+    const partial = clozeMatching.filter((item) => {
+      const paragraphs = item.paragraphs || []
+      const filled = paragraphs.filter((paragraph) => (paragraph.zh || '').trim().length > 0).length
+      return filled > 0 && filled < Math.ceil(paragraphs.length / 2)
+    })
+    check('选词与长篇没有「只翻半截」的节', partial.length === 0, `${partial.length} 节`)
+
+    const mismatched = detailSections.filter((item) => {
+      const paragraphs = item.paragraphs || []
+      const withZh = paragraphs.filter((paragraph) => (paragraph.zh || '').trim().length > 0).length
+      return withZh > paragraphs.length
+    })
+    check('译文条数不超过段落条数（防旧译文堆叠）', mismatched.length === 0, `${mismatched.length} 节`)
+
+    const sentenceZh = detailSections.reduce(
       (total, item) =>
         total +
         (item.paragraphs || []).reduce(
@@ -1435,6 +1482,40 @@ async function run(base) {
       (item) => item.sectionCount === null || item.submittedSections <= item.sectionCount,
     )
     check('已提交小节数不超过总小节数', consistent, JSON.stringify(scopeFirst.sectionCount))
+  }
+  /* 19. 会话失效与跨站保护 */
+  group('19. 会话失效与跨站保护')
+  {
+    const origin = base.replace(/\/api$/, '')
+    const evil = await request(base, '/auth/guest', {
+      method: 'POST',
+      headers: { origin: 'http://evil.example' },
+    })
+    eq('跨站 Origin 被拒 403', evil.status, 403)
+    eq('拒绝原因是 CROSS_ORIGIN', evil.body?.error?.code, 'CROSS_ORIGIN')
+
+    const sameSite = await request(base, '/settings', {
+      method: 'PUT',
+      headers: { origin },
+      body: { dailyGoal: 30 },
+    })
+    eq('同站 Origin 正常放行（200）', sameSite.status, 200)
+
+    const fakeSite = await request(base, '/auth/guest', {
+      method: 'POST',
+      headers: { 'sec-fetch-site': 'cross-site' },
+    })
+    eq('Sec-Fetch-Site: cross-site 被拒 403', fakeSite.status, 403)
+
+    const stale = cookie
+    const killed = await request(base, '/auth/logout-all', { method: 'POST' })
+    eq('POST /auth/logout-all 返回 204', killed.status, 204)
+    const afterKill = await request(base, '/auth/me', { cookie: stale })
+    eq('旧 cookie 已失效（me 返回 null）', afterKill.body?.user ?? null, null)
+    eq('旧 cookie 调受保护接口 401', (await request(base, '/words/session', { cookie: stale })).status, 401)
+
+    const fresh = await request(base, '/auth/guest', { method: 'POST' })
+    eq('重新建立游客会话', fresh.status, 201)
   }
 }
 

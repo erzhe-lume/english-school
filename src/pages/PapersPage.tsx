@@ -5,7 +5,7 @@ import { useAsync } from '../lib/useAsync'
 import { formatDate, levelLabel } from '../lib/format'
 import { readSetting, writeSetting } from '../lib/storage'
 import type { Scope, SectionType } from '../../shared/types'
-import { CardHead, ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, PageHeader } from '../components/ui'
 import { IconArrowRight, IconPaper } from '../components/Icons'
 
 type PaperView = 'card' | 'row'
@@ -152,7 +152,6 @@ export function PapersPage() {
         eyebrow={scopeCounts.total ? `PAPERS · ${scopeCounts.from}—${scopeCounts.to}` : 'PAPERS'}
         title="真题，慢慢读。"
         description={`${scopeCounts.from} 至 ${scopeCounts.to} 年四六级真题，本分类共 ${scopeCounts.total} 套（六级 ${scopeCounts.cet6} / 四级 ${scopeCounts.cet4}）。按阅读、听力、写作、翻译或整卷进入。`}
-        actions={<Tag tone="warm">本地真题 · 个人练习</Tag>}
       />
 
       <div className="paper-note">

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { hasEnteredApp } from './lib/landing'
 import { TodayPage } from './pages/TodayPage'
 
 // 首屏只留「今日」，其余路由按需加载：作答页带着 PenCanvas、阅读器与五个题型工作区，
@@ -14,11 +15,12 @@ const PaperPage = lazy(() => import('./pages/PaperPage').then((m) => ({ default:
 const PracticePage = lazy(() => import('./pages/PracticePage').then((m) => ({ default: m.PracticePage })))
 const ResultPage = lazy(() => import('./pages/ResultPage').then((m) => ({ default: m.ResultPage })))
 const StatsPage = lazy(() => import('./pages/StatsPage').then((m) => ({ default: m.StatsPage })))
-const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })))
+const MePage = lazy(() => import('./pages/MePage').then((m) => ({ default: m.MePage })))
 const DrillPage = lazy(() => import('./pages/DrillPage').then((mod) => ({ default: mod.DrillPage })))
 const DictionaryPage = lazy(() => import('./pages/DictionaryPage').then((m) => ({ default: m.DictionaryPage })))
 const MistakesPage = lazy(() => import('./pages/MistakesPage').then((m) => ({ default: m.MistakesPage })))
 const LoginPage = lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })))
+const LandingPage = lazy(() => import('./pages/LandingPage').then((m) => ({ default: m.LandingPage })))
 
 /**
  * 懒加载 chunk 还没到时的占位。
@@ -35,12 +37,23 @@ function RouteFallback() {
   )
 }
 
+/**
+ * 首次打开先进开始页。
+ *
+ * 只拦一次：点过「开始使用」（或登录过）就写 `es:entered`，之后打开站点直接进今日。
+ * 想再看一遍开始页，点侧栏的品牌名即可（它链到 /welcome）。
+ */
+function StartGate() {
+  return hasEnteredApp() ? <TodayPage /> : <Navigate to="/welcome" replace />
+}
+
 export function App() {
   return (
     <Suspense fallback={<RouteFallback />}>
       <Routes>
+        <Route path="welcome" element={<LandingPage />} />
         <Route element={<Layout />}>
-          <Route index element={<TodayPage />} />
+          <Route index element={<StartGate />} />
           <Route path="words" element={<WordsPage />} />
           <Route path="words/session" element={<WordSessionPage />} />
           <Route path="words/books/:bookId" element={<WordBookPage />} />
@@ -51,7 +64,8 @@ export function App() {
           <Route path="practice/:attemptId" element={<PracticePage />} />
           <Route path="result/:attemptId" element={<ResultPage />} />
           <Route path="stats" element={<StatsPage />} />
-          <Route path="settings" element={<SettingsPage />} />
+          <Route path="me" element={<MePage />} />
+          <Route path="settings" element={<Navigate to="/me" replace />} />
           <Route path="mistakes" element={<MistakesPage />} />
           <Route path="mistakes/drill" element={<DrillPage />} />
           <Route path="login" element={<LoginPage />} />

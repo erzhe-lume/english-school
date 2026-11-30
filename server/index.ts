@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url'
 import { bootstrap, db } from './db'
 import { healthSnapshot } from './health'
 import { cacheHeaders, compression } from './compress'
+import { sameOriginOnly } from './csrf'
+import { requestLogger } from './log'
 import { verifyMediaFile } from './media-sign'
 import { readSessionUser } from './auth'
 import { errorHandler } from './http'
@@ -46,6 +48,8 @@ const BUNDLED_AUDIO_DIR = path.join(ROOT, 'data/audio')
 // 不再猜开发机的外盘路径：猜错的代价是启动时静默指向一个不存在的目录，
 // 用户在页面上只会看到「音频加载失败」。
 const AUDIO_DIR = path.resolve(process.env.AUDIO_DIR || BUNDLED_AUDIO_DIR)
+// 单词发音是另一批小文件（scripts/build-word-audio.ps1 生成），跟着音频目录走
+const WORD_AUDIO_DIR = path.join(AUDIO_DIR, 'words')
 
 const app = express()
 app.disable('x-powered-by')
@@ -72,6 +76,9 @@ app.use((_req, res, next) => {
   res.setHeader('Content-Security-Policy', CSP)
   next()
 })
+app.use(requestLogger)
+// 非安全方法先过同源校验，再解析 body：跨站请求不该浪费一次 10MB 的解析
+app.use(sameOriginOnly)
 app.use(compression)
 app.use(cacheHeaders)
 app.use(express.json({ limit: '10mb' }))
@@ -110,6 +117,31 @@ app.get('/api/media/listening/:file', (req, res) => {
   res.sendFile(fullPath)
 })
 
+/**
+ * 单词发音：预生成的 mp3（`scripts/build-word-audio.ps1` 用本地语音合成批量产）。
+ * 公开、长缓存 —— 一个单词的读音不敏感，且手机每次开词卡都要用。
+ * 这里刻意不套 HMAC 票据：它是词典数据，不是要保护的试卷音频。
+ */
+app.get('/api/words/audio/:file', (req, res) => {
+  const slug = String(req.params.file || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '_')
+  // 没有录音不是错误：204 让浏览器安静地退回系统合成，也免得被
+  // 「运行期间无失败请求」这类端到端检查当成 404 噪音。
+  if (!slug || slug.length > 40) {
+    res.status(204).end()
+    return
+  }
+  const fullPath = path.join(WORD_AUDIO_DIR, `${slug}.mp3`)
+  if (!fs.existsSync(fullPath)) {
+    res.status(204).end()
+    return
+  }
+  // 覆盖 compress.ts 给 /api/* 设的 no-store：录音内容不会变
+  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+  res.sendFile(fullPath)
+})
+
 app.use('/api/auth', authRouter)
 app.use('/api/words', wordsRouter)
 app.use('/api/notebook', notebookRouter)
@@ -129,8 +161,34 @@ app.use('/api', (_req, res) => {
 
 const dist = path.join(ROOT, 'dist')
 if (fs.existsSync(path.join(dist, 'index.html'))) {
+  // /assets/* 必须自己判 404：落进下面的 SPA 回退会「把 index.html 当 JS 发」，
+  // 还带着 immutable 缓存头 —— 发版后拿到旧 index.html 的浏览器会把 HTML 缓存成
+  // 一年的 JS，之后整站白屏且清缓存才能救。文件名带 hash，找不到就是找不到。
+  app.use(
+    '/assets',
+    express.static(path.join(dist, 'assets'), {
+      immutable: true,
+      maxAge: '365d',
+    }),
+  )
+  // 落空就是真没有：不交给 SPA 回退，也不带缓存头。
+  app.use('/assets', (_req, res) => {
+    res.status(404).json({ error: { code: 'ASSET_NOT_FOUND', message: '没有这个资源文件' } })
+  })
+  // 赞赏码是可选资源：没放图时给 204，别让 <img> 每进一次开始页就留一条 404。
+  // 和 /api/words/audio/:file 的约定一致 —— 客户端靠 onError 显示占位。
+  app.get('/donate-qr.png', (_req, res) => {
+    const file = path.join(dist, 'donate-qr.png')
+    if (fs.existsSync(file)) res.sendFile(file)
+    else res.status(204).end()
+  })
   app.use(express.static(dist))
-  app.get('*', (_req, res) => {
+  app.get('*', (req, res) => {
+    // 带扩展名的路径不做 SPA 回退（/favicon.ico、/robots.txt 之类），否则会拿到 HTML
+    if (path.extname(req.path)) {
+      res.status(404).json({ error: { code: 'NOT_FOUND', message: '没有这个文件' } })
+      return
+    }
     res.sendFile(path.join(dist, 'index.html'))
   })
 }

@@ -7,6 +7,7 @@ import { ensureExtraWords, ensureSeed } from './seed-data'
 import { migrateSrsLadder } from './srs-migrate'
 import { ensureVocab, getActiveBook, setActiveBook } from './vocab'
 import { refreshDictionaryIndex } from './dictionary'
+import { instrumentDatabase } from './db-timing'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
@@ -15,6 +16,9 @@ const DB_PATH = path.resolve(ROOT, process.env.DB_PATH || 'server/data/app.db')
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true })
 
 export const db = new Database(DB_PATH)
+// 计时必须在任何 prepare 之前挂上：db.prepare 是唯一入口，套在这里
+// 所有数据模块都自动获得「慢查询打日志」，一行都不用改。
+instrumentDatabase(db)
 db.pragma('journal_mode = WAL')
 db.pragma('foreign_keys = ON')
 // 默认 busy_timeout 是 0：一旦有第二个连接（另一个进程、或 dev 时的 seed 脚本）在写，

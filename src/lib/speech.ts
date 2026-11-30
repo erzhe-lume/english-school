@@ -1,3 +1,7 @@
+import { wordAudioUrl } from './word-audio'
+
+export { wordAudioUrl, wordSlug } from './word-audio'
+
 export type Accent = 'us' | 'uk'
 const ACCENT_KEY = 'es:accent'
 
@@ -168,30 +172,17 @@ export function speak(text: string, accent: Accent = getAccent()): Promise<Speak
   })
 }
 
-const PRONOUNCE_BASE =
-  (import.meta.env?.VITE_PRONOUNCE_BASE as string | undefined) || 'https://dict.youdao.com/dictvoice'
-
 /**
- * 朗读一个词：先系统语音，发不出声再用联网兜底。
- * 用在「换词自动读」这类不需要提示文案的地方，返回是否真的响了。
+ * 播预生成的单词录音。这是手机上的主路：不依赖设备语音包，任何浏览器都能放。
+ * 文件不存在或加载失败时 resolve(false)，交给系统合成去兜。
  */
-export async function speakOrPlay(word: string, accent: Accent = getAccent()): Promise<boolean> {
-  const local = await speak(word, accent)
-  if (local === 'started') return true
-  return playWordAudio(word, accent)
-}
-
-/**
- * 系统合成发不出声时的兜底：请求一段词典发音的 mp3 直接播。
- * 只有本地合成本身失败（没语音包 / 不 onstart）才会走到这里，正常离线使用不会联网。
- */
-export function playWordAudio(word: string, accent: Accent = getAccent()): Promise<boolean> {
-  const text = word.trim()
-  if (!text || typeof document === 'undefined') return Promise.resolve(false)
+export function playRecordedWord(word: string): Promise<boolean> {
+  const url = wordAudioUrl(word)
+  if (!url || typeof document === 'undefined') return Promise.resolve(false)
   return new Promise<boolean>((resolve) => {
     const audio = document.createElement('audio')
     audio.preload = 'auto'
-    audio.src = `${PRONOUNCE_BASE}?audio=${encodeURIComponent(text)}&type=${accent === 'uk' ? 1 : 2}`
+    audio.src = url
 
     let settled = false
     const done = (ok: boolean) => {
@@ -202,7 +193,8 @@ export function playWordAudio(word: string, accent: Accent = getAccent()): Promi
       audio.onerror = null
       resolve(ok)
     }
-    const timer = window.setTimeout(() => done(false), 5000)
+    // 本地文件很快；4 秒还没就绪就当它没有
+    const timer = window.setTimeout(() => done(false), 4000)
 
     audio.oncanplaythrough = () => {
       audio
@@ -213,4 +205,22 @@ export function playWordAudio(word: string, accent: Accent = getAccent()): Promi
     audio.onerror = () => done(false)
     audio.load()
   })
+}
+
+/**
+ * 朗读一个词：优先预生成录音（任何设备都能放），没有再退回系统合成。
+ * 英音模式下反过来 —— 设备若有 en-GB 音色，比统一的录音更像英音。
+ * 返回是否真的响了，供界面决定要不要提示。
+ */
+export async function speakOrPlay(word: string, accent: Accent = getAccent()): Promise<boolean> {
+  if (!word.trim()) return false
+  if (accent === 'uk') {
+    const local = await speak(word, accent)
+    if (local === 'started') return true
+    return playRecordedWord(word)
+  }
+  const recorded = await playRecordedWord(word)
+  if (recorded) return true
+  const local = await speak(word, accent)
+  return local === 'started'
 }

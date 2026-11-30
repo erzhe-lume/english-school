@@ -11,6 +11,7 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<void>
   register: (email: string, password: string, nickname: string) => Promise<void>
   logout: () => Promise<void>
+  logoutEverywhere: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null)
@@ -67,9 +68,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(result.user)
   }, [])
 
+  // 退出所有设备：服务端把令牌版本 +1，别的设备下次请求就 401；这台切回游客。
+  const logoutEverywhere = useCallback(async () => {
+    await api.auth.logoutAll()
+    const result = await api.auth.guest()
+    setUser(result.user)
+  }, [])
+
   const value = useMemo(
-    () => ({ user, loading, bootError, refresh, login, register, logout }),
-    [user, loading, bootError, refresh, login, register, logout],
+    () => ({ user, loading, bootError, refresh, login, register, logout, logoutEverywhere }),
+    [user, loading, bootError, refresh, login, register, logout, logoutEverywhere],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

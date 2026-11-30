@@ -198,7 +198,7 @@ export function checkWriting(text: string): WritingCheck {
       text: `重复用词：${repeated.map((item) => `${item.word}×${item.count}`).join('、')}，换同义说法更像高级表达`,
     })
   }
-  if (!hit(CONTRAST).length) flags.push({ level: 'info', text: '没有转折/让步衔接（however / although / while）' })
+  if (hit(CONTRAST).length === 0) flags.push({ level: 'info', text: '没有转折/让步衔接（however / although / while）' })
   const lastSentence = sentences.at(-1) || ''
   if (clean && !/[.!?]$/.test(lastSentence)) flags.push({ level: 'warn', text: '最后一句没有句末标点' })
 

@@ -150,8 +150,8 @@ export function MistakesPage() {
 
   return (
     <div className="page mistakes-page">
-      <Link className="back-link" to="/stats">
-        <IconChevronLeft /> 统计
+      <Link className="back-link" to="/">
+        <IconChevronLeft /> 今日
       </Link>
       <PageHeader
         eyebrow="MISTAKES"

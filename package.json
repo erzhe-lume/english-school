@@ -22,7 +22,7 @@
     "typecheck": "tsc -b --pretty false",
     "test": "node scripts/api-test.mjs",
     "test:api": "node scripts/api-test.mjs",
-    "test:unit": "node --import tsx --test tests/scoring.test.ts tests/pen-geometry.test.ts tests/format.test.ts tests/srs.test.ts tests/spell.test.ts tests/score.test.ts tests/listening-units.test.ts tests/translation-pairs.test.ts tests/guest-merge.test.ts",
+    "test:unit": "node --import tsx --test tests/scoring.test.ts tests/pen-geometry.test.ts tests/format.test.ts tests/srs.test.ts tests/spell.test.ts tests/score.test.ts tests/listening-units.test.ts tests/translation-pairs.test.ts tests/guest-merge.test.ts tests/word-audio-url.test.ts tests/writing-check.test.ts tests/day.test.ts tests/dashboard-data.test.ts tests/account-backup.test.ts tests/log.test.ts",
     "test:e2e": "node scripts/e2e.mjs",
     "check": "npm run lint && npm run check:structure && npm run check:contracts && npm run typecheck && npm run test:unit && npm test",
     "clean:guests": "tsx scripts/clean-guests.ts",
@@ -57,9 +57,13 @@
     "import:bfb:sentence-zh": "node scripts/inject-sentence-zh.mjs --write",
     "reset:password": "node scripts/reset-password.mjs",
     "import:auto:explain": "node scripts/backfill-auto-explanations.mjs --write",
-    "check:structure": "node scripts/check-css-structure.mjs src/styles-tablet.css",
+    "check:structure": "node scripts/check-css-structure.mjs src/styles-tablet.css src/styles-phone.css",
     "check:contracts": "node scripts/check-contracts.mjs",
-    "audio:check": "node scripts/audio-check.mjs"
+    "audio:check": "node scripts/audio-check.mjs",
+    "og:image": "node scripts/make-og.mjs",
+    "words:audio": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build-word-audio.ps1",
+    "deploy:check": "node scripts/preflight.mjs",
+    "start:prod": "node scripts/start-prod.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
