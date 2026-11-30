@@ -139,7 +139,14 @@ export function parseWordbookFile(text: string, fileName: string): ImportedWordB
   const trimmed = text.replace(/^\uFEFF/, '').trim()
   if (!trimmed) return { title: fallbackTitle, description: '', words: [] }
   if (fileName.toLowerCase().endsWith('.json') || /^[[{]/.test(trimmed)) {
-    const json = fromJson(JSON.parse(trimmed), fileName)
+    let parsed: unknown
+    try {
+      parsed = JSON.parse(trimmed)
+    } catch (err) {
+      // 文件像 JSON 但结构坏了：给出能定位的提示，别让它退化成一个泛化的「导入失败」。
+      throw new Error(`JSON 解析失败：${err instanceof Error ? err.message : '格式不正确'}`)
+    }
+    const json = fromJson(parsed, fileName)
     if (json) return { ...json, title: json.title || fallbackTitle }
   }
   const firstLine = trimmed.split(/\r?\n/, 1)[0] || ''

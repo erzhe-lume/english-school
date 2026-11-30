@@ -154,6 +154,89 @@
     font-size: 13px;
   }
 
+  /* 筛选片与视图切换：平板是手指直接点，按 44px 走（手机端仍 40px，空间紧） */
+  .app-shell .filter-chip,
+  .app-shell .view-switch-btn {
+    min-height: 44px;
+    padding: 9px 15px;
+    font-size: 13.5px;
+  }
+
+  .app-shell .view-switch {
+    min-height: 44px;
+  }
+
+  .app-shell .papers-filter {
+    gap: 10px 20px;
+  }
+
+  /* 卷面行视图：表格化排布在平板上更值得占地方，行更高、成绩栏更宽。
+     注意 900px 以下那条规则会把序号列 display:none、成绩栏改成横排，
+     平板有宽度，这里把序号和日期都还原回来，否则少一列会让后三列整体左移。 */
+  .app-shell .paper-row {
+    grid-template-columns: 34px minmax(0, 1fr) 124px auto;
+    min-height: 64px;
+    padding: 12px 18px;
+  }
+
+  .app-shell .paper-row-index {
+    display: block;
+    font-size: 12px;
+  }
+
+  .app-shell .paper-row-stat {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+    font-size: 12px;
+  }
+
+  .app-shell .paper-row-stat small {
+    display: inline;
+  }
+
+  .app-shell .paper-row-title {
+    font-size: 15.5px;
+  }
+
+  .app-shell .paper-row-level {
+    font-size: 12px;
+  }
+
+  .app-shell .paper-row-meta {
+    font-size: 12px;
+  }
+
+  .app-shell .paper-row-actions .btn {
+    min-height: 44px;
+  }
+
+  /* 卷面卡的四格读数：标签原来 11px，平板上统一抬到 12px */
+  .app-shell .paper-fact-label {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .app-shell .paper-fact-value {
+    font-size: 16px;
+  }
+
+  .app-shell .paper-fact-value em {
+    font-size: 12.5px;
+  }
+
+  .app-shell .filter-label {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .app-shell .passage-looked-up-chip {
+    min-height: 40px;
+    padding: 7px 12px;
+    font-size: 14px;
+  }
+
   .app-shell .cloze-blank select {
     min-height: 44px;
     font-size: 16px;
@@ -186,9 +269,10 @@
     font-size: 12px;
   }
 
-  /* —— 答题正文：平板一行能多放几个词，字可以再大一点 —— */
-  .app-shell .passage-text {
-    font-size: 17.5px;
+  /* —— 答题正文：跟着阅读刻度走，只在原值上再 +0.5px 补齐平板观看距离 —— */
+  .app-shell .passage-text,
+  .app-shell .matching-paragraph {
+    font-size: calc(var(--fs-passage) + 0.5px);
   }
 
   .app-shell .question-stem {
@@ -216,7 +300,12 @@
   .app-shell .cloze-passage,
   .app-shell .translation-source,
   .app-shell .subjective-prompt {
-    font-size: 17px;
+    font-size: var(--fs-passage);
+  }
+
+  .app-shell .cloze-sentence-zh,
+  .app-shell .paragraph-translation p {
+    font-size: var(--fs-zh);
   }
 
   .app-shell .subjective-editor {
@@ -407,4 +496,330 @@
   .app-shell .study-word-meta span {
     font-size: 12px;
   }
+}
+
+/* —— 768 竖屏是单栏阅读（≤900 时题面板折叠成底部切换条）：
+      732px 满宽一行能排到 80 多个字符，收到 34em（约 590px）更接近纸面阅读宽度。
+      1024 起改成两栏，面板本身只有 500 出头，不再需要这条上限。 —— */
+@media (min-width: 641px) and (max-width: 900px) {
+  .app-shell .passage-text,
+  .app-shell .cloze-passage,
+  .app-shell .subjective-prompt,
+  .app-shell .translation-source {
+    max-width: 34em;
+  }
+}
+
+/* —— 平板补充：审计暴露的三处仍偏小的字／目标 —— */
+@media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
+  /* 选项字母徽标里的字母原来 9px，放大到 13px 与徽标 28px 匹配 */
+  .app-shell .option-letter,
+  .app-shell .option-letter strong {
+    font-size: 13px;
+  }
+
+  /* 结果页「优先复习」列表：行高与两行小字都抬到 44px / 12px */
+  .app-shell .priority-row {
+    min-height: 44px;
+    padding: 12px 0;
+  }
+
+  .app-shell .priority-number,
+  .app-shell .priority-answer {
+    font-size: 12px;
+  }
+
+  /* 真题卡下方的上次成绩两行 */
+  .app-shell .attempt-strip-copy {
+    font-size: 12px;
+  }
+
+  .app-shell .attempt-strip-copy small {
+    font-size: 11.5px;
+  }
+
+  /* 正文里的词是行内点击目标（和行内链接同理），不给 44px 方框，
+     但保证足够的高度容错与字号，别让人点空 */
+  .app-shell .word-token {
+    min-height: 28px;
+    padding: 2px 1px;
+    font-size: 17px;
+  }
+}
+
+/* —— 平板：作答区内仍是 9–11px 的小字（听力分组、不确定、空号、段落标号、提示语） —— */
+@media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
+  .app-shell .group-chip {
+    min-height: 44px;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .app-shell .uncertain-chip {
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .app-shell .blank-uncertain {
+    min-width: 32px;
+    min-height: 32px;
+    font-size: 12px;
+  }
+
+  .app-shell .paragraph-label {
+    font-size: 12px;
+  }
+
+  .app-shell .passage-reading-hint,
+  .app-shell .passage-footnote,
+  .app-shell .question-tip,
+  .app-shell .attempt-strip-copy small {
+    font-size: 12px;
+  }
+}
+
+/* 选词填空词库里的 A–O 字母（原来是 9px 的 strong） */
+@media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
+  .app-shell .bank-item {
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 13.5px;
+  }
+
+  .app-shell .bank-item strong {
+    font-size: 12px;
+  }
+}
+
+/* 作答后的解析折叠条（选词填空每题一条）原来 11.5px */
+@media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
+  .app-shell .cloze-explanations summary {
+    font-size: 12.5px;
+    padding: 10px 0;
+  }
+
+  .app-shell .cloze-explanations > details > p {
+    font-size: 13.5px;
+  }
+}
+
+/* 长篇阅读（匹配题）：题干正文 11.5px、序号 strong 9px 太小 */
+@media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
+  .app-shell .matching-statement p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .app-shell .matching-statement p strong {
+    font-size: 12px;
+  }
+
+  .app-shell .matching-title {
+    font-size: 17px;
+  }
+
+  /* 768 竖屏时底部的「文章 / 题目 / 提交」切换条 */
+  .app-shell .mobile-tab,
+  .app-shell .mobile-submit {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1200px) and (min-height: 641px) {
+  /* 平板：中文对照开关与正文都按触屏尺寸抬一档 */
+  .app-shell .transcript-zh-toggle {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .app-shell .transcript-zh {
+    font-size: 15px;
+  }
+
+  /* 平板：逐句原文要够高，手指才点得准 */
+  .app-shell .scoring-row summary {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+
+  .app-shell .scoring-row p,
+  .app-shell .translation-glossary li {
+    font-size: 15px;
+  }
+
+  .app-shell .tp-back-input {
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  .app-shell .transcript-line {
+    min-height: 44px;
+    grid-template-columns: 60px minmax(0, 1fr);
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+
+  .app-shell .transcript-time {
+    font-size: 12px;
+  }
+
+  .app-shell .transcript-line-zh {
+    font-size: 13.5px;
+  }
+
+  /* 错题重做：选项与按钮都要能吃下 44px 的点按。 */
+  .app-shell .drill-option {
+    padding: 13px 15px;
+    font-size: 15px;
+  }
+
+  .app-shell .drill-option-id {
+    font-size: 13px;
+  }
+
+  .app-shell .drill-stem {
+    font-size: 17px;
+  }
+
+  .app-shell .drill-actions .btn {
+    min-height: 44px;
+  }
+
+  .app-shell .exam-banner strong {
+    font-size: 21px;
+  }
+
+  .app-shell .dict-letter {
+    min-width: 34px;
+    min-height: 34px;
+    font-size: 13px;
+  }
+
+  .app-shell .dict-search input {
+    font-size: 16px;
+  }
+
+  .app-shell .dict-word strong {
+    font-size: 19px;
+  }
+
+  .app-shell .dict-meaning {
+    font-size: 15px;
+  }
+
+  .app-shell .word-book-open,
+  .app-shell .book-word-add {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .app-shell .book-word-page {
+    min-width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .app-shell .book-word-title strong {
+    font-size: 19px;
+  }
+
+  .app-shell .book-word-meaning {
+    font-size: 15px;
+  }
+
+  .app-shell .book-word-example {
+    font-size: 14.5px;
+  }
+
+.app-shell .dict-pager .btn {
+    min-height: 44px;
+  }
+
+  .app-shell .dict-level {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  .app-shell .dict-add {
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .app-shell .example-speak {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .app-shell .session-quota {
+    font-size: 12.5px;
+  }
+
+  /* 错题册 */
+  .app-shell .unit-head h3 {
+    font-size: 21px;
+  }
+  .app-shell .unit-paragraph {
+    font-size: 16px;
+    line-height: 1.9;
+  }
+  .app-shell .unit-question-stem {
+    font-size: 15px;
+  }
+  .app-shell .unit-passage-toggle,
+  .app-shell .mistake-view-switch .filter-chip {
+    min-height: 44px;
+  }
+  .app-shell .unit-audio audio {
+    height: 40px;
+  }
+  .app-shell .unit-star {
+    width: 40px;
+    height: 40px;
+  }
+
+  .app-shell .unit-note-input {
+    font-size: 15px;
+    min-height: 40px;
+  }
+
+  .app-shell .group-card {
+    padding: 12px 14px;
+  }
+
+  .app-shell .group-main strong {
+    font-size: 18px;
+  }
+
+  .app-shell .group-type,
+  .app-shell .group-missing,
+  .app-shell .group-badge {
+    font-size: 12.5px;
+  }
+
+  .app-shell .mistake-search input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .app-shell .collection-pin {
+    font-size: 13px;
+  }
+
+  .app-shell .collection-chips .filter-chip {
+    min-height: 40px;
+  }
+
+  .app-shell .collection-field input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
 }

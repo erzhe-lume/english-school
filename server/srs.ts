@@ -1,6 +1,6 @@
 import { db } from './db'
 import { HttpError } from './http'
-import { intervalForBox, nextBox } from './srs-schedule'
+import { FAST_MS, SLOW_MS, intervalForBox, nextBox } from './srs-schedule'
 import type { WordResult, WordReviewResponse } from '../shared/types'
 
 // 纯计算在 server/srs-schedule.ts（有单测），这里转出去方便既有 import 保持不变。
@@ -26,7 +26,24 @@ export function reviewWord(
   const existing = db
     .prepare('SELECT box, correct_count, wrong_count FROM word_reviews WHERE user_id = ? AND word_id = ?')
     .get(userId, wordId) as ReviewRow | undefined
-  const box = nextBox(existing?.box ?? 0, result)
+  const box = nextBox(
+    existing?.box ?? 0,
+    result,
+    {
+      correct: existing?.correct_count ?? 0,
+      wrong: existing?.wrong_count ?? 0,
+    },
+    durationMs,
+  )
+  // 回忆耗时的判定回给前端：同一句「认识」，快答和慢答的间隔不一样，措辞也得跟着变。
+  const recall: WordReviewResponse['recall'] =
+    result !== 'known' || !Number.isFinite(durationMs) || durationMs <= 0
+      ? 'normal'
+      : durationMs <= FAST_MS
+        ? 'fast'
+        : durationMs >= SLOW_MS
+          ? 'slow'
+          : 'normal'
   const dueAt = new Date(Date.now() + intervalForBox(box)).toISOString()
   const correctCount = (existing?.correct_count ?? 0) + (result === 'known' ? 1 : 0)
   const wrongCount = (existing?.wrong_count ?? 0) + (result === 'unknown' ? 1 : 0)
@@ -60,5 +77,5 @@ export function reviewWord(
     `).run(userId, wordId, mode, result, errors, durationMs, new Date().toISOString())
   })()
 
-  return { box, dueAt, correctCount, wrongCount }
+  return { box, dueAt, correctCount, wrongCount, recall }
 }

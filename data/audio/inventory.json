@@ -1,211 +1,1075 @@
 {
-  "note": "音频不入库（版权与体积），本清单用于核对缺哪些文件；详见 README.md。",
-  "count": 29,
-  "uniqueCount": 29,
-  "duplicates": [],
+  "note": "听力音频清单。文件不入 Git（.gitignore），用 npm run seed:audio / fetch:bili / fetch:bfb:audio 重新获取。",
+  "count": 128,
+  "uniqueCount": 86,
+  "duplicates": [
+    "a0f4bb9ddab7cd74",
+    "7f94f7956f407f53",
+    "2199ad6fcbab026d",
+    "e0e9a0124fcf2a92",
+    "ea43f820b141f1b9",
+    "d30c1cd42c714f49",
+    "0f24260f3e0ecbcd",
+    "91b99c78c264c958",
+    "10ff9a51c68130d4",
+    "981834052f67b301",
+    "b73ade4ccade36ae",
+    "6b0ff845d353a03f",
+    "5f436b9d7a214b41",
+    "c2f48f9746fa3bdf",
+    "aa2c5b95b3382376",
+    "4f1c1253aa4d0474",
+    "06b642361c3b6679",
+    "53f69f4ea433b2ac",
+    "02215f46e4935267",
+    "214340927ff30172",
+    "9cc02b596020f095",
+    "d4d4e089bde69cd4",
+    "cbc9912d0cc537d5",
+    "5bd57e1f3b389597",
+    "5ec4f6897f9439e0",
+    "374cc4796d154a39",
+    "c826e3f921513c87",
+    "ed1e9556792dec3f",
+    "56890b7e77c908da",
+    "57835fc598f64da0",
+    "ef95705f7ecbf818",
+    "701f57185d432353",
+    "9485694b89934871",
+    "493045c7390d7bd5",
+    "6c9490802a25c9ee",
+    "e786b7de83d5755a",
+    "ea2b43ec72f32478",
+    "feef621f2ee4e430",
+    "4724e866577afe90",
+    "4fabf97331aac171",
+    "6172a4f154c323ff",
+    "47d5a494225b26db"
+  ],
   "items": [
     {
+      "file": "cet4-2016-06-set-01.mp3",
+      "paperId": "cet4-2016-06-set-01",
+      "bytes": 9744236,
+      "sha256": "a0f4bb9ddab7cd74",
+      "source": "group",
+      "durationMs": 1217894
+    },
+    {
+      "file": "cet4-2016-06-set-02.mp3",
+      "paperId": "cet4-2016-06-set-02",
+      "bytes": 9472364,
+      "sha256": "73face739ef36f7f",
+      "source": "group",
+      "durationMs": 1183899
+    },
+    {
+      "file": "cet4-2016-06-set-03.mp3",
+      "paperId": "cet4-2016-06-set-03",
+      "bytes": 9744236,
+      "sha256": "a0f4bb9ddab7cd74",
+      "source": "group",
+      "durationMs": 1217894
+    },
+    {
+      "file": "cet4-2016-12-set-01.mp3",
+      "paperId": "cet4-2016-12-set-01",
+      "bytes": 9264428,
+      "sha256": "7f94f7956f407f53",
+      "source": "group",
+      "durationMs": 1157934
+    },
+    {
+      "file": "cet4-2016-12-set-02.mp3",
+      "paperId": "cet4-2016-12-set-02",
+      "bytes": 8986220,
+      "sha256": "2861c8ba7ffb1d6e",
+      "source": "group",
+      "durationMs": 1123142
+    },
+    {
+      "file": "cet4-2016-12-set-03.mp3",
+      "paperId": "cet4-2016-12-set-03",
+      "bytes": 9264428,
+      "sha256": "7f94f7956f407f53",
+      "source": "group",
+      "durationMs": 1157934
+    },
+    {
+      "file": "cet4-2017-06-set-01.mp3",
+      "paperId": "cet4-2017-06-set-01",
+      "bytes": 8852588,
+      "sha256": "2199ad6fcbab026d",
+      "source": "group",
+      "durationMs": 1106438
+    },
+    {
+      "file": "cet4-2017-06-set-02.mp3",
+      "paperId": "cet4-2017-06-set-02",
+      "bytes": 9641708,
+      "sha256": "0812a2d31e24c156",
+      "source": "group",
+      "durationMs": 1205082
+    },
+    {
+      "file": "cet4-2017-06-set-03.mp3",
+      "paperId": "cet4-2017-06-set-03",
+      "bytes": 8852588,
+      "sha256": "2199ad6fcbab026d",
+      "source": "group",
+      "durationMs": 1106438
+    },
+    {
+      "file": "cet4-2017-12-set-01.mp3",
+      "paperId": "cet4-2017-12-set-01",
+      "bytes": 9351692,
+      "sha256": "e0e9a0124fcf2a92",
+      "source": "group",
+      "durationMs": 1168821
+    },
+    {
+      "file": "cet4-2017-12-set-02.mp3",
+      "paperId": "cet4-2017-12-set-02",
+      "bytes": 9547532,
+      "sha256": "7fb8c321ae8a6e89",
+      "source": "group",
+      "durationMs": 1193302
+    },
+    {
+      "file": "cet4-2017-12-set-03.mp3",
+      "paperId": "cet4-2017-12-set-03",
+      "bytes": 9351692,
+      "sha256": "e0e9a0124fcf2a92",
+      "source": "group",
+      "durationMs": 1168821
+    },
+    {
+      "file": "cet4-2018-06-set-01.mp3",
+      "paperId": "cet4-2018-06-set-01",
+      "bytes": 8997740,
+      "sha256": "ea43f820b141f1b9",
+      "source": "group",
+      "durationMs": 1124581
+    },
+    {
+      "file": "cet4-2018-06-set-02.mp3",
+      "paperId": "cet4-2018-06-set-02",
+      "bytes": 9205964,
+      "sha256": "37e320e1dc11912c",
+      "source": "group",
+      "durationMs": 1150630
+    },
+    {
+      "file": "cet4-2018-06-set-03.mp3",
+      "paperId": "cet4-2018-06-set-03",
+      "bytes": 8997740,
+      "sha256": "ea43f820b141f1b9",
+      "source": "group",
+      "durationMs": 1124581
+    },
+    {
+      "file": "cet4-2018-12-set-01.mp3",
+      "paperId": "cet4-2018-12-set-01",
+      "bytes": 9233612,
+      "sha256": "d30c1cd42c714f49",
+      "source": "group",
+      "durationMs": 1154081
+    },
+    {
+      "file": "cet4-2018-12-set-02.mp3",
+      "paperId": "cet4-2018-12-set-02",
+      "bytes": 9434924,
+      "sha256": "97b752ba30ae81d3",
+      "source": "group",
+      "durationMs": 1179241
+    },
+    {
+      "file": "cet4-2018-12-set-03.mp3",
+      "paperId": "cet4-2018-12-set-03",
+      "bytes": 9233612,
+      "sha256": "d30c1cd42c714f49",
+      "source": "group",
+      "durationMs": 1154081
+    },
+    {
+      "file": "cet4-2019-06-set-01.mp3",
+      "paperId": "cet4-2019-06-set-01",
+      "bytes": 8691308,
+      "sha256": "0f24260f3e0ecbcd",
+      "source": "group",
+      "durationMs": 1086282
+    },
+    {
+      "file": "cet4-2019-06-set-02.mp3",
+      "paperId": "cet4-2019-06-set-02",
+      "bytes": 9149516,
+      "sha256": "451a4edd4f96ceeb",
+      "source": "group",
+      "durationMs": 1143565
+    },
+    {
+      "file": "cet4-2019-06-set-03.mp3",
+      "paperId": "cet4-2019-06-set-03",
+      "bytes": 8691308,
+      "sha256": "0f24260f3e0ecbcd",
+      "source": "group",
+      "durationMs": 1086282
+    },
+    {
+      "file": "cet4-2019-12-set-01.mp3",
+      "paperId": "cet4-2019-12-set-01",
+      "bytes": 9723788,
+      "sha256": "91b99c78c264c958",
+      "source": "group",
+      "durationMs": 1215327
+    },
+    {
+      "file": "cet4-2019-12-set-02.mp3",
+      "paperId": "cet4-2019-12-set-02",
+      "bytes": 9172268,
+      "sha256": "b485283c793b12c0",
+      "source": "group",
+      "durationMs": 1146387
+    },
+    {
+      "file": "cet4-2019-12-set-03.mp3",
+      "paperId": "cet4-2019-12-set-03",
+      "bytes": 9723788,
+      "sha256": "91b99c78c264c958",
+      "source": "group",
+      "durationMs": 1215327
+    },
+    {
+      "file": "cet4-2020-07-set-01.mp3",
+      "paperId": "cet4-2020-07-set-01",
+      "bytes": 9358028,
+      "sha256": "57fc803b0712e75b",
+      "source": "group",
+      "durationMs": 1169617
+    },
+    {
+      "file": "cet4-2020-09-set-01.mp3",
+      "paperId": "cet4-2020-09-set-01",
+      "bytes": 9462284,
+      "sha256": "10ff9a51c68130d4",
+      "source": "group",
+      "durationMs": 1182669
+    },
+    {
+      "file": "cet4-2020-09-set-02.mp3",
+      "paperId": "cet4-2020-09-set-02",
+      "bytes": 9462284,
+      "sha256": "10ff9a51c68130d4",
+      "source": "group",
+      "durationMs": 1182669
+    },
+    {
+      "file": "cet4-2020-12-set-01.mp3",
+      "paperId": "cet4-2020-12-set-01",
+      "bytes": 9302444,
+      "sha256": "981834052f67b301",
+      "source": "group",
+      "durationMs": 1162674
+    },
+    {
+      "file": "cet4-2020-12-set-02.mp3",
+      "paperId": "cet4-2020-12-set-02",
+      "bytes": 9219500,
+      "sha256": "a6dbb9eb24f574fa",
+      "source": "group",
+      "durationMs": 1152294
+    },
+    {
+      "file": "cet4-2020-12-set-03.mp3",
+      "paperId": "cet4-2020-12-set-03",
+      "bytes": 9302444,
+      "sha256": "981834052f67b301",
+      "source": "group",
+      "durationMs": 1162674
+    },
+    {
+      "file": "cet4-2021-06-set-01.mp3",
+      "paperId": "cet4-2021-06-set-01",
+      "bytes": 9054188,
+      "sha256": "b73ade4ccade36ae",
+      "source": "group",
+      "durationMs": 1131646
+    },
+    {
+      "file": "cet4-2021-06-set-02.mp3",
+      "paperId": "cet4-2021-06-set-02",
+      "bytes": 9209420,
+      "sha256": "c685455f877960fb",
+      "source": "group",
+      "durationMs": 1151049
+    },
+    {
+      "file": "cet4-2021-06-set-03.mp3",
+      "paperId": "cet4-2021-06-set-03",
+      "bytes": 9054188,
+      "sha256": "b73ade4ccade36ae",
+      "source": "group",
+      "durationMs": 1131646
+    },
+    {
+      "file": "cet4-2021-12-set-01.mp3",
+      "paperId": "cet4-2021-12-set-01",
+      "bytes": 9469772,
+      "sha256": "f7b0a4de3498cf78",
+      "source": "group",
+      "durationMs": 1183593
+    },
+    {
+      "file": "cet4-2021-12-set-02.mp3",
+      "paperId": "cet4-2021-12-set-02",
+      "bytes": 9478412,
+      "sha256": "6b0ff845d353a03f",
+      "source": "group",
+      "durationMs": 1184670
+    },
+    {
+      "file": "cet4-2021-12-set-03.mp3",
+      "paperId": "cet4-2021-12-set-03",
+      "bytes": 9478412,
+      "sha256": "6b0ff845d353a03f",
+      "source": "group",
+      "durationMs": 1184670
+    },
+    {
       "file": "cet4-2022-06-set-01.mp3",
-      "level": "cet4",
       "paperId": "cet4-2022-06-set-01",
-      "bytes": 18745895,
-      "sha256": "59d026012a24daeb"
+      "bytes": 9727532,
+      "sha256": "5f436b9d7a214b41",
+      "source": "group",
+      "durationMs": 1215821
+    },
+    {
+      "file": "cet4-2022-06-set-02.mp3",
+      "paperId": "cet4-2022-06-set-02",
+      "bytes": 9727532,
+      "sha256": "5f436b9d7a214b41",
+      "source": "group",
+      "durationMs": 1215821
     },
     {
       "file": "cet4-2022-09-set-01.mp3",
-      "level": "cet4",
       "paperId": "cet4-2022-09-set-01",
-      "bytes": 18227526,
-      "sha256": "d8926620b69ed65e"
+      "bytes": 10033388,
+      "sha256": "5b5792f6375eb52d",
+      "source": "group",
+      "durationMs": 1254054
     },
     {
       "file": "cet4-2022-12-set-01.mp3",
-      "level": "cet4",
       "paperId": "cet4-2022-12-set-01",
-      "bytes": 17182063,
-      "sha256": "dbc699bd96ccd067"
+      "bytes": 9465164,
+      "sha256": "6be5147953ada0e6",
+      "source": "group",
+      "durationMs": 1183014
     },
     {
       "file": "cet4-2022-12-set-02.mp3",
-      "level": "cet4",
       "paperId": "cet4-2022-12-set-02",
-      "bytes": 16610823,
-      "sha256": "5af1591347dcf885"
+      "bytes": 9343052,
+      "sha256": "c2f48f9746fa3bdf",
+      "source": "group",
+      "durationMs": 1167749
+    },
+    {
+      "file": "cet4-2022-12-set-03.mp3",
+      "paperId": "cet4-2022-12-set-03",
+      "bytes": 9343052,
+      "sha256": "c2f48f9746fa3bdf",
+      "source": "group",
+      "durationMs": 1167749
     },
     {
       "file": "cet4-2023-03-set-01.mp3",
-      "level": "cet4",
       "paperId": "cet4-2023-03-set-01",
-      "bytes": 16909320,
-      "sha256": "fe9b19114ea17f1d"
+      "bytes": 9595916,
+      "sha256": "9d03b9f6e30e19ee",
+      "source": "group",
+      "durationMs": 1199358
     },
     {
       "file": "cet4-2023-06-set-01.mp3",
-      "level": "cet4",
       "paperId": "cet4-2023-06-set-01",
-      "bytes": 17433846,
-      "sha256": "3808cc88faa3ab03"
+      "bytes": 9692108,
+      "sha256": "aa2c5b95b3382376",
+      "source": "group",
+      "durationMs": 1211374
     },
     {
       "file": "cet4-2023-06-set-02.mp3",
-      "level": "cet4",
       "paperId": "cet4-2023-06-set-02",
-      "bytes": 17366304,
-      "sha256": "cd9a1521a33fa280"
+      "bytes": 9738476,
+      "sha256": "d6c92d60e40ca767",
+      "source": "group",
+      "durationMs": 1217175
+    },
+    {
+      "file": "cet4-2023-06-set-03.mp3",
+      "paperId": "cet4-2023-06-set-03",
+      "bytes": 9692108,
+      "sha256": "aa2c5b95b3382376",
+      "source": "group",
+      "durationMs": 1211374
+    },
+    {
+      "file": "cet4-2023-12-set-01.mp3",
+      "paperId": "cet4-2023-12-set-01",
+      "bytes": 9167948,
+      "sha256": "4f1c1253aa4d0474",
+      "source": "group",
+      "durationMs": 1145857
+    },
+    {
+      "file": "cet4-2023-12-set-02.mp3",
+      "paperId": "cet4-2023-12-set-02",
+      "bytes": 9670508,
+      "sha256": "0c7ed4b1faca065f",
+      "source": "group",
+      "durationMs": 1208667
+    },
+    {
+      "file": "cet4-2023-12-set-03.mp3",
+      "paperId": "cet4-2023-12-set-03",
+      "bytes": 9167948,
+      "sha256": "4f1c1253aa4d0474",
+      "source": "group",
+      "durationMs": 1145857
     },
     {
       "file": "cet4-2024-06-set-01.mp3",
-      "level": "cet4",
       "paperId": "cet4-2024-06-set-01",
-      "bytes": 22562096,
-      "sha256": "3138dd4a84c4d9cf"
+      "bytes": 9271916,
+      "sha256": "765a5cd7ed73eea1",
+      "source": "group",
+      "durationMs": 1158853
     },
     {
       "file": "cet4-2024-06-set-02.mp3",
-      "level": "cet4",
       "paperId": "cet4-2024-06-set-02",
-      "bytes": 22652772,
-      "sha256": "1afc96eae88670d9"
+      "bytes": 8843660,
+      "sha256": "06b642361c3b6679",
+      "source": "group",
+      "durationMs": 1105333
+    },
+    {
+      "file": "cet4-2024-06-set-03.mp3",
+      "paperId": "cet4-2024-06-set-03",
+      "bytes": 8843660,
+      "sha256": "06b642361c3b6679",
+      "source": "group",
+      "durationMs": 1105333
+    },
+    {
+      "file": "cet4-2024-12-set-01.mp3",
+      "paperId": "cet4-2024-12-set-01",
+      "bytes": 9527084,
+      "sha256": "8eba058a786fe935",
+      "source": "group",
+      "durationMs": 1190757
+    },
+    {
+      "file": "cet4-2024-12-set-02.mp3",
+      "paperId": "cet4-2024-12-set-02",
+      "bytes": 9266156,
+      "sha256": "53f69f4ea433b2ac",
+      "source": "group",
+      "durationMs": 1158126
+    },
+    {
+      "file": "cet4-2024-12-set-03.mp3",
+      "paperId": "cet4-2024-12-set-03",
+      "bytes": 9266156,
+      "sha256": "53f69f4ea433b2ac",
+      "source": "group",
+      "durationMs": 1158126
+    },
+    {
+      "file": "cet4-2025-06-set-01.mp3",
+      "paperId": "cet4-2025-06-set-01",
+      "bytes": 9621836,
+      "sha256": "c51dc63cf0aa6f59",
+      "source": "group",
+      "durationMs": 1202583
+    },
+    {
+      "file": "cet4-2025-06-set-02.mp3",
+      "paperId": "cet4-2025-06-set-02",
+      "bytes": 9743372,
+      "sha256": "02215f46e4935267",
+      "source": "group",
+      "durationMs": 1217778
+    },
+    {
+      "file": "cet4-2025-06-set-03.mp3",
+      "paperId": "cet4-2025-06-set-03",
+      "bytes": 9743372,
+      "sha256": "02215f46e4935267",
+      "source": "group",
+      "durationMs": 1217778
+    },
+    {
+      "file": "cet4-2025-12-set-01.mp3",
+      "paperId": "cet4-2025-12-set-01",
+      "bytes": 9023084,
+      "sha256": "214340927ff30172",
+      "source": "group",
+      "durationMs": 1127762
+    },
+    {
+      "file": "cet4-2025-12-set-02.mp3",
+      "paperId": "cet4-2025-12-set-02",
+      "bytes": 9647756,
+      "sha256": "31d9243f89c3f668",
+      "source": "group",
+      "durationMs": 1205834
+    },
+    {
+      "file": "cet4-2025-12-set-03.mp3",
+      "paperId": "cet4-2025-12-set-03",
+      "bytes": 9023084,
+      "sha256": "214340927ff30172",
+      "source": "group",
+      "durationMs": 1127762
+    },
+    {
+      "file": "cet4-2026-06-set-01.mp3",
+      "paperId": "cet4-2026-06-set-01",
+      "bytes": 9164204,
+      "sha256": "9cc02b596020f095",
+      "source": "group",
+      "durationMs": 1145389
+    },
+    {
+      "file": "cet4-2026-06-set-02.mp3",
+      "paperId": "cet4-2026-06-set-02",
+      "bytes": 8461196,
+      "sha256": "b772913313ebff3f",
+      "source": "group",
+      "durationMs": 1057521
+    },
+    {
+      "file": "cet4-2026-06-set-03.mp3",
+      "paperId": "cet4-2026-06-set-03",
+      "bytes": 9164204,
+      "sha256": "9cc02b596020f095",
+      "source": "group",
+      "durationMs": 1145389
+    },
+    {
+      "file": "cet6-2016-06-set-01.mp3",
+      "paperId": "cet6-2016-06-set-01",
+      "bytes": 10754252,
+      "sha256": "d4d4e089bde69cd4",
+      "source": "group",
+      "durationMs": 1344142
+    },
+    {
+      "file": "cet6-2016-06-set-02.mp3",
+      "paperId": "cet6-2016-06-set-02",
+      "bytes": 11332556,
+      "sha256": "b6bd1e622517bc7a",
+      "source": "group",
+      "durationMs": 1416446
+    },
+    {
+      "file": "cet6-2016-06-set-03.mp3",
+      "paperId": "cet6-2016-06-set-03",
+      "bytes": 10754252,
+      "sha256": "d4d4e089bde69cd4",
+      "source": "group",
+      "durationMs": 1344142
+    },
+    {
+      "file": "cet6-2016-12-set-01.mp3",
+      "paperId": "cet6-2016-12-set-01",
+      "bytes": 21674595,
+      "sha256": "cbc9912d0cc537d5",
+      "source": "group",
+      "durationMs": 1572721
+    },
+    {
+      "file": "cet6-2016-12-set-02.mp3",
+      "paperId": "cet6-2016-12-set-02",
+      "bytes": 11173580,
+      "sha256": "e03b396372a7063f",
+      "source": "group",
+      "durationMs": 1396582
+    },
+    {
+      "file": "cet6-2016-12-set-03.mp3",
+      "paperId": "cet6-2016-12-set-03",
+      "bytes": 21674595,
+      "sha256": "cbc9912d0cc537d5",
+      "source": "group",
+      "durationMs": 1572721
+    },
+    {
+      "file": "cet6-2017-06-set-01.mp3",
+      "paperId": "cet6-2017-06-set-01",
+      "bytes": 10360556,
+      "sha256": "5bd57e1f3b389597",
+      "source": "group",
+      "durationMs": 1294923
+    },
+    {
+      "file": "cet6-2017-06-set-02.mp3",
+      "paperId": "cet6-2017-06-set-02",
+      "bytes": 10323404,
+      "sha256": "ded1cc9205da833d",
+      "source": "group",
+      "durationMs": 1290306
+    },
+    {
+      "file": "cet6-2017-06-set-03.mp3",
+      "paperId": "cet6-2017-06-set-03",
+      "bytes": 10360556,
+      "sha256": "5bd57e1f3b389597",
+      "source": "group",
+      "durationMs": 1294923
+    },
+    {
+      "file": "cet6-2017-12-set-01.mp3",
+      "paperId": "cet6-2017-12-set-01",
+      "bytes": 10819628,
+      "sha256": "5ec4f6897f9439e0",
+      "source": "group",
+      "durationMs": 1352326
+    },
+    {
+      "file": "cet6-2017-12-set-02.mp3",
+      "paperId": "cet6-2017-12-set-02",
+      "bytes": 11217932,
+      "sha256": "163bb2537e6e2239",
+      "source": "group",
+      "durationMs": 1402103
+    },
+    {
+      "file": "cet6-2017-12-set-03.mp3",
+      "paperId": "cet6-2017-12-set-03",
+      "bytes": 10819628,
+      "sha256": "5ec4f6897f9439e0",
+      "source": "group",
+      "durationMs": 1352326
+    },
+    {
+      "file": "cet6-2018-06-set-01.mp3",
+      "paperId": "cet6-2018-06-set-01",
+      "bytes": 11327948,
+      "sha256": "374cc4796d154a39",
+      "source": "group",
+      "durationMs": 1415862
+    },
+    {
+      "file": "cet6-2018-06-set-02.mp3",
+      "paperId": "cet6-2018-06-set-02",
+      "bytes": 10726028,
+      "sha256": "bc76c58032966176",
+      "source": "group",
+      "durationMs": 1340627
+    },
+    {
+      "file": "cet6-2018-06-set-03.mp3",
+      "paperId": "cet6-2018-06-set-03",
+      "bytes": 11327948,
+      "sha256": "374cc4796d154a39",
+      "source": "group",
+      "durationMs": 1415862
+    },
+    {
+      "file": "cet6-2018-12-set-01.mp3",
+      "paperId": "cet6-2018-12-set-01",
+      "bytes": 10654604,
+      "sha256": "c826e3f921513c87",
+      "source": "group",
+      "durationMs": 1331696
+    },
+    {
+      "file": "cet6-2018-12-set-02.mp3",
+      "paperId": "cet6-2018-12-set-02",
+      "bytes": 10802060,
+      "sha256": "7fdfba6d67d3b244",
+      "source": "group",
+      "durationMs": 1350142
+    },
+    {
+      "file": "cet6-2018-12-set-03.mp3",
+      "paperId": "cet6-2018-12-set-03",
+      "bytes": 10654604,
+      "sha256": "c826e3f921513c87",
+      "source": "group",
+      "durationMs": 1331696
+    },
+    {
+      "file": "cet6-2019-06-set-01.mp3",
+      "paperId": "cet6-2019-06-set-01",
+      "bytes": 14576856,
+      "sha256": "ed1e9556792dec3f",
+      "source": "group",
+      "durationMs": 1610927
+    },
+    {
+      "file": "cet6-2019-06-set-02.mp3",
+      "paperId": "cet6-2019-06-set-02",
+      "bytes": 10837772,
+      "sha256": "8cf4b42cf223f67b",
+      "source": "group",
+      "durationMs": 1354603
+    },
+    {
+      "file": "cet6-2019-06-set-03.mp3",
+      "paperId": "cet6-2019-06-set-03",
+      "bytes": 14576856,
+      "sha256": "ed1e9556792dec3f",
+      "source": "group",
+      "durationMs": 1610927
+    },
+    {
+      "file": "cet6-2019-12-set-01.mp3",
+      "paperId": "cet6-2019-12-set-01",
+      "bytes": 11123180,
+      "sha256": "56890b7e77c908da",
+      "source": "group",
+      "durationMs": 1390283
+    },
+    {
+      "file": "cet6-2019-12-set-02.mp3",
+      "paperId": "cet6-2019-12-set-02",
+      "bytes": 10966796,
+      "sha256": "f741279e79838adf",
+      "source": "group",
+      "durationMs": 1370710
+    },
+    {
+      "file": "cet6-2019-12-set-03.mp3",
+      "paperId": "cet6-2019-12-set-03",
+      "bytes": 11123180,
+      "sha256": "56890b7e77c908da",
+      "source": "group",
+      "durationMs": 1390283
+    },
+    {
+      "file": "cet6-2020-07-set-01.mp3",
+      "paperId": "cet6-2020-07-set-01",
+      "bytes": 10941452,
+      "sha256": "b700c5f75f531610",
+      "source": "group",
+      "durationMs": 1367535
+    },
+    {
+      "file": "cet6-2020-09-set-01.mp3",
+      "paperId": "cet6-2020-09-set-01",
+      "bytes": 10915532,
+      "sha256": "57835fc598f64da0",
+      "source": "group",
+      "durationMs": 1364307
+    },
+    {
+      "file": "cet6-2020-09-set-02.mp3",
+      "paperId": "cet6-2020-09-set-02",
+      "bytes": 10915532,
+      "sha256": "57835fc598f64da0",
+      "source": "group",
+      "durationMs": 1364307
+    },
+    {
+      "file": "cet6-2020-12-set-01.mp3",
+      "paperId": "cet6-2020-12-set-01",
+      "bytes": 10723148,
+      "sha256": "ef95705f7ecbf818",
+      "source": "group",
+      "durationMs": 1340263
+    },
+    {
+      "file": "cet6-2020-12-set-02.mp3",
+      "paperId": "cet6-2020-12-set-02",
+      "bytes": 11227436,
+      "sha256": "2e287de4bb3cbf8e",
+      "source": "group",
+      "durationMs": 1403311
+    },
+    {
+      "file": "cet6-2020-12-set-03.mp3",
+      "paperId": "cet6-2020-12-set-03",
+      "bytes": 10723148,
+      "sha256": "ef95705f7ecbf818",
+      "source": "group",
+      "durationMs": 1340263
     },
     {
       "file": "cet6-2021-06-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2021-06-set-01",
-      "bytes": 27047573,
-      "sha256": "8f56380da5fac8c9"
+      "bytes": 11239244,
+      "sha256": "701f57185d432353",
+      "source": "group",
+      "durationMs": 1404771
     },
     {
       "file": "cet6-2021-06-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2021-06-set-02",
-      "bytes": 20430918,
-      "sha256": "5503a6d98a89d96a"
+      "bytes": 11389580,
+      "sha256": "be1d3360db28e4f4",
+      "source": "group",
+      "durationMs": 1423563
+    },
+    {
+      "file": "cet6-2021-06-set-03.mp3",
+      "paperId": "cet6-2021-06-set-03",
+      "bytes": 11239244,
+      "sha256": "701f57185d432353",
+      "source": "group",
+      "durationMs": 1404771
     },
     {
       "file": "cet6-2021-12-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2021-12-set-01",
-      "bytes": 25222150,
-      "sha256": "e706266638ff98ae"
+      "bytes": 11201228,
+      "sha256": "9485694b89934871",
+      "source": "group",
+      "durationMs": 1400016
     },
     {
       "file": "cet6-2021-12-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2021-12-set-02",
-      "bytes": 25885869,
-      "sha256": "280d97492cf27359"
+      "bytes": 10748204,
+      "sha256": "33944a682678dbae",
+      "source": "group",
+      "durationMs": 1343411
+    },
+    {
+      "file": "cet6-2021-12-set-03.mp3",
+      "paperId": "cet6-2021-12-set-03",
+      "bytes": 11201228,
+      "sha256": "9485694b89934871",
+      "source": "group",
+      "durationMs": 1400016
     },
     {
       "file": "cet6-2022-06-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2022-06-set-01",
-      "bytes": 27331591,
-      "sha256": "80963e4b205cbdcc"
+      "bytes": 10630124,
+      "sha256": "493045c7390d7bd5",
+      "source": "group",
+      "durationMs": 1328619
+    },
+    {
+      "file": "cet6-2022-06-set-02.mp3",
+      "paperId": "cet6-2022-06-set-02",
+      "bytes": 10630124,
+      "sha256": "493045c7390d7bd5",
+      "source": "group",
+      "durationMs": 1328619
+    },
+    {
+      "file": "cet6-2022-09-set-01.mp3",
+      "paperId": "cet6-2022-09-set-01",
+      "bytes": 11107628,
+      "sha256": "31af2579954ab615",
+      "source": "group",
+      "durationMs": 1388310
     },
     {
       "file": "cet6-2022-12-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2022-12-set-01",
-      "bytes": 19911175,
-      "sha256": "3c44ab29e498f31d"
+      "bytes": 10909196,
+      "sha256": "6c9490802a25c9ee",
+      "source": "group",
+      "durationMs": 1363522
     },
     {
       "file": "cet6-2022-12-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2022-12-set-02",
-      "bytes": 19307494,
-      "sha256": "765025e97ae8a086"
+      "bytes": 10965644,
+      "sha256": "d947aefcf63018e1",
+      "source": "group",
+      "durationMs": 1370591
+    },
+    {
+      "file": "cet6-2022-12-set-03.mp3",
+      "paperId": "cet6-2022-12-set-03",
+      "bytes": 10909196,
+      "sha256": "6c9490802a25c9ee",
+      "source": "group",
+      "durationMs": 1363522
+    },
+    {
+      "file": "cet6-2023-03-set-01.mp3",
+      "paperId": "cet6-2023-03-set-01",
+      "bytes": 11003660,
+      "sha256": "f94a141d1cd14d49",
+      "source": "group",
+      "durationMs": 1375318
     },
     {
       "file": "cet6-2023-06-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2023-06-set-01",
-      "bytes": 20119016,
-      "sha256": "2cf3e68b98488d9f"
+      "bytes": 10938572,
+      "sha256": "e786b7de83d5755a",
+      "source": "group",
+      "durationMs": 1367178
     },
     {
       "file": "cet6-2023-06-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2023-06-set-02",
-      "bytes": 20119815,
-      "sha256": "ec04e996cc9f92d1"
+      "bytes": 12356794,
+      "sha256": "1dcf8b306b15cda0",
+      "source": "group",
+      "durationMs": 1544496
+    },
+    {
+      "file": "cet6-2023-06-set-03.mp3",
+      "paperId": "cet6-2023-06-set-03",
+      "bytes": 10938572,
+      "sha256": "e786b7de83d5755a",
+      "source": "group",
+      "durationMs": 1367178
     },
     {
       "file": "cet6-2023-12-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2023-12-set-01",
-      "bytes": 25037186,
-      "sha256": "6052ef47f32eb126"
+      "bytes": 10792844,
+      "sha256": "ea2b43ec72f32478",
+      "source": "group",
+      "durationMs": 1348976
     },
     {
       "file": "cet6-2023-12-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2023-12-set-02",
-      "bytes": 26782296,
-      "sha256": "bae36904fedd45ca"
+      "bytes": 10950956,
+      "sha256": "02377cb5f4f3efc0",
+      "source": "group",
+      "durationMs": 1368754
+    },
+    {
+      "file": "cet6-2023-12-set-03.mp3",
+      "paperId": "cet6-2023-12-set-03",
+      "bytes": 10792844,
+      "sha256": "ea2b43ec72f32478",
+      "source": "group",
+      "durationMs": 1348976
     },
     {
       "file": "cet6-2024-06-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2024-06-set-01",
-      "bytes": 26042619,
-      "sha256": "dd8da03f9db85775"
+      "bytes": 11346380,
+      "sha256": "8af15e41d47665ce",
+      "source": "group",
+      "durationMs": 1418151
     },
     {
       "file": "cet6-2024-06-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2024-06-set-02",
-      "bytes": 25051663,
-      "sha256": "567dbc02bd43db06"
+      "bytes": 11181644,
+      "sha256": "feef621f2ee4e430",
+      "source": "group",
+      "durationMs": 1397565
+    },
+    {
+      "file": "cet6-2024-06-set-03.mp3",
+      "paperId": "cet6-2024-06-set-03",
+      "bytes": 11181644,
+      "sha256": "feef621f2ee4e430",
+      "source": "group",
+      "durationMs": 1397565
     },
     {
       "file": "cet6-2024-12-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2024-12-set-01",
-      "bytes": 28292271,
-      "sha256": "1819b568e67c6a2d"
+      "bytes": 11269484,
+      "sha256": "1e02f9d482428346",
+      "source": "group",
+      "durationMs": 1408547
     },
     {
       "file": "cet6-2024-12-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2024-12-set-02",
-      "bytes": 25607208,
-      "sha256": "9af5da63ad6bb54d"
+      "bytes": 11217068,
+      "sha256": "4724e866577afe90",
+      "source": "group",
+      "durationMs": 1402003
+    },
+    {
+      "file": "cet6-2024-12-set-03.mp3",
+      "paperId": "cet6-2024-12-set-03",
+      "bytes": 11217068,
+      "sha256": "4724e866577afe90",
+      "source": "group",
+      "durationMs": 1402003
     },
     {
       "file": "cet6-2025-06-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2025-06-set-01",
-      "bytes": 18857236,
-      "sha256": "d25f3a382724492d"
+      "bytes": 10956428,
+      "sha256": "996be6e5a08e0bb5",
+      "source": "group",
+      "durationMs": 1369419
     },
     {
       "file": "cet6-2025-06-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2025-06-set-02",
-      "bytes": 18973052,
-      "sha256": "7b5f38f7046286f2"
+      "bytes": 10991564,
+      "sha256": "4fabf97331aac171",
+      "source": "group",
+      "durationMs": 1373823
+    },
+    {
+      "file": "cet6-2025-06-set-03.mp3",
+      "paperId": "cet6-2025-06-set-03",
+      "bytes": 10991564,
+      "sha256": "4fabf97331aac171",
+      "source": "group",
+      "durationMs": 1373823
     },
     {
       "file": "cet6-2025-12-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2025-12-set-01",
-      "bytes": 37060775,
-      "sha256": "7da0ff4ec10d0ac8"
+      "bytes": 11180204,
+      "sha256": "6172a4f154c323ff",
+      "source": "group",
+      "durationMs": 1397410
     },
     {
       "file": "cet6-2025-12-set-02.mp3",
-      "level": "cet6",
       "paperId": "cet6-2025-12-set-02",
-      "bytes": 25163452,
-      "sha256": "902d5075868b3386"
+      "bytes": 11108204,
+      "sha256": "3e69209f4e091c2d",
+      "source": "group",
+      "durationMs": 1388380
+    },
+    {
+      "file": "cet6-2025-12-set-03.mp3",
+      "paperId": "cet6-2025-12-set-03",
+      "bytes": 11180204,
+      "sha256": "6172a4f154c323ff",
+      "source": "group",
+      "durationMs": 1397410
     },
     {
       "file": "cet6-2026-06-set-01.mp3",
-      "level": "cet6",
       "paperId": "cet6-2026-06-set-01",
-      "bytes": 30338244,
-      "sha256": "2720344ca7871a03"
+      "bytes": 10533644,
+      "sha256": "47d5a494225b26db",
+      "source": "group",
+      "durationMs": 1316565
+    },
+    {
+      "file": "cet6-2026-06-set-02.mp3",
+      "paperId": "cet6-2026-06-set-02",
+      "bytes": 10868300,
+      "sha256": "987691cdfbbe4a64",
+      "source": "group",
+      "durationMs": 1358413
+    },
+    {
+      "file": "cet6-2026-06-set-03.mp3",
+      "paperId": "cet6-2026-06-set-03",
+      "bytes": 10533644,
+      "sha256": "47d5a494225b26db",
+      "source": "group",
+      "durationMs": 1316565
     }
   ]
 }

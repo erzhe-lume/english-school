@@ -1,0 +1,6391 @@
+{
+ "book": "all-papers",
+ "level": "cet6",
+ "note": "按 128 套真题正文词频选出前 798 个六级大纲词；count 为出现次数，papers 为覆盖套数",
+ "words": [
+  {
+   "headword": "media",
+   "phonetic": "'mi:diә",
+   "pos": "n",
+   "meaningCn": "n. 媒体",
+   "count": 513,
+   "papers": 84
+  },
+  {
+   "headword": "consumer",
+   "phonetic": "kәn'sju:mә",
+   "pos": "n",
+   "meaningCn": "n. 消费者",
+   "count": 468,
+   "papers": 70
+  },
+  {
+   "headword": "participant",
+   "phonetic": "pɑ:'tisipәnt",
+   "pos": "n",
+   "meaningCn": "n. 参加者, 参与者；a. 有份的, 参加的, 参与的",
+   "count": 439,
+   "papers": 76
+  },
+  {
+   "headword": "diet",
+   "phonetic": "'daiәt",
+   "pos": "n",
+   "meaningCn": "n. 日常饮食, 议会；vt. 照规定饮食",
+   "count": 388,
+   "papers": 65
+  },
+  {
+   "headword": "global",
+   "phonetic": "'glәubl",
+   "pos": "",
+   "meaningCn": "a. 通用的, 全球的, 球形的, 综合的, 普遍的",
+   "count": 380,
+   "papers": 83
+  },
+  {
+   "headword": "species",
+   "phonetic": "'spi:ʃiz",
+   "pos": "n",
+   "meaningCn": "n. 种, 类, 外形",
+   "count": 306,
+   "papers": 60
+  },
+  {
+   "headword": "decline",
+   "phonetic": "di'klain",
+   "pos": "n",
+   "meaningCn": "n. 衰退, 跌落, 下降；vt. 使降低, 婉谢",
+   "count": 257,
+   "papers": 67
+  },
+  {
+   "headword": "innovation",
+   "phonetic": ".inәu'veiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 改革, 创新",
+   "count": 185,
+   "papers": 48
+  },
+  {
+   "headword": "genetic",
+   "phonetic": "dʒi'netik",
+   "pos": "",
+   "meaningCn": "a. 创始的, 遗传的, 起源的, 遗传学的",
+   "count": 172,
+   "papers": 33
+  },
+  {
+   "headword": "boost",
+   "phonetic": "bu:st",
+   "pos": "n",
+   "meaningCn": "n. 推进, 吹捧；vt. 推进, 提高, 宣扬, 促进",
+   "count": 171,
+   "papers": 72
+  },
+  {
+   "headword": "advertise",
+   "phonetic": "'ædvәtaiz",
+   "pos": "vt",
+   "meaningCn": "vt. 做广告, 通知, 公布；vi. 做广告",
+   "count": 161,
+   "papers": 35
+  },
+  {
+   "headword": "budget",
+   "phonetic": "'bʌdʒit",
+   "pos": "n",
+   "meaningCn": "n. 预算；vi. 编预算",
+   "count": 159,
+   "papers": 52
+  },
+  {
+   "headword": "interact",
+   "phonetic": ".intәr'ækt",
+   "pos": "vi",
+   "meaningCn": "vi. 互相影响, 交互作用；n. 幕间剧, 幕间休息",
+   "count": 152,
+   "papers": 60
+  },
+  {
+   "headword": "gene",
+   "phonetic": "dʒi:n",
+   "pos": "n",
+   "meaningCn": "n. 基因",
+   "count": 147,
+   "papers": 25
+  },
+  {
+   "headword": "enhance",
+   "phonetic": "in'hæns",
+   "pos": "vt",
+   "meaningCn": "vt. 提高, 加强, 增加",
+   "count": 146,
+   "papers": 63
+  },
+  {
+   "headword": "productivity",
+   "phonetic": ".prәudʌk'tiviti",
+   "pos": "n",
+   "meaningCn": "n. 生产力",
+   "count": 144,
+   "papers": 37
+  },
+  {
+   "headword": "depression",
+   "phonetic": "di'preʃәn",
+   "pos": "n",
+   "meaningCn": "n. 不景气, 消沉, 沮丧, 洼地",
+   "count": 137,
+   "papers": 37
+  },
+  {
+   "headword": "peer",
+   "phonetic": "piә",
+   "pos": "n",
+   "meaningCn": "n. 同等的人, 匹敌, 贵族；vi. 凝视, 窥视, 费力地看, 隐现",
+   "count": 137,
+   "papers": 37
+  },
+  {
+   "headword": "volunteer",
+   "phonetic": ".vɒlәn'tiә",
+   "pos": "n",
+   "meaningCn": "n. 志愿者；a. 志愿的",
+   "count": 131,
+   "papers": 40
+  },
+  {
+   "headword": "sector",
+   "phonetic": "'sektә",
+   "pos": "n",
+   "meaningCn": "n. 扇形, 部门, 部分, 函数尺, 象限仪, 段, 区段；vt. 把...分成扇形",
+   "count": 131,
+   "papers": 38
+  },
+  {
+   "headword": "elderly",
+   "phonetic": "'eldәli",
+   "pos": "",
+   "meaningCn": "a. 过了中年的, 稍老的",
+   "count": 125,
+   "papers": 36
+  },
+  {
+   "headword": "identity",
+   "phonetic": "ai'dentiti",
+   "pos": "n",
+   "meaningCn": "n. 身份, 相同, 一致, 特性, 恒等式",
+   "count": 125,
+   "papers": 29
+  },
+  {
+   "headword": "advocate",
+   "phonetic": "'ædvәkeit",
+   "pos": "n",
+   "meaningCn": "n. 提倡者, 拥护者；vt. 主张, 提倡",
+   "count": 110,
+   "papers": 48
+  },
+  {
+   "headword": "entrepreneur",
+   "phonetic": ".ɒntrәprә'nә:",
+   "pos": "n",
+   "meaningCn": "n. 企业家, 主办人",
+   "count": 110,
+   "papers": 34
+  },
+  {
+   "headword": "guideline",
+   "phonetic": "'gaidlain",
+   "pos": "n",
+   "meaningCn": "n. 指导路线, 方针, 指标",
+   "count": 110,
+   "papers": 24
+  },
+  {
+   "headword": "recycle",
+   "phonetic": ".ri:'saikl",
+   "pos": "vt",
+   "meaningCn": "vt. 使再循环, 重新利用, 再制；n. 再循环",
+   "count": 109,
+   "papers": 19
+  },
+  {
+   "headword": "trait",
+   "phonetic": "treit",
+   "pos": "n",
+   "meaningCn": "n. 特征, 特性, 一笔, 少许",
+   "count": 108,
+   "papers": 34
+  },
+  {
+   "headword": "ban",
+   "phonetic": "bæn",
+   "pos": "n",
+   "meaningCn": "n. 禁令；vt. 禁止, 取缔",
+   "count": 106,
+   "papers": 30
+  },
+  {
+   "headword": "priority",
+   "phonetic": "prai'ɒriti",
+   "pos": "n",
+   "meaningCn": "n. 优先权, 优先",
+   "count": 103,
+   "papers": 47
+  },
+  {
+   "headword": "massive",
+   "phonetic": "'mæsiv",
+   "pos": "",
+   "meaningCn": "a. 大而重的, 宽大的, 宏伟的",
+   "count": 100,
+   "papers": 50
+  },
+  {
+   "headword": "corporate",
+   "phonetic": "'kɒ:pәrit",
+   "pos": "",
+   "meaningCn": "a. 社团的, 合伙的, 公司的",
+   "count": 99,
+   "papers": 23
+  },
+  {
+   "headword": "competitive",
+   "phonetic": "kәm'petitiv",
+   "pos": "",
+   "meaningCn": "a. 竞争的",
+   "count": 98,
+   "papers": 52
+  },
+  {
+   "headword": "humanity",
+   "phonetic": "hju:'mæniti",
+   "pos": "n",
+   "meaningCn": "n. 人性, 人类, 博爱",
+   "count": 97,
+   "papers": 27
+  },
+  {
+   "headword": "unemployment",
+   "phonetic": ".ʌnim'plɒimәnt",
+   "pos": "n",
+   "meaningCn": "n. 失业, 失业人数",
+   "count": 94,
+   "papers": 18
+  },
+  {
+   "headword": "perception",
+   "phonetic": "pә'sepʃәn",
+   "pos": "n",
+   "meaningCn": "n. 知觉, 感觉, 领悟力, 获取",
+   "count": 93,
+   "papers": 27
+  },
+  {
+   "headword": "initiative",
+   "phonetic": "i'niʃiәtiv",
+   "pos": "n",
+   "meaningCn": "n. 主动行动, 首创精神, 主动权；a. 自发的, 起始的",
+   "count": 92,
+   "papers": 40
+  },
+  {
+   "headword": "context",
+   "phonetic": "'kɒntekst",
+   "pos": "n",
+   "meaningCn": "n. 上下文, 背景, 来龙去脉；n. 上下文",
+   "count": 92,
+   "papers": 37
+  },
+  {
+   "headword": "highlight",
+   "phonetic": "'hailait",
+   "pos": "n",
+   "meaningCn": "n. 加亮区, 精彩场面；vt. 加亮, 使显著, 以强光照射, 突出",
+   "count": 90,
+   "papers": 42
+  },
+  {
+   "headword": "statistics",
+   "phonetic": "stә'tistiks",
+   "pos": "n",
+   "meaningCn": "n. 统计学, 统计资料",
+   "count": 89,
+   "papers": 33
+  },
+  {
+   "headword": "snack",
+   "phonetic": "snæk",
+   "pos": "n",
+   "meaningCn": "n. 小吃, 点心, 快餐；vi. 吃零食, 吃快餐",
+   "count": 89,
+   "papers": 30
+  },
+  {
+   "headword": "implement",
+   "phonetic": "'implimәnt",
+   "pos": "n",
+   "meaningCn": "n. 工具, 器具, 手段；vt. 实现, 使生效, 执行",
+   "count": 88,
+   "papers": 41
+  },
+  {
+   "headword": "software",
+   "phonetic": "'sɒftwєә",
+   "pos": "n",
+   "meaningCn": "n. 软件",
+   "count": 88,
+   "papers": 28
+  },
+  {
+   "headword": "cite",
+   "phonetic": "sait",
+   "pos": "vt",
+   "meaningCn": "vt. 引用, 引证, 表彰",
+   "count": 87,
+   "papers": 58
+  },
+  {
+   "headword": "vulnerable",
+   "phonetic": "'vʌlnәrәbl",
+   "pos": "",
+   "meaningCn": "a. 易受伤害的, 有弱点的, 易受影响的, 脆弱的, 成局的",
+   "count": 86,
+   "papers": 36
+  },
+  {
+   "headword": "crucial",
+   "phonetic": "'kru:ʃәl",
+   "pos": "",
+   "meaningCn": "a. 决定性的, 重要的, 严厉的",
+   "count": 85,
+   "papers": 43
+  },
+  {
+   "headword": "strive",
+   "phonetic": "straiv",
+   "pos": "vi",
+   "meaningCn": "vi. 努力, 奋斗, 斗争",
+   "count": 84,
+   "papers": 41
+  },
+  {
+   "headword": "incentive",
+   "phonetic": "in'sentiv",
+   "pos": "n",
+   "meaningCn": "n. 动机；a. 激励的",
+   "count": 83,
+   "papers": 34
+  },
+  {
+   "headword": "radical",
+   "phonetic": "'rædikl",
+   "pos": "n",
+   "meaningCn": "n. 激进分子, 词根, 基础, 根式, 根；a. 激进的, 根本的, 基本的, 根的",
+   "count": 83,
+   "papers": 25
+  },
+  {
+   "headword": "retail",
+   "phonetic": "'ri:teil",
+   "pos": "n",
+   "meaningCn": "n. 零售；a. 零售的",
+   "count": 80,
+   "papers": 14
+  },
+  {
+   "headword": "contribution",
+   "phonetic": ".kɒntri'bju:ʃәn",
+   "pos": "n",
+   "meaningCn": "n. 捐助, 捐助之物, 贡献",
+   "count": 79,
+   "papers": 48
+  },
+  {
+   "headword": "pose",
+   "phonetic": "pәuz",
+   "pos": "n",
+   "meaningCn": "n. 姿势, 姿态, 装模作样, 伪装；vi. 摆姿势, 装模作样, 假装",
+   "count": 79,
+   "papers": 36
+  },
+  {
+   "headword": "fossil",
+   "phonetic": "'fɒsәl",
+   "pos": "n",
+   "meaningCn": "n. 化石, 古物；a. 化石的, 陈腐的, 守旧的",
+   "count": 79,
+   "papers": 18
+  },
+  {
+   "headword": "foster",
+   "phonetic": "'fɒstә",
+   "pos": "",
+   "meaningCn": "a. 收养的, 养育的；vt. 养育, 抚育, 培养, 鼓励, 抱(希望)",
+   "count": 78,
+   "papers": 35
+  },
+  {
+   "headword": "bias",
+   "phonetic": "'baiәs",
+   "pos": "n",
+   "meaningCn": "n. 偏见, 斜纹；a. 偏斜的",
+   "count": 78,
+   "papers": 26
+  },
+  {
+   "headword": "symptom",
+   "phonetic": "'simptәm",
+   "pos": "n",
+   "meaningCn": "n. 症状, 征候, 征兆",
+   "count": 78,
+   "papers": 24
+  },
+  {
+   "headword": "arctic",
+   "phonetic": "'ɑ:ktik",
+   "pos": "",
+   "meaningCn": "a. 北极的, 极寒的；n. 北极圈, 北极",
+   "count": 72,
+   "papers": 12
+  },
+  {
+   "headword": "update",
+   "phonetic": "ʌp'deit",
+   "pos": "vt",
+   "meaningCn": "vt. 更新, 使现代化；n. 更新",
+   "count": 71,
+   "papers": 29
+  },
+  {
+   "headword": "norm",
+   "phonetic": "nɒ:m",
+   "pos": "n",
+   "meaningCn": "n. 基准, 模范, 标准, 准则, 平均数",
+   "count": 69,
+   "papers": 23
+  },
+  {
+   "headword": "antarctic",
+   "phonetic": "ænt'ɑ:ktik",
+   "pos": "",
+   "meaningCn": "a. 南极的, 南极地带的；n. 南极地区",
+   "count": 69,
+   "papers": 5
+  },
+  {
+   "headword": "virtual",
+   "phonetic": "'vә:tʃuәl",
+   "pos": "",
+   "meaningCn": "a. 实际上起作用的, 虚的, 实质的, 有效的, 事实上生效的",
+   "count": 67,
+   "papers": 26
+  },
+  {
+   "headword": "web",
+   "phonetic": "web",
+   "pos": "n",
+   "meaningCn": "n. 网, 蛛丝, 蹼, 织物, 圈套, 卷筒纸；vi. 结网, 形成网",
+   "count": 67,
+   "papers": 19
+  },
+  {
+   "headword": "curriculum",
+   "phonetic": "kә'rikjulәm",
+   "pos": "n",
+   "meaningCn": "n. 课程",
+   "count": 67,
+   "papers": 18
+  },
+  {
+   "headword": "ingredient",
+   "phonetic": "in'gri:diәnt",
+   "pos": "n",
+   "meaningCn": "n. 成分, 因素",
+   "count": 66,
+   "papers": 30
+  },
+  {
+   "headword": "adolescent",
+   "phonetic": ".ædәu'lesәnt",
+   "pos": "",
+   "meaningCn": "a. 青春期的, 青少年的；n. 青少年",
+   "count": 66,
+   "papers": 14
+  },
+  {
+   "headword": "estate",
+   "phonetic": "i'steit",
+   "pos": "n",
+   "meaningCn": "n. 不动产, (人生的)阶段, 阶层, 财产",
+   "count": 65,
+   "papers": 17
+  },
+  {
+   "headword": "creation",
+   "phonetic": "kri:'eiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 创造, 创作物, 发明",
+   "count": 64,
+   "papers": 30
+  },
+  {
+   "headword": "acknowledge",
+   "phonetic": "әk'nɒlidʒ",
+   "pos": "vt",
+   "meaningCn": "vt. 承认, 告知收悉, 答谢, 报偿",
+   "count": 64,
+   "papers": 28
+  },
+  {
+   "headword": "client",
+   "phonetic": "'klaiәnt",
+   "pos": "n",
+   "meaningCn": "n. 客户, 顾客, 委托人",
+   "count": 64,
+   "papers": 25
+  },
+  {
+   "headword": "ambitious",
+   "phonetic": "æm'biʃәs",
+   "pos": "",
+   "meaningCn": "a. 有野心的, 抱负不凡的, 雄心勃勃的",
+   "count": 64,
+   "papers": 22
+  },
+  {
+   "headword": "facilitate",
+   "phonetic": "fә'siliteit",
+   "pos": "vt",
+   "meaningCn": "vt. 使容易, 促进, 帮助",
+   "count": 63,
+   "papers": 34
+  },
+  {
+   "headword": "overwhelm",
+   "phonetic": ".әuvә'hwelm",
+   "pos": "vt",
+   "meaningCn": "vt. 淹没, 受打击, 制服, 压倒, 使不知所措",
+   "count": 61,
+   "papers": 31
+  },
+  {
+   "headword": "assert",
+   "phonetic": "ә'sә:t",
+   "pos": "vt",
+   "meaningCn": "vt. 主张, 坚称, 断言",
+   "count": 60,
+   "papers": 28
+  },
+  {
+   "headword": "immune",
+   "phonetic": "i'mju:n",
+   "pos": "",
+   "meaningCn": "a. 免疫的, 免除的, 不受影响的；n. 免疫者",
+   "count": 59,
+   "papers": 27
+  },
+  {
+   "headword": "collaboration",
+   "phonetic": "kә.læbә'ræʃәn",
+   "pos": "n",
+   "meaningCn": "n. 合作, 勾结",
+   "count": 59,
+   "papers": 21
+  },
+  {
+   "headword": "elite",
+   "phonetic": "ei'li:t",
+   "pos": "n",
+   "meaningCn": "n. 精华, 精锐, 中坚分子",
+   "count": 59,
+   "papers": 14
+  },
+  {
+   "headword": "hemisphere",
+   "phonetic": "'hemisfiә",
+   "pos": "n",
+   "meaningCn": "n. 半球, 地球的半面, 大脑半球",
+   "count": 59,
+   "papers": 6
+  },
+  {
+   "headword": "confront",
+   "phonetic": "kәn'frʌnt",
+   "pos": "vt",
+   "meaningCn": "vt. 使面对, 对抗, 遭遇, 使对质, 比较",
+   "count": 58,
+   "papers": 24
+  },
+  {
+   "headword": "counterpart",
+   "phonetic": "'kauntәpɑ:t",
+   "pos": "n",
+   "meaningCn": "n. 副本, 复本, 配对物, 相应物",
+   "count": 58,
+   "papers": 23
+  },
+  {
+   "headword": "chronic",
+   "phonetic": "'krɒnik",
+   "pos": "",
+   "meaningCn": "a. 慢性的, 习惯性的；n. 慢性病患者",
+   "count": 58,
+   "papers": 19
+  },
+  {
+   "headword": "trigger",
+   "phonetic": "'trigә",
+   "pos": "n",
+   "meaningCn": "n. 触发器, 扳机；vt. 触发, 发射, 引起",
+   "count": 56,
+   "papers": 28
+  },
+  {
+   "headword": "dine",
+   "phonetic": "dain",
+   "pos": "vi",
+   "meaningCn": "vi. 用正餐, 进餐；vt. 宴请",
+   "count": 56,
+   "papers": 21
+  },
+  {
+   "headword": "entertainment",
+   "phonetic": ".entә'teinmәnt",
+   "pos": "n",
+   "meaningCn": "n. 娱乐, 款待, 娱乐表演",
+   "count": 55,
+   "papers": 22
+  },
+  {
+   "headword": "insight",
+   "phonetic": "'insait",
+   "pos": "n",
+   "meaningCn": "n. 察看, 洞察力, 见识",
+   "count": 54,
+   "papers": 34
+  },
+  {
+   "headword": "commitment",
+   "phonetic": "kә'mitmәnt",
+   "pos": "n",
+   "meaningCn": "n. 委托, 交押, 承担义务, 赞助",
+   "count": 54,
+   "papers": 25
+  },
+  {
+   "headword": "assumption",
+   "phonetic": "ә'sʌmpʃәn",
+   "pos": "n",
+   "meaningCn": "n. 假定, 自负, 担任, 假装",
+   "count": 54,
+   "papers": 24
+  },
+  {
+   "headword": "alert",
+   "phonetic": "ә'lә:t",
+   "pos": "",
+   "meaningCn": "a. 警觉的, 灵敏的, 留心的；n. 警报",
+   "count": 54,
+   "papers": 23
+  },
+  {
+   "headword": "realistic",
+   "phonetic": "riә'listik",
+   "pos": "",
+   "meaningCn": "a. 现实的, 逼真的, 现实主义的, 实在论的",
+   "count": 54,
+   "papers": 20
+  },
+  {
+   "headword": "category",
+   "phonetic": "'kætigәri",
+   "pos": "n",
+   "meaningCn": "n. 种类, 类项",
+   "count": 54,
+   "papers": 18
+  },
+  {
+   "headword": "literacy",
+   "phonetic": "'litәrәsi",
+   "pos": "n",
+   "meaningCn": "n. 读写能力, 识字, 精通文学",
+   "count": 54,
+   "papers": 13
+  },
+  {
+   "headword": "chat",
+   "phonetic": "tʃæt",
+   "pos": "n",
+   "meaningCn": "n. 闲谈；vi. 闲谈, 聊天",
+   "count": 53,
+   "papers": 29
+  },
+  {
+   "headword": "survival",
+   "phonetic": "sә'vaivәl",
+   "pos": "n",
+   "meaningCn": "n. 生存, 残存, 幸存者；a. 赖以生存的",
+   "count": 53,
+   "papers": 15
+  },
+  {
+   "headword": "incorporate",
+   "phonetic": "in'kɒ:pәreit",
+   "pos": "",
+   "meaningCn": "a. 合并的, 组成公司的, 一体化的；vt. 吸收, 合并, 使组成公司, 体现",
+   "count": 52,
+   "papers": 24
+  },
+  {
+   "headword": "specifically",
+   "phonetic": "spi'sifikli",
+   "pos": "adv",
+   "meaningCn": "adv. 特定地, 明确地, 按特性",
+   "count": 51,
+   "papers": 32
+  },
+  {
+   "headword": "hinder",
+   "phonetic": "'hindә",
+   "pos": "",
+   "meaningCn": "a. 后面的；v. 阻碍, 打扰",
+   "count": 51,
+   "papers": 25
+  },
+  {
+   "headword": "underestimate",
+   "phonetic": ".ʌndәr'estimeit",
+   "pos": "n",
+   "meaningCn": "n. 低估；vt. 低估, 看轻",
+   "count": 51,
+   "papers": 25
+  },
+  {
+   "headword": "profitable",
+   "phonetic": "'prɒfitәbl",
+   "pos": "",
+   "meaningCn": "a. 有利润的, 有利益的, 赚钱的",
+   "count": 51,
+   "papers": 24
+  },
+  {
+   "headword": "distract",
+   "phonetic": "dis'trækt",
+   "pos": "vt",
+   "meaningCn": "vt. 转移, 分心, 使发狂",
+   "count": 51,
+   "papers": 23
+  },
+  {
+   "headword": "hearing",
+   "phonetic": "'hiәriŋ",
+   "pos": "n",
+   "meaningCn": "n. 听, 听觉, 听讯",
+   "count": 51,
+   "papers": 21
+  },
+  {
+   "headword": "combat",
+   "phonetic": "'kɒmbæt",
+   "pos": "n",
+   "meaningCn": "n. 争斗, 战斗；vi. 战斗, 争斗",
+   "count": 50,
+   "papers": 28
+  },
+  {
+   "headword": "fascinate",
+   "phonetic": "'fæsineit",
+   "pos": "vt",
+   "meaningCn": "vt. 令人入神, 使着迷；vi. 入迷",
+   "count": 49,
+   "papers": 25
+  },
+  {
+   "headword": "tackle",
+   "phonetic": "'tækl",
+   "pos": "n",
+   "meaningCn": "n. 工具, 复滑车, 滑车, 装备, 扭倒；vt. 固定, 处理, 抓住",
+   "count": 48,
+   "papers": 27
+  },
+  {
+   "headword": "whereas",
+   "phonetic": "hwєәr'æz",
+   "pos": "conj",
+   "meaningCn": "conj. 然而, 鉴于",
+   "count": 48,
+   "papers": 27
+  },
+  {
+   "headword": "guy",
+   "phonetic": "gai",
+   "pos": "n",
+   "meaningCn": "n. 家伙, 支索；vt. 用支索撑住, 取笑, 嘲弄",
+   "count": 48,
+   "papers": 23
+  },
+  {
+   "headword": "landscape",
+   "phonetic": "'lændskeip",
+   "pos": "n",
+   "meaningCn": "n. 风景, 山水, 风景画；vi. 从事景观美化",
+   "count": 48,
+   "papers": 22
+  },
+  {
+   "headword": "frustrate",
+   "phonetic": "'frʌstreit",
+   "pos": "vt",
+   "meaningCn": "vt. 挫败, 击败, 破坏；a. 无益的, 挫败的, 挫折的",
+   "count": 47,
+   "papers": 22
+  },
+  {
+   "headword": "optimism",
+   "phonetic": "'ɒptimizm",
+   "pos": "n",
+   "meaningCn": "n. 乐观主义, 乐观, 乐天",
+   "count": 47,
+   "papers": 11
+  },
+  {
+   "headword": "engagement",
+   "phonetic": "in'geidʒdmәnt",
+   "pos": "n",
+   "meaningCn": "n. 诺言, 约会, 婚约, 交战",
+   "count": 46,
+   "papers": 25
+  },
+  {
+   "headword": "economics",
+   "phonetic": ".i:kә'nɒmiks",
+   "pos": "n",
+   "meaningCn": "n. 经济学",
+   "count": 46,
+   "papers": 24
+  },
+  {
+   "headword": "consensus",
+   "phonetic": "kәn'sensәs",
+   "pos": "n",
+   "meaningCn": "n. 合意, 一致, 同感",
+   "count": 46,
+   "papers": 22
+  },
+  {
+   "headword": "autonomy",
+   "phonetic": "ɒ:'tɒnәmi",
+   "pos": "n",
+   "meaningCn": "n. 自治, 自治权",
+   "count": 46,
+   "papers": 17
+  },
+  {
+   "headword": "currency",
+   "phonetic": "'kʌrәnsi",
+   "pos": "n",
+   "meaningCn": "n. 货币, 通货, 流通, 通用",
+   "count": 46,
+   "papers": 10
+  },
+  {
+   "headword": "recruit",
+   "phonetic": "ri'kru:t",
+   "pos": "n",
+   "meaningCn": "n. 新兵, 新手, 新会员, 补给品；vt. 恢复, 补充, 充实, 征募",
+   "count": 45,
+   "papers": 29
+  },
+  {
+   "headword": "inspiration",
+   "phonetic": ".inspә'reiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 灵感, 鼓舞人心的人或物, 妙计, 吸气",
+   "count": 45,
+   "papers": 16
+  },
+  {
+   "headword": "nightmare",
+   "phonetic": "'naitmєә",
+   "pos": "n",
+   "meaningCn": "n. 梦魇, 恶梦, 可怕的事物(或情景、人物)",
+   "count": 45,
+   "papers": 14
+  },
+  {
+   "headword": "discount",
+   "phonetic": "'diskaunt",
+   "pos": "n",
+   "meaningCn": "n. 折扣, 贴现率；vt. 打折扣",
+   "count": 44,
+   "papers": 23
+  },
+  {
+   "headword": "therapy",
+   "phonetic": "'θerәpi",
+   "pos": "n",
+   "meaningCn": "n. 治疗",
+   "count": 44,
+   "papers": 16
+  },
+  {
+   "headword": "aesthetic",
+   "phonetic": "i:s'θetik",
+   "pos": "",
+   "meaningCn": "a. 美学的, 审美的, 有美感的",
+   "count": 44,
+   "papers": 13
+  },
+  {
+   "headword": "integrate",
+   "phonetic": "'intigreit",
+   "pos": "vt",
+   "meaningCn": "vt. 综合, 使完整, 使成整体；vi. 成一体",
+   "count": 43,
+   "papers": 21
+  },
+  {
+   "headword": "alleviate",
+   "phonetic": "ә'li:vieit",
+   "pos": "vt",
+   "meaningCn": "vt. 减轻, 使缓和",
+   "count": 43,
+   "papers": 17
+  },
+  {
+   "headword": "deprive",
+   "phonetic": "di'praiv",
+   "pos": "vt",
+   "meaningCn": "vt. 剥夺, 使丧失",
+   "count": 43,
+   "papers": 17
+  },
+  {
+   "headword": "enrich",
+   "phonetic": "in'ritʃ",
+   "pos": "vt",
+   "meaningCn": "vt. 使富足, 使肥沃",
+   "count": 42,
+   "papers": 30
+  },
+  {
+   "headword": "diminish",
+   "phonetic": "di'miniʃ",
+   "pos": "v",
+   "meaningCn": "v. (使)减少, (使)变小",
+   "count": 42,
+   "papers": 25
+  },
+  {
+   "headword": "spouse",
+   "phonetic": "spauz",
+   "pos": "n",
+   "meaningCn": "n. 配偶",
+   "count": 42,
+   "papers": 13
+  },
+  {
+   "headword": "dominate",
+   "phonetic": "'dɒmineit",
+   "pos": "v",
+   "meaningCn": "v. 支配, 占优势",
+   "count": 41,
+   "papers": 23
+  },
+  {
+   "headword": "privacy",
+   "phonetic": "'praivәsi",
+   "pos": "n",
+   "meaningCn": "n. 隐私, 隐居, 秘密",
+   "count": 41,
+   "papers": 20
+  },
+  {
+   "headword": "expertise",
+   "phonetic": ".ekspә:'ti:z",
+   "pos": "n",
+   "meaningCn": "n. 专家意见, 专门技术",
+   "count": 40,
+   "papers": 22
+  },
+  {
+   "headword": "compensate",
+   "phonetic": "'kɒmpenseit",
+   "pos": "v",
+   "meaningCn": "v. 偿还, 补偿, 付报酬",
+   "count": 40,
+   "papers": 20
+  },
+  {
+   "headword": "theme",
+   "phonetic": "θi:m",
+   "pos": "n",
+   "meaningCn": "n. 主题, 话题, 题目",
+   "count": 40,
+   "papers": 19
+  },
+  {
+   "headword": "bizarre",
+   "phonetic": "bi'zɑ:",
+   "pos": "",
+   "meaningCn": "a. 奇异的",
+   "count": 40,
+   "papers": 18
+  },
+  {
+   "headword": "dedicate",
+   "phonetic": "'dedikeit",
+   "pos": "vt",
+   "meaningCn": "vt. 献出, 贡献",
+   "count": 40,
+   "papers": 18
+  },
+  {
+   "headword": "transition",
+   "phonetic": "træn'ziʃәn",
+   "pos": "n",
+   "meaningCn": "n. 转变, 转换, 变迁, 过渡时期, 临时转调",
+   "count": 39,
+   "papers": 21
+  },
+  {
+   "headword": "boom",
+   "phonetic": "bu:m",
+   "pos": "n",
+   "meaningCn": "n. 繁荣, 隆隆声；vi. 急速发展, 发隆隆声",
+   "count": 38,
+   "papers": 22
+  },
+  {
+   "headword": "mechanism",
+   "phonetic": "'mekәnizm",
+   "pos": "n",
+   "meaningCn": "n. 机械, 机构, 结构, 机理, 技巧",
+   "count": 38,
+   "papers": 20
+  },
+  {
+   "headword": "chip",
+   "phonetic": "tʃip",
+   "pos": "n",
+   "meaningCn": "n. 屑片, 薄片, 碎片；vt. 削, 切, 削成碎片, 使摔倒, 凿",
+   "count": 38,
+   "papers": 18
+  },
+  {
+   "headword": "underlying",
+   "phonetic": ".ʌndә'laiiŋ",
+   "pos": "",
+   "meaningCn": "a. 在下面的",
+   "count": 38,
+   "papers": 17
+  },
+  {
+   "headword": "authentic",
+   "phonetic": "ɒ:'θentik",
+   "pos": "",
+   "meaningCn": "a. 可靠的, 可信的, 真正的",
+   "count": 38,
+   "papers": 15
+  },
+  {
+   "headword": "subtle",
+   "phonetic": "'sʌtl",
+   "pos": "",
+   "meaningCn": "a. 敏锐的, 精细的, 狡猾的, 稀薄的, 灵巧的, 微妙的",
+   "count": 38,
+   "papers": 15
+  },
+  {
+   "headword": "migrate",
+   "phonetic": "'maigreit",
+   "pos": "vi",
+   "meaningCn": "vi. 移动, 移往, 随季节而移居",
+   "count": 38,
+   "papers": 11
+  },
+  {
+   "headword": "clip",
+   "phonetic": "klip",
+   "pos": "n",
+   "meaningCn": "n. 修剪, 夹子, 回形针, 剪下来的东西；vt. 修剪, 痛打, 夹牢, 剪报",
+   "count": 38,
+   "papers": 9
+  },
+  {
+   "headword": "upgrade",
+   "phonetic": "'ʌpgreid",
+   "pos": "n",
+   "meaningCn": "n. 上坡, 升级, 上升；adv. 往上",
+   "count": 37,
+   "papers": 24
+  },
+  {
+   "headword": "classic",
+   "phonetic": "'klæsik",
+   "pos": "n",
+   "meaningCn": "n. 古典作品, 杰作, 大艺术家；a. 第一流的, 最优秀的, 古典的",
+   "count": 37,
+   "papers": 18
+  },
+  {
+   "headword": "controversial",
+   "phonetic": ".kɒntrә'vә:ʃәl",
+   "pos": "",
+   "meaningCn": "a. 争论的, 论争的, 被议论的",
+   "count": 37,
+   "papers": 17
+  },
+  {
+   "headword": "correlate",
+   "phonetic": "'kɒrәleit",
+   "pos": "n",
+   "meaningCn": "n. 有相互关系的东西, 相关物；vt. 使有相互关系",
+   "count": 37,
+   "papers": 15
+  },
+  {
+   "headword": "disrupt",
+   "phonetic": "dis'rʌpt",
+   "pos": "",
+   "meaningCn": "a. 分裂的, 中断的；vt. 使分裂, 使瓦解",
+   "count": 36,
+   "papers": 19
+  },
+  {
+   "headword": "editorial",
+   "phonetic": ".edi'tɒ:riәl",
+   "pos": "n",
+   "meaningCn": "n. 社论, 评论；a. 编辑的, 主笔的, 社论的",
+   "count": 36,
+   "papers": 7
+  },
+  {
+   "headword": "cooperative",
+   "phonetic": "kәu'ɔpәrәtiv",
+   "pos": "",
+   "meaningCn": "a. 合作的；合作社的",
+   "count": 35,
+   "papers": 10
+  },
+  {
+   "headword": "prey",
+   "phonetic": "prei",
+   "pos": "n",
+   "meaningCn": "n. 被掠食者, 牺牲者；vi. 捕食",
+   "count": 35,
+   "papers": 10
+  },
+  {
+   "headword": "pave",
+   "phonetic": "peiv",
+   "pos": "vt",
+   "meaningCn": "vt. 铺设, 安排, 铺满, 为...铺路",
+   "count": 34,
+   "papers": 14
+  },
+  {
+   "headword": "pearl",
+   "phonetic": "pә:l",
+   "pos": "n",
+   "meaningCn": "n. 珍珠, 珠灰色, 杰出者, 珍贵之物；vt. 用珍珠镶, 使成珠状",
+   "count": 34,
+   "papers": 7
+  },
+  {
+   "headword": "solidarity",
+   "phonetic": ".sɒli'dæriti",
+   "pos": "n",
+   "meaningCn": "n. 团结, 团结一致, 共同一致",
+   "count": 34,
+   "papers": 2
+  },
+  {
+   "headword": "deteriorate",
+   "phonetic": "di'tiәriәreit",
+   "pos": "v",
+   "meaningCn": "v. (使)恶化",
+   "count": 33,
+   "papers": 28
+  },
+  {
+   "headword": "adverse",
+   "phonetic": "'ædvә:s",
+   "pos": "",
+   "meaningCn": "a. 不利的, 敌对的, 相反的, 逆的",
+   "count": 33,
+   "papers": 21
+  },
+  {
+   "headword": "seemingly",
+   "phonetic": "'si:miŋli",
+   "pos": "adv",
+   "meaningCn": "adv. 看来似乎, 表面上看来",
+   "count": 33,
+   "papers": 21
+  },
+  {
+   "headword": "consultant",
+   "phonetic": "kәn'sʌltәnt",
+   "pos": "n",
+   "meaningCn": "n. 顾问, 征询意见者",
+   "count": 33,
+   "papers": 18
+  },
+  {
+   "headword": "edit",
+   "phonetic": "'edit",
+   "pos": "vt",
+   "meaningCn": "vt. 编辑, 编校, 修订, 剪辑",
+   "count": 33,
+   "papers": 16
+  },
+  {
+   "headword": "surge",
+   "phonetic": "sә:dʒ",
+   "pos": "n",
+   "meaningCn": "n. 巨涌, 汹涌, 澎湃；vi. 汹涌, 澎湃, 颠簸, 猛冲, 突然放松",
+   "count": 33,
+   "papers": 13
+  },
+  {
+   "headword": "bonus",
+   "phonetic": "'bәunәs",
+   "pos": "n",
+   "meaningCn": "n. 奖金, 红利",
+   "count": 33,
+   "papers": 11
+  },
+  {
+   "headword": "cater",
+   "phonetic": "'keitә",
+   "pos": "v",
+   "meaningCn": "v. 提供饮食及服务, 投合, 迎合",
+   "count": 32,
+   "papers": 22
+  },
+  {
+   "headword": "characterize",
+   "phonetic": "'kærәktәraiz",
+   "pos": "vt",
+   "meaningCn": "vt. 描绘...的特性, 刻划...的性格",
+   "count": 32,
+   "papers": 19
+  },
+  {
+   "headword": "charm",
+   "phonetic": "tʃɑ:m",
+   "pos": "n",
+   "meaningCn": "n. 吸引力, 魔力, 符咒；vt. 迷住, 使陶醉, 行魔法",
+   "count": 32,
+   "papers": 15
+  },
+  {
+   "headword": "dominant",
+   "phonetic": "'dɒminәnt",
+   "pos": "",
+   "meaningCn": "a. 占优势的, 支配的",
+   "count": 32,
+   "papers": 14
+  },
+  {
+   "headword": "rating",
+   "phonetic": "'reitiŋ",
+   "pos": "n",
+   "meaningCn": "n. 等级, 额定功率, 责骂",
+   "count": 32,
+   "papers": 10
+  },
+  {
+   "headword": "extract",
+   "phonetic": "ik'strækt",
+   "pos": "n",
+   "meaningCn": "n. 榨出物, 精汁, 摘录, 选段；vt. (费力地)取出, 采掘, 榨取, 摘录, 吸取",
+   "count": 32,
+   "papers": 8
+  },
+  {
+   "headword": "irrigation",
+   "phonetic": ".iri'geiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 灌溉, 冲洗",
+   "count": 32,
+   "papers": 8
+  },
+  {
+   "headword": "timely",
+   "phonetic": "'taili",
+   "pos": "",
+   "meaningCn": "a. 及时的, 适时的；adv. 及时地",
+   "count": 31,
+   "papers": 24
+  },
+  {
+   "headword": "donate",
+   "phonetic": "'dәuneit",
+   "pos": "v",
+   "meaningCn": "v. 捐赠",
+   "count": 31,
+   "papers": 23
+  },
+  {
+   "headword": "barely",
+   "phonetic": "'bєәli",
+   "pos": "adv",
+   "meaningCn": "adv. 几乎不",
+   "count": 31,
+   "papers": 22
+  },
+  {
+   "headword": "deem",
+   "phonetic": "di:m",
+   "pos": "v",
+   "meaningCn": "v. 认为, 相信",
+   "count": 31,
+   "papers": 20
+  },
+  {
+   "headword": "irritate",
+   "phonetic": "'iriteit",
+   "pos": "vt",
+   "meaningCn": "vt. 激怒, 使发怒, 使兴奋, 使发炎；vi. 引起不快",
+   "count": 31,
+   "papers": 16
+  },
+  {
+   "headword": "obligation",
+   "phonetic": ".ɒbli'geiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 义务, 责任, 约束, 契约, 恩惠, 债务",
+   "count": 31,
+   "papers": 15
+  },
+  {
+   "headword": "presentation",
+   "phonetic": ".prezәn'teiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 赠与, 描述, 介绍",
+   "count": 31,
+   "papers": 15
+  },
+  {
+   "headword": "earnings",
+   "phonetic": "'ә:niŋ",
+   "pos": "n",
+   "meaningCn": "n. 所赚的钱, 工资, 收入",
+   "count": 31,
+   "papers": 13
+  },
+  {
+   "headword": "exotic",
+   "phonetic": "ig'zɒtik",
+   "pos": "",
+   "meaningCn": "a. 异国的, 外来的；n. 外来人, 外来物, 舶来品",
+   "count": 31,
+   "papers": 13
+  },
+  {
+   "headword": "historian",
+   "phonetic": "hi'stɒ:riәn",
+   "pos": "n",
+   "meaningCn": "n. 历史学家, 记事者",
+   "count": 31,
+   "papers": 13
+  },
+  {
+   "headword": "recipe",
+   "phonetic": "'resipi",
+   "pos": "n",
+   "meaningCn": "n. 食谱, 处方, 秘诀",
+   "count": 31,
+   "papers": 13
+  },
+  {
+   "headword": "terrify",
+   "phonetic": "'terifai",
+   "pos": "vt",
+   "meaningCn": "vt. 使恐惧, 恐吓",
+   "count": 31,
+   "papers": 13
+  },
+  {
+   "headword": "diagnose",
+   "phonetic": "'daiәgnәuz",
+   "pos": "v",
+   "meaningCn": "v. 诊断",
+   "count": 31,
+   "papers": 12
+  },
+  {
+   "headword": "negotiate",
+   "phonetic": "ni'gәuʃieit",
+   "pos": "vi",
+   "meaningCn": "vi. 商议, 谈判, 交涉；vt. 谈妥, 转让, 处理",
+   "count": 31,
+   "papers": 12
+  },
+  {
+   "headword": "analytical",
+   "phonetic": ".ænә'litikl",
+   "pos": "",
+   "meaningCn": "a. 分析的, 善于分析的, 解析的",
+   "count": 31,
+   "papers": 9
+  },
+  {
+   "headword": "gamble",
+   "phonetic": "'gæmbl",
+   "pos": "n",
+   "meaningCn": "n. 赌博, 冒险；v. 赌博, 孤注一掷",
+   "count": 31,
+   "papers": 9
+  },
+  {
+   "headword": "stereotype",
+   "phonetic": "'stiәriәtaip",
+   "pos": "n",
+   "meaningCn": "n. 铅版, 陈规, 老套；vt. 使用铅版, 把...印制成盲文, 套用老套, 使一成不变",
+   "count": 31,
+   "papers": 8
+  },
+  {
+   "headword": "delta",
+   "phonetic": "'deltә",
+   "pos": "n",
+   "meaningCn": "n. 三角洲, 希腊字母的第四个字",
+   "count": 31,
+   "papers": 5
+  },
+  {
+   "headword": "profound",
+   "phonetic": "prә'faund",
+   "pos": "",
+   "meaningCn": "a. 极深的, 深厚的, 深刻的, 渊博的",
+   "count": 30,
+   "papers": 20
+  },
+  {
+   "headword": "caution",
+   "phonetic": "'kɒ:ʃәn",
+   "pos": "n",
+   "meaningCn": "n. 小心, 慎重, 警示；vt. 警告",
+   "count": 30,
+   "papers": 13
+  },
+  {
+   "headword": "legislation",
+   "phonetic": ".ledʒis'leiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 立法, 法律",
+   "count": 30,
+   "papers": 11
+  },
+  {
+   "headword": "perfection",
+   "phonetic": "pә'fekʃәn",
+   "pos": "n",
+   "meaningCn": "n. 完美, 完成, 极端",
+   "count": 30,
+   "papers": 11
+  },
+  {
+   "headword": "comedy",
+   "phonetic": "'kɒmidi",
+   "pos": "n",
+   "meaningCn": "n. 喜剧, 有趣的事情",
+   "count": 30,
+   "papers": 7
+  },
+  {
+   "headword": "penalty",
+   "phonetic": "'penәlti",
+   "pos": "n",
+   "meaningCn": "n. 处罚, 刑罚, 罚款, 罚球, 报应, 不利结果, 妨碍",
+   "count": 29,
+   "papers": 14
+  },
+  {
+   "headword": "minimize",
+   "phonetic": "'minimaiz",
+   "pos": "vt",
+   "meaningCn": "vt. 将...减到最少；vt. 最小化",
+   "count": 29,
+   "papers": 13
+  },
+  {
+   "headword": "originate",
+   "phonetic": "ә'ridʒineit",
+   "pos": "vt",
+   "meaningCn": "vt. 创始, 发明, 发起；vi. 发源, 发生, 起航",
+   "count": 28,
+   "papers": 22
+  },
+  {
+   "headword": "notion",
+   "phonetic": "'nәuʃәn",
+   "pos": "n",
+   "meaningCn": "n. 概念, 观念, 想法, 打算, 别致的小东西",
+   "count": 28,
+   "papers": 19
+  },
+  {
+   "headword": "virus",
+   "phonetic": "'vaiәrәs",
+   "pos": "n",
+   "meaningCn": "n. 病毒, 滤过性病毒, 毒害",
+   "count": 28,
+   "papers": 15
+  },
+  {
+   "headword": "integrity",
+   "phonetic": "in'tegriti",
+   "pos": "n",
+   "meaningCn": "n. 正直, 廉正, 完整",
+   "count": 28,
+   "papers": 14
+  },
+  {
+   "headword": "elevate",
+   "phonetic": "'eliveit",
+   "pos": "vt",
+   "meaningCn": "vt. 举起, 提拔, 鼓舞",
+   "count": 28,
+   "papers": 13
+  },
+  {
+   "headword": "studio",
+   "phonetic": "'stju:diәu",
+   "pos": "n",
+   "meaningCn": "n. 工作室, 画室, 演播室, 电影制片厂",
+   "count": 28,
+   "papers": 13
+  },
+  {
+   "headword": "flaw",
+   "phonetic": "flɒ:",
+   "pos": "n",
+   "meaningCn": "n. 缺点, 裂纹, 瑕疵, 一阵狂风",
+   "count": 28,
+   "papers": 12
+  },
+  {
+   "headword": "activate",
+   "phonetic": "'æktiveit",
+   "pos": "vt",
+   "meaningCn": "vt. 使活动, 使激活, 正式建成；vi. 有活力",
+   "count": 28,
+   "papers": 10
+  },
+  {
+   "headword": "architect",
+   "phonetic": "'ɑ:kitekt",
+   "pos": "n",
+   "meaningCn": "n. 建筑师, 设计者, 缔造者",
+   "count": 28,
+   "papers": 8
+  },
+  {
+   "headword": "refrain",
+   "phonetic": "ri'frein",
+   "pos": "n",
+   "meaningCn": "n. 重复的话, 叠句, 副歌；vi. 节制, 避免, 克制",
+   "count": 27,
+   "papers": 22
+  },
+  {
+   "headword": "verbal",
+   "phonetic": "'vә:bl",
+   "pos": "",
+   "meaningCn": "a. 用言辞的, 言语的, 口头的, 逐字的, 动词的",
+   "count": 27,
+   "papers": 16
+  },
+  {
+   "headword": "heritage",
+   "phonetic": "'heritidʒ",
+   "pos": "n",
+   "meaningCn": "n. 遗产, 祖先遗留物, 继承物",
+   "count": 27,
+   "papers": 15
+  },
+  {
+   "headword": "recession",
+   "phonetic": "ri'seʃәn",
+   "pos": "n",
+   "meaningCn": "n. 后退, 凹处, 衰退, 归还",
+   "count": 27,
+   "papers": 12
+  },
+  {
+   "headword": "surplus",
+   "phonetic": "'sә:plәs",
+   "pos": "n",
+   "meaningCn": "n. 剩余, 过剩, 盈余；a. 过剩的, 剩余的",
+   "count": 27,
+   "papers": 12
+  },
+  {
+   "headword": "intervene",
+   "phonetic": ".intә'vi:n",
+   "pos": "vi",
+   "meaningCn": "vi. 插入, 调停, 干涉",
+   "count": 27,
+   "papers": 11
+  },
+  {
+   "headword": "ethics",
+   "phonetic": "'eθiks",
+   "pos": "n",
+   "meaningCn": "n. 道德规范",
+   "count": 27,
+   "papers": 10
+  },
+  {
+   "headword": "striking",
+   "phonetic": "'straikiŋ",
+   "pos": "",
+   "meaningCn": "a. 醒目的, 惊人的, 打击的, 罢工的",
+   "count": 26,
+   "papers": 16
+  },
+  {
+   "headword": "episode",
+   "phonetic": "'episәud",
+   "pos": "n",
+   "meaningCn": "n. 插曲, 插话, 有趣的事件, 一段情节",
+   "count": 26,
+   "papers": 13
+  },
+  {
+   "headword": "random",
+   "phonetic": "'rændәm",
+   "pos": "n",
+   "meaningCn": "n. 随意, 随机；a. 任意的, 随便的, 胡乱的, 随机的",
+   "count": 26,
+   "papers": 13
+  },
+  {
+   "headword": "asset",
+   "phonetic": "'æset",
+   "pos": "n",
+   "meaningCn": "n. 资产, 有益的东西",
+   "count": 26,
+   "papers": 12
+  },
+  {
+   "headword": "incredible",
+   "phonetic": "in'kredәbl",
+   "pos": "",
+   "meaningCn": "a. 难以置信的",
+   "count": 26,
+   "papers": 12
+  },
+  {
+   "headword": "strategic",
+   "phonetic": "strә'ti:dʒik",
+   "pos": "",
+   "meaningCn": "a. 战略的, 战略上的",
+   "count": 26,
+   "papers": 11
+  },
+  {
+   "headword": "census",
+   "phonetic": "'sensәs",
+   "pos": "n",
+   "meaningCn": "n. 户口普查；vt. 实施统计调查",
+   "count": 26,
+   "papers": 6
+  },
+  {
+   "headword": "commute",
+   "phonetic": "kә'mju:t",
+   "pos": "vt",
+   "meaningCn": "vt. 交换, 折偿, 减轻；vi. 代偿, 经常乘车来往",
+   "count": 25,
+   "papers": 17
+  },
+  {
+   "headword": "deliberate",
+   "phonetic": "di'libәrәt",
+   "pos": "",
+   "meaningCn": "a. 深思熟虑的, 故意的, 从容的；v. 仔细考虑",
+   "count": 25,
+   "papers": 14
+  },
+  {
+   "headword": "incidence",
+   "phonetic": "'insidәns",
+   "pos": "n",
+   "meaningCn": "n. 发生, 发生率, 影响, 负担者, 入射, 倾角",
+   "count": 25,
+   "papers": 14
+  },
+  {
+   "headword": "plague",
+   "phonetic": "pleig",
+   "pos": "n",
+   "meaningCn": "n. 瘟疫, 天罚, 麻烦, 灾祸；vt. 折磨, 使苦恼, 使得灾祸",
+   "count": 25,
+   "papers": 11
+  },
+  {
+   "headword": "mall",
+   "phonetic": "mɔ:l",
+   "pos": "n",
+   "meaningCn": "n. 林荫路",
+   "count": 25,
+   "papers": 9
+  },
+  {
+   "headword": "refugee",
+   "phonetic": ".refju'dʒi:",
+   "pos": "n",
+   "meaningCn": "n. 难民, 流亡者",
+   "count": 25,
+   "papers": 3
+  },
+  {
+   "headword": "commodity",
+   "phonetic": "kә'mɒditi",
+   "pos": "n",
+   "meaningCn": "n. 农产品, 商品, 有用的物品",
+   "count": 24,
+   "papers": 14
+  },
+  {
+   "headword": "portray",
+   "phonetic": "pɒ:'trei",
+   "pos": "vt",
+   "meaningCn": "vt. 描绘, 描写, 描绘...的肖像",
+   "count": 24,
+   "papers": 14
+  },
+  {
+   "headword": "pledge",
+   "phonetic": "pledʒ",
+   "pos": "n",
+   "meaningCn": "n. 诺言, 保证, 誓言, 抵押, 信物, 保人, 祝愿；vt. 许诺, 保证, 使发誓, 抵押, 典当, 举杯祝...健康",
+   "count": 24,
+   "papers": 12
+  },
+  {
+   "headword": "haunt",
+   "phonetic": "hɒ:nt",
+   "pos": "n",
+   "meaningCn": "n. 常到的地方, 生息地；vt. 常到, 出没于, 萦绕于",
+   "count": 24,
+   "papers": 11
+  },
+  {
+   "headword": "lobby",
+   "phonetic": "'lɒbi",
+   "pos": "n",
+   "meaningCn": "n. 大厅, 休息室, 游说议员者；vi. 游说议员, 游说",
+   "count": 24,
+   "papers": 11
+  },
+  {
+   "headword": "poll",
+   "phonetic": "pәul",
+   "pos": "n",
+   "meaningCn": "n. 投票, 民意测验, 选举投票, 投票数, 一组人中的一个, 头颈和后脑部, 鹦鹉；vt. 对...进行民意测验, 获得...票, 剪树枝, 轮询",
+   "count": 24,
+   "papers": 11
+  },
+  {
+   "headword": "residential",
+   "phonetic": ".rezi'denʃәl",
+   "pos": "",
+   "meaningCn": "a. 住宅的, 与居住有关的",
+   "count": 24,
+   "papers": 11
+  },
+  {
+   "headword": "violate",
+   "phonetic": "'vaiәleit",
+   "pos": "vt",
+   "meaningCn": "vt. 违犯, 亵渎, 违反, 侵犯, 妨碍",
+   "count": 24,
+   "papers": 11
+  },
+  {
+   "headword": "narrative",
+   "phonetic": "'nærәtiv",
+   "pos": "n",
+   "meaningCn": "n. 叙述, 故事；a. 叙述的, 叙事的, 故事体的",
+   "count": 24,
+   "papers": 9
+  },
+  {
+   "headword": "romance",
+   "phonetic": "rәu'mæns",
+   "pos": "n",
+   "meaningCn": "n. 冒险故事, 浪漫史, 传奇文学；vi. 写传奇, 作空想, 虚构",
+   "count": 24,
+   "papers": 8
+  },
+  {
+   "headword": "shuttle",
+   "phonetic": "'ʃʌtl",
+   "pos": "n",
+   "meaningCn": "n. 穿梭, 梭子, 往返移动之物；v. (使)穿梭移动, 往返运送",
+   "count": 24,
+   "papers": 6
+  },
+  {
+   "headword": "circulation",
+   "phonetic": ".sә:kju'leiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 流通, 循环, 发行量",
+   "count": 23,
+   "papers": 15
+  },
+  {
+   "headword": "depict",
+   "phonetic": "di'pikt",
+   "pos": "vt",
+   "meaningCn": "vt. 描述, 描写",
+   "count": 23,
+   "papers": 15
+  },
+  {
+   "headword": "endeavor",
+   "phonetic": "in'devә",
+   "pos": "n",
+   "meaningCn": "n. 努力, 尽力；vi. 努力, 尽力",
+   "count": 23,
+   "papers": 14
+  },
+  {
+   "headword": "format",
+   "phonetic": "'fɒ:mæt",
+   "pos": "n",
+   "meaningCn": "n. 开本, 版式, 形式, 格式；vt. 格式化",
+   "count": 23,
+   "papers": 11
+  },
+  {
+   "headword": "recreation",
+   "phonetic": ".rekri'eiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 娱乐, 消遣, 休息, 再创造",
+   "count": 23,
+   "papers": 11
+  },
+  {
+   "headword": "manipulate",
+   "phonetic": "mә'nipjuleit",
+   "pos": "vt",
+   "meaningCn": "vt. 操纵, 利用, 操作, 巧妙地处理, 假造",
+   "count": 23,
+   "papers": 10
+  },
+  {
+   "headword": "transit",
+   "phonetic": "'trænsit",
+   "pos": "n",
+   "meaningCn": "n. 经过, 通行, 运输, 运输线, 转变；vt. 运送, 使通过, 经过",
+   "count": 23,
+   "papers": 8
+  },
+  {
+   "headword": "deficiency",
+   "phonetic": "di'fiʃәnsi",
+   "pos": "n",
+   "meaningCn": "n. 缺乏, 不足",
+   "count": 23,
+   "papers": 6
+  },
+  {
+   "headword": "fantastic",
+   "phonetic": "fæn'tæstik",
+   "pos": "",
+   "meaningCn": "a. 奇妙的, 稀奇的, 空想的",
+   "count": 22,
+   "papers": 14
+  },
+  {
+   "headword": "spectrum",
+   "phonetic": "'spektrәm",
+   "pos": "n",
+   "meaningCn": "n. 光谱, 范围, 系列",
+   "count": 22,
+   "papers": 12
+  },
+  {
+   "headword": "counsel",
+   "phonetic": "'kaunsәl",
+   "pos": "n",
+   "meaningCn": "n. 商议, 忠告, 法律顾问；v. 商议, 劝告",
+   "count": 22,
+   "papers": 11
+  },
+  {
+   "headword": "retrieve",
+   "phonetic": "ri'tri:v",
+   "pos": "vt",
+   "meaningCn": "vt. 取回, 挽回, 弥补, 恢复, 补偿, 回忆, 检索；vi. 找回猎物",
+   "count": 22,
+   "papers": 11
+  },
+  {
+   "headword": "absurd",
+   "phonetic": "әb'sә:d",
+   "pos": "",
+   "meaningCn": "a. 荒谬的, 不合理的, 可笑的；n. 荒诞",
+   "count": 22,
+   "papers": 10
+  },
+  {
+   "headword": "cue",
+   "phonetic": "kju:",
+   "pos": "n",
+   "meaningCn": "n. 提示, 线索；vt. 给...暗示(或提示)",
+   "count": 22,
+   "papers": 9
+  },
+  {
+   "headword": "forum",
+   "phonetic": "'fɒ:rәm",
+   "pos": "n",
+   "meaningCn": "n. 论坛, 公开讨论的广场, 法庭, 讨论会",
+   "count": 22,
+   "papers": 8
+  },
+  {
+   "headword": "silicon",
+   "phonetic": "'silikәn",
+   "pos": "n",
+   "meaningCn": "n. 硅",
+   "count": 22,
+   "papers": 7
+  },
+  {
+   "headword": "quantitative",
+   "phonetic": "'kwɒntitәtiv",
+   "pos": "",
+   "meaningCn": "a. 数量的, 定量的",
+   "count": 22,
+   "papers": 6
+  },
+  {
+   "headword": "plateau",
+   "phonetic": "plæ'tәu",
+   "pos": "n",
+   "meaningCn": "n. 高地, 高原, (上升后的)稳定水平",
+   "count": 22,
+   "papers": 5
+  },
+  {
+   "headword": "grab",
+   "phonetic": "græb",
+   "pos": "n",
+   "meaningCn": "n. 抓握, 掠夺, 强占, 东方沿岸帆船；vi. 抓取, 抢去",
+   "count": 21,
+   "papers": 17
+  },
+  {
+   "headword": "prolong",
+   "phonetic": "prәu'lɒŋ",
+   "pos": "vt",
+   "meaningCn": "vt. 延长, 拖延, 拖长",
+   "count": 21,
+   "papers": 16
+  },
+  {
+   "headword": "intensify",
+   "phonetic": "in'tensifai",
+   "pos": "vt",
+   "meaningCn": "vt. 加强；vi. 强化",
+   "count": 21,
+   "papers": 13
+  },
+  {
+   "headword": "initiate",
+   "phonetic": "i'niʃieit",
+   "pos": "n",
+   "meaningCn": "n. 入会, 开始；a. 新加入的",
+   "count": 21,
+   "papers": 11
+  },
+  {
+   "headword": "pest",
+   "phonetic": "pest",
+   "pos": "n",
+   "meaningCn": "n. 令人讨厌之物, 有害之物, 害虫, 瘟疫",
+   "count": 21,
+   "papers": 11
+  },
+  {
+   "headword": "fake",
+   "phonetic": "feik",
+   "pos": "n",
+   "meaningCn": "n. 假货, 欺骗, 诡计；a. 假的",
+   "count": 21,
+   "papers": 10
+  },
+  {
+   "headword": "lunar",
+   "phonetic": "'lu:nә",
+   "pos": "",
+   "meaningCn": "a. 阴历的, 月的, 微亮的(指光)",
+   "count": 21,
+   "papers": 10
+  },
+  {
+   "headword": "presumably",
+   "phonetic": "pri'zu:mәbli",
+   "pos": "adv",
+   "meaningCn": "adv. 推测上, 大概",
+   "count": 21,
+   "papers": 9
+  },
+  {
+   "headword": "cynical",
+   "phonetic": "'sinikәl",
+   "pos": "",
+   "meaningCn": "a. 愤世嫉俗的, 讽刺的, 冷嘲的",
+   "count": 21,
+   "papers": 7
+  },
+  {
+   "headword": "skeptical",
+   "phonetic": "'skeptikәl",
+   "pos": "",
+   "meaningCn": "a. 怀疑论的, 怀疑的, 不可知论的",
+   "count": 21,
+   "papers": 7
+  },
+  {
+   "headword": "attendance",
+   "phonetic": "ә'tendәns",
+   "pos": "n",
+   "meaningCn": "n. 出席, 出席的人数, 照料",
+   "count": 21,
+   "papers": 6
+  },
+  {
+   "headword": "contaminate",
+   "phonetic": "kәn'tæmineit",
+   "pos": "vt",
+   "meaningCn": "vt. 弄污, 弄脏, 污染, 毒害",
+   "count": 21,
+   "papers": 6
+  },
+  {
+   "headword": "soar",
+   "phonetic": "sɒ:",
+   "pos": "n",
+   "meaningCn": "n. 高扬, 翱翔；vi. 往上飞舞, 高耸, 翱翔",
+   "count": 20,
+   "papers": 16
+  },
+  {
+   "headword": "comparable",
+   "phonetic": "'kɒmpәrәbl",
+   "pos": "",
+   "meaningCn": "a. 可比较的, 比得上的",
+   "count": 20,
+   "papers": 14
+  },
+  {
+   "headword": "array",
+   "phonetic": "ә'rei",
+   "pos": "n",
+   "meaningCn": "n. 排列, 衣服, 大批, 军队；vt. 布署, 打扮, 排列",
+   "count": 20,
+   "papers": 13
+  },
+  {
+   "headword": "susceptible",
+   "phonetic": "sә'septәbl",
+   "pos": "",
+   "meaningCn": "a. 易受影响的, 易感动的, 容许...的",
+   "count": 20,
+   "papers": 12
+  },
+  {
+   "headword": "controversy",
+   "phonetic": "'kɒntrәvә:si",
+   "pos": "n",
+   "meaningCn": "n. 论争, 辩论, 论战, 争论",
+   "count": 20,
+   "papers": 11
+  },
+  {
+   "headword": "likelihood",
+   "phonetic": "'laiklihud",
+   "pos": "n",
+   "meaningCn": "n. 可能, 可能性",
+   "count": 20,
+   "papers": 11
+  },
+  {
+   "headword": "myth",
+   "phonetic": "miθ",
+   "pos": "n",
+   "meaningCn": "n. 神话, 虚构的事, 虚构的人",
+   "count": 20,
+   "papers": 11
+  },
+  {
+   "headword": "agenda",
+   "phonetic": "ә'dʒendә",
+   "pos": "",
+   "meaningCn": "pl. 议程, 日常工作事项",
+   "count": 20,
+   "papers": 10
+  },
+  {
+   "headword": "enroll",
+   "phonetic": "in'rәul",
+   "pos": "vt",
+   "meaningCn": "vt. 登记, 使加入；vi. 参军, 注册",
+   "count": 20,
+   "papers": 10
+  },
+  {
+   "headword": "exceptional",
+   "phonetic": "ik'sepʃәnәl",
+   "pos": "",
+   "meaningCn": "a. 例外的, 异常的, 特别的",
+   "count": 20,
+   "papers": 10
+  },
+  {
+   "headword": "complication",
+   "phonetic": ".kɒmpli'keiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 复杂化, 复杂情况",
+   "count": 20,
+   "papers": 7
+  },
+  {
+   "headword": "compulsory",
+   "phonetic": "kәm'pʌlsәri",
+   "pos": "",
+   "meaningCn": "a. 被强制的, 强迫的, 义务的",
+   "count": 20,
+   "papers": 7
+  },
+  {
+   "headword": "hurricane",
+   "phonetic": "'hә:rikәn",
+   "pos": "n",
+   "meaningCn": "n. 飓风, 暴风, 暴风雨",
+   "count": 20,
+   "papers": 7
+  },
+  {
+   "headword": "panic",
+   "phonetic": "'pænik",
+   "pos": "n",
+   "meaningCn": "n. 恐慌, 惊慌；a. 惊慌的, 没有理由的, 恐慌的",
+   "count": 19,
+   "papers": 17
+  },
+  {
+   "headword": "adhere",
+   "phonetic": "әd'hiә",
+   "pos": "vi",
+   "meaningCn": "vi. 依附, 粘着, 坚持, 追随, 拥护；vt. 使粘附",
+   "count": 19,
+   "papers": 16
+  },
+  {
+   "headword": "foresee",
+   "phonetic": "fɒ:'si:",
+   "pos": "vt",
+   "meaningCn": "vt. 预见, 预知",
+   "count": 19,
+   "papers": 14
+  },
+  {
+   "headword": "enterprise",
+   "phonetic": "'entәpraiz",
+   "pos": "n",
+   "meaningCn": "n. 企业, 事业心, 进取心, 干事业",
+   "count": 19,
+   "papers": 13
+  },
+  {
+   "headword": "colonial",
+   "phonetic": "kә'lәunjәl",
+   "pos": "",
+   "meaningCn": "a. 殖民的, 殖民地的",
+   "count": 19,
+   "papers": 12
+  },
+  {
+   "headword": "historic",
+   "phonetic": "hi'stɒrik",
+   "pos": "",
+   "meaningCn": "a. 历史上著名的, 有历史性的",
+   "count": 19,
+   "papers": 12
+  },
+  {
+   "headword": "ambassador",
+   "phonetic": "æm'bæsәdә",
+   "pos": "n",
+   "meaningCn": "n. 大使",
+   "count": 19,
+   "papers": 11
+  },
+  {
+   "headword": "concede",
+   "phonetic": "kәn'si:d",
+   "pos": "vt",
+   "meaningCn": "vt. 承认, 退让；vi. 让步",
+   "count": 19,
+   "papers": 11
+  },
+  {
+   "headword": "induce",
+   "phonetic": "in'dju:s",
+   "pos": "vt",
+   "meaningCn": "vt. 引诱, 招致, 归纳出, 感应",
+   "count": 19,
+   "papers": 11
+  },
+  {
+   "headword": "legitimate",
+   "phonetic": "li'dʒitimәt",
+   "pos": "",
+   "meaningCn": "a. 合法的, 正当的, 婚生的；vt. 认为正当, 立为嫡嗣, 使合法",
+   "count": 19,
+   "papers": 10
+  },
+  {
+   "headword": "skip",
+   "phonetic": "skip",
+   "pos": "n",
+   "meaningCn": "n. 跳跃, 跳读；vi. 跳越, 跳读, 跳绳, 遗漏, 跳级",
+   "count": 19,
+   "papers": 8
+  },
+  {
+   "headword": "comply",
+   "phonetic": "kәm'plai",
+   "pos": "vi",
+   "meaningCn": "vi. 顺从, 依从",
+   "count": 19,
+   "papers": 7
+  },
+  {
+   "headword": "constrain",
+   "phonetic": "kәn'strein",
+   "pos": "vt",
+   "meaningCn": "vt. 强迫, 限制, 关押",
+   "count": 19,
+   "papers": 7
+  },
+  {
+   "headword": "justification",
+   "phonetic": ".dʒʌstifi'keiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 辩护, 证明正当, 释罪",
+   "count": 19,
+   "papers": 6
+  },
+  {
+   "headword": "discrepancy",
+   "phonetic": "dis'krepәnsi",
+   "pos": "n",
+   "meaningCn": "n. 不符合, 差异, 不相符之处",
+   "count": 19,
+   "papers": 5
+  },
+  {
+   "headword": "shabby",
+   "phonetic": "'ʃæbi",
+   "pos": "",
+   "meaningCn": "a. 衣衫褴褛的, 低劣的, 破旧的, 吝啬的, 卑鄙的",
+   "count": 19,
+   "papers": 5
+  },
+  {
+   "headword": "stimulus",
+   "phonetic": "'stimjulәs",
+   "pos": "n",
+   "meaningCn": "n. 刺激, 激励, 刺激品",
+   "count": 19,
+   "papers": 5
+  },
+  {
+   "headword": "minimal",
+   "phonetic": "'miniml",
+   "pos": "",
+   "meaningCn": "a. 最小的, 极微的, 最小限度的",
+   "count": 18,
+   "papers": 16
+  },
+  {
+   "headword": "qualification",
+   "phonetic": ".kwɒlifi'keiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 资格, 条件, 限制",
+   "count": 18,
+   "papers": 14
+  },
+  {
+   "headword": "youngster",
+   "phonetic": "'jʌŋstә",
+   "pos": "n",
+   "meaningCn": "n. 小孩, 年轻人, 少年",
+   "count": 18,
+   "papers": 13
+  },
+  {
+   "headword": "beforehand",
+   "phonetic": "bi'fɒ:hænd",
+   "pos": "adv",
+   "meaningCn": "adv. 预先",
+   "count": 18,
+   "papers": 12
+  },
+  {
+   "headword": "texture",
+   "phonetic": "'tekstʃә",
+   "pos": "n",
+   "meaningCn": "n. (织物的)密度, (材料等的)结构, 纹理",
+   "count": 18,
+   "papers": 12
+  },
+  {
+   "headword": "distort",
+   "phonetic": "dis'tɒ:t",
+   "pos": "vt",
+   "meaningCn": "vt. 扭曲, 歪曲",
+   "count": 18,
+   "papers": 10
+  },
+  {
+   "headword": "gear",
+   "phonetic": "giә",
+   "pos": "n",
+   "meaningCn": "n. 齿轮, 工具；vt. 以齿轮连起, 开动, 使适应, 安排",
+   "count": 18,
+   "papers": 10
+  },
+  {
+   "headword": "prevalent",
+   "phonetic": "'prevәlәnt",
+   "pos": "",
+   "meaningCn": "a. 普遍的, 流行的",
+   "count": 18,
+   "papers": 10
+  },
+  {
+   "headword": "subsidy",
+   "phonetic": "'sʌbsidi",
+   "pos": "n",
+   "meaningCn": "n. 补助金, 津贴",
+   "count": 18,
+   "papers": 10
+  },
+  {
+   "headword": "destructive",
+   "phonetic": "di'strʌktiv",
+   "pos": "",
+   "meaningCn": "a. 毁灭性的, 破坏的, 有害的",
+   "count": 18,
+   "papers": 9
+  },
+  {
+   "headword": "hypothesis",
+   "phonetic": "hai'pɒθәsis",
+   "pos": "n",
+   "meaningCn": "n. 假设",
+   "count": 18,
+   "papers": 9
+  },
+  {
+   "headword": "pedestrian",
+   "phonetic": "pә'destriәn",
+   "pos": "n",
+   "meaningCn": "n. 行人, 步行者；a. 人行的, 徒步的, 呆板的, 通俗的, 平淡无奇的",
+   "count": 18,
+   "papers": 9
+  },
+  {
+   "headword": "membership",
+   "phonetic": "'membәʃip",
+   "pos": "n",
+   "meaningCn": "n. 会员的资格, 全体会员, 会员数目",
+   "count": 18,
+   "papers": 8
+  },
+  {
+   "headword": "prospective",
+   "phonetic": "prәs'pektiv",
+   "pos": "",
+   "meaningCn": "a. 预期的, 将来的",
+   "count": 18,
+   "papers": 8
+  },
+  {
+   "headword": "alien",
+   "phonetic": "'eiljәn",
+   "pos": "n",
+   "meaningCn": "n. 外国人, 外侨；a. 外国的, 相异的",
+   "count": 18,
+   "papers": 7
+  },
+  {
+   "headword": "explicit",
+   "phonetic": "ik'splisit",
+   "pos": "",
+   "meaningCn": "a. 详述的, 清楚的, 直言的",
+   "count": 18,
+   "papers": 7
+  },
+  {
+   "headword": "proposition",
+   "phonetic": ".prɒpә'ziʃәn",
+   "pos": "n",
+   "meaningCn": "n. 建议, 命题, 主张；vt. 向...提议, 向...提出猥亵的要求",
+   "count": 18,
+   "papers": 7
+  },
+  {
+   "headword": "questionnaire",
+   "phonetic": "kwestʃә'nєә",
+   "pos": "n",
+   "meaningCn": "n. 调查表, 问卷",
+   "count": 18,
+   "papers": 7
+  },
+  {
+   "headword": "cherish",
+   "phonetic": "'tʃeriʃ",
+   "pos": "vt",
+   "meaningCn": "vt. 珍爱, 怀有, 爱护",
+   "count": 17,
+   "papers": 13
+  },
+  {
+   "headword": "replacement",
+   "phonetic": "ri'pleismәnt",
+   "pos": "n",
+   "meaningCn": "n. 归还, 更换, 代替者",
+   "count": 17,
+   "papers": 13
+  },
+  {
+   "headword": "designate",
+   "phonetic": "'dezigneit",
+   "pos": "vt",
+   "meaningCn": "vt. 指定, 指明, 称呼；a. 已选出而未上任的",
+   "count": 17,
+   "papers": 12
+  },
+  {
+   "headword": "representation",
+   "phonetic": ".reprizen'teiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 表示法, 表现, 陈述, 代表",
+   "count": 17,
+   "papers": 11
+  },
+  {
+   "headword": "dilemma",
+   "phonetic": "di'lemә",
+   "pos": "n",
+   "meaningCn": "n. 困境, (进退两难的)窘境",
+   "count": 17,
+   "papers": 10
+  },
+  {
+   "headword": "imitation",
+   "phonetic": ".imi'teiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 模仿, 效法, 冒充, 赝品",
+   "count": 17,
+   "papers": 10
+  },
+  {
+   "headword": "intricate",
+   "phonetic": "'intrikit",
+   "pos": "",
+   "meaningCn": "a. 复杂的, 错综的, 缠结的, 难懂的",
+   "count": 17,
+   "papers": 10
+  },
+  {
+   "headword": "presume",
+   "phonetic": "pri'zu:m",
+   "pos": "vt",
+   "meaningCn": "vt. 假定, 推测, 擅自, 意味着；vi. 擅自行动, 相信",
+   "count": 17,
+   "papers": 10
+  },
+  {
+   "headword": "tactics",
+   "phonetic": "'tæktiks",
+   "pos": "n",
+   "meaningCn": "n. 用兵学, 战术, 兵法",
+   "count": 17,
+   "papers": 9
+  },
+  {
+   "headword": "melody",
+   "phonetic": "'melәdi",
+   "pos": "n",
+   "meaningCn": "n. 曲子, 美妙音乐, 曲调",
+   "count": 17,
+   "papers": 8
+  },
+  {
+   "headword": "premium",
+   "phonetic": "'pri:miәm",
+   "pos": "n",
+   "meaningCn": "n. 额外补贴, 奖金, 奖赏, 保险费",
+   "count": 17,
+   "papers": 8
+  },
+  {
+   "headword": "rigorous",
+   "phonetic": "'rigәrәs",
+   "pos": "",
+   "meaningCn": "a. 严厉的, 严酷的, 严格的, 苛刻的, 严密的, 精确的",
+   "count": 17,
+   "papers": 8
+  },
+  {
+   "headword": "exclusive",
+   "phonetic": "ik'sklu:siv",
+   "pos": "",
+   "meaningCn": "a. 排外的, 独占的, 唯一的",
+   "count": 17,
+   "papers": 7
+  },
+  {
+   "headword": "fantasy",
+   "phonetic": "'fæntәsi",
+   "pos": "n",
+   "meaningCn": "n. 幻想, 想象的产物",
+   "count": 17,
+   "papers": 7
+  },
+  {
+   "headword": "profile",
+   "phonetic": "'prәufail",
+   "pos": "n",
+   "meaningCn": "n. 侧面, 轮廓, 传略；vt. 描绘...轮廓, 写...的传略",
+   "count": 17,
+   "papers": 7
+  },
+  {
+   "headword": "paradox",
+   "phonetic": "'pærәdɒks",
+   "pos": "n",
+   "meaningCn": "n. 似非而是的论点, 自相矛盾的话, 悖论, 怪人怪事",
+   "count": 17,
+   "papers": 6
+  },
+  {
+   "headword": "pasture",
+   "phonetic": "'pæstʃә",
+   "pos": "n",
+   "meaningCn": "n. 牧场, 草地, 牧草；vt. 放牧",
+   "count": 17,
+   "papers": 6
+  },
+  {
+   "headword": "trivial",
+   "phonetic": "'tiviәl",
+   "pos": "",
+   "meaningCn": "a. 琐碎的, 不重要的, 轻微的, 平常的",
+   "count": 17,
+   "papers": 6
+  },
+  {
+   "headword": "quest",
+   "phonetic": "kwest",
+   "pos": "n",
+   "meaningCn": "n. 探索, 寻求, 调查；v. 寻找, 找, 追寻猎物",
+   "count": 17,
+   "papers": 5
+  },
+  {
+   "headword": "applaud",
+   "phonetic": "ә'plɒ:d",
+   "pos": "v",
+   "meaningCn": "v. 拍手喝彩, 称赞, 赞同",
+   "count": 17,
+   "papers": 4
+  },
+  {
+   "headword": "formulate",
+   "phonetic": "'fɒ:mjuleit",
+   "pos": "vt",
+   "meaningCn": "vt. 用公式表示, 明确叙述, 制订",
+   "count": 16,
+   "papers": 12
+  },
+  {
+   "headword": "clinic",
+   "phonetic": "'klinik",
+   "pos": "n",
+   "meaningCn": "n. 诊所, 临床教学",
+   "count": 16,
+   "papers": 11
+  },
+  {
+   "headword": "merge",
+   "phonetic": "mә:dʒ",
+   "pos": "vt",
+   "meaningCn": "vt. 使合并, 使消失, 吞没；vi. 合并, 渐渐消失",
+   "count": 16,
+   "papers": 11
+  },
+  {
+   "headword": "subjective",
+   "phonetic": "sәb'dʒektiv",
+   "pos": "",
+   "meaningCn": "a. 主观的, 个人的",
+   "count": 16,
+   "papers": 11
+  },
+  {
+   "headword": "undermine",
+   "phonetic": ".ʌndә'main",
+   "pos": "vt",
+   "meaningCn": "vt. 在...下面挖, 渐渐破坏, 暗地里破坏",
+   "count": 16,
+   "papers": 11
+  },
+  {
+   "headword": "anniversary",
+   "phonetic": "æni'vә:sәri",
+   "pos": "n",
+   "meaningCn": "n. 周年纪念",
+   "count": 16,
+   "papers": 10
+  },
+  {
+   "headword": "dignity",
+   "phonetic": "'digniti",
+   "pos": "n",
+   "meaningCn": "n. 尊严, 高贵",
+   "count": 16,
+   "papers": 10
+  },
+  {
+   "headword": "sentiment",
+   "phonetic": "'sentimәnt",
+   "pos": "n",
+   "meaningCn": "n. 感情, 感伤, 情操, 情绪, 感想, 意见",
+   "count": 16,
+   "papers": 10
+  },
+  {
+   "headword": "deficit",
+   "phonetic": "'defisit",
+   "pos": "n",
+   "meaningCn": "n. 赤字, 不足额",
+   "count": 16,
+   "papers": 9
+  },
+  {
+   "headword": "drastic",
+   "phonetic": "'dræstik",
+   "pos": "",
+   "meaningCn": "a. 激烈的",
+   "count": 16,
+   "papers": 9
+  },
+  {
+   "headword": "ethnic",
+   "phonetic": "'eθnik",
+   "pos": "",
+   "meaningCn": "a. 人种的, 种族的",
+   "count": 16,
+   "papers": 8
+  },
+  {
+   "headword": "indulge",
+   "phonetic": "in'dʌldʒ",
+   "pos": "vt",
+   "meaningCn": "vt. 纵情于, 使高兴, 放任, 迁就；vi. 沉溺",
+   "count": 16,
+   "papers": 8
+  },
+  {
+   "headword": "multitude",
+   "phonetic": "'mʌltitju:d",
+   "pos": "n",
+   "meaningCn": "n. 多数, 群众",
+   "count": 16,
+   "papers": 8
+  },
+  {
+   "headword": "conserve",
+   "phonetic": "kәn'sә:v",
+   "pos": "n",
+   "meaningCn": "n. 蜜饯, 果酱；vt. 保存, 使(能量等)守恒",
+   "count": 16,
+   "papers": 7
+  },
+  {
+   "headword": "thesis",
+   "phonetic": "'θi:sis",
+   "pos": "n",
+   "meaningCn": "n. 论题, 论文",
+   "count": 16,
+   "papers": 7
+  },
+  {
+   "headword": "bypass",
+   "phonetic": "'baipɑ:s",
+   "pos": "n",
+   "meaningCn": "n. 旁路；vt. 省略, 绕过, 忽视, 回避",
+   "count": 16,
+   "papers": 6
+  },
+  {
+   "headword": "illusion",
+   "phonetic": "i'lju:ʒәn",
+   "pos": "n",
+   "meaningCn": "n. 幻影, 错觉, 幻想",
+   "count": 16,
+   "papers": 5
+  },
+  {
+   "headword": "snap",
+   "phonetic": "snæp",
+   "pos": "vt",
+   "meaningCn": "vt. 使突然中断, 猛咬, 争夺, 拉断, 使有啪啪声, 厉声说, 突然射击, 用快照拍摄；vi. 咬, 扑, 抓, 折断, 劈啪地响, 厉声说, 砰然关上",
+   "count": 16,
+   "papers": 5
+  },
+  {
+   "headword": "amateur",
+   "phonetic": "'æmәtә",
+   "pos": "n",
+   "meaningCn": "n. 业余爱好者, 外行, 爱好者",
+   "count": 16,
+   "papers": 4
+  },
+  {
+   "headword": "symmetry",
+   "phonetic": "'simitri",
+   "pos": "n",
+   "meaningCn": "n. 对称, 匀称",
+   "count": 16,
+   "papers": 4
+  },
+  {
+   "headword": "discriminate",
+   "phonetic": "dis'krimineit",
+   "pos": "v",
+   "meaningCn": "v. 区别, 差别待遇",
+   "count": 15,
+   "papers": 13
+  },
+  {
+   "headword": "polar",
+   "phonetic": "'pәulә",
+   "pos": "",
+   "meaningCn": "a. 两极的, 极地的, 正好相反的, 极性的；n. 极线, 极面",
+   "count": 15,
+   "papers": 13
+  },
+  {
+   "headword": "allocate",
+   "phonetic": "'ælәukeit",
+   "pos": "vt",
+   "meaningCn": "vt. 分派, 分配",
+   "count": 15,
+   "papers": 11
+  },
+  {
+   "headword": "alongside",
+   "phonetic": "ә'lɒŋ'said",
+   "pos": "adv",
+   "meaningCn": "adv. 在旁边, 靠拢着；prep. 在...旁边, 与...在一起",
+   "count": 15,
+   "papers": 10
+  },
+  {
+   "headword": "clash",
+   "phonetic": "klæʃ",
+   "pos": "n",
+   "meaningCn": "n. 冲突, 撞击声, 抵触；vi. 冲突, 抵触",
+   "count": 15,
+   "papers": 10
+  },
+  {
+   "headword": "supervise",
+   "phonetic": "'sju:pәvaiz",
+   "pos": "v",
+   "meaningCn": "v. 监督, 管理, 指导",
+   "count": 15,
+   "papers": 10
+  },
+  {
+   "headword": "conviction",
+   "phonetic": "kәn'vikʃәn",
+   "pos": "n",
+   "meaningCn": "n. 定罪, 信服, 坚信",
+   "count": 15,
+   "papers": 9
+  },
+  {
+   "headword": "endurance",
+   "phonetic": "in'djuәrәns",
+   "pos": "n",
+   "meaningCn": "n. 忍耐, 忍耐力, 耐性",
+   "count": 15,
+   "papers": 9
+  },
+  {
+   "headword": "essence",
+   "phonetic": "'esns",
+   "pos": "n",
+   "meaningCn": "n. 实质, 本质, 香精",
+   "count": 15,
+   "papers": 9
+  },
+  {
+   "headword": "impulse",
+   "phonetic": "'impʌls",
+   "pos": "n",
+   "meaningCn": "n. 冲动, 驱使, 刺激, 推动, 冲力, 建议, 脉冲；vt. 推动",
+   "count": 15,
+   "papers": 9
+  },
+  {
+   "headword": "cereal",
+   "phonetic": "'siәriәl",
+   "pos": "n",
+   "meaningCn": "n. 谷类食品, 谷类植物；a. 谷类的",
+   "count": 15,
+   "papers": 8
+  },
+  {
+   "headword": "contradict",
+   "phonetic": ".kɒntrә'dikt",
+   "pos": "vt",
+   "meaningCn": "vt. 反驳, 与...抵触, 与...矛盾；vi. 反驳",
+   "count": 15,
+   "papers": 8
+  },
+  {
+   "headword": "curb",
+   "phonetic": "kә:b",
+   "pos": "n",
+   "meaningCn": "n. 抑制, 勒马绳, 边石；vt. 抑制, 束缚, 勒住",
+   "count": 15,
+   "papers": 8
+  },
+  {
+   "headword": "disastrous",
+   "phonetic": "di'zɑ:strәs",
+   "pos": "",
+   "meaningCn": "a. 损失惨重的, 悲伤的",
+   "count": 15,
+   "papers": 8
+  },
+  {
+   "headword": "energetic",
+   "phonetic": ".enә'dʒetik",
+   "pos": "",
+   "meaningCn": "a. 精力充沛的, 积极的",
+   "count": 15,
+   "papers": 8
+  },
+  {
+   "headword": "triple",
+   "phonetic": "'tripl",
+   "pos": "n",
+   "meaningCn": "n. 三倍数, 三个一组；a. 三倍的",
+   "count": 15,
+   "papers": 8
+  },
+  {
+   "headword": "versus",
+   "phonetic": "'vә:sәs",
+   "pos": "prep",
+   "meaningCn": "prep. 对...",
+   "count": 15,
+   "papers": 8
+  },
+  {
+   "headword": "destiny",
+   "phonetic": "'destini",
+   "pos": "n",
+   "meaningCn": "n. 命运, 定数",
+   "count": 15,
+   "papers": 7
+  },
+  {
+   "headword": "heighten",
+   "phonetic": "'haitn",
+   "pos": "vt",
+   "meaningCn": "vt. 增高, 提高, 加强；vi. 升高, 变大",
+   "count": 15,
+   "papers": 7
+  },
+  {
+   "headword": "municipal",
+   "phonetic": "mju:'nisipl",
+   "pos": "",
+   "meaningCn": "a. 市政的, 自治区的, 内政的",
+   "count": 15,
+   "papers": 7
+  },
+  {
+   "headword": "prescription",
+   "phonetic": "pri'skripʃәn",
+   "pos": "n",
+   "meaningCn": "n. 处方, 命令, 指定",
+   "count": 15,
+   "papers": 7
+  },
+  {
+   "headword": "provoke",
+   "phonetic": "prә'vәuk",
+   "pos": "vt",
+   "meaningCn": "vt. 激怒, 惹起, 诱导",
+   "count": 15,
+   "papers": 7
+  },
+  {
+   "headword": "recipient",
+   "phonetic": "ri'sipiәnt",
+   "pos": "",
+   "meaningCn": "a. 领受的, 容易接受的, 感受性强的；n. 领受者, 容纳者, 容器",
+   "count": 15,
+   "papers": 7
+  },
+  {
+   "headword": "chaos",
+   "phonetic": "'keiɒs",
+   "pos": "n",
+   "meaningCn": "n. 大混乱, 混沌",
+   "count": 15,
+   "papers": 6
+  },
+  {
+   "headword": "compatible",
+   "phonetic": "kәm'pætәbl",
+   "pos": "",
+   "meaningCn": "a. 能共处的, 可并立的, 适合的",
+   "count": 15,
+   "papers": 6
+  },
+  {
+   "headword": "conscientious",
+   "phonetic": ".kɒnʃi'enʃәs",
+   "pos": "",
+   "meaningCn": "a. 有责任心的, 负责的, 本着良心的",
+   "count": 15,
+   "papers": 6
+  },
+  {
+   "headword": "ballet",
+   "phonetic": "'bælei",
+   "pos": "n",
+   "meaningCn": "n. 芭蕾舞",
+   "count": 15,
+   "papers": 5
+  },
+  {
+   "headword": "cruise",
+   "phonetic": "kru:z",
+   "pos": "n",
+   "meaningCn": "n. 巡航, 巡弋, 漫游；v. 巡航, 巡弋, 漫游",
+   "count": 15,
+   "papers": 5
+  },
+  {
+   "headword": "premature",
+   "phonetic": ".premә'tjuә",
+   "pos": "",
+   "meaningCn": "a. 早产的, 过早的, 不成熟的；n. 早产儿, 过早发生的事物",
+   "count": 15,
+   "papers": 5
+  },
+  {
+   "headword": "vocal",
+   "phonetic": "'vәukl",
+   "pos": "",
+   "meaningCn": "a. 嗓音的, 声音的, 有声的, 歌唱的；n. 元音, 声乐作品",
+   "count": 15,
+   "papers": 5
+  },
+  {
+   "headword": "ideology",
+   "phonetic": ".aidi'ɒlәdʒi",
+   "pos": "n",
+   "meaningCn": "n. 思想体系, 意识形态, 观念学, 空论",
+   "count": 15,
+   "papers": 4
+  },
+  {
+   "headword": "morality",
+   "phonetic": "mә'ræliti",
+   "pos": "n",
+   "meaningCn": "n. 道德, 教训, 品行",
+   "count": 15,
+   "papers": 4
+  },
+  {
+   "headword": "pregnant",
+   "phonetic": "'pregnәnt",
+   "pos": "",
+   "meaningCn": "a. 怀孕的, 充满的, 思想丰富的, 成果丰硕的",
+   "count": 15,
+   "papers": 3
+  },
+  {
+   "headword": "inflation",
+   "phonetic": "in'fleiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 胀大, 夸张, 通货膨胀",
+   "count": 14,
+   "papers": 9
+  },
+  {
+   "headword": "signify",
+   "phonetic": "'signifai",
+   "pos": "vt",
+   "meaningCn": "vt. 象征, 预示；vi. 要紧, 重要",
+   "count": 14,
+   "papers": 8
+  },
+  {
+   "headword": "bump",
+   "phonetic": "bʌmp",
+   "pos": "n",
+   "meaningCn": "n. 撞击, 肿块；vt. 碰撞",
+   "count": 14,
+   "papers": 7
+  },
+  {
+   "headword": "simulate",
+   "phonetic": "'simjuleit",
+   "pos": "vt",
+   "meaningCn": "vt. 模拟, 假装, 模仿",
+   "count": 14,
+   "papers": 7
+  },
+  {
+   "headword": "baffle",
+   "phonetic": "'bæfl",
+   "pos": "vt",
+   "meaningCn": "vt. 困惑, 为难, 使挫折；vi. 徒作挣扎",
+   "count": 14,
+   "papers": 6
+  },
+  {
+   "headword": "cumulative",
+   "phonetic": "'kju:mjulәtiv",
+   "pos": "",
+   "meaningCn": "a. 累积的",
+   "count": 14,
+   "papers": 6
+  },
+  {
+   "headword": "monster",
+   "phonetic": "'mɒnstә",
+   "pos": "n",
+   "meaningCn": "n. 怪物, 恶人, 巨物",
+   "count": 14,
+   "papers": 6
+  },
+  {
+   "headword": "graze",
+   "phonetic": "greiz",
+   "pos": "n",
+   "meaningCn": "n. 吃草, 放牧, 擦伤, 轻擦；v. (使)吃草, 放牧, 轻擦, 擦伤",
+   "count": 14,
+   "papers": 5
+  },
+  {
+   "headword": "suicide",
+   "phonetic": "'sjuisaid",
+   "pos": "n",
+   "meaningCn": "n. 自杀, 自杀者；v. 自杀",
+   "count": 14,
+   "papers": 5
+  },
+  {
+   "headword": "thanksgiving",
+   "phonetic": "'θæŋks.giviŋ",
+   "pos": "n",
+   "meaningCn": "n. 感谢",
+   "count": 14,
+   "papers": 4
+  },
+  {
+   "headword": "patent",
+   "phonetic": "'pætnt. 'peitnt",
+   "pos": "n",
+   "meaningCn": "n. 专利权, 许可证, 执照, 专利品, 素质；a. 专利的, 特许的, 显著的, 新奇的",
+   "count": 13,
+   "papers": 9
+  },
+  {
+   "headword": "breakdown",
+   "phonetic": "'breikdaun",
+   "pos": "n",
+   "meaningCn": "n. 崩溃, 故障",
+   "count": 13,
+   "papers": 8
+  },
+  {
+   "headword": "imperative",
+   "phonetic": "im'perәtiv",
+   "pos": "n",
+   "meaningCn": "n. 命令, 必要的事, 规则, 祈使语气；a. 命令式的, 急需的, 势在必行的, 强制的",
+   "count": 13,
+   "papers": 8
+  },
+  {
+   "headword": "divert",
+   "phonetic": "dai'vә:t",
+   "pos": "vt",
+   "meaningCn": "vt. 转移, 使欢娱；vi. 转移",
+   "count": 13,
+   "papers": 7
+  },
+  {
+   "headword": "hierarchy",
+   "phonetic": "'haiәrɑ:ki",
+   "pos": "n",
+   "meaningCn": "n. 等级制度, 僧侣统治, 等级体系",
+   "count": 13,
+   "papers": 7
+  },
+  {
+   "headword": "litter",
+   "phonetic": "'litә",
+   "pos": "n",
+   "meaningCn": "n. 垃圾, 杂乱, 轿, 担架；vt. 乱丢, 铺草, 弄乱",
+   "count": 13,
+   "papers": 7
+  },
+  {
+   "headword": "sensation",
+   "phonetic": "sen'seiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 感觉, 轰动",
+   "count": 13,
+   "papers": 7
+  },
+  {
+   "headword": "spokesman",
+   "phonetic": "'spәuksmәn",
+   "pos": "n",
+   "meaningCn": "n. 发言人, 代言者",
+   "count": 13,
+   "papers": 7
+  },
+  {
+   "headword": "aggravate",
+   "phonetic": "'ægrәveit",
+   "pos": "vt",
+   "meaningCn": "vt. 使恶化, 使更严重, 加重",
+   "count": 13,
+   "papers": 6
+  },
+  {
+   "headword": "facet",
+   "phonetic": "'fæsit",
+   "pos": "n",
+   "meaningCn": "n. (多面体的)面, 方面, 琢面",
+   "count": 13,
+   "papers": 6
+  },
+  {
+   "headword": "hug",
+   "phonetic": "hʌg",
+   "pos": "n",
+   "meaningCn": "n. 紧抱, 拥抱；vt. 紧抱, 坚持, 使沾沾自喜",
+   "count": 13,
+   "papers": 6
+  },
+  {
+   "headword": "nourish",
+   "phonetic": "'nә:riʃ",
+   "pos": "vt",
+   "meaningCn": "vt. 滋养, 使健壮, 怀有",
+   "count": 13,
+   "papers": 6
+  },
+  {
+   "headword": "prone",
+   "phonetic": "prәun",
+   "pos": "",
+   "meaningCn": "a. 俯伏的, 面向下的, 有...倾向的",
+   "count": 13,
+   "papers": 6
+  },
+  {
+   "headword": "quantify",
+   "phonetic": "'kwɒntifai",
+   "pos": "vt",
+   "meaningCn": "vt. 定量, 用数量表示, 测量",
+   "count": 13,
+   "papers": 5
+  },
+  {
+   "headword": "safeguard",
+   "phonetic": "'seifgɑ:d",
+   "pos": "n",
+   "meaningCn": "n. 保卫, 保护措施, 防护设施；vt. 保卫, 保护",
+   "count": 13,
+   "papers": 5
+  },
+  {
+   "headword": "senator",
+   "phonetic": "'senәtә",
+   "pos": "n",
+   "meaningCn": "n. 参议员, (某些大学的)理事",
+   "count": 13,
+   "papers": 5
+  },
+  {
+   "headword": "solitary",
+   "phonetic": "'sɒlitәri",
+   "pos": "n",
+   "meaningCn": "n. 独居者；a. 孤独的, 独居的",
+   "count": 13,
+   "papers": 5
+  },
+  {
+   "headword": "vocational",
+   "phonetic": "vәu'keiʃәnl",
+   "pos": "",
+   "meaningCn": "a. 职业的",
+   "count": 13,
+   "papers": 5
+  },
+  {
+   "headword": "attorney",
+   "phonetic": "ә'tә:ni",
+   "pos": "n",
+   "meaningCn": "n. 代理人, 律师",
+   "count": 13,
+   "papers": 4
+  },
+  {
+   "headword": "manifest",
+   "phonetic": "'mænifest",
+   "pos": "n",
+   "meaningCn": "n. 载货单, 运货单, 旅客名单；a. 显然的, 明白的",
+   "count": 12,
+   "papers": 10
+  },
+  {
+   "headword": "spacious",
+   "phonetic": "'speiʃәs",
+   "pos": "",
+   "meaningCn": "a. 广大的, 宽广的",
+   "count": 12,
+   "papers": 10
+  },
+  {
+   "headword": "intrigue",
+   "phonetic": "in'tri:g",
+   "pos": "n",
+   "meaningCn": "n. 阴谋, 复杂的事；vi. 密谋, 私通",
+   "count": 12,
+   "papers": 9
+  },
+  {
+   "headword": "articulate",
+   "phonetic": "ɑ:'tikjulit",
+   "pos": "",
+   "meaningCn": "a. 发音清晰的, 口才好的；vt. 明白地说, 以关节连接, 使成为系统的整体",
+   "count": 12,
+   "papers": 8
+  },
+  {
+   "headword": "seminar",
+   "phonetic": "'seminɑ:",
+   "pos": "n",
+   "meaningCn": "n. 研究班, 专题讨论会",
+   "count": 12,
+   "papers": 8
+  },
+  {
+   "headword": "agreeable",
+   "phonetic": "ә'griәbl",
+   "pos": "",
+   "meaningCn": "a. 令人愉快的, 同意的",
+   "count": 12,
+   "papers": 7
+  },
+  {
+   "headword": "warehouse",
+   "phonetic": "'wєәhaus",
+   "pos": "n",
+   "meaningCn": "n. 仓库, 货栈, 大商店；vt. 储入仓库",
+   "count": 12,
+   "papers": 7
+  },
+  {
+   "headword": "entity",
+   "phonetic": "'entiti",
+   "pos": "n",
+   "meaningCn": "n. 实体, 实存物, 存在",
+   "count": 12,
+   "papers": 6
+  },
+  {
+   "headword": "erosion",
+   "phonetic": "i'rәuʒәn",
+   "pos": "n",
+   "meaningCn": "n. 腐蚀, 冲蚀, 侵蚀",
+   "count": 12,
+   "papers": 6
+  },
+  {
+   "headword": "notable",
+   "phonetic": "'nәutәbl",
+   "pos": "n",
+   "meaningCn": "n. 著名人士, 值得注意之事物；a. 值得注意的, 显著的",
+   "count": 12,
+   "papers": 6
+  },
+  {
+   "headword": "prestige",
+   "phonetic": "pre'sti:ʒ",
+   "pos": "n",
+   "meaningCn": "n. 声望, 威望, 威信",
+   "count": 12,
+   "papers": 6
+  },
+  {
+   "headword": "ascertain",
+   "phonetic": ".æsә'tein",
+   "pos": "vt",
+   "meaningCn": "vt. 确定, 查明",
+   "count": 12,
+   "papers": 5
+  },
+  {
+   "headword": "discern",
+   "phonetic": "di'zә:n",
+   "pos": "v",
+   "meaningCn": "v. 辨别, 看清楚, 了解",
+   "count": 12,
+   "papers": 5
+  },
+  {
+   "headword": "identification",
+   "phonetic": "ai.dentifi'keiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 识别, 身份证明, 认同",
+   "count": 12,
+   "papers": 5
+  },
+  {
+   "headword": "imaginative",
+   "phonetic": "i'mædʒinәtiv",
+   "pos": "",
+   "meaningCn": "a. 想像的, 虚构的",
+   "count": 12,
+   "papers": 5
+  },
+  {
+   "headword": "notorious",
+   "phonetic": "nәu'tɒ:riәs",
+   "pos": "",
+   "meaningCn": "a. 声名狼藉的, 臭名昭著的, 众人皆知的",
+   "count": 12,
+   "papers": 5
+  },
+  {
+   "headword": "probe",
+   "phonetic": "prәub",
+   "pos": "n",
+   "meaningCn": "n. 探索, 调查, 探针, 探测器；v. 用探针探测, 调查, 探索",
+   "count": 12,
+   "papers": 5
+  },
+  {
+   "headword": "retention",
+   "phonetic": "ri'tenʃәn",
+   "pos": "n",
+   "meaningCn": "n. 保持, 留置, 保留, 保持力, 保留物, 记忆, 停滞, 固位",
+   "count": 12,
+   "papers": 5
+  },
+  {
+   "headword": "pension",
+   "phonetic": "'penʃәn",
+   "pos": "n",
+   "meaningCn": "n. 养老金, 退休金, 津贴, 年金, 抚恤金, 膳宿学校, 膳宿费；vt. 发给退休金, 用津贴拉拢",
+   "count": 12,
+   "papers": 4
+  },
+  {
+   "headword": "whereby",
+   "phonetic": "(h)weә'bai",
+   "pos": "adv",
+   "meaningCn": "adv. 靠什么, 如何, 为何, 靠那个, 因此, 由此",
+   "count": 12,
+   "papers": 4
+  },
+  {
+   "headword": "quartz",
+   "phonetic": "kwɒ:ts",
+   "pos": "n",
+   "meaningCn": "n. 石英",
+   "count": 12,
+   "papers": 3
+  },
+  {
+   "headword": "straightforward",
+   "phonetic": "streit'fɒ:wәd",
+   "pos": "",
+   "meaningCn": "a. 笔直的, 率直的, 明确的, 简单的, 直接的",
+   "count": 11,
+   "papers": 11
+  },
+  {
+   "headword": "threshold",
+   "phonetic": "'θreʃәuld",
+   "pos": "n",
+   "meaningCn": "n. 门槛, 入口, 开端, 阈",
+   "count": 11,
+   "papers": 10
+  },
+  {
+   "headword": "cautious",
+   "phonetic": "'kɒ:ʃәs",
+   "pos": "",
+   "meaningCn": "a. 谨慎的, 小心的",
+   "count": 11,
+   "papers": 9
+  },
+  {
+   "headword": "conception",
+   "phonetic": "kɒn'sepʃәn",
+   "pos": "n",
+   "meaningCn": "n. 观念, 概念",
+   "count": 11,
+   "papers": 9
+  },
+  {
+   "headword": "embody",
+   "phonetic": "im'bɒdi",
+   "pos": "vt",
+   "meaningCn": "vt. 具体表达, 使具体化",
+   "count": 11,
+   "papers": 8
+  },
+  {
+   "headword": "entail",
+   "phonetic": "in'teil",
+   "pos": "vt",
+   "meaningCn": "vt. 使成为必需, 需要, 使承担, 遗传给；n. 限定继承",
+   "count": 11,
+   "papers": 8
+  },
+  {
+   "headword": "speculate",
+   "phonetic": "'spekjuleit",
+   "pos": "vi",
+   "meaningCn": "vi. 深思, 推测, 投机",
+   "count": 11,
+   "papers": 8
+  },
+  {
+   "headword": "bureaucracy",
+   "phonetic": "bjuә'rɒkrәsi",
+   "pos": "n",
+   "meaningCn": "n. 官僚, 官吏",
+   "count": 11,
+   "papers": 7
+  },
+  {
+   "headword": "civilian",
+   "phonetic": "si'viljәn",
+   "pos": "n",
+   "meaningCn": "n. 平民, 民法专家；a. 平民的, 百姓的, 民用的",
+   "count": 11,
+   "papers": 7
+  },
+  {
+   "headword": "ignorance",
+   "phonetic": "'ignәrәns",
+   "pos": "n",
+   "meaningCn": "n. 无知, 愚味",
+   "count": 11,
+   "papers": 7
+  },
+  {
+   "headword": "inclusive",
+   "phonetic": "in'klu:siv",
+   "pos": "",
+   "meaningCn": "a. 包含的, 包括的",
+   "count": 11,
+   "papers": 7
+  },
+  {
+   "headword": "infectious",
+   "phonetic": "in'fekʃәs",
+   "pos": "",
+   "meaningCn": "a. 有传染性的, 易传染的",
+   "count": 11,
+   "papers": 7
+  },
+  {
+   "headword": "turnover",
+   "phonetic": "'tә:n.әuvә",
+   "pos": "n",
+   "meaningCn": "n. 翻倒, 翻转, 半圆酥饼, 营业额, 流通, 周转；a. 可翻转的",
+   "count": 11,
+   "papers": 7
+  },
+  {
+   "headword": "validity",
+   "phonetic": "vә'liditi",
+   "pos": "n",
+   "meaningCn": "n. 有效性, 正确性",
+   "count": 11,
+   "papers": 7
+  },
+  {
+   "headword": "bug",
+   "phonetic": "bʌg",
+   "pos": "n",
+   "meaningCn": "n. 错误, 虫, 病菌, 缺陷, 窃听器, 癖好, 防盗报警器, 双座小汽车, 要人；vt. 装防盗报警器, 装窃听器, 激怒",
+   "count": 11,
+   "papers": 6
+  },
+  {
+   "headword": "exemplify",
+   "phonetic": "ig'zemplifai",
+   "pos": "vt",
+   "meaningCn": "vt. 例证, 例示",
+   "count": 11,
+   "papers": 6
+  },
+  {
+   "headword": "intimidate",
+   "phonetic": "in'timideit",
+   "pos": "vt",
+   "meaningCn": "vt. 威胁, 恐吓",
+   "count": 11,
+   "papers": 6
+  },
+  {
+   "headword": "rally",
+   "phonetic": "'ræli",
+   "pos": "n",
+   "meaningCn": "n. 重振旗鼓, 集合, 群众集会, 跌停回升；v. 重整旗鼓, 集合, 恢复精神, 团结, 挖苦, 嘲笑",
+   "count": 11,
+   "papers": 6
+  },
+  {
+   "headword": "ritual",
+   "phonetic": "'ritʃuәl",
+   "pos": "n",
+   "meaningCn": "n. 仪式, 典礼, 宗教仪式；a. 仪式的, 依仪式进行的",
+   "count": 11,
+   "papers": 6
+  },
+  {
+   "headword": "generalize",
+   "phonetic": "'dʒenәrәlaiz",
+   "pos": "vt",
+   "meaningCn": "vt. 一般化, 概括, 推广；vi. 形成概念, 笼统讲",
+   "count": 11,
+   "papers": 5
+  },
+  {
+   "headword": "mortgage",
+   "phonetic": "'mɒ:gidʒ",
+   "pos": "n",
+   "meaningCn": "n. 抵押, 约束性义务, 抵押借款；vt. 抵押, 以...作担保, 把...许给",
+   "count": 11,
+   "papers": 5
+  },
+  {
+   "headword": "augment",
+   "phonetic": "ɒ:g'ment",
+   "pos": "v",
+   "meaningCn": "v. 增加, 增长",
+   "count": 11,
+   "papers": 4
+  },
+  {
+   "headword": "brutal",
+   "phonetic": "'bru:tәl",
+   "pos": "",
+   "meaningCn": "a. 残忍的, 野蛮的, 不讲理的",
+   "count": 11,
+   "papers": 4
+  },
+  {
+   "headword": "detach",
+   "phonetic": "di'tætʃ",
+   "pos": "vt",
+   "meaningCn": "vt. 使分离, 分遣",
+   "count": 11,
+   "papers": 4
+  },
+  {
+   "headword": "fraud",
+   "phonetic": "frɒ:d",
+   "pos": "n",
+   "meaningCn": "n. 欺骗, 欺诈, 诡计, 骗子",
+   "count": 11,
+   "papers": 1
+  },
+  {
+   "headword": "cartoon",
+   "phonetic": "kɑ:'tu:n",
+   "pos": "n",
+   "meaningCn": "n. 卡通画, 漫画；v. 画漫画",
+   "count": 10,
+   "papers": 8
+  },
+  {
+   "headword": "reckon",
+   "phonetic": "'rekәn",
+   "pos": "vt",
+   "meaningCn": "vt. 计算, 总计, 估计, 认为, 猜想；vi. 数, 计算, 估计, 依赖, 料想",
+   "count": 10,
+   "papers": 8
+  },
+  {
+   "headword": "revolve",
+   "phonetic": "ri'vɒlv",
+   "pos": "v",
+   "meaningCn": "v. (使)旋转, 反复考虑, 循环出现",
+   "count": 10,
+   "papers": 8
+  },
+  {
+   "headword": "sue",
+   "phonetic": "su:",
+   "pos": "vt",
+   "meaningCn": "vt. 控告, 起诉, 请求；vi. 提出诉讼, 提出请求",
+   "count": 10,
+   "papers": 8
+  },
+  {
+   "headword": "disperse",
+   "phonetic": "dis'pә:s",
+   "pos": "vt",
+   "meaningCn": "vt. 分散, 传播, 散开；vi. 分散",
+   "count": 10,
+   "papers": 7
+  },
+  {
+   "headword": "domain",
+   "phonetic": "dәu'mein",
+   "pos": "n",
+   "meaningCn": "n. 领域, 领土, 产业, 范围",
+   "count": 10,
+   "papers": 7
+  },
+  {
+   "headword": "horrible",
+   "phonetic": "'hɒrәbl",
+   "pos": "",
+   "meaningCn": "a. 可怕的, 遭透的, 极讨厌的",
+   "count": 10,
+   "papers": 7
+  },
+  {
+   "headword": "drawback",
+   "phonetic": "'drɒ:bæk",
+   "pos": "n",
+   "meaningCn": "n. 缺点, 退税",
+   "count": 10,
+   "papers": 6
+  },
+  {
+   "headword": "notify",
+   "phonetic": "'nәutifai",
+   "pos": "vt",
+   "meaningCn": "vt. 通知, 通告, 报告",
+   "count": 10,
+   "papers": 6
+  },
+  {
+   "headword": "revelation",
+   "phonetic": ".revi'leiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 揭露, 泄露, 发觉, 默示, 启示",
+   "count": 10,
+   "papers": 6
+  },
+  {
+   "headword": "revive",
+   "phonetic": "ri'vaiv",
+   "pos": "vt",
+   "meaningCn": "vt. 使苏醒, 使复兴, 使振奋, 回想起, 重播；vi. 苏醒, 复活, 复兴, 恢复精神",
+   "count": 10,
+   "papers": 6
+  },
+  {
+   "headword": "segment",
+   "phonetic": "'segmәnt",
+   "pos": "n",
+   "meaningCn": "n. 片段, 部分, 分节, 段；v. 分割, 分裂",
+   "count": 10,
+   "papers": 6
+  },
+  {
+   "headword": "bearing",
+   "phonetic": "'bєәriŋ",
+   "pos": "n",
+   "meaningCn": "n. 举止, 轴承, 忍受, 关系, 意义, 方向, 生育",
+   "count": 10,
+   "papers": 5
+  },
+  {
+   "headword": "diploma",
+   "phonetic": "di'plәumә",
+   "pos": "n",
+   "meaningCn": "n. 文凭, 毕业证书",
+   "count": 10,
+   "papers": 5
+  },
+  {
+   "headword": "extinct",
+   "phonetic": "ik'stiŋkt",
+   "pos": "",
+   "meaningCn": "a. 熄灭的, 灭绝的, 耗尽的",
+   "count": 10,
+   "papers": 5
+  },
+  {
+   "headword": "impart",
+   "phonetic": "im'pɑ:t",
+   "pos": "vt",
+   "meaningCn": "vt. 给予, 传授, 告知",
+   "count": 10,
+   "papers": 5
+  },
+  {
+   "headword": "novelty",
+   "phonetic": "'nɒvәlti",
+   "pos": "n",
+   "meaningCn": "n. 新奇, 新鲜, 新奇的事物",
+   "count": 10,
+   "papers": 5
+  },
+  {
+   "headword": "sceptical",
+   "phonetic": "'skeptikl",
+   "pos": "",
+   "meaningCn": "a. 怀疑论的, 怀疑的",
+   "count": 10,
+   "papers": 5
+  },
+  {
+   "headword": "commonplace",
+   "phonetic": "'kɒmәnpleis",
+   "pos": "n",
+   "meaningCn": "n. 寻常事, 老生常谈, 普通的东西；a. 平凡的, 普通的",
+   "count": 10,
+   "papers": 4
+  },
+  {
+   "headword": "conceive",
+   "phonetic": "kәn'si:v",
+   "pos": "vt",
+   "meaningCn": "vt. 构思, 认为；vi. 怀孕",
+   "count": 10,
+   "papers": 4
+  },
+  {
+   "headword": "erroneous",
+   "phonetic": "i'rәuniәs",
+   "pos": "",
+   "meaningCn": "a. 错误的, 不正确的",
+   "count": 10,
+   "papers": 4
+  },
+  {
+   "headword": "instrumental",
+   "phonetic": ".instru'mentәl",
+   "pos": "",
+   "meaningCn": "a. 仪器的, 器具的, 可作为手段的",
+   "count": 10,
+   "papers": 4
+  },
+  {
+   "headword": "metropolitan",
+   "phonetic": ".metrә'pɒlitn",
+   "pos": "n",
+   "meaningCn": "n. 大都市居民, 都主教, 宗主国的公民；a. 大都市的, 都主教区的, 宗主国的",
+   "count": 10,
+   "papers": 4
+  },
+  {
+   "headword": "redundant",
+   "phonetic": "ri'dʌndәnt",
+   "pos": "",
+   "meaningCn": "a. 多余的, 过多的, 冗长的",
+   "count": 10,
+   "papers": 4
+  },
+  {
+   "headword": "visualize",
+   "phonetic": "'viʒuәlaiz",
+   "pos": "vt",
+   "meaningCn": "vt. 使看得见, 使具体化, 想象, 设想；vi. 想象, 显形",
+   "count": 10,
+   "papers": 4
+  },
+  {
+   "headword": "allowance",
+   "phonetic": "ә'lauәns",
+   "pos": "n",
+   "meaningCn": "n. 津贴, 零用钱, 限额, 折扣, 允许；vt. 定量供应",
+   "count": 10,
+   "papers": 2
+  },
+  {
+   "headword": "analogy",
+   "phonetic": "ә'nælәdʒi",
+   "pos": "n",
+   "meaningCn": "n. 相似, 类似",
+   "count": 10,
+   "papers": 2
+  },
+  {
+   "headword": "clause",
+   "phonetic": "klɒ:z",
+   "pos": "n",
+   "meaningCn": "n. 子句, 条款",
+   "count": 10,
+   "papers": 2
+  },
+  {
+   "headword": "opaque",
+   "phonetic": "әu'peik",
+   "pos": "n",
+   "meaningCn": "n. 不透明物；a. 不透明的, 不传热的, 不传导的, 阴暗的",
+   "count": 10,
+   "papers": 2
+  },
+  {
+   "headword": "abundance",
+   "phonetic": "ә'bʌndәns",
+   "pos": "n",
+   "meaningCn": "n. 丰富, 充足, 大量",
+   "count": 9,
+   "papers": 9
+  },
+  {
+   "headword": "hamper",
+   "phonetic": "'hæpә",
+   "pos": "n",
+   "meaningCn": "n. 食篮, 阻碍物, 食盒；vt. 阻碍, 使困累, 妨碍, 牵制",
+   "count": 9,
+   "papers": 8
+  },
+  {
+   "headword": "ample",
+   "phonetic": "'æmpl",
+   "pos": "",
+   "meaningCn": "a. 大量的, 充足的, 丰富的",
+   "count": 9,
+   "papers": 7
+  },
+  {
+   "headword": "endow",
+   "phonetic": "in'dau",
+   "pos": "vt",
+   "meaningCn": "vt. 捐赠, 捐助, 赋予",
+   "count": 9,
+   "papers": 7
+  },
+  {
+   "headword": "fluctuate",
+   "phonetic": "'flʌktʃueit",
+   "pos": "vi",
+   "meaningCn": "vi. 变动, 起伏, 动摇；vt. 使波动, 使动摇",
+   "count": 9,
+   "papers": 7
+  },
+  {
+   "headword": "offspring",
+   "phonetic": "'ɒ:fspriŋ",
+   "pos": "n",
+   "meaningCn": "n. 子孙, 后代, 产物",
+   "count": 9,
+   "papers": 7
+  },
+  {
+   "headword": "slim",
+   "phonetic": "slim",
+   "pos": "",
+   "meaningCn": "a. 瘦的, 苗条的, 微小的, 稀少的, 微薄的；vi. 变苗条",
+   "count": 9,
+   "papers": 7
+  },
+  {
+   "headword": "transaction",
+   "phonetic": "træn'sækʃәn",
+   "pos": "n",
+   "meaningCn": "n. 交易, 办理, 学报, 和解协议",
+   "count": 9,
+   "papers": 7
+  },
+  {
+   "headword": "intent",
+   "phonetic": "in'tent",
+   "pos": "n",
+   "meaningCn": "n. 意图, 含义, 故意；a. 专心的, 决心的, 热心的",
+   "count": 9,
+   "papers": 6
+  },
+  {
+   "headword": "bracket",
+   "phonetic": "'brækit",
+   "pos": "n",
+   "meaningCn": "n. 支架, 括弧, 托架；vt. 装托架, 括入括弧",
+   "count": 9,
+   "papers": 5
+  },
+  {
+   "headword": "eccentric",
+   "phonetic": "ik'sentrik",
+   "pos": "n",
+   "meaningCn": "n. 怪人, 偏心圆；a. 古怪的, 反常的, 不同圆心的",
+   "count": 9,
+   "papers": 5
+  },
+  {
+   "headword": "edible",
+   "phonetic": "'edibl",
+   "pos": "n",
+   "meaningCn": "n. 食品, 食物；a. 可食用的",
+   "count": 9,
+   "papers": 5
+  },
+  {
+   "headword": "finite",
+   "phonetic": "'fainait",
+   "pos": "",
+   "meaningCn": "a. 有限的, 有穷的, 限定的；n. 有限物",
+   "count": 9,
+   "papers": 5
+  },
+  {
+   "headword": "hover",
+   "phonetic": "'hʌvә",
+   "pos": "vi",
+   "meaningCn": "vi. 盘旋, 翱翔, 徘徊；vt. 孵",
+   "count": 9,
+   "papers": 5
+  },
+  {
+   "headword": "inject",
+   "phonetic": "in'dʒekt",
+   "pos": "vt",
+   "meaningCn": "vt. 注射, 注入, 使入轨",
+   "count": 9,
+   "papers": 5
+  },
+  {
+   "headword": "resent",
+   "phonetic": "ri'zent",
+   "pos": "vt",
+   "meaningCn": "vt. 愤恨, 憎恶, 怨恨",
+   "count": 9,
+   "papers": 5
+  },
+  {
+   "headword": "scrap",
+   "phonetic": "skræp",
+   "pos": "n",
+   "meaningCn": "n. 碎片, 残余物, 些微, 片断, 铁屑, 吵架；vt. 扔弃, 敲碎, 拆毁",
+   "count": 9,
+   "papers": 5
+  },
+  {
+   "headword": "administer",
+   "phonetic": "әd'ministә",
+   "pos": "vt",
+   "meaningCn": "vt. 管理, 料理, 执行；vi. 执行遗产管理人的职责, 给予帮助",
+   "count": 9,
+   "papers": 4
+  },
+  {
+   "headword": "diplomatic",
+   "phonetic": ".diplә'mætik",
+   "pos": "",
+   "meaningCn": "a. 外交的, 老练的",
+   "count": 9,
+   "papers": 4
+  },
+  {
+   "headword": "inference",
+   "phonetic": "'infәrәns",
+   "pos": "n",
+   "meaningCn": "n. 推论",
+   "count": 9,
+   "papers": 4
+  },
+  {
+   "headword": "paradise",
+   "phonetic": "'pærәdais",
+   "pos": "n",
+   "meaningCn": "n. 天堂, 乐园, 伊甸园",
+   "count": 9,
+   "papers": 4
+  },
+  {
+   "headword": "spatial",
+   "phonetic": "'speiʃәl",
+   "pos": "",
+   "meaningCn": "a. 空间的, 受空间条件限制的, 占地位的",
+   "count": 9,
+   "papers": 4
+  },
+  {
+   "headword": "stagger",
+   "phonetic": "'stægә",
+   "pos": "n",
+   "meaningCn": "n. 蹒跚, 踌躇；vi. 蹒跚, 犹豫",
+   "count": 9,
+   "papers": 4
+  },
+  {
+   "headword": "stubborn",
+   "phonetic": "'stʌbәn",
+   "pos": "",
+   "meaningCn": "a. 顽固的, 不听话的, 执拗的, 棘手的",
+   "count": 9,
+   "papers": 4
+  },
+  {
+   "headword": "testify",
+   "phonetic": "'testifai",
+   "pos": "v",
+   "meaningCn": "v. 证明, 作证, 声明, 表明",
+   "count": 9,
+   "papers": 4
+  },
+  {
+   "headword": "bleak",
+   "phonetic": "bli:k",
+   "pos": "",
+   "meaningCn": "a. 萧瑟的, 荒凉的, 阴冷的",
+   "count": 9,
+   "papers": 3
+  },
+  {
+   "headword": "casualty",
+   "phonetic": "'kæʒjuәlti",
+   "pos": "n",
+   "meaningCn": "n. 意外事故, 伤亡, 受害者",
+   "count": 9,
+   "papers": 2
+  },
+  {
+   "headword": "doctrine",
+   "phonetic": "'dɒktrin",
+   "pos": "n",
+   "meaningCn": "n. 教条, 学说",
+   "count": 9,
+   "papers": 2
+  },
+  {
+   "headword": "mediate",
+   "phonetic": "'mi:dieit",
+   "pos": "",
+   "meaningCn": "a. 居间的, 间接的；vt. 斡旋, 调停",
+   "count": 9,
+   "papers": 2
+  },
+  {
+   "headword": "competence",
+   "phonetic": "'kɒmpitәns",
+   "pos": "n",
+   "meaningCn": "n. 胜任, 职称, 能力",
+   "count": 8,
+   "papers": 7
+  },
+  {
+   "headword": "contend",
+   "phonetic": "kәn'tend",
+   "pos": "vi",
+   "meaningCn": "vi. 奋斗, 斗争, 竞争；vt. 为...斗争",
+   "count": 8,
+   "papers": 7
+  },
+  {
+   "headword": "propel",
+   "phonetic": "prәu'pel",
+   "pos": "vt",
+   "meaningCn": "vt. 推进, 驱使",
+   "count": 8,
+   "papers": 7
+  },
+  {
+   "headword": "theft",
+   "phonetic": "θeft",
+   "pos": "n",
+   "meaningCn": "n. 盗窃, 失窃, 盗窃罪, 赃物",
+   "count": 8,
+   "papers": 7
+  },
+  {
+   "headword": "dazzle",
+   "phonetic": "'dæzl",
+   "pos": "v",
+   "meaningCn": "v. (使)眼花, 炫耀；n. 耀眼",
+   "count": 8,
+   "papers": 6
+  },
+  {
+   "headword": "ecology",
+   "phonetic": "i:'kɒlәdʒi",
+   "pos": "n",
+   "meaningCn": "n. 生态学, 社会生态学",
+   "count": 8,
+   "papers": 6
+  },
+  {
+   "headword": "gorgeous",
+   "phonetic": "'gɒ:dʒәs",
+   "pos": "",
+   "meaningCn": "a. 华丽的, 灿烂的",
+   "count": 8,
+   "papers": 6
+  },
+  {
+   "headword": "haul",
+   "phonetic": "hɒ:l",
+   "pos": "n",
+   "meaningCn": "n. 用力拖拉, 拖运, 强拉, 捕获量, 拖运距离；vi. 拖, 拉, 改变方向, 改变主意",
+   "count": 8,
+   "papers": 6
+  },
+  {
+   "headword": "medieval",
+   "phonetic": ".medi'i:vl",
+   "pos": "",
+   "meaningCn": "a. 中古的, 中世纪的",
+   "count": 8,
+   "papers": 6
+  },
+  {
+   "headword": "overlap",
+   "phonetic": ".әuvә'læp",
+   "pos": "n",
+   "meaningCn": "n. 重叠, 重复, 部分的同时发生；vt. 重叠, 重复, 与...同时发生",
+   "count": 8,
+   "papers": 6
+  },
+  {
+   "headword": "badge",
+   "phonetic": "bædʒ",
+   "pos": "n",
+   "meaningCn": "n. 徽章, 标记",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "barren",
+   "phonetic": "'bærәn",
+   "pos": "",
+   "meaningCn": "a. 不育的, 贫瘠的；n. 荒地",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "cling",
+   "phonetic": "kliŋ",
+   "pos": "vi",
+   "meaningCn": "vi. 粘紧, 附着, 紧贴, 坚持",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "expire",
+   "phonetic": "ik'spaiә",
+   "pos": "vi",
+   "meaningCn": "vi. 期满, 呼气, 断气；vt. 呼出",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "ferry",
+   "phonetic": "'feri",
+   "pos": "n",
+   "meaningCn": "n. 渡船, 渡口",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "guardian",
+   "phonetic": "'gɑ:diәn",
+   "pos": "n",
+   "meaningCn": "n. 看守者, 监护人, 保护人；a. 保护的",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "invariably",
+   "phonetic": "in'vєәriәbli",
+   "pos": "adv",
+   "meaningCn": "adv. 不变化地, 恒定地, 始终如一地",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "obscure",
+   "phonetic": "әb'skjuә",
+   "pos": "",
+   "meaningCn": "a. 模糊的, 昏暗的, 难解的, 晦涩的, 偏僻的, 微贱的, 无名的；vt. 使变暗, 隐藏, 使变模糊, 使难解",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "proceeding",
+   "phonetic": "prәu'si:diŋ",
+   "pos": "n",
+   "meaningCn": "n. 进行, 程序, 行动, 诉讼程序, 事项",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "surpass",
+   "phonetic": "sә'pɑ:s",
+   "pos": "vt",
+   "meaningCn": "vt. 超越, 凌驾, 胜过",
+   "count": 8,
+   "papers": 5
+  },
+  {
+   "headword": "bid",
+   "phonetic": "bid",
+   "pos": "n",
+   "meaningCn": "n. 出价；v. 命令, 吩咐, 请求, 表示, 宣布, 投标",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "coincide",
+   "phonetic": ".kәuin'said",
+   "pos": "vi",
+   "meaningCn": "vi. 一致, 符合",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "courtesy",
+   "phonetic": "'kә:tisi",
+   "pos": "n",
+   "meaningCn": "n. 礼貌, 谦恭, 好意",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "expedition",
+   "phonetic": ".ekspi'diʃәn",
+   "pos": "n",
+   "meaningCn": "n. 远征, 探险队, 迅速",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "hose",
+   "phonetic": "hәuz",
+   "pos": "n",
+   "meaningCn": "n. 水管, 橡皮软管, 长统袜；vt. 用水管浇",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "immerse",
+   "phonetic": "i'mә:s",
+   "pos": "vt",
+   "meaningCn": "vt. 沉浸, 使陷入",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "imperial",
+   "phonetic": "im'piәriәl",
+   "pos": "",
+   "meaningCn": "a. 帝王的, 宗主国的, 至尊的, 壮丽的；n. 特等品",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "implicit",
+   "phonetic": "im'plisit",
+   "pos": "",
+   "meaningCn": "a. 暗示的, 含蓄的, 固有的, 绝对的",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "ingenious",
+   "phonetic": "in'dʒi:njәs",
+   "pos": "",
+   "meaningCn": "a. 灵敏的, 精巧的, 聪明的",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "parameter",
+   "phonetic": "pә'ræmitә",
+   "pos": "n",
+   "meaningCn": "n. 参变数, 参变量, 参数, 参量",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "robust",
+   "phonetic": "rәu'bʌst",
+   "pos": "",
+   "meaningCn": "a. 健康的, 强健的, 要用力气的, 坚定的, 粗野的",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "sculpture",
+   "phonetic": "'skʌlptʃә",
+   "pos": "n",
+   "meaningCn": "n. 雕刻, 雕塑；vt. 雕刻, 雕塑",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "slack",
+   "phonetic": "slæk",
+   "pos": "n",
+   "meaningCn": "n. 松弛, 松懈, 淡季, 闲散, 家常裤；a. 松弛的, 不流畅的, 疏忽的, 无力的, 呆滞的, 软弱的, 漏水的",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "thermal",
+   "phonetic": "'θә:ml",
+   "pos": "",
+   "meaningCn": "a. 热的, 热量的, 温泉的；n. 上升温暖气流",
+   "count": 8,
+   "papers": 4
+  },
+  {
+   "headword": "assault",
+   "phonetic": "ә'sɒ:t",
+   "pos": "n",
+   "meaningCn": "n. 攻击, 袭击；vt. 袭击, 攻击",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "cluster",
+   "phonetic": "'klʌstә",
+   "pos": "n",
+   "meaningCn": "n. 串, 丛, 群, 簇；vi. 成串, 丛生",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "conform",
+   "phonetic": "kәn'fɒ:m",
+   "pos": "vt",
+   "meaningCn": "vt. 使一致, 使遵守, 使符合；vi. 一致, 符合, 适应",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "inertia",
+   "phonetic": "i'nә:ʃә",
+   "pos": "n",
+   "meaningCn": "n. 惯性, 惰性, 迟钝",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "intersection",
+   "phonetic": ".intә'sekʃәn",
+   "pos": "n",
+   "meaningCn": "n. 交集, 十字路口, 交叉点",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "monopoly",
+   "phonetic": "mә'nɒpәli",
+   "pos": "n",
+   "meaningCn": "n. 垄断, 专卖权, 独占事业",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "propagate",
+   "phonetic": "'prɒpәgeit",
+   "pos": "vt",
+   "meaningCn": "vt. 繁殖, 传播, 传送；vi. 繁殖, 蔓延",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "skeleton",
+   "phonetic": "'skelәtn",
+   "pos": "n",
+   "meaningCn": "n. 骨骼, 骨瘦如柴的人, 梗概, 骨干, 残骸；a. 骨骼的, 概略的, 基层的, 骨干的",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "transplant",
+   "phonetic": "træns'plɑ:nt",
+   "pos": "vt",
+   "meaningCn": "vt. 使移居, 移植, 使迁移；vi. 移居, 耐移植",
+   "count": 8,
+   "papers": 3
+  },
+  {
+   "headword": "deviate",
+   "phonetic": "'di:vieit",
+   "pos": "vi",
+   "meaningCn": "vi. 脱离, 偏离；vt. 使偏离",
+   "count": 8,
+   "papers": 2
+  },
+  {
+   "headword": "preach",
+   "phonetic": "pri:tʃ",
+   "pos": "v",
+   "meaningCn": "v. 传道, 讲道, 说教, 宣讲, 鼓吹；n. 说教, 布道",
+   "count": 8,
+   "papers": 2
+  },
+  {
+   "headword": "solo",
+   "phonetic": "'sәulәu",
+   "pos": "n",
+   "meaningCn": "n. 独奏, 独唱, 单独表演；a. 单独的, 独奏的, 独唱的",
+   "count": 8,
+   "papers": 2
+  },
+  {
+   "headword": "suspension",
+   "phonetic": "sә'spenʃәn",
+   "pos": "n",
+   "meaningCn": "n. 悬挂, 暂停, 中止",
+   "count": 8,
+   "papers": 2
+  },
+  {
+   "headword": "comet",
+   "phonetic": "'kɒmit",
+   "pos": "n",
+   "meaningCn": "n. 彗星",
+   "count": 8,
+   "papers": 1
+  },
+  {
+   "headword": "dwell",
+   "phonetic": "dwel",
+   "pos": "vi",
+   "meaningCn": "vi. 居住, 居住(于), 存在(于)",
+   "count": 7,
+   "papers": 7
+  },
+  {
+   "headword": "spectacular",
+   "phonetic": "spek'tækjulә",
+   "pos": "",
+   "meaningCn": "a. 公开展示的, 惊人的, 壮观的；n. 奇观, 惊人之举, 展览物",
+   "count": 7,
+   "papers": 7
+  },
+  {
+   "headword": "adjacent",
+   "phonetic": "ә'dʒeisәnt",
+   "pos": "",
+   "meaningCn": "a. 毗连的, 邻近的, 连接的",
+   "count": 7,
+   "papers": 6
+  },
+  {
+   "headword": "alternate",
+   "phonetic": "'ɒ:ltәnәt",
+   "pos": "",
+   "meaningCn": "a. 交替的, 轮流的, 间隔的；v. 轮流, (使)交替",
+   "count": 7,
+   "papers": 6
+  },
+  {
+   "headword": "corps",
+   "phonetic": "kɒ:",
+   "pos": "n",
+   "meaningCn": "n. 军, 队, 部队, 兵种",
+   "count": 7,
+   "papers": 6
+  },
+  {
+   "headword": "offset",
+   "phonetic": "'ɒ:fset",
+   "pos": "n",
+   "meaningCn": "n. 抵消, 把...并列, 旁系, 支管, 用胶印法印；vt. 弥补, 抵消, 胶印",
+   "count": 7,
+   "papers": 6
+  },
+  {
+   "headword": "uphold",
+   "phonetic": "ʌp'hәuld",
+   "pos": "vt",
+   "meaningCn": "vt. 支撑, 赞成, 鼓励, 举起, 坚持",
+   "count": 7,
+   "papers": 6
+  },
+  {
+   "headword": "verge",
+   "phonetic": "vә:dʒ",
+   "pos": "n",
+   "meaningCn": "n. 边缘, 边界, 起始点；vi. 处在边缘, 接近, 下沉, 趋向",
+   "count": 7,
+   "papers": 6
+  },
+  {
+   "headword": "aerial",
+   "phonetic": "'єәriәl",
+   "pos": "",
+   "meaningCn": "a. 空中的, 航空的, 空气的, 空想的；n. 天线",
+   "count": 7,
+   "papers": 5
+  },
+  {
+   "headword": "ambiguous",
+   "phonetic": "æm'bigjuәs",
+   "pos": "",
+   "meaningCn": "a. 不明确的, 模棱两可的",
+   "count": 7,
+   "papers": 5
+  },
+  {
+   "headword": "incur",
+   "phonetic": "in'kә:",
+   "pos": "vt",
+   "meaningCn": "vt. 招致, 蒙受, 遭遇",
+   "count": 7,
+   "papers": 5
+  },
+  {
+   "headword": "irrespective",
+   "phonetic": ".iri'spektiv",
+   "pos": "",
+   "meaningCn": "a. 不顾的, 无关的, 没关系的",
+   "count": 7,
+   "papers": 5
+  },
+  {
+   "headword": "kit",
+   "phonetic": "kit",
+   "pos": "n",
+   "meaningCn": "n. 装备, 工具箱, 成套工具",
+   "count": 7,
+   "papers": 5
+  },
+  {
+   "headword": "repay",
+   "phonetic": "ri'pei",
+   "pos": "v",
+   "meaningCn": "v. 偿还, 报答, 报复",
+   "count": 7,
+   "papers": 5
+  },
+  {
+   "headword": "smash",
+   "phonetic": "smæʃ",
+   "pos": "n",
+   "meaningCn": "n. 打碎, 粉碎, 打碎时哗啦声, 猛击, 扣球, 杀球, 经营失败, 破产, 硬币, 假硬币；a. 非常轰动的, 了不起的",
+   "count": 7,
+   "papers": 5
+  },
+  {
+   "headword": "advent",
+   "phonetic": "'ædvәnt",
+   "pos": "n",
+   "meaningCn": "n. 来到, 来临",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "ascribe",
+   "phonetic": "ә'skraib",
+   "pos": "vt",
+   "meaningCn": "vt. 归因于, 归咎于",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "charter",
+   "phonetic": "'tʃɑ:tә",
+   "pos": "n",
+   "meaningCn": "n. 特许状, 执照, 宪章；vt. 特许, 发给特许执照",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "clarity",
+   "phonetic": "'klærәti",
+   "pos": "n",
+   "meaningCn": "n. 清楚, 明晰",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "complement",
+   "phonetic": "'kɒmplimәnt",
+   "pos": "n",
+   "meaningCn": "n. 补足物, 补语, 补数；vt. 补充, 补足",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "concise",
+   "phonetic": "kәn'sais",
+   "pos": "",
+   "meaningCn": "a. 简洁的, 简明的",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "consecutive",
+   "phonetic": "kәn'sekjutiv",
+   "pos": "",
+   "meaningCn": "a. 连续的, 联贯的",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "couch",
+   "phonetic": "kautʃ",
+   "pos": "n",
+   "meaningCn": "n. 长沙发, 睡椅, 卧榻；vt. 横躺, 表达",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "defy",
+   "phonetic": "di'fai",
+   "pos": "vt",
+   "meaningCn": "vt. 藐视, 挑衅, 使落空；n. 挑战",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "disturbance",
+   "phonetic": "dis'tә:bәns",
+   "pos": "n",
+   "meaningCn": "n. 扰乱, 不安, 忧虑",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "humidity",
+   "phonetic": "hju:'miditi",
+   "pos": "n",
+   "meaningCn": "n. 湿气, 潮湿, 湿度",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "precede",
+   "phonetic": ".pri:'si:d",
+   "pos": "vt",
+   "meaningCn": "vt. 在...之前, 优于, 较...优先；vi. 在前面",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "proficiency",
+   "phonetic": "prә'fiʃәns",
+   "pos": "n",
+   "meaningCn": "n. 精通, 熟练, 精练",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "stall",
+   "phonetic": "stɒ:l",
+   "pos": "n",
+   "meaningCn": "n. 厩, 停车处, 牧师职位, 货摊, 托辞, 拖延；vt. 关入厩, 停顿, 推托, 支吾, 使陷于泥中",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "tragic",
+   "phonetic": "'trædʒik",
+   "pos": "",
+   "meaningCn": "a. 悲惨的, 悲剧的",
+   "count": 7,
+   "papers": 4
+  },
+  {
+   "headword": "appraisal",
+   "phonetic": "ә'preizәl",
+   "pos": "n",
+   "meaningCn": "n. 评价, 估价",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "avert",
+   "phonetic": "ә'vә:t",
+   "pos": "vt",
+   "meaningCn": "vt. 转开, 避免, 防止",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "certify",
+   "phonetic": "'sә:tifai",
+   "pos": "v",
+   "meaningCn": "v. 证明, 保证",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "chord",
+   "phonetic": "kɒ:d",
+   "pos": "n",
+   "meaningCn": "n. 弦, 和音",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "commend",
+   "phonetic": "kә'mend",
+   "pos": "vt",
+   "meaningCn": "vt. 嘉奖, 委托给, 推荐",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "embed",
+   "phonetic": "im'bed",
+   "pos": "vt",
+   "meaningCn": "vt. 使插入, 使嵌入, 使深留脑中",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "empirical",
+   "phonetic": "em'pirikәl",
+   "pos": "",
+   "meaningCn": "a. 完全跟据经验的, 经验主义的",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "irony",
+   "phonetic": "'aiәrәni",
+   "pos": "n",
+   "meaningCn": "n. 反语, 讽刺, 具有讽刺意味的事",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "rip",
+   "phonetic": "rip",
+   "pos": "n",
+   "meaningCn": "n. 裂痕, 破绽, 拉裂, 浪子, 巨浪；vi. 被拉开, 裂开, 猛冲",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "saturate",
+   "phonetic": "'sætʃәreit",
+   "pos": "vt",
+   "meaningCn": "vt. 使渗透, 浸透, 使充满, 使饱和；a. 浸透的, 饱和度高的, 深颜色的",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "warrant",
+   "phonetic": "'wɒ:rәnt",
+   "pos": "n",
+   "meaningCn": "n. 授权, 正当理由, 根据, 证明, 批准, 凭证, 令状, 委任状；vt. 授权给, 保证, 担保, 批准, 使有正当理由",
+   "count": 7,
+   "papers": 3
+  },
+  {
+   "headword": "exempt",
+   "phonetic": "ig'zempt",
+   "pos": "n",
+   "meaningCn": "n. 免税者, 被免除义务者；a. 免除的",
+   "count": 7,
+   "papers": 2
+  },
+  {
+   "headword": "intrinsic",
+   "phonetic": "in'trinsik",
+   "pos": "",
+   "meaningCn": "a. 本质的, 原有的, 真正的",
+   "count": 7,
+   "papers": 2
+  },
+  {
+   "headword": "marsh",
+   "phonetic": "mɑ:ʃ",
+   "pos": "n",
+   "meaningCn": "n. 沼泽, 湿地；a. 沼泽的",
+   "count": 7,
+   "papers": 2
+  },
+  {
+   "headword": "numerical",
+   "phonetic": "nju:'merikl",
+   "pos": "",
+   "meaningCn": "a. 数字的, 数值的, 以数字表示的, 擅长于计数的",
+   "count": 7,
+   "papers": 2
+  },
+  {
+   "headword": "simultaneous",
+   "phonetic": ".simәl'teinjәs",
+   "pos": "",
+   "meaningCn": "a. 同时的, 同时发生的",
+   "count": 7,
+   "papers": 2
+  },
+  {
+   "headword": "tract",
+   "phonetic": "trækt",
+   "pos": "n",
+   "meaningCn": "n. 大片土地, 地带, 小册子",
+   "count": 7,
+   "papers": 2
+  },
+  {
+   "headword": "tile",
+   "phonetic": "tail",
+   "pos": "n",
+   "meaningCn": "n. 砖瓦, 瓷砖, 瓦片；vt. 铺以瓦, 铺以瓷砖",
+   "count": 7,
+   "papers": 1
+  },
+  {
+   "headword": "displace",
+   "phonetic": "dis'pleis",
+   "pos": "vt",
+   "meaningCn": "vt. 移置, 替换, 转移",
+   "count": 6,
+   "papers": 6
+  },
+  {
+   "headword": "duplicate",
+   "phonetic": "'dju:plikeit",
+   "pos": "n",
+   "meaningCn": "n. 副本, 复本, 复制品；a. 复制的, 二重的",
+   "count": 6,
+   "papers": 6
+  },
+  {
+   "headword": "flee",
+   "phonetic": "fli:",
+   "pos": "vt",
+   "meaningCn": "vt. 逃避, 逃跑, 逃走；vi. 逃, 消失",
+   "count": 6,
+   "papers": 6
+  },
+  {
+   "headword": "naive",
+   "phonetic": "nɑ:'i:v",
+   "pos": "",
+   "meaningCn": "a. 天真的, 纯真的, 幼稚的",
+   "count": 6,
+   "papers": 6
+  },
+  {
+   "headword": "abolish",
+   "phonetic": "ә'bɒliʃ",
+   "pos": "vt",
+   "meaningCn": "vt. 废止, 革除, 消灭",
+   "count": 6,
+   "papers": 5
+  },
+  {
+   "headword": "contemplate",
+   "phonetic": "'kɒntempleit",
+   "pos": "vt",
+   "meaningCn": "vt. 注视, 沉思, 盘算；vi. 冥思苦想",
+   "count": 6,
+   "papers": 5
+  },
+  {
+   "headword": "decisive",
+   "phonetic": "di'saisiv",
+   "pos": "",
+   "meaningCn": "a. 决定性的, 坚定的, 果断的",
+   "count": 6,
+   "papers": 5
+  },
+  {
+   "headword": "misfortune",
+   "phonetic": "mis'fɒ:tʃәn",
+   "pos": "n",
+   "meaningCn": "n. 不幸, 灾祸, 坏运气",
+   "count": 6,
+   "papers": 5
+  },
+  {
+   "headword": "stabilize",
+   "phonetic": "'steibilaiz",
+   "pos": "vt",
+   "meaningCn": "vt. 使安定, 使稳固；vi. 稳定, 安定",
+   "count": 6,
+   "papers": 5
+  },
+  {
+   "headword": "acquisition",
+   "phonetic": ".ækwi'ziʃәn",
+   "pos": "n",
+   "meaningCn": "n. 获得, 获得物",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "anonymous",
+   "phonetic": "ә'nɒnimәs",
+   "pos": "",
+   "meaningCn": "a. 姓氏不详的, 无名的, 无特色的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "apt",
+   "phonetic": "æpt",
+   "pos": "",
+   "meaningCn": "a. 有...倾向的, 易于的, 恰当的, 聪明的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "compact",
+   "phonetic": "kәm'pækt",
+   "pos": "",
+   "meaningCn": "a. 紧凑的, 紧密的, 简洁的；vt. 使紧密结合, 压缩",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "diffuse",
+   "phonetic": "di'fju:z",
+   "pos": "v",
+   "meaningCn": "v. 散播, 传播；a. 散开的, 弥漫的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "erupt",
+   "phonetic": "i'rʌpt",
+   "pos": "vi",
+   "meaningCn": "vi. 爆发；vt. 喷出",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "fuss",
+   "phonetic": "fʌs",
+   "pos": "n",
+   "meaningCn": "n. 大惊小怪, 小题大作, 忙乱；vi. 无事自扰, 焦急, 焦燥, 忙乱",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "hospitality",
+   "phonetic": ".hɒspi'tæliti",
+   "pos": "n",
+   "meaningCn": "n. 款待, 亲切, 殷勤",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "integral",
+   "phonetic": "'intigrәl",
+   "pos": "n",
+   "meaningCn": "n. 整体, 积分, 整数；a. 固有的, 整体的, 整数的, 积分的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "invaluable",
+   "phonetic": "in'væljuәbl",
+   "pos": "",
+   "meaningCn": "a. 无价的, 价值无法衡量的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "optimum",
+   "phonetic": "'ɒptimәm",
+   "pos": "n",
+   "meaningCn": "n. 最适条件, 最佳效果；a. 最优的, 最适宜的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "orient",
+   "phonetic": "'ɒ:riәnt",
+   "pos": "n",
+   "meaningCn": "n. 东方, 东方诸国；a. 东方的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "perpetual",
+   "phonetic": "pә'petʃuәl",
+   "pos": "",
+   "meaningCn": "a. 永久的, 不断的, 无期限的, 没完没了的, 四季开花的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "reservation",
+   "phonetic": ".rezә'veiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 保留, 预定, 保留品, 保留地",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "situated",
+   "phonetic": "'sitjueitid",
+   "pos": "",
+   "meaningCn": "a. 位于...的, 坐落在...的, 处于某种境地的",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "thereafter",
+   "phonetic": ".ðєәr'æftә",
+   "pos": "adv",
+   "meaningCn": "adv. 其后, 从那时以后",
+   "count": 6,
+   "papers": 4
+  },
+  {
+   "headword": "allege",
+   "phonetic": "ә'ledʒ",
+   "pos": "vt",
+   "meaningCn": "vt. 宣称, 主张, 提出, 断言",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "biography",
+   "phonetic": "bai'ɒgrәfi",
+   "pos": "n",
+   "meaningCn": "n. 传记",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "damn",
+   "phonetic": "dæm",
+   "pos": "n",
+   "meaningCn": "n. 一点, 诅咒, 丝毫；interj. 该死, 该死的",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "disregard",
+   "phonetic": ".disri'gɑ:d",
+   "pos": "n",
+   "meaningCn": "n. 忽视, 漠视；vt. 忽视, 不顾",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "diversion",
+   "phonetic": "dai'vә:ʒәn",
+   "pos": "n",
+   "meaningCn": "n. 转移",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "federation",
+   "phonetic": "fedә'reiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 联邦, 联合, 联盟",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "garment",
+   "phonetic": "'gɑ:mәnt",
+   "pos": "n",
+   "meaningCn": "n. 衣服, 衣装, 外表",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "impair",
+   "phonetic": "im'pєә",
+   "pos": "vt",
+   "meaningCn": "vt. 损害, 减少, 削弱",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "inhibit",
+   "phonetic": "in'hibit",
+   "pos": "vt",
+   "meaningCn": "vt. 禁止, 抑制；vi. 起抑制作用",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "reciprocal",
+   "phonetic": "ri'siprәkl",
+   "pos": "",
+   "meaningCn": "a. 互惠的, 相互的, 相等的, 倒数的, 彼此相反的；n. 倒数, 互相起作用的事物",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "resemblance",
+   "phonetic": "ri'zemblәns",
+   "pos": "n",
+   "meaningCn": "n. 相似处, 类似, 肖像",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "scandal",
+   "phonetic": "'skændәl",
+   "pos": "n",
+   "meaningCn": "n. 丑闻, 中伤, 耻辱, 反感, 流言蜚语",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "specification",
+   "phonetic": ".spesifi'keiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 规格, 详述, 详细说明书",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "unify",
+   "phonetic": "'ju:nifai",
+   "pos": "v",
+   "meaningCn": "v. 统一, 使成一体",
+   "count": 6,
+   "papers": 3
+  },
+  {
+   "headword": "analytic",
+   "phonetic": ".ænә'litik",
+   "pos": "",
+   "meaningCn": "a. 分析的, 善于分析的, 解析的",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "blunt",
+   "phonetic": "blʌnt",
+   "pos": "",
+   "meaningCn": "a. 钝的, 坦率的, 麻痹的",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "converge",
+   "phonetic": "kәn'vә:dʒ",
+   "pos": "vi",
+   "meaningCn": "vi. 聚合, 集中于一点；vt. 使集合",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "eclipse",
+   "phonetic": "i'klips",
+   "pos": "n",
+   "meaningCn": "n. 日食, 月食, (地位名誉等的)消失；vt. 引起日食, 引起月食, 使黯然失色",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "fabricate",
+   "phonetic": "'fæbrikeit",
+   "pos": "vt",
+   "meaningCn": "vt. 制造, 建造, 装配, 伪造",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "fracture",
+   "phonetic": "'fræktʃә",
+   "pos": "n",
+   "meaningCn": "n. 破碎, 骨折；v. (使)破碎, (使)破裂",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "gigantic",
+   "phonetic": "dʒai'gæntik",
+   "pos": "",
+   "meaningCn": "a. 巨人般的, 巨大的",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "gossip",
+   "phonetic": "'gɒsip",
+   "pos": "n",
+   "meaningCn": "n. 闲聊, 随笔, 流言, 爱讲闲话的人；vi. 说闲话, 闲聊",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "grin",
+   "phonetic": "grin",
+   "pos": "n",
+   "meaningCn": "n. 露齿笑；v. 露齿而笑",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "handicap",
+   "phonetic": "'hændikæp",
+   "pos": "n",
+   "meaningCn": "n. 障碍, 困难, 不利条件；vt. 加障碍于, 妨碍",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "illuminate",
+   "phonetic": "i'lju:mineit",
+   "pos": "vt",
+   "meaningCn": "vt. 照明, 用灯装饰, 阐明, 说明, 使灿烂；vi. 照亮, 用灯装饰",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "intellect",
+   "phonetic": "'intәlekt",
+   "pos": "n",
+   "meaningCn": "n. 智力, 出众的才华, 知识分子",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "liability",
+   "phonetic": "laiә'biliti",
+   "pos": "n",
+   "meaningCn": "n. 责任, 债务, 倾向",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "orthodox",
+   "phonetic": "'ɒ:θәdɒks",
+   "pos": "",
+   "meaningCn": "a. 正统的, 传统的, 惯常的",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "oxide",
+   "phonetic": "'ɒksaid",
+   "pos": "n",
+   "meaningCn": "n. 氧化物",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "perfume",
+   "phonetic": "'pә:fju:m",
+   "pos": "n",
+   "meaningCn": "n. 香水, 香气, (悦人的)气氛, 美名；vt. 洒香水于, 薰香, 使充满香气",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "perish",
+   "phonetic": "'periʃ",
+   "pos": "vi",
+   "meaningCn": "vi. 毁灭, 丧生, 凋谢, 颓丧, 死亡, 腐烂；vt. 毁坏, 使麻木, 使丧生, 耗尽",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "rectangular",
+   "phonetic": "rek'tæŋgjulә",
+   "pos": "",
+   "meaningCn": "a. 成直角的",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "shrug",
+   "phonetic": "ʃrʌg",
+   "pos": "n",
+   "meaningCn": "n. 耸肩；v. 耸肩",
+   "count": 6,
+   "papers": 2
+  },
+  {
+   "headword": "exile",
+   "phonetic": "'eksail",
+   "pos": "n",
+   "meaningCn": "n. 放逐, 流放, 被放逐者；vt. 放逐, 流放, 使背井离乡",
+   "count": 6,
+   "papers": 1
+  },
+  {
+   "headword": "leaflet",
+   "phonetic": "'li:flit",
+   "pos": "n",
+   "meaningCn": "n. 小叶, 传单",
+   "count": 6,
+   "papers": 1
+  },
+  {
+   "headword": "void",
+   "phonetic": "vɒid",
+   "pos": "n",
+   "meaningCn": "n. 空虚, 空间, 空白, 空隙, 空虚感；a. 空的, 无效的, 无人的, 没有的, 无用的",
+   "count": 6,
+   "papers": 1
+  },
+  {
+   "headword": "formidable",
+   "phonetic": "'fɒ:midәbl",
+   "pos": "",
+   "meaningCn": "a. 巨大的, 优秀的, 可怕的, 艰难的",
+   "count": 5,
+   "papers": 5
+  },
+  {
+   "headword": "fragile",
+   "phonetic": "'frædʒail",
+   "pos": "",
+   "meaningCn": "a. 易碎的, 脆的",
+   "count": 5,
+   "papers": 5
+  },
+  {
+   "headword": "inventory",
+   "phonetic": "'invәntәri",
+   "pos": "n",
+   "meaningCn": "n. 详细目录, 存货清单；vt. 列入详细目录, 清点存货",
+   "count": 5,
+   "papers": 5
+  },
+  {
+   "headword": "offensive",
+   "phonetic": "ә'fensiv",
+   "pos": "",
+   "meaningCn": "a. 令人不快的, 侮辱的, 攻击性的",
+   "count": 5,
+   "papers": 5
+  },
+  {
+   "headword": "antique",
+   "phonetic": "æn'ti:k",
+   "pos": "n",
+   "meaningCn": "n. 古董, 古物；a. 古老的, 古风的, 旧式的, 过时的",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "bewilder",
+   "phonetic": "bi'wildә",
+   "pos": "vt",
+   "meaningCn": "vt. 使迷惑, 使不知所措",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "consolidate",
+   "phonetic": "kәn'sɒlideit",
+   "pos": "vt",
+   "meaningCn": "vt. 巩固, 使联合, 统一；vi. 巩固",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "costume",
+   "phonetic": "'kɒstju:m",
+   "pos": "n",
+   "meaningCn": "n. 装束, 服装",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "intact",
+   "phonetic": "in'tækt",
+   "pos": "",
+   "meaningCn": "a. 尚未被人碰过的, 原封不动的, 完整的",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "magnify",
+   "phonetic": "'mægnifai",
+   "pos": "vt",
+   "meaningCn": "vt. 放大, 扩大, 赞美, 夸大；vi. 有放大能力",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "regime",
+   "phonetic": "rei'ʒi:m",
+   "pos": "n",
+   "meaningCn": "n. 政权, 当权期间, 政体, 社会制度, 体制, 情态",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "relay",
+   "phonetic": "'ri:lei",
+   "pos": "n",
+   "meaningCn": "n. 驿马, 替班, 中继, 接力；vt. 分程传递, 转播, 使接替",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "unfold",
+   "phonetic": ".ʌn'fәuld",
+   "pos": "vt",
+   "meaningCn": "vt. 展开, 打开, 披露, 开展, 挑明；vi. 伸展, 开花, 呈现",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "vent",
+   "phonetic": "vent",
+   "pos": "n",
+   "meaningCn": "n. 排气口, 出口, 通风孔, 发泄；vt. 发泄, 排出, 给...开孔",
+   "count": 5,
+   "papers": 4
+  },
+  {
+   "headword": "catholic",
+   "phonetic": "'kæθәlik",
+   "pos": "n",
+   "meaningCn": "n. 天主教徒；a. 天主教的, 普遍的, 广泛的, 宽宏大量的",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "customary",
+   "phonetic": "'kʌstәmәri",
+   "pos": "",
+   "meaningCn": "a. 习惯的, 惯常的",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "delegate",
+   "phonetic": "'deligeit",
+   "pos": "n",
+   "meaningCn": "n. 代表；vt. 委派...为代表",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "dome",
+   "phonetic": "dәum",
+   "pos": "n",
+   "meaningCn": "n. 圆顶；vt. 加圆顶",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "eject",
+   "phonetic": "i'dʒekt",
+   "pos": "vt",
+   "meaningCn": "vt. 逐放, 放逐, 喷射",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "eternal",
+   "phonetic": "i'tә:nl",
+   "pos": "",
+   "meaningCn": "a. 永恒的, 永远的, 不灭的",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "kidney",
+   "phonetic": "'kidni",
+   "pos": "n",
+   "meaningCn": "n. 肾, 个性",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "magnitude",
+   "phonetic": "'mægnitju:d",
+   "pos": "n",
+   "meaningCn": "n. 巨大, 重大, 重要, 大小, 数量, 星等(指星的亮度)",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "miniature",
+   "phonetic": "'miniәtʃә",
+   "pos": "n",
+   "meaningCn": "n. 缩图, 小画像；a. 小规模的, 纤小的",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "orientation",
+   "phonetic": ".ɒ:rien'teiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 定方位, 适应, 向东方；n. 方向",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "proximity",
+   "phonetic": "prɒk'simiti",
+   "pos": "n",
+   "meaningCn": "n. 接近, 亲近",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "remainder",
+   "phonetic": "ri'meindә",
+   "pos": "n",
+   "meaningCn": "n. 剩余物, 其他人, 残余, 余数；v. 削价出售(图书)",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "scrutiny",
+   "phonetic": "'skru:tini",
+   "pos": "n",
+   "meaningCn": "n. 细看, 仔细检查, 监视, 选票检查",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "subordinate",
+   "phonetic": "sә'bɒ:dnit",
+   "pos": "n",
+   "meaningCn": "n. 属下, 附属物；a. 下级的, 次要的, 附属的",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "vicinity",
+   "phonetic": "vi'siniti",
+   "pos": "n",
+   "meaningCn": "n. 附近, 邻近, 附近地区, 近处",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "vicious",
+   "phonetic": "'viʃәs",
+   "pos": "",
+   "meaningCn": "a. 邪恶的, 堕落的, 品性不端的, 恶毒的, 恶性的, 有错误的",
+   "count": 5,
+   "papers": 3
+  },
+  {
+   "headword": "conspicuous",
+   "phonetic": "kәn'spikjuәs",
+   "pos": "",
+   "meaningCn": "a. 显著的, 显眼的, 出众的",
+   "count": 5,
+   "papers": 2
+  },
+  {
+   "headword": "reclaim",
+   "phonetic": "ri'kleim",
+   "pos": "vt",
+   "meaningCn": "vt. 开垦, 改造, 感化, 纠正, 回收；vi. 喊叫, 抗议",
+   "count": 5,
+   "papers": 2
+  },
+  {
+   "headword": "chorus",
+   "phonetic": "'kɒ:rәs",
+   "pos": "n",
+   "meaningCn": "n. 合唱队, 齐声；v. 齐声说道, 合唱",
+   "count": 5,
+   "papers": 1
+  },
+  {
+   "headword": "descent",
+   "phonetic": "di'sent",
+   "pos": "n",
+   "meaningCn": "n. 降落, 家系, 侵袭, 血统",
+   "count": 5,
+   "papers": 1
+  },
+  {
+   "headword": "ego",
+   "phonetic": "'egәu. 'i:gәu",
+   "pos": "n",
+   "meaningCn": "n. 自我",
+   "count": 5,
+   "papers": 1
+  },
+  {
+   "headword": "odor",
+   "phonetic": "'әudә",
+   "pos": "n",
+   "meaningCn": "n. 气味, 香味, 名声, 意味",
+   "count": 5,
+   "papers": 1
+  },
+  {
+   "headword": "pedal",
+   "phonetic": "'pedl",
+   "pos": "n",
+   "meaningCn": "n. 踏板, 脚蹬子；a. 脚的, 脚踏的",
+   "count": 5,
+   "papers": 1
+  },
+  {
+   "headword": "symphony",
+   "phonetic": "'simfәni",
+   "pos": "n",
+   "meaningCn": "n. 交响乐, 交响曲",
+   "count": 5,
+   "papers": 1
+  },
+  {
+   "headword": "tug",
+   "phonetic": "tʌg",
+   "pos": "n",
+   "meaningCn": "n. 用力拉, 拖曳, 苦干, 挣扎, 绳索；v. 用力拉",
+   "count": 5,
+   "papers": 1
+  },
+  {
+   "headword": "alliance",
+   "phonetic": "ә'laiәns",
+   "pos": "n",
+   "meaningCn": "n. 联盟, 联合",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "authorize",
+   "phonetic": "'ɒ:θәraiz",
+   "pos": "vt",
+   "meaningCn": "vt. 授权, 批准, 委托",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "coincidence",
+   "phonetic": "kәu'insidәns",
+   "pos": "n",
+   "meaningCn": "n. 巧合, 同时发生",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "compliment",
+   "phonetic": "'kɒmplimәnt",
+   "pos": "n",
+   "meaningCn": "n. 称赞, 恭维, 敬意；vt. 称赞, 褒扬, 恭维",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "differentiate",
+   "phonetic": ".difә'renʃieit",
+   "pos": "v",
+   "meaningCn": "v. 区别, 区分",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "elicit",
+   "phonetic": "i'lisit",
+   "pos": "vt",
+   "meaningCn": "vt. 引出, 推导出, 引起",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "exquisite",
+   "phonetic": "'ekskwizit",
+   "pos": "",
+   "meaningCn": "a. 精致的, 细腻的, 敏锐的",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "insulate",
+   "phonetic": "'insjuleit",
+   "pos": "vt",
+   "meaningCn": "vt. 使绝缘, 隔离",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "notwithstanding",
+   "phonetic": ".nɒtwiθ'stændiŋ",
+   "pos": "adv",
+   "meaningCn": "adv. 虽然, 尽管；prep. 尽管",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "reckless",
+   "phonetic": "'reklis",
+   "pos": "",
+   "meaningCn": "a. 不介意的, 大意的, 鲁莽的, 不顾后果的",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "suppress",
+   "phonetic": "sә'pres",
+   "pos": "vt",
+   "meaningCn": "vt. 镇压, 使止住, 禁止, 抑制, 查禁",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "tease",
+   "phonetic": "ti:z",
+   "pos": "n",
+   "meaningCn": "n. 揶揄, 戏弄, 逗惹；vt. 戏弄, 取笑, 强求, 梳理, 使起毛",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "ward",
+   "phonetic": "wɒ:d",
+   "pos": "n",
+   "meaningCn": "n. 病房, 守卫, 保卫, 保护, 监护, 牢房, 行政区, 锁孔内的榫舌；vt. 使入病房, 守护, 保卫",
+   "count": 4,
+   "papers": 4
+  },
+  {
+   "headword": "bulletin",
+   "phonetic": "'bulitin",
+   "pos": "n",
+   "meaningCn": "n. 公告, 布告, 公报",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "commentary",
+   "phonetic": "'kɒmәntәri",
+   "pos": "n",
+   "meaningCn": "n. 注释, 评论, 说明",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "expend",
+   "phonetic": "ik'spend",
+   "pos": "vt",
+   "meaningCn": "vt. 花费, 消耗, 用光",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "impetus",
+   "phonetic": "'impitәs",
+   "pos": "n",
+   "meaningCn": "n. 动力, 推动力, 动量",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "intuition",
+   "phonetic": ".intju:'iʃәn",
+   "pos": "n",
+   "meaningCn": "n. 直觉, 直觉的知识",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "momentum",
+   "phonetic": "mәu'mentәm",
+   "pos": "n",
+   "meaningCn": "n. 动力, 动量",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "riot",
+   "phonetic": "'raiәt",
+   "pos": "n",
+   "meaningCn": "n. 暴动, 喧闹, 放纵；vi. 发动, 暴动, 纵情, 放荡",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "royalty",
+   "phonetic": "'rɒiәlti",
+   "pos": "n",
+   "meaningCn": "n. 皇室, 王族成员, 王权, 特权阶层, 庄严",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "savage",
+   "phonetic": "'sævidʒ",
+   "pos": "",
+   "meaningCn": "a. 未开化的, 野蛮的, 无礼的, 残酷的, 原始的, 粗鲁的, 未开发的；vt. 用暴力对付, 凶猛攻击",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "suffice",
+   "phonetic": "sә'fais",
+   "pos": "vi",
+   "meaningCn": "vi. 足够, 有能力；vt. 满足",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "superiority",
+   "phonetic": "sju:.piәri'ɒriti",
+   "pos": "n",
+   "meaningCn": "n. 优越, 高傲",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "supplementary",
+   "phonetic": ".sʌpli'mentәri",
+   "pos": "",
+   "meaningCn": "a. 补足的, 补充的, 追加的",
+   "count": 4,
+   "papers": 3
+  },
+  {
+   "headword": "burial",
+   "phonetic": "'beriәl",
+   "pos": "n",
+   "meaningCn": "n. 埋葬, 葬礼",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "buzz",
+   "phonetic": "bʌz",
+   "pos": "n",
+   "meaningCn": "n. 嗡嗡声, 流言；vi. 发出嗡嗡声, 说闲话",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "culminate",
+   "phonetic": "'kʌlmineit",
+   "pos": "vi",
+   "meaningCn": "vi. 到绝顶, 达于极点, 达到高潮；vt. 使到绝顶, 使达到高潮",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "dizzy",
+   "phonetic": "'dizi",
+   "pos": "",
+   "meaningCn": "a. 晕眩的, 眼花缭乱的；vt. 使晕眩",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "extinguish",
+   "phonetic": "ik'stiŋgwiʃ",
+   "pos": "vt",
+   "meaningCn": "vt. 熄灭, 使消亡, 压制, 使减色",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "fixture",
+   "phonetic": "'fikstʃә",
+   "pos": "n",
+   "meaningCn": "n. 固定(状态), 固定物, 设备",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "hitherto",
+   "phonetic": ".hiðә'tu:",
+   "pos": "adv",
+   "meaningCn": "adv. 迄今, 至今",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "incidentally",
+   "phonetic": ".insi'dentәli",
+   "pos": "adv",
+   "meaningCn": "adv. 伴随地, 偶然, 顺便",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "masculine",
+   "phonetic": "'mæskjulin",
+   "pos": "n",
+   "meaningCn": "n. 阳性, 男性；a. 男性的, 阳性的, 有丈夫气的",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "misery",
+   "phonetic": "'mizәri",
+   "pos": "n",
+   "meaningCn": "n. 痛苦, 悲惨, 不幸, 穷困",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "nickel",
+   "phonetic": "'nikl",
+   "pos": "n",
+   "meaningCn": "n. 镍, 镍币, 五分镍币；vt. 镀镍于",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "overhear",
+   "phonetic": ".әuvә'hiә",
+   "pos": "vt",
+   "meaningCn": "vt. 无意中听到, 偷听",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "rig",
+   "phonetic": "rig",
+   "pos": "n",
+   "meaningCn": "n. 装备, 帆装；vt. 装配, 装扮, 给船装帆, 垄断, 操纵",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "spiral",
+   "phonetic": "'spairәl",
+   "pos": "n",
+   "meaningCn": "n. 螺旋形之物, 螺线；a. 螺旋形的, 盘旋的",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "streamline",
+   "phonetic": "'stri:mlain",
+   "pos": "n",
+   "meaningCn": "n. 流线, 流线型；vt. 使成流线型, 使合理化",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "suspicious",
+   "phonetic": "sә'spiʃәs",
+   "pos": "",
+   "meaningCn": "a. 可疑的, 多疑的, 怀疑的",
+   "count": 4,
+   "papers": 2
+  },
+  {
+   "headword": "degrade",
+   "phonetic": "di'greid",
+   "pos": "v",
+   "meaningCn": "v. (使)降级, (使)退化",
+   "count": 4,
+   "papers": 1
+  },
+  {
+   "headword": "limp",
+   "phonetic": "limp",
+   "pos": "n",
+   "meaningCn": "n. 跛行；a. 柔软的, 无力的, 软弱的",
+   "count": 4,
+   "papers": 1
+  },
+  {
+   "headword": "ally",
+   "phonetic": "'ælai. ә'lai",
+   "pos": "n",
+   "meaningCn": "n. 同盟者, 同盟国, 助手；vt. 使联盟, 使联合, 使有关系",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "assimilate",
+   "phonetic": "ә'simileit",
+   "pos": "vt",
+   "meaningCn": "vt. 使同化, 吸收, 使相拟, 把...比作；vi. 被吸收, 被同化",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "confidential",
+   "phonetic": ".kɒnfi'denʃәl",
+   "pos": "",
+   "meaningCn": "a. 机密的, 获他人信赖的, 易于信任他人的",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "enlighten",
+   "phonetic": "in'laitn",
+   "pos": "vt",
+   "meaningCn": "vt. 教育, 启发, 启蒙, 开导, 教导",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "fitting",
+   "phonetic": "'fitiŋ",
+   "pos": "",
+   "meaningCn": "a. 适宜的；n. 试穿, 试衣, 装配, 装置",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "grim",
+   "phonetic": "grim",
+   "pos": "",
+   "meaningCn": "a. 冷酷的, 坚强的, 残忍的, 可怕的, 讨厌的",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "lease",
+   "phonetic": "li:s",
+   "pos": "n",
+   "meaningCn": "n. 租约, 租期, 租；vt. 出租, 租出, 租得",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "linear",
+   "phonetic": "'liniә",
+   "pos": "",
+   "meaningCn": "a. 线的, 直线的, 线状的",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "negligible",
+   "phonetic": "'neglidʒәbl",
+   "pos": "",
+   "meaningCn": "a. 可以忽略的, 不足取的, 无用的",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "patrol",
+   "phonetic": "pә'trәul",
+   "pos": "n",
+   "meaningCn": "n. 巡逻, 巡逻员, 侦察队；v. 巡逻, 巡视",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "ponder",
+   "phonetic": "'pɒndә",
+   "pos": "v",
+   "meaningCn": "v. 沉思, 考虑",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "predecessor",
+   "phonetic": ".predi'sesә",
+   "pos": "n",
+   "meaningCn": "n. 前任, 先辈, 前身",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "reside",
+   "phonetic": "ri'zaid",
+   "pos": "vi",
+   "meaningCn": "vi. 住, 居留, 属于",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "segregate",
+   "phonetic": "'segrigeit",
+   "pos": "",
+   "meaningCn": "a. 分离的, 被隔离的；vi. 分离, 隔离, 分凝",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "shatter",
+   "phonetic": "'ʃætә",
+   "pos": "n",
+   "meaningCn": "n. 碎片, 粉碎, 落叶, 喷洒；vt. 打碎, 使散开, 粉碎, 破坏",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "sociology",
+   "phonetic": ".sәusi'ɒlәdʒi",
+   "pos": "n",
+   "meaningCn": "n. 社会学",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "sturdy",
+   "phonetic": "'stә:di",
+   "pos": "",
+   "meaningCn": "a. 强健的, 健全的",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "transcend",
+   "phonetic": "træn'send",
+   "pos": "vt",
+   "meaningCn": "vt. 超越, 胜过",
+   "count": 3,
+   "papers": 3
+  },
+  {
+   "headword": "collide",
+   "phonetic": "kә'laid",
+   "pos": "vi",
+   "meaningCn": "vi. 碰撞, 互撞, 抵触",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "commonwealth",
+   "phonetic": "'kɔmәnwelθ",
+   "pos": "n",
+   "meaningCn": "n. 共和国；联邦；国民整体",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "degenerate",
+   "phonetic": "di'dʒenәreit",
+   "pos": "",
+   "meaningCn": "a. 堕落的；vi. 退化, 堕落",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "elegant",
+   "phonetic": "'eligәnt",
+   "pos": "",
+   "meaningCn": "a. 优雅的, 端庄的, 高雅的",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "embark",
+   "phonetic": "im'bɑ:k",
+   "pos": "vi",
+   "meaningCn": "vi. 乘船, 着手, 从事, 上飞机；vt. 使上船, 使上飞机, 使从事",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "envisage",
+   "phonetic": "in'vizidʒ",
+   "pos": "vt",
+   "meaningCn": "vt. 面对, 正视, 想象",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "expel",
+   "phonetic": "ik'spel",
+   "pos": "vt",
+   "meaningCn": "vt. 驱逐, 逐出, 排出, 开除",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "galaxy",
+   "phonetic": "'gælәksi",
+   "pos": "n",
+   "meaningCn": "n. 银河, 星系, 一群(显赫的人物)",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "jeopardize",
+   "phonetic": "'dʒepәdaiz",
+   "pos": "vt",
+   "meaningCn": "vt. 危害, 使受危困, 使陷危地",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "publicity",
+   "phonetic": "pʌb'lisiti",
+   "pos": "n",
+   "meaningCn": "n. 名声, 宣传, 公开场合",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "slap",
+   "phonetic": "slæp",
+   "pos": "n",
+   "meaningCn": "n. 掴, 掌击, 侮辱, 拍击声；v. 拍击, 惩罚",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "summit",
+   "phonetic": "'sʌmit",
+   "pos": "n",
+   "meaningCn": "n. 顶点, 最高阶层, 最高级会议；a. 政府首脑的, 最高级的",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "versatile",
+   "phonetic": "'vә:sәtail",
+   "pos": "",
+   "meaningCn": "a. 多才多艺的, 万用的, 万向的",
+   "count": 3,
+   "papers": 2
+  },
+  {
+   "headword": "arc",
+   "phonetic": "ɑ:k",
+   "pos": "n",
+   "meaningCn": "n. 弧, 弧形, 弓形, 弧光",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "capsule",
+   "phonetic": "'kæpsju:l",
+   "pos": "n",
+   "meaningCn": "n. 胶囊, 蒴果, 瓶帽, 航天舱",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "confer",
+   "phonetic": "kәn'fә:",
+   "pos": "vt",
+   "meaningCn": "vt. 授予, 带来；vi. 协商",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "declaration",
+   "phonetic": ".deklә'reiʃәn",
+   "pos": "n",
+   "meaningCn": "n. 宣告, 说明, 宣布",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "dubious",
+   "phonetic": "'dju:biәs",
+   "pos": "",
+   "meaningCn": "a. 可疑的, 不确定的",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "exposition",
+   "phonetic": ".ekspә'ziʃәn",
+   "pos": "n",
+   "meaningCn": "n. 阐述, 讲解, 说明, 博览会, 展览会",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "innumerable",
+   "phonetic": "i'nju:mәrәbl",
+   "pos": "",
+   "meaningCn": "a. 无数的, 数不清的",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "intermittent",
+   "phonetic": ".intә'mitәnt",
+   "pos": "",
+   "meaningCn": "a. 间歇的, 断断续续的",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "literal",
+   "phonetic": "'litәrәl",
+   "pos": "",
+   "meaningCn": "a. 逐字的, 字面上的, 文字的, 字母的；n. 印刷错误",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "marshal",
+   "phonetic": "'mɑ:ʃәl",
+   "pos": "n",
+   "meaningCn": "n. 元帅, 陆空军高级将官, 典礼官, 执法官；vt. 整理, 引领, 统率",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "metallic",
+   "phonetic": "mi'tælik",
+   "pos": "",
+   "meaningCn": "a. 金属的, 含金属的, 产生金属的",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "renaissance",
+   "phonetic": "ri'neisәns",
+   "pos": "n",
+   "meaningCn": "n. 复活, 复兴, 文艺复兴；a. 文艺复兴的",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "sexual",
+   "phonetic": "'sekʃuәl",
+   "pos": "",
+   "meaningCn": "a. 性的, 性别的",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "vein",
+   "phonetic": "vein",
+   "pos": "n",
+   "meaningCn": "n. 血管, 静脉, 纹理, 气质, 情绪；vt. 使有脉络, 像脉络般分布于",
+   "count": 3,
+   "papers": 1
+  },
+  {
+   "headword": "watt",
+   "phonetic": "wɒt",
+   "pos": "n",
+   "meaningCn": "n. 瓦(特)",
+   "count": 3,
+   "papers": 1
+  }
+ ]
+}

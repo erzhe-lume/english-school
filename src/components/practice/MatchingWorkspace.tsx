@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { CardHead } from '../ui'
-import type { ReactNode } from 'react'
 import type { ParagraphPair, QuestionPractice, SectionPractice } from '../../../shared/types'
 import { IconArrowRight, IconEye } from '../Icons'
-import { WordTokens } from '../PassageReader'
+import { PassageBody, WordTokens } from '../PassageReader'
+import { translationCoverage, translationHint } from '../../lib/translationState'
+import { LookedUpChips } from './LookedUpChips'
+import type { LookedUpWord } from './useLookupPanel'
 
 export function MatchingWorkspace({
   section,
@@ -12,6 +14,9 @@ export function MatchingWorkspace({
   onSelect,
   onUncertain,
   onSubmit,
+  lookedUp = [],
+  onOpenLookup,
+  onSentenceClick,
 }: {
   section: SectionPractice
   activeWord: string
@@ -19,72 +24,25 @@ export function MatchingWorkspace({
   onSelect: (question: QuestionPractice, option: string) => void
   onUncertain: (question: QuestionPractice, option: string) => void
   onSubmit: () => void
+  onSentenceClick?: (sentence: { en: string; zh: string }) => void
+  lookedUp?: LookedUpWord[]
+  onOpenLookup?: (word: string, context: string) => void
 }) {
   const [showTranslation, setShowTranslation] = useState(section.submitted)
   const paragraphs = section.meta.paragraphs || []
   const pairs: ParagraphPair[] = section.paragraphs.length
     ? section.paragraphs
     : paragraphs.map((paragraph) => ({ en: paragraph.text, zh: '' }))
+  // 正文渲染走 PassageBody，需要「段落 + 中文 + 句子」三者合在一起。
+  const bodyParagraphs: ParagraphPair[] = paragraphs.map((paragraph, index) => ({
+    en: paragraph.text,
+    zh: pairs[index]?.zh || '',
+    sentences: pairs[index]?.sentences,
+  }))
   const answered = section.questions.filter((question) => question.selected).length
-  const hasTranslation = Boolean(section.meta.introZh) || pairs.some((pair) => pair.zh)
-
-  const renderParagraphBody = (paragraphIndex: number) => {
-    const paragraph = paragraphs[paragraphIndex]
-    const sentences = pairs[paragraphIndex]?.sentences || []
-    const tokenProps = {
-      activeWord,
-      onWordClick,
-    }
-    if (!sentences.length) {
-      return (
-        <WordTokens
-          text={paragraph.text}
-          context={paragraph.text}
-          keyPrefix={`p-${paragraphIndex}`}
-          {...tokenProps}
-        />
-      )
-    }
-    const nodes: ReactNode[] = []
-    let cursor = 0
-    for (let index = 0; index < sentences.length; index += 1) {
-      const sentence = sentences[index]
-      const at = paragraph.text.indexOf(sentence.en, cursor)
-      if (at < 0) {
-        return (
-          <WordTokens
-            text={paragraph.text}
-            context={paragraph.text}
-            keyPrefix={`p-${paragraphIndex}`}
-            {...tokenProps}
-          />
-        )
-      }
-      if (at > cursor) {
-        nodes.push(<span key={`gap-${index}`}>{paragraph.text.slice(cursor, at)}</span>)
-      }
-      nodes.push(
-        <span
-          className="sentence-segment"
-          data-sentence-en={sentence.en}
-          data-sentence-zh={sentence.zh || undefined}
-          key={`sentence-${index}`}
-        >
-          <WordTokens
-            text={sentence.en}
-            context={sentence.en}
-            keyPrefix={`${paragraphIndex}-${index}`}
-            {...tokenProps}
-          />
-        </span>,
-      )
-      cursor = at + sentence.en.length
-    }
-    if (cursor < paragraph.text.length) {
-      nodes.push(<span key="tail">{paragraph.text.slice(cursor)}</span>)
-    }
-    return nodes
-  }
+  // 以前用 introZh（文章标题的中译）冒充「正文有中文」，按钮亮着、点下去只有一行标题。
+  // 现在与仔细阅读共用同一套三态判定：过半段落有中文才给按钮，否则直说没有。
+  const coverage = translationCoverage(bodyParagraphs, section.submitted, 'paragraph')
 
   useEffect(() => {
     if (section.submitted) setShowTranslation(true)
@@ -97,28 +55,35 @@ export function MatchingWorkspace({
           eyebrow={<>MATCHING · A–{paragraphs[paragraphs.length - 1]?.id || 'P'}</>}
           aside={
             <span className="cloze-head-tools">
-                        <span className="muted small">
-                          {section.submitted
-                            ? `答对 ${section.correctCount} / ${section.totalCount}`
-                            : `${answered} / ${section.questions.length} 已选`}
-                        </span>
-                        {section.submitted && hasTranslation ? (
-                          <button
-                            type="button"
-                            className="text-link"
-                            onClick={() => setShowTranslation((value) => !value)}
-                          >
-                            <IconEye />
-                            {showTranslation ? '收起段译' : '精读 · 段译'}
-                          </button>
-                        ) : null}
-                      </span>
+              <span className="muted small">
+                {section.submitted
+                  ? `答对 ${section.correctCount} / ${section.totalCount}`
+                  : `${answered} / ${section.questions.length} 已选`}
+              </span>
+              {coverage.state === 'ready' ? (
+                <button
+                  type="button"
+                  className="text-link"
+                  onClick={() => setShowTranslation((value) => !value)}
+                >
+                  <IconEye />
+                  {showTranslation ? '收起段译' : '精读 · 段译'}
+                </button>
+              ) : (
+                <span className="micro-note">
+                  {coverage.state === 'locked' ? '提交本节后才能看段译' : translationHint(coverage)}
+                </span>
+              )}
+            </span>
           }
         />
         <p className="cloze-instructions">
           {section.instructions}
           <span className="muted">
-            {' '}点击单词查义；提交后中文贴在各段下，也可划选整句单独查看。
+            {' '}
+            {coverage.hasAny
+              ? '点击单词查义；提交后中文贴在各段下，也可划选整句单独查看。'
+              : '点击单词查义；这套卷子没有提供中文对照。'}
           </span>
         </p>
         {section.meta.intro ? <h2 className="matching-title">{section.meta.intro}</h2> : null}
@@ -128,25 +93,20 @@ export function MatchingWorkspace({
             <p>{section.meta.introZh}</p>
           </div>
         ) : null}
-        <div className="matching-passage">
-          {paragraphs.map((paragraph, index) => (
-            <div className="matching-paragraph" key={paragraph.id}>
-              <span className="paragraph-label">{paragraph.id}</span>
-              <div
-                className="matching-paragraph-copy"
-                data-paragraph-zh={pairs[index]?.zh || undefined}
-              >
-                <p>{renderParagraphBody(index)}</p>
-                {showTranslation && pairs[index]?.zh ? (
-                  <div className="paragraph-translation">
-                    <span className="zh-mark">中</span>
-                    <p>{pairs[index].zh}</p>
-                  </div>
-                ) : null}
-              </div>
-            </div>
-          ))}
-        </div>
+        <PassageBody
+          paragraphs={bodyParagraphs}
+          showTranslation={section.submitted && showTranslation}
+          activeWord={activeWord}
+          onWordClick={onWordClick}
+          onSentenceClick={onSentenceClick}
+          className="matching-passage"
+          paragraphClassName="matching-paragraph"
+          copyClassName="matching-paragraph-copy"
+          renderParagraphStart={(_paragraph, index) => (
+            <span className="paragraph-label">{paragraphs[index]?.id}</span>
+          )}
+        />
+        {onOpenLookup ? <LookedUpChips lookedUp={lookedUp} onOpen={onOpenLookup} /> : null}
       </article>
 
       <aside className="card matching-statements-card">
@@ -163,7 +123,16 @@ export function MatchingWorkspace({
               : ''
             return (
               <div className={`matching-statement ${state}`} key={question.id}>
-                <p><strong>{question.no}</strong>{question.stem}</p>
+                <p>
+                  <strong>{question.no}</strong>
+                  <WordTokens
+                    text={question.stem}
+                    context={question.stem}
+                    activeWord={activeWord}
+                    onWordClick={onWordClick}
+                    keyPrefix={`stem-${question.id}`}
+                  />
+                </p>
                 <div className="matching-select-row">
                   <select
                     value={selected}

@@ -1,14 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { api } from '../api'
+import { ApiError, api } from '../api'
+import { newIdempotencyKey } from '../lib/idempotency'
 import { useAuth } from '../auth'
 import { useAsync } from '../lib/useAsync'
 import { getAccent, setAccent, speak, speechAvailable, type Accent } from '../lib/speech'
 import { useToast } from '../toast'
-import { CardHead, ErrorState, LoadingBlock, Modal, PageHeader } from '../components/ui'
+import { CardHead, ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
 import { IconArrowRight, IconSettings, IconTrash, IconUser } from '../components/Icons'
 
 const GOAL_OPTIONS = [10, 20, 30, 40]
+
+function examDaysLabel(date: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return '未设置'
+  const target = new Date(`${date}T00:00:00`)
+  const today = new Date()
+  const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+  const days = Math.round((target.getTime() - midnight.getTime()) / 86_400_000)
+  if (days > 0) return `还有 ${days} 天`
+  if (days === 0) return '就是今天'
+  return '已过去'
+}
 
 export function SettingsPage() {
   const { user, logout } = useAuth()
@@ -16,6 +28,8 @@ export function SettingsPage() {
   const settingsState = useAsync(() => api.settings.get(), [])
   const booksState = useAsync(() => api.wordbooks.system(), [])
   const [goal, setGoal] = useState(20)
+  const [examDate, setExamDate] = useState('')
+  const [reviewCap, setReviewCap] = useState(60)
   const [activeBook, setActiveBook] = useState('')
   const [switchingBook, setSwitchingBook] = useState('')
   const [saving, setSaving] = useState(false)
@@ -30,11 +44,15 @@ export function SettingsPage() {
   const [importBackup, setImportBackup] = useState<Record<string, unknown> | null>(null)
   const [importName, setImportName] = useState('')
   const importInputRef = useRef<HTMLInputElement>(null)
+  // 一次导入意图一把键：选好文件时生成，重试复用，成功后清空
+  const importKeyRef = useRef('')
 
   useEffect(() => {
     if (settingsState.data) {
       setGoal(settingsState.data.settings.dailyGoal)
       setActiveBook(settingsState.data.settings.activeBook)
+      setExamDate(settingsState.data.settings.examDate)
+      setReviewCap(settingsState.data.settings.reviewCap ?? 60)
     }
   }, [settingsState.data])
 
@@ -56,6 +74,32 @@ export function SettingsPage() {
   if (settingsState.loading) return <LoadingBlock lines={5} />
   if (settingsState.error) {
     return <ErrorState message={settingsState.error} onRetry={settingsState.reload} />
+  }
+
+  const saveReviewCap = async (next: number) => {
+    setSaving(true)
+    try {
+      const result = await api.settings.update({ reviewCap: next })
+      setReviewCap(result.settings.reviewCap)
+      show('复习配额已更新', 'success')
+    } catch (error) {
+      show(error instanceof Error ? error.message : '保存失败', 'error')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const saveExamDate = async (next: string) => {
+    setSaving(true)
+    try {
+      const result = await api.settings.update({ examDate: next })
+      setExamDate(result.settings.examDate)
+      show(next ? '考试日期已记录' : '已清除考试日期', 'success')
+    } catch (error) {
+      show(error instanceof Error ? error.message : '保存失败', 'error')
+    } finally {
+      setSaving(false)
+    }
   }
 
   const saveGoal = async (nextGoal = goal) => {
@@ -107,13 +151,16 @@ export function SettingsPage() {
     try {
       const parsed = JSON.parse(await file.text()) as Record<string, unknown>
       if (parsed.app !== 'english-school' || Number(parsed.version) !== 1) {
-        show('这不是英语学校的备份文件', 'error')
+        show('这不是过线的备份文件', 'error')
         return
       }
       setImportBackup(parsed)
       setImportName(file.name)
       setRestoreConfirm('')
       setRestoreOpen(true)
+      // 选好文件就定下这一次导入的键：中途超时、用户再点一次，带的是同一把键，
+      // 服务端只认第一次（见 server/idempotency.ts）。
+      importKeyRef.current = newIdempotencyKey()
     } catch {
       show('备份文件无法解析', 'error')
     } finally {
@@ -125,13 +172,20 @@ export function SettingsPage() {
     if (!importBackup || restoreConfirm.trim() !== '恢复') return
     setRestoring(true)
     try {
-      const result = await api.account.import(importBackup)
+      const result = await api.account.import(importBackup, { idempotencyKey: importKeyRef.current })
       setRestoreOpen(false)
       setRestoreConfirm('')
+      importKeyRef.current = ''
       show(`已恢复 ${result.imported.attempts || 0} 次作答、${result.imported.wordReviews || 0} 个单词记录`, 'success')
       window.setTimeout(() => window.location.assign('/'), 500)
     } catch (error) {
-      show(error instanceof Error ? error.message : '恢复失败', 'error')
+      // 超时≠失败：服务端的事务是同步的，很可能已经写完了。这时催用户重试只会造成第二遍导入
+      // （幂等键会挡住，但话得先说清楚）。
+      if (error instanceof ApiError && (error.code === 'TIMEOUT' || error.status === 0)) {
+        show('这次请求超时了。服务端可能已经恢复完成，先刷新页面核对数据，再决定要不要重试。', 'error')
+      } else {
+        show(error instanceof Error ? error.message : '恢复失败', 'error')
+      }
     } finally {
       setRestoring(false)
     }
@@ -240,6 +294,75 @@ export function SettingsPage() {
           {goal === 0 ? (
             <p className="micro-note">当前不限量：一次练习会把当天到期和新词一次排完。</p>
           ) : null}
+        </article>
+
+        <article className="card settings-card">
+          <CardHead eyebrow="REVIEW QUOTA" aside={<Tag>{reviewCap} 个/天</Tag>} />
+          <h2>到期复习一天做多少个？</h2>
+          <p className="muted">
+            攒了几天没学，到期词会堆到几百个。配额决定一天先放多少个出来，剩下的自动排到明天 ——
+            它只管「到期复习」，不影响上面的每日新词目标。
+          </p>
+          <div className="goal-chips" role="group" aria-label="复习配额">
+            {[30, 60, 100, 150].map((value) => (
+              <button
+                key={value}
+                type="button"
+                className={`choice-chip${reviewCap === value ? ' active' : ''}`}
+                onClick={() => saveReviewCap(value)}
+                disabled={saving}
+                aria-pressed={reviewCap === value}
+              >
+                {value} 个
+              </button>
+            ))}
+          </div>
+          <div className="settings-inline">
+            <label className="settings-input">
+              <span>自定义</span>
+              <input
+                type="number"
+                min={10}
+                max={200}
+                step={10}
+                value={reviewCap}
+                onChange={(event) => setReviewCap(Number(event.target.value) || 0)}
+              />
+            </label>
+            <button className="btn btn-primary small" onClick={() => saveReviewCap(reviewCap)} disabled={saving}>
+              {saving ? '保存中…' : '保存配额'}
+            </button>
+          </div>
+          <p className="micro-note">
+            配额太小时到期词会一直往后压；太大的话一次做不完，第二天还是同一批。
+          </p>
+        </article>
+
+        <article className="card settings-card">
+          <CardHead eyebrow="EXAM DATE" aside={<Tag tone="warm">{examDaysLabel(examDate)}</Tag>} />
+          <h2>离考试还有几天？</h2>
+          <p className="muted">
+            记下考试日期，首页会出现倒计时；只剩不到一个月时，建议把每天的题量压到一套听力或一篇阅读。
+          </p>
+          <div className="settings-inline">
+            <label className="settings-input">
+              <span>考试日期</span>
+              <input
+                type="date"
+                value={examDate}
+                onChange={(event) => setExamDate(event.target.value)}
+              />
+            </label>
+            <button className="btn btn-primary small" onClick={() => saveExamDate(examDate)} disabled={saving}>
+              {saving ? '保存中…' : '保存日期'}
+            </button>
+            {examDate ? (
+              <button className="btn btn-ghost small" onClick={() => saveExamDate('')} disabled={saving}>
+                清除
+              </button>
+            ) : null}
+          </div>
+          <p className="micro-note">四六级一年两次：6 月中旬、12 月中旬的周六。</p>
         </article>
 
         <article className="card settings-card">

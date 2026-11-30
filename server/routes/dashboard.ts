@@ -1,8 +1,18 @@
 import { Router } from 'express'
 import { currentUser, requireUser } from '../auth'
 import { db, getActiveBook } from '../db'
+import { reviewQuota as readReviewQuota } from '../word-quota'
 import { sectionTypes } from '../scopes'
-import type { DashboardData, OptionId, Quadrants, Scope, WeekPoint } from '../../shared/types'
+import type {
+  DashboardData,
+  OptionId,
+  Quadrants,
+  Scope,
+  SectionType,
+  TrendPoint,
+  TypeStat,
+  WeekPoint,
+} from '../../shared/types'
 
 function pad(value: number) {
   return String(value).padStart(2, '0')
@@ -91,14 +101,16 @@ dashboardRouter.get('/', (_req, res) => {
     db
       .prepare(`
         SELECT COUNT(*) AS n
-        FROM wordbook_membership m
-        JOIN words w ON w.id = m.word_id
-        WHERE m.book_id = ?
+        FROM words w
+        WHERE (
+            EXISTS (SELECT 1 FROM wordbook_membership m WHERE m.book_id = ? AND m.word_id = w.id)
+            OR EXISTS (SELECT 1 FROM notebook n WHERE n.user_id = ? AND n.word_id = w.id)
+          )
           AND NOT EXISTS (
             SELECT 1 FROM word_reviews wr WHERE wr.user_id = ? AND wr.word_id = w.id
           )
       `)
-      .get(activeBook, user.id) as { n: number }
+      .get(activeBook, user.id, user.id) as { n: number }
   ).n
   const notebookCount = (
     db.prepare('SELECT COUNT(*) AS n FROM notebook WHERE user_id = ?').get(user.id) as { n: number }
@@ -153,12 +165,15 @@ dashboardRouter.get('/', (_req, res) => {
     .all(user.id, user.id) as Array<{ day: string }>
   const streak = computeStreak(new Set(streakRows.map((row) => row.day)))
 
+  // 十阶艾宾浩斯箱位压成六段展示：待复习 / 今天 / 几天内 / 一两周 / 一个月 / 两个月以上
+  const MASTERY_BUCKET = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]
   const mastery = [0, 0, 0, 0, 0, 0]
   const masteryRows = db
     .prepare('SELECT box, COUNT(*) AS n FROM word_reviews WHERE user_id = ? GROUP BY box')
     .all(user.id) as Array<{ box: number; n: number }>
   for (const row of masteryRows) {
-    if (row.box >= 0 && row.box <= 5) mastery[row.box] = row.n
+    const index = MASTERY_BUCKET[Math.max(0, Math.min(MASTERY_BUCKET.length - 1, row.box))]
+    mastery[index] += row.n
   }
 
   const lastAttemptRow = db
@@ -255,6 +270,44 @@ dashboardRouter.get('/', (_req, res) => {
     | { id: string; title: string; total: number; learned: number }
     | undefined
 
+  // 题型维度的诊断：正确率 + 平均每题用时（只算已勾对的题，未作答不计入分母）。
+  const typeRows = db
+    .prepare(
+      `SELECT s.type AS type,
+              COUNT(*) AS total,
+              SUM(CASE WHEN a.is_correct = 1 THEN 1 ELSE 0 END) AS correct,
+              AVG(CASE WHEN a.time_ms > 0 THEN a.time_ms END) AS avg_ms
+         FROM answers a
+         JOIN questions q ON q.id = a.question_id
+         JOIN sections s ON s.id = q.section_id
+        WHERE a.attempt_id IN (SELECT id FROM attempts WHERE user_id = ?)
+          AND a.checked_at IS NOT NULL
+        GROUP BY s.type`,
+    )
+    .all(user.id) as Array<{ type: SectionType; total: number; correct: number; avg_ms: number | null }>
+
+  const TYPE_LABEL: Record<SectionType, string> = {
+    listening: '听力',
+    cloze: '选词填空',
+    matching: '长篇阅读',
+    reading: '仔细阅读',
+    writing: '写作',
+    translation: '翻译',
+  }
+  const TYPE_ORDER: SectionType[] = ['listening', 'cloze', 'matching', 'reading', 'writing', 'translation']
+  const typeMap = new Map(typeRows.map((row) => [row.type, row]))
+  const byType: TypeStat[] = TYPE_ORDER.filter((type) => typeMap.has(type)).map((type) => {
+    const row = typeMap.get(type) as { total: number; correct: number; avg_ms: number | null }
+    return {
+      type,
+      label: TYPE_LABEL[type],
+      total: row.total,
+      correct: row.correct,
+      accuracy: row.total ? Math.round((row.correct / row.total) * 100) : 0,
+      avgSeconds: row.avg_ms ? Math.round(row.avg_ms / 1000) : 0,
+    }
+  })
+
   // 题库规模：前端不再硬编码「32 套」，加四级或补卷后文案自动跟上。
   const libraryRows = db
     .prepare('SELECT level, COUNT(*) AS n FROM papers GROUP BY level')
@@ -266,13 +319,86 @@ dashboardRouter.get('/', (_req, res) => {
     else if (row.level === 'cet4') library.cet4 += row.n
   }
 
+  const examDate = (
+    db.prepare('SELECT exam_date FROM users WHERE id = ?').get(user.id) as
+      | { exam_date: string }
+      | undefined
+  )?.exam_date
+  let exam: DashboardData['exam'] = null
+  if (examDate) {
+    const target = new Date(`${examDate}T00:00:00`)
+    const today = new Date()
+    const midnight = new Date(today.getFullYear(), today.getMonth(), today.getDate())
+    const daysLeft = Math.round((target.getTime() - midnight.getTime()) / 86_400_000)
+    exam = { date: examDate, daysLeft }
+  }
+
+  // 近 30 天趋势：正确率折线与累计词汇量。今天页回答「现在怎么样」，
+  // 这两条序列回答的是「这一个月有没有往前走」——只存快照的话，两个月后
+  // 回头看还是只有今天的数字。
+  const TREND_DAYS = 30
+  const trendStart = shiftDay(todayStart, -(TREND_DAYS - 1))
+  const trendQuestionRows = db
+    .prepare(`
+      SELECT date(a.checked_at, 'localtime') AS day,
+             COUNT(*) AS total,
+             SUM(CASE WHEN a.is_correct = 1 THEN 1 ELSE 0 END) AS correct
+      FROM answers a
+      JOIN attempts att ON att.id = a.attempt_id
+      WHERE att.user_id = ? AND a.checked_at IS NOT NULL AND a.checked_at >= ?
+      GROUP BY day
+    `)
+    .all(user.id, trendStart.toISOString()) as Array<{ day: string; total: number; correct: number }>
+  const trendQuestionMap = new Map(trendQuestionRows.map((row) => [row.day, row]))
+  const firstSeenRows = db
+    .prepare(`
+      SELECT date(created_at, 'localtime') AS day, COUNT(*) AS n
+      FROM (SELECT word_id, MIN(created_at) AS created_at FROM word_logs WHERE user_id = ? GROUP BY word_id)
+      GROUP BY day
+    `)
+    .all(user.id) as Array<{ day: string; n: number }>
+  const trendStartKey = localDayKey(trendStart)
+  let learnedSoFar = 0
+  const learnedByDay = new Map<string, number>()
+  for (const row of firstSeenRows) {
+    if (row.day < trendStartKey) learnedSoFar += row.n
+    else learnedByDay.set(row.day, row.n)
+  }
+  const trend: TrendPoint[] = Array.from({ length: TREND_DAYS }, (_, index) => {
+    const date = shiftDay(trendStart, index)
+    const key = localDayKey(date)
+    const questions = trendQuestionMap.get(key)
+    learnedSoFar += learnedByDay.get(key) ?? 0
+    return {
+      date: key,
+      label: `${date.getMonth() + 1}/${date.getDate()}`,
+      questions: questions?.total ?? 0,
+      correct: questions?.correct ?? 0,
+      accuracy: questions?.total ? Math.round(((questions.correct ?? 0) / questions.total) * 100) : 0,
+      learned: learnedSoFar,
+    }
+  })
+
+  const quota = readReviewQuota(user.id)
   const data: DashboardData = {
+    exam,
     dueWords,
     coreDueWords,
     newWords,
     notebookCount,
     todayWords,
     dailyGoal: settingsRow?.daily_goal ?? 20,
+    // 今日待复习是「到期集合」与「日配额」的交集：quota 让界面能说
+    // 「今天做 60 个，剩下 140 个排到明天」，而不是丢一个 200 的数字给学生。
+    // dueTotal 用 dueWords：默认会话现在也会把「生词本里的到期词」放进来，
+    // 两处口径不一致时，「排到明天」会和实际拿到的张数对不上。
+    reviewQuota: {
+      cap: quota.cap,
+      reviewed: quota.reviewed,
+      remaining: Math.max(0, quota.remaining),
+      dueTotal: dueWords,
+      deferred: Math.max(0, dueWords - quota.remaining),
+    },
     wordBook: bookRow
       ? {
           id: bookRow.id,
@@ -286,6 +412,7 @@ dashboardRouter.get('/', (_req, res) => {
     streak,
     mastery,
     week,
+    trend,
     lastAttempt: lastAttemptRow
       ? {
           id: lastAttemptRow.id,
@@ -306,6 +433,7 @@ dashboardRouter.get('/', (_req, res) => {
       finishedAttempts,
       averageAccuracy: accuracyRow.avg ? Math.round(accuracyRow.avg * 100) : 0,
       quadrants,
+      byType,
     },
   }
   res.json({ dashboard: data })

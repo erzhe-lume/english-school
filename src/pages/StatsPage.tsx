@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
-import { MasteryBars, QuadrantGrid, WeekChart } from '../components/Charts'
+import { MasteryBars, QuadrantGrid, TrendChart, WeekChart } from '../components/Charts'
 import { CardHead, ErrorState, LoadingBlock, PageHeader, StatTile } from '../components/ui'
 import { IconArrowRight } from '../components/Icons'
 
@@ -46,12 +46,56 @@ export function StatsPage() {
           <CardHead eyebrow="RHYTHM · 7 DAYS" />
           <WeekChart data={data.week} />
         </article>
+        <section className="card stats-trend">
+          <CardHead eyebrow="PROGRESS · 30 DAYS" aside={<span className="muted small">前一半 vs 后一半</span>} />
+          <TrendChart data={data.trend} />
+        </section>
+
         <article className="card">
           <CardHead eyebrow="MASTERY" />
           <MasteryBars mastery={data.mastery} newWords={data.newWords} />
-          <p className="micro-note">五档盒子 + 未学，比一个“已掌握”总数更有用。</p>
+          <p className="micro-note">按下次复习的远近分段 + 未学，比一个“已掌握”总数更有用。</p>
         </article>
       </section>
+
+      {data.papers.byType.length ? (
+        <section className="card stats-by-type">
+          <CardHead
+            eyebrow="BY QUESTION TYPE"
+            aside={<span className="muted small">只统计已提交的题目</span>}
+          />
+          <table className="type-table">
+            <thead>
+              <tr>
+                <th scope="col">题型</th>
+                <th scope="col">正确率</th>
+                <th scope="col">题量</th>
+                <th scope="col">每题均时</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.papers.byType.map((row) => (
+                <tr key={row.type}>
+                  <th scope="row">{row.label}</th>
+                  <td>
+                    <span className="type-bar">
+                      <i style={{ width: `${row.accuracy}%` }} />
+                    </span>
+                    <span className="type-accuracy">{row.accuracy}%</span>
+                  </td>
+                  <td className="tabular">
+                    {row.correct} / {row.total}
+                  </td>
+                  <td className="tabular">{row.avgSeconds ? `${row.avgSeconds} 秒` : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="micro-note">
+            均时只统计本题内「作答前后」的停留时间，跳题与反复修改会累计进去。
+          </p>
+        </section>
+      ) : null}
 
       <section className="card stats-confidence">
         <CardHead eyebrow="CONFIDENCE CALIBRATION" aside={<span className="muted small">只统计已完成的真题</span>} />

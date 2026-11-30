@@ -1,4 +1,4 @@
-import type { Quadrants, WeekPoint } from '../../shared/types'
+import type { Quadrants, TrendPoint, WeekPoint } from '../../shared/types'
 
 /**
  * 0 就是 0：以前用 Math.max(3, ...) 给零值留了一小截，看起来像「有数据」。
@@ -12,6 +12,17 @@ function barHeight(value: number, max: number): string {
 export function WeekChart({ data }: { data: WeekPoint[] }) {
   const max = Math.max(1, ...data.map((point) => Math.max(point.words, point.questions)))
   const hasData = data.some((point) => point.words > 0 || point.questions > 0)
+  if (!hasData) {
+    return (
+      <div className="week-chart">
+        <div className="chart-blank">
+          <span className="eyebrow">NO DATA YET</span>
+          <p>这周还没有记录。做一套真题、或者背十个词，这里就会长出柱子。</p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="week-chart">
       <div className="chart-legend">
@@ -42,7 +53,99 @@ export function WeekChart({ data }: { data: WeekPoint[] }) {
   )
 }
 
-const MASTERY_LABELS = ['待复习', '刚记住', '有印象', '较熟', '熟', '很熟']
+
+/**
+ * 30 天趋势：上面一条是「每天做题的正确率」，下面一条是「累计学过的词」。
+ * 只看当天快照看不出进步，得把这两条线放在同一段时间里对比。
+ */
+export function TrendChart({ data }: { data: TrendPoint[] }) {
+  const width = 600
+  const height = 150
+  const padX = 26
+  const padY = 18
+  const innerW = width - padX * 2
+  const innerH = height - padY * 2
+  const counted = data.filter((point) => point.questions > 0)
+  const maxLearned = Math.max(1, ...data.map((point) => point.learned))
+  const x = (index: number) => (data.length <= 1 ? padX : padX + (index / (data.length - 1)) * innerW)
+  const accuracyY = (value: number) => padY + innerH - Math.max(0, Math.min(1, value)) * innerH
+  const learnedY = (value: number) => padY + innerH - (value / maxLearned) * innerH
+  const accuracyPoints = data
+    .map((point, index) => (point.questions > 0 ? `${x(index).toFixed(1)},${accuracyY(point.accuracy).toFixed(1)}` : ''))
+    .filter(Boolean)
+    .join(' ')
+  const learnedPoints = data.map((point, index) => `${x(index).toFixed(1)},${learnedY(point.learned).toFixed(1)}`).join(' ')
+
+  // 「进步了多少」得切成前后两段比，整体正确率会把自己平均掉。
+  const half = Math.floor(counted.length / 2)
+  const rateOf = (list: TrendPoint[]) => {
+    const total = list.reduce((sum, point) => sum + point.questions, 0)
+    const correct = list.reduce((sum, point) => sum + point.correct, 0)
+    return total ? correct / total : null
+  }
+  const early = half >= 2 ? rateOf(counted.slice(0, half)) : null
+  const late = half >= 2 ? rateOf(counted.slice(half)) : null
+  const delta = early !== null && late !== null ? Math.round((late - early) * 100) : null
+  const overall = rateOf(counted)
+
+  if (counted.length === 0) {
+    return (
+      <div className="trend-chart">
+        <div className="chart-blank">
+          <span className="eyebrow">NO DATA YET</span>
+          <p>这 30 天还没有做题记录。做一套卷子，这条线就会起来。</p>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="trend-chart">
+      <div className="chart-legend">
+        <span><i className="legend-dot accuracy" />正确率</span>
+        <span><i className="legend-dot learned" />累计学过的词</span>
+      </div>
+      {counted.length === 0 ? (
+        <span className="chart-empty">这 30 天还没有做题记录，做一套卷子这条线就会起来。</span>
+      ) : null}
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="最近三十天正确率与词汇量趋势">
+        <line className="trend-axis" x1={padX} y1={padY + innerH} x2={width - padX} y2={padY + innerH} />
+        <polyline className="trend-line learned" points={learnedPoints} />
+        {accuracyPoints ? <polyline className="trend-line accuracy" points={accuracyPoints} /> : null}
+        {data.map((point, index) =>
+          point.questions > 0 ? (
+            <circle
+              key={point.date}
+              className="trend-dot"
+              cx={x(index)}
+              cy={accuracyY(point.accuracy)}
+              r={2.6}
+            >
+              <title>{`${point.label} · ${point.correct}/${point.questions}（${Math.round(point.accuracy * 100)}%）`}</title>
+            </circle>
+          ) : null,
+        )}
+        <text className="trend-tick" x={padX} y={height - 3}>{data[0]?.label ?? ''}</text>
+        <text className="trend-tick end" x={width - padX} y={height - 3}>{data[data.length - 1]?.label ?? ''}</text>
+      </svg>
+      <p className="trend-summary">
+        {[
+          overall === null
+            ? '还没有可以比较的正确率'
+            : `30 天做了 ${counted.reduce((sum, point) => sum + point.questions, 0)} 道题，整体正确率 ${Math.round(overall * 100)}%`,
+          delta === null
+            ? '再攒几天数据，就能看出前后两段的差距'
+            : delta >= 0
+              ? `后一半比前一半高 ${delta} 个百分点`
+              : `后一半比前一半低 ${Math.abs(delta)} 个百分点，回头看看错题本`,
+          `累计学过 ${data[data.length - 1]?.learned ?? 0} 个词`,
+        ].join('；')}。
+      </p>
+    </div>
+  )
+}
+
+const MASTERY_LABELS = ['待复习', '今天', '几天内', '一两周', '一个月', '两个月以上']
 const MASTERY_TONES = ['box-0', 'box-1', 'box-2', 'box-3', 'box-4', 'box-5']
 
 export function MasteryBars({

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { useToast } from '../toast'
 import { PageHeader } from '../components/ui'
@@ -9,6 +9,9 @@ export function LoginPage() {
   const { user, login, register } = useAuth()
   const { show } = useToast()
   const navigate = useNavigate()
+  // ?next=... 是「被拦下来之前想去的地方」，登录完直接送回去，不用再自己找一遍。
+  const [params] = useSearchParams()
+  const next = params.get('next') || '/'
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -16,22 +19,8 @@ export function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (user && !user.isGuest) {
-    return (
-      <div className="page login-page">
-        <Link className="back-link" to="/">
-          <IconChevronLeft /> 返回今日
-        </Link>
-        <PageHeader eyebrow="ACCOUNT" title="你已经登录。" description={`当前账号：${user.nickname}${user.email ? ` · ${user.email}` : ''}`} />
-        <div className="card login-card">
-          <p className="muted">学习记录会跟着这个账号走。退出后会回到一个新的游客身份。</p>
-          <Link className="btn btn-primary" to="/">
-            回到今日 <IconArrowRight />
-          </Link>
-        </div>
-      </div>
-    )
-  }
+  // 已经登录的人不该停在登录页：账号管理在设置页 ACCOUNT 卡，这里只服务「未登录」。
+  if (user && !user.isGuest) return <Navigate to="/" replace />
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
@@ -57,7 +46,7 @@ export function LoginPage() {
         await register(email.trim(), password, nickname.trim())
         show('账号已建好，游客记录也一起升上来了', 'success')
       }
-      navigate('/')
+      navigate(next, { replace: true })
     } catch (err) {
       setError(err instanceof Error ? err.message : '操作失败')
     } finally {

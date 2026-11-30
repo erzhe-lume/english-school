@@ -15,6 +15,7 @@ interface NotebookRow {
   example_en: string
   example_cn: string
   example_form: string
+  example_source?: string
   level: Level
   book: string
   context_en: string
@@ -37,6 +38,7 @@ function mapItem(row: NotebookRow): NotebookItem {
     exampleEn: row.example_en,
     exampleCn: row.example_cn,
     exampleForm: row.example_form || row.headword,
+    exampleSource: row.context_en ? '' : row.example_source || '',
     level: row.level,
     book: row.book || '2026-06',
     contextEn: row.context_en,

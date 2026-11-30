@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
-type ToastTone = 'info' | 'success' | 'error'
+export type ToastTone = 'info' | 'success' | 'error'
 
 interface ToastItem {
   id: number

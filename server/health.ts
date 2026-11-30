@@ -32,6 +32,14 @@ function counts(): Record<string, number> {
     systemWordbooks: safeCount('SELECT COUNT(*) AS n FROM system_wordbooks'),
     attempts: safeCount('SELECT COUNT(*) AS n FROM attempts'),
     users: safeCount('SELECT COUNT(*) AS n FROM users'),
+    // 解析覆盖：客观题里有多少带「为什么」、多少带「定位句」、多少是自动匹配
+    withWhy: safeCount(
+      "SELECT COUNT(*) AS n FROM questions WHERE json_extract(explanation_json, '$.why') IS NOT NULL AND json_extract(explanation_json, '$.why') <> ''",
+    ),
+    withLocate: safeCount(
+      "SELECT COUNT(*) AS n FROM questions WHERE json_extract(explanation_json, '$.locate') IS NOT NULL AND json_extract(explanation_json, '$.locate') <> ''",
+    ),
+    autoLocate: safeCount("SELECT COUNT(*) AS n FROM questions WHERE json_extract(explanation_json, '$.auto') = 1"),
   }
   cachedAt = Date.now()
   return cachedCounts
@@ -61,10 +69,9 @@ function dbInfo() {
 }
 
 function audioInfo() {
-  const dir = path.resolve(
-    process.env.AUDIO_DIR ||
-      (fs.existsSync(path.join(ROOT, 'data/audio')) ? path.join(ROOT, 'data/audio') : 'D:/下载/changku/六级/听力音频'),
-  )
+  // 与 server/index.ts 保持同一口径：环境变量优先，否则项目内 data/audio。
+  // 不要再回退到某台机器的外盘路径——监控会照着这个目录报数，回退到错目录等于报错数。
+  const dir = path.resolve(process.env.AUDIO_DIR || path.join(ROOT, 'data/audio'))
   let files = 0
   let bytes = 0
   let exists = false

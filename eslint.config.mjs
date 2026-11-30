@@ -49,6 +49,9 @@ const BROWSER = {
   PointerEvent: 'readonly',
   Event: 'readonly',
   EventTarget: 'readonly',
+  CompositionEvent: 'readonly',
+  InputEvent: 'readonly',
+  AudioContext: 'readonly',
 }
 
 const NODE = {
@@ -113,5 +116,25 @@ export default tseslint.config(
     files: ['**/*.mjs', '**/*.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: { ...NODE, ...BROWSER } },
     rules: { ...baseRules, 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
+  },
+  {
+    // Service Worker 跑在 Worker 作用域：没有 window/document，换来 self/caches/clients。
+    // 放在最后，避免被上面那条 **/*.js 的浏览器 globals 覆盖回去。
+    files: ['public/sw.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'script',
+      globals: {
+        self: 'readonly',
+        caches: 'readonly',
+        clients: 'readonly',
+        Response: 'readonly',
+        Request: 'readonly',
+        fetch: 'readonly',
+        URL: 'readonly',
+        console: 'readonly',
+      },
+    },
+    rules: { ...baseRules },
   },
 )

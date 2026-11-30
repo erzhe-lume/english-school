@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
+import type { WordSessionQuota } from '../api'
 import { useToast } from '../toast'
 import { useAsync } from '../lib/useAsync'
 import { speak, speechAvailable } from '../lib/speech'
 import { playKeySound, primeSound } from '../lib/sound'
 import { readSetting, writeSetting } from '../lib/storage'
+import { backspace, hintLetter, typeLetter, typeText } from '../lib/spell'
 import type { WordMode, WordResult, WordSessionItem } from '../../shared/types'
+import { describeInterval } from '../../shared/srs'
 import { ErrorState, LoadingBlock, Tag } from '../components/ui'
 import { WordSpeaker } from '../components/WordSpeaker'
 import {
@@ -26,23 +29,57 @@ function ExampleLine({
   example,
   word,
   reveal,
+  source,
 }: {
   example: string
   word: string
   reveal: boolean
+  source?: string
 }) {
   if (!example) return null
   const regex = new RegExp(`(${escapeRegExp(word)})`, 'ig')
+  // 出处自带性质前缀（非真题例句 / 资料原句）时原样显示，只有真题原句才加「真题原句 ·」。
+  // 这样模板造的示范句不会被人当成考场原句。
+  const tagged = Boolean(source) && /^(非真题|资料原句|词典例句)/.test(source as string)
+  // 例句朗读：整句读一遍，比单独读词更接近考场语流。
+  // 骨架句也能读 —— 这就是「示范句没有音频」的兜底，走浏览器 TTS，不额外存文件。
+  const speakButton = speechAvailable() ? (
+    <button
+      type="button"
+      className="example-speak"
+      title="朗读这个例句"
+      aria-label="朗读这个例句"
+      onClick={() => speak(example.replace(regex, word))}
+    >
+      听例句
+    </button>
+  ) : null
+  const caption = source ? (
+    <span className={tagged ? 'example-source sample' : 'example-source'}>
+      {tagged ? source : `真题原句 · ${source}`}
+    </span>
+  ) : null
   if (!reveal) {
-    return <p className="example-line">{example.replace(regex, '______')}</p>
+    return (
+      <>
+        <p className="example-line">{example.replace(regex, '______')}</p>
+        {caption}
+        {speakButton}
+      </>
+    )
   }
+
   const parts = example.split(regex)
   return (
-    <p className="example-line">
-      {parts.map((part, index) =>
-        part.toLowerCase() === word.toLowerCase() ? <mark key={index}>{part}</mark> : <span key={index}>{part}</span>,
-      )}
-    </p>
+    <>
+      <p className="example-line">
+        {parts.map((part, index) =>
+          part.toLowerCase() === word.toLowerCase() ? <mark key={index}>{part}</mark> : <span key={index}>{part}</span>,
+        )}
+      </p>
+      {caption}
+      {speakButton}
+    </>
   )
 }
 
@@ -107,6 +144,7 @@ export function WordSessionPage() {
   const [saving, setSaving] = useState(false)
   const [stats, setStats] = useState({ known: 0, fuzzy: 0, unknown: 0 })
   const [counts, setCounts] = useState({ due: 0, new: 0 })
+  const [quota, setQuota] = useState<WordSessionQuota | null>(null)
 
   const [typed, setTyped] = useState('')
   const [errors, setErrors] = useState(0)
@@ -115,6 +153,8 @@ export function WordSessionPage() {
   const [revealedAnswer, setRevealedAnswer] = useState(false)
   const [shake, setShake] = useState(0)
   const [feedback, setFeedback] = useState('')
+  // 刚评完这一张时，阶梯标签要立刻反映服务端算出的新箱位（否则会一直停在进入时的阶数）
+  const [reviewedBox, setReviewedBox] = useState<number | null>(null)
   const [recallRevealed, setRecallRevealed] = useState(false)
   const [showKeypad, setShowKeypad] = useState(() =>
     typeof window === 'undefined'
@@ -129,6 +169,9 @@ export function WordSessionPage() {
   const startedAt = useRef(Date.now())
   const reviewSent = useRef(false)
   const inFlight = useRef(false)
+  // 输入法合成期间先别吃字符：合成中的字母只是候选，提交之后才算（见 onCompositionEnd）。
+  const composing = useRef(false)
+  const composeEndAt = useRef(0)
 
   useEffect(() => {
     const timer = window.setInterval(() => setElapsed((value) => value + 1), 1000)
@@ -137,7 +180,7 @@ export function WordSessionPage() {
 
   const current = items?.[index] ?? null
   const isDone = Boolean(items && index >= items.length)
-  const wordLower = current?.headword.toLowerCase() ?? ''
+  const headword = current?.headword ?? ''
 
   const load = useCallback(
     (preserveStats = false) => {
@@ -148,6 +191,7 @@ export function WordSessionPage() {
         .then((result) => {
           setItems(result.items)
           setCounts({ due: result.dueCount, new: result.newCount })
+          setQuota(result.quota ?? null)
           setIndex(0)
           setElapsed(0)
           if (!preserveStats) setStats({ known: 0, fuzzy: 0, unknown: 0 })
@@ -171,6 +215,7 @@ export function WordSessionPage() {
     setRevealedAnswer(false)
     setRecallRevealed(false)
     setFeedback('')
+    setReviewedBox(null)
     reviewSent.current = false
     startedAt.current = Date.now()
     if (mode === 'spell') {
@@ -252,13 +297,14 @@ export function WordSessionPage() {
     inFlight.current = true
     setSaving(true)
     try {
-      await api.words.review(current.id, {
+      const review = await api.words.review(current.id, {
         result,
         mode,
         errors: errorCount,
         durationMs: Math.min(10 * 60 * 1000, Date.now() - startedAt.current),
       })
       reviewSent.current = true
+      setReviewedBox(review.box)
       setCompleted(result)
       setStats((previous) => ({ ...previous, [result]: previous[result] + 1 }))
       if (soundOn) {
@@ -268,12 +314,20 @@ export function WordSessionPage() {
         }, 160)
       }
       if (mode === 'spell') window.setTimeout(() => focusSpellInput(), 0)
+      // 艾宾浩斯阶梯：间隔由服务端按箱位给出，这里只负责把它说成人话。
+      // recall 是服务端对回忆耗时的判定：快答多升一阶、慢答这一阶不升，措辞要跟得上。
+      const dueIn = Math.max(0, new Date(review.dueAt).getTime() - Date.now())
+      const nextLabel = `下次复习：${describeInterval(dueIn)}`
       setFeedback(
         result === 'known'
-          ? '很好，一次通过。'
+          ? review.recall === 'fast'
+            ? `答得很快，这一阶还额外跳了一步。${nextLabel}`
+            : review.recall === 'slow'
+              ? `答对了，但想得久了些，这一阶先不升。${nextLabel}`
+              : `很好，一次通过。${nextLabel}`
           : result === 'fuzzy'
-            ? '这次有提示或错误，明天再来一次。'
-            : '先看会，稍后会再出现。',
+            ? `这次有提示或错误，这一阶不升。${nextLabel}`
+            : `先看会，${describeInterval(dueIn)}再见到它。`,
       )
     } catch (err) {
       // 状态一律不动：completed 没置位、统计没加、reviewSent 仍是 false，用户可以再点一次
@@ -293,13 +347,12 @@ export function WordSessionPage() {
 
   const handleLetter = (letter: string) => {
     if (!current || completed || mode !== 'spell' || revealedAnswer) return
-    const expected = wordLower[typed.length]
-    if (!expected) return
-    if (letter.toLowerCase() === expected) {
+    const step = typeLetter(headword, typed, letter)
+    if (!step.expected) return
+    if (step.ok) {
       if (soundOn) playKeySound('key')
-      const next = typed + expected
-      setTyped(next)
-      if (next.length === wordLower.length) finishSpell(next, errors, hinted)
+      setTyped(step.typed)
+      if (step.done) finishSpell(step.typed, errors, hinted)
       return
     }
     if (soundOn) playKeySound('error')
@@ -308,13 +361,12 @@ export function WordSessionPage() {
     setShake((value) => value + 1)
     setFeedback(`这个字母不对，再试一次${nextErrors >= 3 ? '；已给一个提示' : ''}`)
     if (nextErrors >= 3 && !hinted) {
-      const next = wordLower[typed.length]
-      if (next) {
-        const nextTyped = typed + next
-        setTyped(nextTyped)
+      const hint = hintLetter(headword, typed)
+      if (hint.expected) {
+        setTyped(hint.typed)
         setHinted(true)
-        setLocked((value) => value + 1)
-        if (nextTyped.length === wordLower.length) finishSpell(nextTyped, nextErrors, true)
+        setLocked(hint.typed.length)
+        if (hint.done) finishSpell(hint.typed, nextErrors, true)
       }
     }
   }
@@ -322,26 +374,27 @@ export function WordSessionPage() {
   const handleHint = () => {
     if (!current || completed || mode !== 'spell') return
     if (soundOn) playKeySound('key')
-    const next = wordLower[typed.length]
-    if (!next) return
-    const nextTyped = typed + next
-    setTyped(nextTyped)
+    const hint = hintLetter(headword, typed)
+    if (!hint.expected) return
+    setTyped(hint.typed)
     setHinted(true)
-    setLocked((value) => value + 1)
-    setFeedback(`提示：下一个字母是 ${next.toUpperCase()}`)
-    if (nextTyped.length === wordLower.length) finishSpell(nextTyped, errors, true)
+    setLocked(hint.typed.length)
+    setFeedback(`提示：下一个字母是 ${hint.expected.toUpperCase()}`)
+    if (hint.done) finishSpell(hint.typed, errors, true)
   }
 
   const handleBackspace = () => {
-    if (!current || completed || typed.length <= locked) return
+    if (!current || completed || mode !== 'spell') return
+    const next = backspace(headword, typed, locked)
+    if (next === typed) return
     if (soundOn) playKeySound('key')
-    setTyped(typed.slice(0, -1))
+    setTyped(next)
   }
 
   const revealSpelling = () => {
     if (!current || completed) return
     if (soundOn) playKeySound('key')
-    setTyped(wordLower)
+    setTyped(headword)
     setHinted(true)
     setRevealedAnswer(true)
     setFeedback('已查看答案，这个词回到待复习。')
@@ -354,43 +407,62 @@ export function WordSessionPage() {
     completeWord('unknown', errors)
   }
 
+  /** 一次收到一串字符（粘贴、输入法提交、安卓键盘）：逐字对齐，声音与错误照常算。 */
+  const applyText = (text: string) => {
+    if (!current || completed || mode !== 'spell' || revealedAnswer) return
+    const chars = Array.from(text).filter((char) => /[a-z]/i.test(char))
+    if (chars.length === 0) return
+    if (chars.length === 1) {
+      // 单个字符走正常逻辑：有键声、有错误计数、有抖动。
+      handleLetter(chars[0])
+      return
+    }
+    const step = typeText(headword, typed, chars.join(''))
+    if (step.typed !== typed) {
+      if (soundOn) playKeySound('key')
+      setTyped(step.typed)
+    }
+    if (step.mismatch !== null) {
+      if (soundOn) playKeySound('error')
+      const nextErrors = errors + 1
+      setErrors(nextErrors)
+      setShake((value) => value + 1)
+      setFeedback(`整段输入里有一处对不上，从「${step.typed.length + 1}」位继续。`)
+      return
+    }
+    if (step.done) finishSpell(step.typed, errors, hinted)
+  }
+
   const onInput = (event: React.FormEvent<HTMLInputElement>) => {
     const target = event.currentTarget
     const value = target.value
     target.value = ''
     if (!value) return
-    // 输入框是隐藏的收字符器：正常敲键一次一个字符，但系统输入法、粘贴、
-    // 以及部分安卓键盘会一次塞进多个字符。以前只取最后一个，粘贴 "hello"
-    // 只会输入 o，看起来像「粘贴没反应」。
-    const chars = Array.from(value).filter((ch) => /[a-z]/i.test(ch))
-    if (chars.length === 0) return
-    if (chars.length === 1) {
-      handleLetter(chars[0])
-      return
-    }
-    // 多字符：先在本地缓冲里按顺序对齐，能对上的都算输入，
-    // 第一个对不上的交给 handleLetter 走正常的三次提示逻辑。
-    let buffer = typed
-    let mismatch: string | null = null
-    for (const ch of chars) {
-      const expected = wordLower[buffer.length]
-      if (!expected) break
-      if (ch.toLowerCase() === expected) {
-        buffer += expected
-        continue
-      }
-      mismatch = ch
-      break
-    }
-    if (buffer !== typed) setTyped(buffer)
-    if (mismatch !== null) {
-      setFeedback(`整段粘贴里有一处对不上，从「${buffer.length + 1}」位继续。`)
-      return
-    }
-    if (buffer.length === wordLower.length) finishSpell(buffer, errors, hinted)
+    // 合成中间态（isComposing）只是候选，别急着吃；真提交由 onCompositionEnd 或
+    // 随后的那次普通 input 事件处理（有的输入法/输入框只给 input，不给 compositionend）。
+    if ((event.nativeEvent as InputEvent).isComposing) return
+    composing.current = false
+    if (Date.now() - composeEndAt.current < 60) return
+    applyText(value)
+  }
+
+  const onCompositionStart = () => {
+    composing.current = true
+  }
+
+  const onCompositionEnd = (event: React.CompositionEvent<HTMLInputElement>) => {
+    composing.current = false
+    event.currentTarget.value = ''
+    const data = event.data ?? ''
+    // 没有 data 的输入法：交给紧随其后的 input 事件，别在这里吞掉。
+    if (!data) return
+    composeEndAt.current = Date.now()
+    applyText(data)
   }
 
   const onSpellKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    // 输入法合成中的按键不要拦：让候选框正常工作，提交后由 onCompositionEnd 统一处理。
+    if (event.nativeEvent.isComposing || composing.current) return
     if (event.altKey && event.key.toLowerCase() === 'r') {
       event.preventDefault()
       if (completed && speechAvailable()) speak(current?.headword || '')
@@ -402,6 +474,12 @@ export function WordSessionPage() {
         event.preventDefault()
         advance()
       }
+      return
+    }
+    // 字母在 keydown 里就吃掉：比等 input 事件快一帧，也保证每次按键都有声音。
+    if (!event.metaKey && !event.ctrlKey && /^[a-z]$/i.test(event.key)) {
+      event.preventDefault()
+      handleLetter(event.key)
       return
     }
     if (event.key === 'Tab') {
@@ -543,8 +621,15 @@ export function WordSessionPage() {
       </div>
 
       <div className="session-progress">
-        <span style={{ width: `${((index + 1) / items.length) * 100}%` }} />
+        <span style={{ width: `${((index + (completed ? 1 : 0)) / items.length) * 100}%` }} />
       </div>
+      {quota ? (
+        <p className="session-quota">
+          今日已复习 {quota.reviewed} / {quota.cap} 词
+          {quota.deferred > 0 ? ` · 还有 ${quota.deferred} 个到期词排到明天` : ''}
+          {quota.remaining === 0 ? ' · 今天的复习额度用完了，明天接着来' : ''}
+        </p>
+      ) : null}
 
       <article className="card study-card">
         <div className="study-head">
@@ -564,7 +649,11 @@ export function WordSessionPage() {
             <div className="study-word-meta">
               {current.pos ? <span className="word-pos">{current.pos}</span> : null}
               {current.phonetic ? <span className="study-phonetic">{current.phonetic}</span> : null}
-              {current.isNew ? <Tag tone="warm">新词</Tag> : <Tag>第 {current.box + 1} 盒</Tag>}
+              {current.isNew && reviewedBox === null ? (
+                <Tag tone="warm">新词</Tag>
+              ) : (
+                <Tag>第 {(reviewedBox ?? current.box) + 1} 阶</Tag>
+              )}
             </div>
           </div>
           <div className="study-audio">
@@ -587,6 +676,7 @@ export function WordSessionPage() {
               example={current.exampleEn}
               word={current.exampleForm || current.headword}
               reveal={Boolean(completed)}
+              source={current.exampleSource}
             />
             {completed ? (
               <div className="revealed-word">
@@ -652,12 +742,16 @@ export function WordSessionPage() {
               className="spell-capture"
               aria-label="输入单词拼写"
               inputMode="text"
+              lang="en"
               autoCapitalize="none"
+              autoCorrect="off"
               autoComplete="off"
               spellCheck={false}
               defaultValue=""
               onInput={onInput}
               onKeyDown={onSpellKeyDown}
+              onCompositionStart={onCompositionStart}
+              onCompositionEnd={onCompositionEnd}
             />
           </div>
         ) : (
@@ -684,6 +778,7 @@ export function WordSessionPage() {
                   example={current.exampleEn}
                   word={current.exampleForm || current.headword}
                   reveal
+                  source={current.exampleSource}
                 />
                 {current.exampleCn ? <p className="study-example-cn">{current.exampleCn}</p> : null}
                 {!completed ? (

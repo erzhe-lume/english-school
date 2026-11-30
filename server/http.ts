@@ -46,6 +46,16 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     res.status(400).json({ error: { code: 'INVALID_JSON', message: '请求 JSON 格式不正确' } })
     return
   }
+  // express.json 的 10mb 上限被突破时抛的是 PayloadTooLargeError（type = entity.too.large），
+  // 它既不是 ZodError 也不是 HttpError，会一路掉进下面的 500 —— 用户看到「服务器内部错误」，
+  // 而真正的原因只是「文件太大」。这里显式映射成 413，前端才知道该提示用户换个小文件。
+  const bodyError = err as { type?: string; status?: number; statusCode?: number }
+  if (bodyError?.type === 'entity.too.large' || bodyError?.status === 413 || bodyError?.statusCode === 413) {
+    res.status(413).json({
+      error: { code: 'PAYLOAD_TOO_LARGE', message: '请求体超过 10 MB 上限，请拆分后再试' },
+    })
+    return
+  }
   console.error(err)
   res.status(500).json({ error: { code: 'INTERNAL_ERROR', message: '服务器内部错误' } })
 }

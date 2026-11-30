@@ -6,7 +6,13 @@ interface AsyncState<T> {
   error: string | null
 }
 
-export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>, deps: unknown[]) {
+/**
+ * 注意：load 不收 AbortSignal。
+ * 曾经这里传过一个 signal，但 15 个调用点一个都没往下传（TypeScript 允许少参数，
+ * 所以漏传零报错），`controller.abort()` 全是死代码。既然没人接，就别在签名上承诺
+ * 「可以取消」——同一个组件内的 state 覆盖由下面的 alive 标记兜住。
+ */
+export function useAsync<T>(load: () => Promise<T>, deps: unknown[]) {
   const [state, setState] = useState<AsyncState<T>>({
     data: null,
     loading: true,
@@ -18,18 +24,14 @@ export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>, deps: unk
 
   useEffect(() => {
     let alive = true
-    // deps 一变就取消上一轮请求：慢网络下「先发后到」的旧响应不该再写回状态，
-    // 同时也让组件卸载后不再挂着一条没有接收方的连接。
-    const controller = new AbortController()
+    // deps 一变，上一轮的响应就作废：慢网络下「先发后到」的旧结果不该再写回状态。
     setState((current) => ({ ...current, loading: true, error: null }))
-    load(controller.signal)
+    load()
       .then((data) => {
         if (alive) setState({ data, loading: false, error: null })
       })
       .catch((error: unknown) => {
         if (!alive) return
-        // 主动取消不算失败，保持当前状态即可
-        if (controller.signal.aborted) return
         setState((current) => ({
           ...current,
           loading: false,
@@ -38,7 +40,6 @@ export function useAsync<T>(load: (signal: AbortSignal) => Promise<T>, deps: unk
       })
     return () => {
       alive = false
-      controller.abort()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, version])

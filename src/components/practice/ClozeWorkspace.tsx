@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { CardHead } from '../ui'
-import type { ReactNode } from 'react'
 import type { ParagraphPair, QuestionPractice, SectionPractice } from '../../../shared/types'
 import { IconArrowRight, IconEye } from '../Icons'
-import { WordTokens } from '../PassageReader'
+import { PassageBody, WordTokens } from '../PassageReader'
+import { translationCoverage, translationHint } from '../../lib/translationState'
+import { LookedUpChips } from './LookedUpChips'
+import type { LookedUpWord } from './useLookupPanel'
 
 function explainLine(explanation: QuestionPractice['explanation']): string[] {
   if (!explanation) return []
@@ -17,6 +19,9 @@ export function ClozeWorkspace({
   onSelect,
   onUncertain,
   onSubmit,
+  lookedUp = [],
+  onOpenLookup,
+  onSentenceClick,
 }: {
   section: SectionPractice
   activeWord: string
@@ -24,6 +29,9 @@ export function ClozeWorkspace({
   onSelect: (question: QuestionPractice, option: string) => void
   onUncertain: (question: QuestionPractice, option: string) => void
   onSubmit: () => void
+  onSentenceClick?: (sentence: { en: string; zh: string }) => void
+  lookedUp?: LookedUpWord[]
+  onOpenLookup?: (word: string, context: string) => void
 }) {
   const [showTranslation, setShowTranslation] = useState(section.submitted)
   const questions = useMemo(
@@ -41,47 +49,19 @@ export function ClozeWorkspace({
       .map((en) => ({ en, zh: '' }))
       .filter((paragraph) => paragraph.en.trim())
   }, [section.paragraphs, section.passage])
-  const hasTranslation = paragraphs.some((paragraph) => paragraph.zh)
+  const coverage = translationCoverage(paragraphs, section.submitted, 'sentence')
+  const hasTranslation = coverage.hasAny
 
   useEffect(() => {
     if (section.submitted) setShowTranslation(true)
   }, [section.submitted])
 
 
-  const renderSentenceSpans = (paragraph: (typeof paragraphs)[number], paragraphIndex: number) => {
-    const sentences = paragraph.sentences || []
-    if (!sentences.length) return null
-    const nodes: ReactNode[] = []
-    let cursor = 0
-    for (let index = 0; index < sentences.length; index += 1) {
-      const sentence = sentences[index]
-      const at = paragraph.en.indexOf(sentence.en, cursor)
-      if (at < 0) return null
-      if (at > cursor) {
-        nodes.push(<span key={`gap-${index}`}>{paragraph.en.slice(cursor, at)}</span>)
-      }
-      nodes.push(
-        <span
-          className="sentence-segment"
-          data-sentence-en={sentence.en}
-          data-sentence-zh={sentence.zh || undefined}
-          key={`sentence-${index}`}
-        >
-          {renderParagraph(sentence.en, `${paragraphIndex}-${index}`)}
-        </span>,
-      )
-      cursor = at + sentence.en.length
-    }
-    if (cursor < paragraph.en.length) {
-      nodes.push(<span key="tail">{paragraph.en.slice(cursor)}</span>)
-    }
-    return nodes
-  }
-
   const renderParagraph = (text: string, keyPrefix: string) => {
-    const parts = text.split(/(\b(?:2[6-9]|3[0-5])\b)/g)
+    // 题库的选词正文把空写成 __26__，抽取版写成裸 26，两种都要认
+    const parts = text.split(/(_{1,}\s*(?:2[6-9]|3[0-5])\s*_{1,}|\b(?:2[6-9]|3[0-5])\b)/g)
     return parts.map((part, index) => {
-      const no = Number(part)
+      const no = Number(part.replace(/[^0-9]/g, ''))
       const question = questions.get(no)
       if (!question) {
         return (
@@ -91,7 +71,7 @@ export function ClozeWorkspace({
             context={text}
             activeWord={activeWord}
             onWordClick={onWordClick}
-            keyPrefix={`${keyPrefix}-${index}`}
+                        keyPrefix={`${keyPrefix}-${index}`}
           />
         )
       }
@@ -103,7 +83,9 @@ export function ClozeWorkspace({
         const correctOption = correctLetter ? bankById.get(correctLetter) : undefined
         const selectedOption = selected ? bankById.get(selected) : undefined
         const correctText = correctOption?.text || correctLetter || ''
-        const state = question.isCorrect ? 'correct' : 'wrong'
+        // 三态：没作答的空既不是对也不是错，涂成错误色会让人以为「我选错了」，
+        // 而实际上那 2 个空根本没碰过（10 个空漏 2 个是最常见的操作）。
+        const state = !selected ? 'blank' : question.isCorrect ? 'correct' : 'wrong'
         const review = question.isCorrect
           ? `第 ${no} 空，正确：${correctText}`
           : selected
@@ -162,66 +144,52 @@ export function ClozeWorkspace({
           eyebrow="CLOZE · 10 BLANKS"
           aside={
             <span className="cloze-head-tools">
-                        <span className="muted small">
-                          {section.submitted
-                            ? `答对 ${section.correctCount} / ${section.totalCount}`
-                            : `${answered} / ${section.questions.length} 已选`}
-                        </span>
-                        {section.submitted && hasTranslation ? (
-                          <button
-                            type="button"
-                            className="text-link"
-                            onClick={() => setShowTranslation((value) => !value)}
-                          >
-                            <IconEye />
-                            {showTranslation ? '收起句译' : '精读 · 句译'}
-                          </button>
-                        ) : null}
-                      </span>
+              <span className="muted small">
+                {section.submitted
+                  ? `答对 ${section.correctCount} / ${section.totalCount}`
+                  : `${answered} / ${section.questions.length} 已选`}
+              </span>
+              {coverage.state === 'ready' ? (
+                <button
+                  type="button"
+                  className="text-link"
+                  onClick={() => setShowTranslation((value) => !value)}
+                >
+                  <IconEye />
+                  {showTranslation ? '收起句译' : '精读 · 句译'}
+                </button>
+              ) : (
+                <span className="micro-note">
+                  {coverage.state === 'locked'
+                    ? '提交本节后才能看句译'
+                    : translationHint(coverage, '中文对照')}
+                </span>
+              )}
+            </span>
           }
         />
         <p className="cloze-instructions">
           {section.instructions}
-          <span className="muted"> 点击单词查义；提交后可划选整句看中文对照。</span>
+          <span className="muted">
+            {' '}
+            {hasTranslation
+              ? '点击单词查义；提交后可划选整句看中文对照。'
+              : '点击单词查义；这套卷子没有提供中文对照。'}
+          </span>
         </p>
-        <div className="cloze-passage">
-          {paragraphs.map((paragraph, paragraphIndex) => (
-            <div className="cloze-paragraph-pair" key={paragraphIndex}>
-              {showTranslation && paragraph.sentences?.length ? (
-                <div className="cloze-sentence-list">
-                  {paragraph.sentences.map((sentence, sentenceIndex) => (
-                    <div className="cloze-sentence-pair" key={sentenceIndex}>
-                      <p
-                        className="cloze-sentence-en"
-                        data-sentence-en={sentence.en}
-                        data-sentence-zh={sentence.zh || undefined}
-                      >
-                        {renderParagraph(sentence.en, `${paragraphIndex}-${sentenceIndex}`)}
-                      </p>
-                      <p className="cloze-sentence-zh">{sentence.zh}</p>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <>
-                  <p
-                    className="cloze-paragraph"
-                    data-paragraph-zh={paragraph.zh || undefined}
-                  >
-                    {renderSentenceSpans(paragraph, paragraphIndex) ||
-                      renderParagraph(paragraph.en, String(paragraphIndex))}
-                  </p>
-                  {showTranslation && !paragraph.sentences?.length && paragraph.zh ? (
-                    <div className="paragraph-translation">
-                      <span className="zh-mark">中</span>
-                      <p>{paragraph.zh}</p>
-                    </div>
-                  ) : null}
-                </>
-              )}
-            </div>
-          ))}
-        </div>
+        <PassageBody
+          paragraphs={paragraphs}
+          showTranslation={section.submitted && showTranslation && coverage.hasAny}
+          onSentenceClick={onSentenceClick}
+          activeWord={activeWord}
+          onWordClick={onWordClick}
+          className="cloze-passage"
+          paragraphClassName="cloze-paragraph-pair"
+          textClassName="cloze-paragraph"
+          renderSegment={renderParagraph}
+          translationLayout="paired"
+        />
+        {onOpenLookup ? <LookedUpChips lookedUp={lookedUp} onOpen={onOpenLookup} /> : null}
       </article>
 
       <aside className="card cloze-bank-card">
@@ -233,7 +201,14 @@ export function ClozeWorkspace({
               key={option.id}
             >
               <strong>{option.id}</strong>
-              {option.text}
+              {/* 词库里 15 个候选词是最该能查的地方：8 个不认识还怎么选。 */}
+              <WordTokens
+                text={option.text}
+                context={option.text}
+                activeWord={activeWord}
+                onWordClick={onWordClick}
+                keyPrefix={`bank-${option.id}`}
+              />
             </span>
           ))}
         </div>

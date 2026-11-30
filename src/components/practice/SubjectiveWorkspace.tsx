@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 import { CardHead } from '../ui'
 import type { SelfAssessment, SectionPractice } from '../../../shared/types'
+import { compareBackTranslation } from '../../lib/backTranslate'
+import { checkWriting, pairTranslation } from '../../lib/writingCheck'
+import { anchorFor, scoreWriting, writingFeedback } from '../../lib/rubric'
+import { WordTokens } from '../PassageReader'
 import { IconArrowRight, IconCheck, IconClock } from '../Icons'
+import { ReverseLookup } from './ReverseLookup'
+import { readSetting, writeSetting } from '../../lib/storage'
 
 export function SubjectiveWorkspace({
   section,
@@ -10,8 +16,11 @@ export function SubjectiveWorkspace({
   status,
   wordCount,
   assessment,
+  activeWord,
+  onWordClick,
   onSaveAssessment,
   onSubmit,
+  level = 'cet6',
 }: {
   section: SectionPractice
   value: string
@@ -19,8 +28,12 @@ export function SubjectiveWorkspace({
   status: 'idle' | 'saving' | 'saved' | 'error'
   wordCount: number
   assessment: SelfAssessment | null
+  activeWord: string
+  onWordClick: (word: string, sentence: string, paragraph: string) => void
   onSaveAssessment: (input: { scores: Record<string, number>; note: string }) => Promise<void>
   onSubmit: () => void
+  /** 四级作文 120 词、六级 150 词，反馈里的目标字数跟着走 */
+  level?: 'cet4' | 'cet6'
 }) {
   const isWriting = section.type === 'writing'
   const submitted = section.submitted
@@ -48,6 +61,34 @@ export function SubjectiveWorkspace({
   }, [section.id, assessment])
 
   const complete = criteria.every(([key]) => Boolean(scores[key]))
+  const written = (section.response || value || '').trim()
+  const review = submitted && isWriting ? checkWriting(written) : null
+  // 作文反馈按级别看目标字数：四级 120 词、六级 150 词。
+  const feedback = review ? writingFeedback(review, level) : []
+  // 三维参考分：只把体检数字映射到 1–5 档，界面上明确写「不是阅卷」
+  const estimated = review ? scoreWriting(review, level, section.passage || '', written) : null
+  // 逐句回译的草稿：存本地，换页回来还在（不写服务端，回译是给自己看的）
+  // 用 effect 载入而不是 useState 初始化函数——页面首帧时 section 可能还是上一节的，
+  // 初始化函数只会跑一次，换节时会读到旧稿子。
+  const [backDrafts, setBackDrafts] = useState<Record<number, string>>({})
+  useEffect(() => {
+    try {
+      const raw = readSetting(`es:back:${section.id}`)
+      setBackDrafts(raw ? (JSON.parse(raw) as Record<number, string>) : {})
+    } catch {
+      setBackDrafts({})
+    }
+  }, [section.id])
+  const saveBackDraft = (index: number, text: string) => {
+    const next = { ...backDrafts, [index]: text }
+    setBackDrafts(next)
+    writeSetting(`es:back:${section.id}`, JSON.stringify(next))
+  }
+
+  const pairs =
+    submitted && !isWriting && section.meta.reference
+      ? pairTranslation(section.passage || '', section.meta.reference)
+      : []
 
   const saveReview = async () => {
     if (!complete) return
@@ -87,12 +128,38 @@ export function SubjectiveWorkspace({
           <>
             {section.meta.title ? <h2>{section.meta.title}</h2> : null}
             {section.meta.opening ? (
-              <blockquote className="writing-opening">“{section.meta.opening}”</blockquote>
+              <blockquote className="writing-opening">
+                “<WordTokens
+                  text={section.meta.opening}
+                  context={section.meta.opening}
+                  activeWord={activeWord}
+                  onWordClick={onWordClick}
+                  keyPrefix="opening"
+                />”
+              </blockquote>
             ) : null}
-            <p className="subjective-prompt">{section.passage}</p>
+            <p className="subjective-prompt">
+              <WordTokens
+                text={section.passage}
+                context={section.passage}
+                activeWord={activeWord}
+                onWordClick={onWordClick}
+                keyPrefix="prompt"
+              />
+            </p>
             {section.meta.materials?.length ? (
               <ul className="writing-materials">
-                {section.meta.materials.map((item, index) => <li key={index}>{item}</li>)}
+                {section.meta.materials.map((item, index) => (
+                  <li key={index}>
+                    <WordTokens
+                      text={item}
+                      context={item}
+                      activeWord={activeWord}
+                      onWordClick={onWordClick}
+                      keyPrefix={`material-${index}`}
+                    />
+                  </li>
+                ))}
               </ul>
             ) : null}
             <p className="micro-note">建议 150–200 词。先写草稿，提交前可以反复修改。</p>
@@ -105,6 +172,7 @@ export function SubjectiveWorkspace({
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
+            <ReverseLookup />
             <p className="micro-note">翻译没有唯一答案。提交后可以对照参考译文（如果这套卷有）。</p>
           </>
         )}
@@ -118,7 +186,11 @@ export function SubjectiveWorkspace({
           </div>
           {submitted ? <span className="result-badge known">已提交</span> : null}
         </div>
+        <label className="sr-only" htmlFor={`subjective-editor-${section.id}`}>
+          {`${isWriting ? '作文' : '翻译'}输入框`}
+        </label>
         <textarea
+          id={`subjective-editor-${section.id}`}
           className="subjective-editor"
           value={value}
           onChange={(event) => onChange(event.target.value)}
@@ -179,6 +251,11 @@ export function SubjectiveWorkspace({
                     </button>
                   ))}
                 </div>
+                {anchorFor(key, scores[key] ?? 0) ? (
+                  <small className="rating-anchor">{anchorFor(key, scores[key] ?? 0)}</small>
+                ) : (
+                  <small className="rating-anchor muted">点一个分数，这里会说明这一档大概长什么样。</small>
+                )}
               </div>
             ))}
           </div>
@@ -217,6 +294,120 @@ export function SubjectiveWorkspace({
         </article>
       ) : null}
 
+      {review ? (
+        <article className="card writing-check">
+          <CardHead
+            eyebrow="WRITING CHECK"
+            aside={
+              <span className="muted small">
+                {review.sentences} 句 · 平均 {review.avgSentence} 词
+              </span>
+            }
+          />
+          <div className="writing-stats">
+            <span>
+              <strong>{review.words}</strong>词
+            </span>
+            <span>
+              <strong>{review.paragraphs}</strong>段
+            </span>
+            <span>
+              <strong>{review.longSentences}</strong>个长句
+            </span>
+          </div>
+          {review.connectives.length ? (
+            <p className="writing-connectives">
+              {review.connectives.map((item) => (
+                <span className="writing-chip" key={item}>
+                  {item}
+                </span>
+              ))}
+            </p>
+          ) : null}
+          {estimated ? (
+            <div className="writing-dimensions">
+              <div className="writing-dimensions-head">
+                <span>三维参考分</span>
+                <span className="writing-dimensions-total">
+                  {estimated.total} / {estimated.max}
+                </span>
+              </div>
+              <ul>
+                {estimated.dimensions.map((item) => (
+                  <li key={item.key} className={`writing-dimension dim-${item.key}`}>
+                    <span className="writing-dimension-label">{item.label}</span>
+                    <span className="writing-dimension-score">
+                      {item.score}
+                      <small>/5</small>
+                    </span>
+                    <span className="writing-dimension-body">
+                      <span className="writing-dimension-anchor">{item.anchor}</span>
+                      {item.evidence.map((line) => (
+                        <span className="writing-dimension-evidence" key={line}>
+                          · {line}
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="writing-dimensions-note">{estimated.disclaimer}</p>
+            </div>
+          ) : null}
+          {feedback.length ? (
+            <ul className="writing-feedback">
+              {feedback.map((item) => (
+                <li key={item.text} className={item.tone}>
+                  {item.text}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {review.flags.length ? (
+            <ul className="writing-flags">
+              {review.flags.map((flag) => (
+                <li key={flag.text} className={flag.level}>
+                  {flag.text}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="muted small">结构上没发现明显问题，接下来对照范文看看表达。</p>
+          )}
+        </article>
+      ) : null}
+
+      {submitted && !isWriting && (section.meta.scoring || section.meta.glossary?.length) ? (
+        <article className="card translation-notes">
+          <CardHead eyebrow="HOW THIS VERSION WAS BUILT" aside={<span className="muted small">逐句怎么译的</span>} />
+          {section.meta.scoring ? (
+            <div className="translation-scoring">
+              {(
+                [
+                  ['cohesion', '衔接'],
+                  ['global', '整体'],
+                  ['tense', '时态'],
+                ] as const
+              ).map(([key, label]) =>
+                section.meta.scoring?.[key] ? (
+                  <details key={key} className="scoring-row">
+                    <summary>{label}</summary>
+                    <p>{section.meta.scoring?.[key]}</p>
+                  </details>
+                ) : null,
+              )}
+            </div>
+          ) : null}
+          {section.meta.glossary?.length ? (
+            <ol className="translation-glossary">
+              {section.meta.glossary.map((note, index) => (
+                <li key={index}>{note}</li>
+              ))}
+            </ol>
+          ) : null}
+        </article>
+      ) : null}
+
       {submitted && isWriting && section.meta.model ? (
         <article className="card reference-card">
           <CardHead
@@ -227,14 +418,71 @@ export function SubjectiveWorkspace({
                           </span>
             }
           />
-          <p>{section.meta.model}</p>
+          <p>
+            <WordTokens
+              text={section.meta.model}
+              context={section.meta.model}
+              activeWord={activeWord}
+              onWordClick={onWordClick}
+              keyPrefix="model"
+            />
+          </p>
         </article>
       ) : null}
 
       {submitted && !isWriting && section.meta.reference ? (
         <article className="card reference-card">
-          <CardHead eyebrow="REFERENCE TRANSLATION" />
-          <p>{section.meta.reference}</p>
+          <CardHead eyebrow="REFERENCE TRANSLATION" aside={<span className="muted small">逐句对照</span>} />
+          {pairs.length > 1 ? (
+            <ol className="translation-pairs">
+              {pairs.map((pair, index) => (
+                <li key={index}>
+                  <p className="tp-zh">{pair.zh}</p>
+                  <p className="tp-en">
+                    <WordTokens
+                      text={pair.en}
+                      context={pair.en}
+                      activeWord={activeWord}
+                      onWordClick={onWordClick}
+                      keyPrefix={`ref-${index}`}
+                    />
+                  </p>
+                  <div className="tp-back">
+                    <input
+                      className="tp-back-input"
+                      type="text"
+                      value={backDrafts[index] ?? ''}
+                      placeholder="不看英文，试着把这句译回去（只比对关键词，不打分）"
+                      onChange={(event) => saveBackDraft(index, event.target.value)}
+                    />
+                    {(() => {
+                      const draft = (backDrafts[index] ?? '').trim()
+                      if (draft.length < 2) return null
+                      const result = compareBackTranslation(draft, pair.en)
+                      return (
+                        <p className="tp-back-result">
+                          参考句关键词写到 {Math.round(result.score * 100)}%
+                          {result.missing.length
+                            ? ` · 还缺：${result.missing.join('、')}`
+                            : ' · 关键词都写到了'}
+                        </p>
+                      )
+                    })()}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p>
+              <WordTokens
+                text={section.meta.reference}
+                context={section.meta.reference}
+                activeWord={activeWord}
+                onWordClick={onWordClick}
+                keyPrefix="reference"
+              />
+            </p>
+          )}
           {section.meta.keyPoints?.length ? (
             <div className="key-points">
               <span className="eyebrow">KEY POINTS</span>

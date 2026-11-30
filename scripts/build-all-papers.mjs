@@ -746,7 +746,7 @@ function parsePaper(fileName) {
     year,
     month,
     setNo,
-    sourceNote: `${year}年${month}月大学英语六级真题（第${setNo}套）· 本地资料，仅作个人练习`,
+    sourceNote: `${year}年${month}月大学英语六级真题（第${setNo}套）`,
     durationMin: 130,
     sections,
   }

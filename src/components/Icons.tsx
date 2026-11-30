@@ -86,6 +86,13 @@ export const IconChevronRight = (props: IconProps) => (
   </Icon>
 )
 
+export const IconSearch = (props: IconProps) => (
+  <Icon {...props}>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </Icon>
+)
+
 export const IconChevronDown = (props: IconProps) => (
   <Icon {...props}>
     <path d="m5 9 7 7 7-7" />
@@ -95,6 +102,12 @@ export const IconChevronDown = (props: IconProps) => (
 export const IconCheck = (props: IconProps) => (
   <Icon {...props}>
     <path d="m4.5 12.5 5 5 10-11" />
+  </Icon>
+)
+
+export const IconStar = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.2 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z" />
   </Icon>
 )
 

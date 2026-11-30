@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
 import { formatDate } from '../lib/format'
+import { anchorFor } from '../lib/rubric'
 import { useToast } from '../toast'
 import type { QuestionPractice, ResultSection } from '../../shared/types'
 import { QuadrantGrid } from '../components/Charts'
@@ -72,6 +73,9 @@ function ResultSectionCard({
                               ? '通顺'
                               : key}
                     <strong>{value}</strong>/5
+                    {anchorFor(key, value) ? (
+                      <small className="result-anchor">{anchorFor(key, value)}</small>
+                    ) : null}
                   </span>
                 ))}
               </div>
@@ -196,6 +200,55 @@ export function ResultPage() {
           </div>
         }
       />
+
+      {data.score?.hasData ? (
+        <section className="card score-card">
+          <CardHead
+            eyebrow="SCORE ESTIMATE"
+            aside={
+              data.scope === 'full' ? (
+                <Tag tone={data.score.passed ? 'warm' : undefined}>
+                  {data.score.passed ? '已过线' : `差 ${Math.round(Math.abs(data.score.margin))} 分`}
+                </Tag>
+              ) : (
+                <Tag>部分作答</Tag>
+              )
+            }
+          />
+          <div className="score-card-body">
+            <div className="score-total">
+              <strong>{Math.round(data.score.total)}</strong>
+              <span>/ {Math.round(data.score.max)}</span>
+              <small>按本项正确率折算，写译取自评档位，误差约 ±20 分</small>
+            </div>
+            <ul className="score-parts">
+              {(
+                [
+                  ['听力', data.score.listening, 248.5],
+                  ['阅读', data.score.reading, 248.5],
+                  ['写译', data.score.writing, 212.5],
+                ] as Array<[string, number, number]>
+              ).map(([label, value, max]) => (
+                <li key={label}>
+                  <span className="score-part-label">{label}</span>
+                  <span className="score-bar">
+                    <i style={{ width: `${Math.min(100, Math.round((value / max) * 100))}%` }} />
+                  </span>
+                  <span className="score-part-value">
+                    {Math.round(value)}<em> / {Math.round(max)}</em>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="micro-note">
+              {data.scope === 'full'
+                ? '及格线 425 分。'
+                : '本次只做了部分题型，没作答的部分按 0 计入，做完整套再看总分更准。'}
+              {data.score.writingFallback ? '写译还没有自评，按「基本写满」估算。' : '写译已按你的自评折算。'}
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       {data.totalCount > 0 ? (
         <section className="result-hero">

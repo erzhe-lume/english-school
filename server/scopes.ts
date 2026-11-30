@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import type { Scope, SectionType } from '../shared/types'
 
 /**
@@ -38,4 +39,12 @@ export function isScope(value: unknown): value is Scope {
 /** `${',?' * n}` — 给 `IN (...)` 拼占位符用。 */
 export function placeholders(count: number): string {
   return Array.from({ length: count }, () => '?').join(', ')
+}
+
+/** scope 的合法值只有这一处定义；路由里写 `isScope()` 或 `scopeSchema()` 都取它。 */
+export const SCOPE_KEYS = Object.keys(SCOPE_TYPES) as [Scope, ...Scope[]]
+
+/** 查询串/请求体里的 scope：缺省按阅读练，非法值直接 400（zod 负责）。 */
+export function scopeSchema() {
+  return z.enum(SCOPE_KEYS).default('reading')
 }

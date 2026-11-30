@@ -35,7 +35,9 @@ jobs:
       - name: 生产构建
         run: npm run build
 
-      # 前端 E2E 需要本机浏览器，CI 里用 puppeteer-core 找不到 Chrome；
-      # 有需要的仓库可以改成 `npx puppeteer browsers install chrome` 后启用。
-      # - name: 前端 E2E
-      #   run: npm run test:e2e
+      # ubuntu-latest 预装 Google Chrome，puppeteer-core 直接驱动它。
+      # 找不到浏览器时脚本会打印提示并 exit 1，不会静默跳过。
+      - name: 前端 E2E（真浏览器跑构建产物）
+        run: npm run test:e2e
+        env:
+          E2E_BROWSER: /usr/bin/google-chrome

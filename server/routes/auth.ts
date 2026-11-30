@@ -9,6 +9,7 @@ import {
   readSessionUser,
   setSession,
 } from '../auth'
+import { mergeGuestInto } from '../guest-merge'
 import { asyncHandler, HttpError } from '../http'
 import { authRateLimit, guestRateLimit } from '../rate-limit'
 import type { User } from '../../shared/types'
@@ -112,8 +113,11 @@ authRouter.post(
     if (!valid) {
       throw new HttpError(401, 'INVALID_CREDENTIALS', '邮箱或密码不正确')
     }
+    // 游客期做过的题、背过的词、写的笔记，登录时并进这个账号。
+    const current = readSessionUser(req)
+    const merged = current?.isGuest && current.id !== row.id ? mergeGuestInto(current.id, row.id) : null
     setSession(res, row.id)
-    res.json({ user: rowToUser(row) })
+    res.json({ user: rowToUser(row), merged })
   }),
 )
 

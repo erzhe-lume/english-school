@@ -63,7 +63,9 @@ export function PaperPage() {
       <PageHeader
         eyebrow={`PAPER · ${SCOPE_LABELS[scope]}`}
         title={data.title}
-        description={data.sourceNote}
+        description={
+          data.sourceNote && data.sourceNote !== data.title ? data.sourceNote : undefined
+        }
         actions={<Tag tone="warm">{SCOPE_LABELS[scope]} · {data.durationMin} 分钟</Tag>}
       />
 

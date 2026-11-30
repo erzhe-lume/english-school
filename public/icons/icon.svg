@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="英语学校">
+  <rect width="512" height="512" fill="#f5f0e6"/>
+  <rect x="25" y="25" width="462" height="462" rx="74" fill="#faf6ee"/>
+  <rect x="25" y="25" width="98" height="462" rx="34" fill="#b4432f"/>
+  <g fill="#c4baaa">
+    <rect x="160" y="166" width="264" height="14" rx="7"/>
+    <rect x="160" y="249" width="264" height="14" rx="7"/>
+    <rect x="160" y="332" width="196" height="14" rx="7"/>
+  </g>
+</svg>

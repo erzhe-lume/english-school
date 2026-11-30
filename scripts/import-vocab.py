@@ -8,9 +8,14 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 import fitz
 import xlrd
+
+# 控制台默认 GBK，中文报告会乱码；统一用 UTF-8 输出
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 # 资料包与产出目录都不该写死：换机器时用 VOCAB_PACK / VOCAB_OUT 覆盖
 ROOT = os.environ.get('VOCAB_PACK') or os.environ.get('PACK_ROOT') or \
@@ -137,31 +142,69 @@ def dedupe(items):
     return out, dup
 
 
-def main():
-    os.makedirs(OUT_DIR, exist_ok=True)
+USAGE = """用法:
+  python scripts/import-vocab.py            抽取并写入 data/seed/vocab/*.json
+  python scripts/import-vocab.py --check    只抽取并与现有文件比对，不写盘
+  python scripts/import-vocab.py --help     显示这段说明
+
+环境变量:
+  VOCAB_PACK / PACK_ROOT   资料包根目录（默认本机 D:\\dsh-work\\... 路径）
+  VOCAB_OUT                输出目录（默认 data/seed/vocab）
+"""
+
+
+def emit(book, payload, check, out_dir):
+    """写盘或只比对，返回是否与现有文件一致。"""
+    target = os.path.join(out_dir, book + '.json')
+    body = json.dumps(payload, ensure_ascii=False, indent=0)
+    if not check:
+        with open(target, 'w', encoding='utf-8') as f:
+            f.write(body)
+        return True
+    if not os.path.exists(target):
+        return False
+    with open(target, 'r', encoding='utf-8') as f:
+        return f.read() == body
+
+
+def main(argv):
+    check = '--check' in argv
+    if '--help' in argv or '-h' in argv:
+        print(USAGE)
+        return 0
+    if not os.path.isdir(ROOT):
+        print(f'[fatal] 资料目录不存在：{ROOT}\n设置环境变量 VOCAB_PACK 指向资料包根目录。', file=sys.stderr)
+        return 2
+    if not check:
+        os.makedirs(OUT_DIR, exist_ok=True)
     report = []
-    for book, rel in XLS.items():
-        path = os.path.join(ROOT, rel)
-        items, skipped = read_xls(path)
+    same = 0
+    total = 0
+    sources = [(book, os.path.join(ROOT, rel), read_xls) for book, rel in XLS.items()]
+    sources += [(book, os.path.join(ROOT, name), read_core_pdf) for book, name in PDF_CORE.items()]
+    for book, path, reader in sources:
+        items, skipped = reader(path)
         items, dup = dedupe(items)
         payload = {'book': book, 'level': 'cet4' if book.startswith('cet4') else 'cet6', 'words': items}
-        with open(os.path.join(OUT_DIR, book + '.json'), 'w', encoding='utf-8') as f:
-            json.dump(payload, f, ensure_ascii=False, indent=0)
-        report.append(f'{book}: rows={len(items)+dup} unique={len(items)} dup={dup} skipped={len(skipped)} sample_skip={skipped[:5]}')
-    for book, name in PDF_CORE.items():
-        path = os.path.join(ROOT, name)
-        items, skipped = read_core_pdf(path)
-        items, dup = dedupe(items)
-        payload = {'book': book, 'level': 'cet4' if book.startswith('cet4') else 'cet6', 'words': items}
-        with open(os.path.join(OUT_DIR, book + '.json'), 'w', encoding='utf-8') as f:
-            json.dump(payload, f, ensure_ascii=False, indent=0)
-        report.append(f'{book}: unique={len(items)} dup={dup} skipped={len(skipped)} sample_skip={skipped[:5]}')
+        total += 1
+        match = emit(book, payload, check, OUT_DIR)
+        if match:
+            same += 1
+        report.append(
+            f'{book}: unique={len(items)} dup={dup} skipped={len(skipped)} '
+            f'sample_skip={skipped[:5]} {"unchanged" if match else "CHANGED"}'
+        )
     report_path = Path(__file__).resolve().parent.parent / '.tmp' / 'vocab-report.txt'
     report_path.parent.mkdir(parents=True, exist_ok=True)
     with open(report_path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(report))
+    print('\n'.join(report))
+    if check:
+        print(f'[check] {same}/{total} 与现有文件一致' if same == total else f'[check] 有 {total - same} 本与现有文件不同')
+        return 0 if same == total else 1
     print('ok')
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main(sys.argv[1:]))

@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { z } from 'zod'
 import { currentUser, requireUser } from '../auth'
 import { db, getActiveBook, setActiveBook } from '../db'
+import { beginIdempotent, finishIdempotent, idempotencyKeyOf, readIdempotent } from '../idempotency'
 import { badRequest, notFound } from '../http'
 import type {
   CustomWordBook,
@@ -31,6 +32,7 @@ interface CustomWordRow {
   example_en: string
   example_cn: string
   example_form: string
+  example_source?: string
   level: Level
   book?: string | null
   box?: number | null
@@ -61,6 +63,7 @@ function mapWord(row: CustomWordRow, bookId: string): WordSessionItem {
     exampleEn: row.example_en,
     exampleCn: row.example_cn,
     exampleForm: row.example_form || row.headword,
+    exampleSource: row.example_source || '',
     level: row.level,
     book: bookId,
     box: row.box ?? 0,
@@ -272,6 +275,19 @@ wordbooksRouter.delete('/hidden/:bookId', (req, res) => {
 })
 
 wordbooksRouter.post('/import', (req, res) => {
+  // 词书导入同样是「浏览器超时、服务端其实已经写进去了」的高危场景，走同一套幂等键。
+  const idempotencyKey = idempotencyKeyOf(req)
+  if (idempotencyKey) {
+    const replay = readIdempotent<{ book: CustomWordBook; imported: number; skipped: number }>(
+      currentUser(res).id,
+      idempotencyKey,
+    )
+    if (replay) {
+      res.status(200).json({ ...replay, replayed: true })
+      return
+    }
+    beginIdempotent(currentUser(res).id, idempotencyKey, 'wordbooks-import')
+  }
   const user = currentUser(res)
   const input = importSchema.parse(req.body)
   const cleaned = input.words
@@ -357,6 +373,7 @@ wordbooksRouter.post('/import', (req, res) => {
     if (!count) badRequest('没有可导入的单词：这些词都已在本书或库里')
   })()
   const book = listBooks(user.id).find((item) => item.id === id)
+  if (idempotencyKey) finishIdempotent(currentUser(res).id, idempotencyKey, { book, imported: count, skipped })
   res.status(201).json({ book, imported: count, skipped })
 })
 

@@ -37,13 +37,20 @@ export function dueLabel(value: string | null): string {
   return `${days} 天后`
 }
 
+/** 十阶箱位压成六段（0 待复习 / 1 今天 / 2 几天内 / 3 一两周 / 4 一个月 / 5 两个月以上），配合 badge 配色。 */
+export function masteryBucket(box: number): number {
+  if (box <= 0) return 0
+  return Math.min(5, Math.ceil(box / 2))
+}
+
+/** 十阶艾宾浩斯箱位 → 下次复习的远近（与 dashboard 的六段分桶一致）。 */
 export function masteryLabel(box: number): string {
   if (box <= 0) return '待复习'
-  if (box === 1) return '刚记住'
-  if (box === 2) return '有印象'
-  if (box === 3) return '较熟'
-  if (box === 4) return '熟'
-  return '很熟'
+  if (box <= 2) return '今天'
+  if (box <= 4) return '几天内'
+  if (box <= 6) return '一两周'
+  if (box <= 8) return '一个月'
+  return '两个月以上'
 }
 
 export function localTodayLabel(): string {

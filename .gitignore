@@ -19,3 +19,7 @@ __pycache__/
 .env
 *.local
 *.bak-before-*
+data/source/online-bank/
+# 运行时生成的签名密钥，不进仓库
+data/media-secret
+data/content-secret

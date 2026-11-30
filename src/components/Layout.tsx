@@ -1,32 +1,43 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth'
+import { ErrorBoundary } from './ErrorBoundary'
+import { RouteTransition } from './RouteTransition'
 import { readSetting, writeSetting } from '../lib/storage'
 import { useToast } from '../toast'
 import {
   IconBook,
   IconChart,
+  IconFlame,
   IconHome,
   IconMoon,
   IconNotebook,
   IconPaper,
+  IconSearch,
   IconSettings,
   IconSun,
   IconUser,
 } from './Icons'
 
-const NAV = [
+const NAV: Array<{ to: string; label: string; icon: typeof IconHome; end?: boolean }> = [
   { to: '/', label: '今日', icon: IconHome, end: true },
   { to: '/words', label: '单词', icon: IconBook },
+  { to: '/dictionary', label: '词典', icon: IconSearch },
   { to: '/papers', label: '真题', icon: IconPaper },
+  { to: '/mistakes', label: '错题', icon: IconFlame },
   { to: '/notebook', label: '生词本', icon: IconNotebook },
   { to: '/stats', label: '统计', icon: IconChart },
   { to: '/settings', label: '设置', icon: IconSettings },
 ]
 
+// 手机底部只有 7 格：词典留在单词页里作二级入口，其余七个一级页各占一格。
+const MOBILE_NAV = NAV.filter((item) => item.to !== '/dictionary')
+
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => {
+  // useLayoutEffect：在浏览器绘制前一帧把滚动位置归零。换成 useEffect 会先按旧滚动位置
+  // 画一帧、再跳回顶部，看起来就是「页面抖了一下」。
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }, [pathname])
   return null
@@ -72,8 +83,8 @@ export function Layout() {
   if (loading) {
     return (
       <div className="boot-screen">
-        <div className="brand-seal large">英</div>
-        <p className="eyebrow">ENGLISH SCHOOL</p>
+        <div className="brand-seal large">过</div>
+        <p className="eyebrow">THE LINE</p>
         <h1>正在铺开纸面</h1>
         <p className="muted">准备好今天的词和文章。</p>
       </div>
@@ -83,7 +94,7 @@ export function Layout() {
   if (bootError) {
     return (
       <div className="boot-screen">
-        <div className="brand-seal large">英</div>
+        <div className="brand-seal large">过</div>
         <p className="eyebrow">OFFLINE</p>
         <h1>还没有连上后端</h1>
         <p className="muted boot-error">{bootError}</p>
@@ -110,11 +121,11 @@ export function Layout() {
       <ScrollToTop />
       <header className="site-header">
         <div className="site-header-inner">
-          <Link to="/" className="brand" aria-label="英语学校首页">
-            <span className="brand-seal">英</span>
+          <Link to="/" className="brand" aria-label="过线首页">
+            <span className="brand-seal">过</span>
             <span className="brand-copy">
-              <strong>英语学校</strong>
-              <small>CET-6 · 六级真题室</small>
+              <strong>过线</strong>
+              <small>THE LINE · 四六级真题 128 套</small>
             </span>
           </Link>
 
@@ -161,7 +172,12 @@ export function Layout() {
       </header>
 
       <main id="main" className="site-main">
-        <Outlet />
+        {/* 按路径重挂载：崩在这一屏不该影响下一屏。 */}
+        <ErrorBoundary key={location.pathname}>
+          <RouteTransition>
+            <Outlet />
+          </RouteTransition>
+        </ErrorBoundary>
       </main>
 
       <footer className="site-footer">
@@ -170,7 +186,7 @@ export function Layout() {
       </footer>
 
       <nav className="mobile-nav" aria-label="移动端导航">
-        {NAV.map(({ to, label, icon: Icon, end }) => (
+        {MOBILE_NAV.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
             to={to}

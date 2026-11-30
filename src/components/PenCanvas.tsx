@@ -263,18 +263,20 @@ export function PenCanvas({
         size: { w: Math.max(1, Math.round(size.w)), h: Math.max(1, Math.round(size.h)) },
         strokes: next,
       }
-      try {
-        const stored: StoredAnnotation = { savedAt: Date.now(), data }
-        localStorage.setItem(key, JSON.stringify(stored))
-        setHasLocal(next.length > 0)
-      } catch {
-        // Private modes may block storage; server sync is still attempted.
-      }
+      setHasLocal(next.length > 0)
       setStatus('saving')
       pendingSaveRef.current = data
       if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current)
       saveTimerRef.current = window.setTimeout(() => {
         pendingSaveRef.current = null
+        // localStorage 也放到防抖里：每落一笔就把整份文档 stringify 一次，
+        // 笔画一多就是 O(n²) 的主线程开销（写的是同一个 key，早写没有额外价值）。
+        try {
+          const stored: StoredAnnotation = { savedAt: Date.now(), data }
+          localStorage.setItem(key, JSON.stringify(stored))
+        } catch {
+          // 隐私模式可能拒绝写入；服务端同步不受影响。
+        }
         api.annotations
           .save(targetType, targetId, data)
           .then(() => setStatus('saved'))
@@ -380,6 +382,12 @@ export function PenCanvas({
       const pending = pendingSaveRef.current
       pendingSaveRef.current = null
       if (pending) {
+        try {
+          const stored: StoredAnnotation = { savedAt: Date.now(), data: pending }
+          localStorage.setItem(key, JSON.stringify(stored))
+        } catch {
+          // 同上：写不进去也不能挡服务端补发。
+        }
         api.annotations.save(targetType, targetId, pending).catch(() => undefined)
       }
     }

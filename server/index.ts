@@ -2,15 +2,20 @@ import './env'
 import cookieParser from 'cookie-parser'
 import express from 'express'
 import fs from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { db } from './db'
+import { bootstrap, db } from './db'
 import { healthSnapshot } from './health'
+import { cacheHeaders, compression } from './compress'
+import { verifyMediaFile } from './media-sign'
+import { readSessionUser } from './auth'
 import { errorHandler } from './http'
 import { authRouter } from './routes/auth'
 import { wordsRouter } from './routes/words'
 import { notebookRouter } from './routes/notebook'
-import { attemptsRouter, papersRouter } from './routes/papers'
+import { papersRouter } from './routes/papers'
+import { attemptsRouter } from './routes/attempts'
 import { annotationsRouter } from './routes/annotations'
 import { dashboardRouter } from './routes/dashboard'
 import { settingsRouter } from './routes/settings'
@@ -18,6 +23,10 @@ import { accountRouter } from './routes/account'
 import { accountImportRouter } from './routes/account-import'
 import { mistakesRouter } from './routes/mistakes'
 import { wordbooksRouter } from './routes/wordbooks'
+
+// 建库、灌种子、同步词书：入口处一次性完成（原先藏在 db.ts 的 import 副作用里）。
+bootstrap()
+
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..')
@@ -30,6 +39,8 @@ const APP_VERSION = (() => {
   }
 })()
 const PORT = Number(process.env.PORT || 8787)
+// 默认只监听本机；手机要在同一 Wi-Fi 下打开时，用 HOST=0.0.0.0 启动。
+const HOST = process.env.HOST?.trim() || '127.0.0.1'
 const BUNDLED_AUDIO_DIR = path.join(ROOT, 'data/audio')
 // 音频默认就放在仓库内 data/audio（`npm run seed:audio` 生成）。
 // 不再猜开发机的外盘路径：猜错的代价是启动时静默指向一个不存在的目录，
@@ -62,6 +73,8 @@ app.use((_req, res, next) => {
   res.setHeader('Content-Security-Policy', CSP)
   next()
 })
+app.use(compression)
+app.use(cacheHeaders)
 app.use(express.json({ limit: '10mb' }))
 app.use(cookieParser())
 
@@ -74,6 +87,20 @@ app.get('/api/media/listening/:file', (req, res) => {
   const fileName = path.basename(req.params.file)
   if (!fileName || fileName !== req.params.file) {
     res.status(400).json({ error: { code: 'BAD_FILE', message: '音频文件名不正确' } })
+    return
+  }
+  // 票据绑到用户：同一条链接换个会话取不走（12 小时内转发也无效）。
+  const sessionUser = readSessionUser(req)
+  const check = verifyMediaFile(
+    fileName,
+    String(req.query.t || ''),
+    String(req.query.e || ''),
+    sessionUser?.id || '',
+  )
+  if (!check.ok) {
+    const message =
+      check.reason === 'expired' ? '音频链接已过期，刷新页面重新获取' : '音频链接无效，请从练习页打开'
+    res.status(403).json({ error: { code: 'MEDIA_TOKEN_INVALID', message } })
     return
   }
   const fullPath = path.resolve(AUDIO_DIR, fileName)
@@ -111,8 +138,17 @@ if (fs.existsSync(path.join(dist, 'index.html'))) {
 
 app.use(errorHandler)
 
-const server = app.listen(PORT, '127.0.0.1', () => {
+const server = app.listen(PORT, HOST, () => {
   console.log(`[api] http://localhost:${PORT}`)
+  if (HOST === '0.0.0.0') {
+    const lan: string[] = []
+    for (const info of Object.values(os.networkInterfaces()).flat()) {
+      if (!info || info.family !== 'IPv4' || info.internal) continue
+      lan.push(`http://${info.address}:${PORT}`)
+    }
+    console.log(`[api] 局域网访问：${lan.length ? lan.join('  ') : '没找到内网地址'}`)
+    console.log('[api] 手机与电脑需同一个 Wi-Fi；iOS 上「添加到主屏幕」后即可全屏打开。')
+  }
   if (!fs.existsSync(AUDIO_DIR)) {
     console.warn(`[api] 听力音频目录不存在：${AUDIO_DIR}（听力小节会 404，可用 AUDIO_DIR 指定）`)
   }

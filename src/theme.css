@@ -1,0 +1,198 @@
+/*
+ * 夜间主题：只放「换皮」用的覆写。
+ * 单独成文件是因为它以前寄居在 styles-practice.css ——
+ * 一个叫「做题」的文件承担全站主题，下一个人改样式时一定会找错地方。
+ * 在 main.tsx 里最后加载，同特异度下由它说了算。
+ */
+
+html[data-theme='night'] {
+  color-scheme: dark;
+  --paper: #1d1a17;
+  --paper-raised: #28231e;
+  --paper-deep: #322c25;
+  --ink: #e6ddce;
+  --ink-soft: #b7ab9c;
+  --ink-faint: #aca091; /* 夜间纸色 6.76:1，最浅的叠加底也有 4.70:1 */
+  --line: #443b32;
+  --line-strong: #5c5043;
+  --vermilion: #d36b52;
+  --vermilion-deep: #e59a84;
+  --accent-text: #e59a84; /* 夜间朱砂小字：深底 7.4:1 */
+  --vermilion-wash: rgba(211, 107, 82, 0.11);
+  --amber: #d2a04c;
+  --amber-wash: rgba(210, 160, 76, 0.12);
+  --success: #92ad97;
+  --success-wash: rgba(146, 173, 151, 0.09);
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.16), 0 16px 36px rgba(0, 0, 0, 0.14);
+}
+
+html[data-theme='night'] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(900px 540px at 4% -10%, rgba(211, 107, 82, 0.045), transparent 62%),
+    radial-gradient(800px 480px at 100% 0%, rgba(210, 160, 76, 0.04), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 32px);
+}
+
+/* 夜间的 --vermilion 是浅红，当按钮底色配浅字只有 3.3:1；危险按钮改用深红底，语义不变。 */
+html[data-theme='night'] .btn-danger {
+  background: #a4432f;
+  border-color: #a4432f;
+}
+
+html[data-theme='night'] .btn-danger:hover {
+  background: #b5503a;
+}
+
+html[data-theme='night'] .site-header {
+  background: rgba(29, 26, 23, 0.94);
+}
+
+html[data-theme='night'] .mobile-nav {
+  background: rgba(40, 35, 30, 0.97);
+}
+
+html[data-theme='night'] .account-chip {
+  background: rgba(255, 250, 240, 0.045);
+}
+
+html[data-theme='night'] .option-row,
+html[data-theme='night'] .quick-link,
+html[data-theme='night'] .paper-note,
+html[data-theme='night'] .paragraph-translation,
+html[data-theme='night'] .reference-translation,
+html[data-theme='night'] .translation-source,
+html[data-theme='night'] .example-line,
+html[data-theme='night'] .notebook-context,
+html[data-theme='night'] .lookup-context,
+html[data-theme='night'] .bank-item,
+html[data-theme='night'] .spell-slot,
+html[data-theme='night'] .quadrant-card,
+html[data-theme='night'] .chart-empty,
+html[data-theme='night'] .search-field input,
+html[data-theme='night'] .paper-stamp,
+html[data-theme='night'] .segmented,
+html[data-theme='night'] .explanation-panel,
+html[data-theme='night'] .explain-block blockquote,
+html[data-theme='night'] .question-tip,
+html[data-theme='night'] .key-word-chip {
+  background-color: rgba(255, 250, 240, 0.04);
+}
+
+html[data-theme='night'] .key-word-chip.added {
+  background: var(--success-wash);
+}
+
+html[data-theme='night'] .skeleton-line {
+  background: linear-gradient(90deg, var(--paper-deep), var(--line), var(--paper-deep));
+}
+
+html[data-theme='night'] .option-row:hover {
+  background: rgba(255, 250, 240, 0.065);
+}
+
+html[data-theme='night'] .week-bars {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 calc(50% - 1px),
+    rgba(255, 255, 255, 0.07) calc(50% - 1px) 50%
+  );
+}
+
+html[data-theme='night'] .subjective-editor {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(255, 255, 255, 0.055) 31px 32px), var(--paper);
+}
+
+html[data-theme='night'] .btn-primary {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #1b1712;
+}
+
+html[data-theme='night'] .btn-primary:hover {
+  background: #ddad60;
+  border-color: #ddad60;
+}
+
+html[data-theme='night'] .section-tab.active {
+  background: rgba(210, 160, 76, 0.16);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+
+html[data-theme='night'] .section-tab.active small {
+  color: var(--ink-soft);
+}
+
+html[data-theme='night'] .segmented a.active,
+html[data-theme='night'] .login-tabs button.active,
+html[data-theme='night'] .mobile-submit,
+html[data-theme='night'] .question-dot.answered {
+  border-color: var(--amber);
+  background: var(--amber);
+  color: #1b1712;
+}
+
+html[data-theme='night'] .question-dot.current {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+html[data-theme='night'] .tag-warm,
+html[data-theme='night'] .active-toggle,
+html[data-theme='night'] .uncertain-chip.active,
+html[data-theme='night'] .blank-uncertain.active,
+html[data-theme='night'] .blank-uncertain-flag,
+html[data-theme='night'] .group-chip.active {
+  color: #dcb061;
+}
+
+html[data-theme='night'] .question-dot.uncertain {
+  color: #dcb061;
+}
+
+html[data-theme='night'] .mastery-badge {
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+
+html[data-theme='night'] .mastery-badge.box-5 {
+  color: var(--success);
+}
+
+html[data-theme='night'] .brand-seal {
+  color: #1b1712;
+}
+
+html[data-theme='night'] .lookup-panel {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme='night'] .toast {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme='night'] .chart-empty {
+  border-color: var(--line-strong);
+}
+
+html[data-theme='night'] .paper-stamp {
+  border-color: var(--line);
+}
+
+html[data-theme='night'] .mastery-track,
+html[data-theme='night'] .mini-progress,
+html[data-theme='night'] .session-progress,
+html[data-theme='night'] .progress-line {
+  background: var(--paper-deep);
+}
+
+html[data-theme='night'] .tag-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+html[data-theme='night'] .subjective-result blockquote {
+  background: rgba(255, 250, 240, 0.04);
+}

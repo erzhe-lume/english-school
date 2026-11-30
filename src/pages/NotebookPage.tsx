@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
-import { dueLabel, masteryLabel } from '../lib/format'
+import { dueLabel, masteryBucket, masteryLabel } from '../lib/format'
 import { useToast } from '../toast'
 import type { NotebookItem } from '../../shared/types'
 import { EmptyState, ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
@@ -127,7 +127,7 @@ export function NotebookPage() {
                 </blockquote>
 
                 <div className="notebook-meta">
-                  <span className={`mastery-badge box-${item.box}`}>{masteryLabel(item.box)}</span>
+                  <span className={`mastery-badge box-${masteryBucket(item.box)}`}>{masteryLabel(item.box)}</span>
                   <span className="muted small">{dueLabel(item.dueAt)}复习</span>
                   {item.sourcePaperTitle ? (
                     <span className="notebook-source">

@@ -1,9 +1,7 @@
 import './env'
-import { db, ensureSchema, ensureSeed, ensureVocab } from './db'
+import { bootstrap, db } from './db'
 
-ensureSchema()
-ensureSeed()
-ensureVocab()
+bootstrap()
 
 const counts = {
   words: (db.prepare('SELECT COUNT(*) AS n FROM words').get() as { n: number }).n,

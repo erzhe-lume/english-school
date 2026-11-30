@@ -27,6 +27,7 @@ const keep = args.includes('--keep')
 
 const results = []
 let failures = 0
+let skipped = 0
 
 function check(name, ok, detail = '') {
   results.push({ name, ok, detail })
@@ -38,6 +39,11 @@ function check(name, ok, detail = '') {
   }
 }
 
+/** 没跑成（例如环境不满足），单独记为跳过，不算通过。 */
+function note(name, detail) {
+  skipped += 1
+  console.log(`  skip ${name} — ${detail}`)
+}
 
 function findBrowser() {
   if (process.env.E2E_BROWSER && fs.existsSync(process.env.E2E_BROWSER)) return process.env.E2E_BROWSER
@@ -54,7 +60,12 @@ function findBrowser() {
             '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
             '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
           ]
-        : ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/microsoft-edge']
+        : [
+            '/usr/bin/google-chrome',
+            '/usr/bin/chromium',
+            '/usr/bin/chromium-browser',
+            '/usr/bin/microsoft-edge',
+          ]
   return candidates.find((item) => fs.existsSync(item)) || ''
 }
 
@@ -77,29 +88,25 @@ async function waitForHealth(base, timeoutMs = 40_000) {
 }
 
 async function bootServer() {
-  if (baseArg) return { base: baseArg.replace(/\/$/, ''), stop: async () => {} }
+  if (baseArg) return { base: baseArg.replace(/\/$/, ''), dbPath: '', stop: async () => {} }
   const port = pickPort()
   const dbPath = path.join(ROOT, `.tmp/e2e-${process.pid}.db`)
   for (const suffix of ['', '-wal', '-shm']) {
     fs.rmSync(`${dbPath}${suffix}`, { force: true })
   }
-  const child = spawn(
-    process.platform === 'win32' ? 'npx.cmd' : 'npx',
-    ['tsx', 'server/index.ts'],
-    {
-      cwd: ROOT,
-      shell: process.platform === 'win32',
-      stdio: ['ignore', 'pipe', 'pipe'],
-      env: {
-        ...process.env,
-        PORT: String(port),
-        DB_PATH: dbPath,
-        JWT_SECRET: 'e2e-secret',
-        AUDIO_DIR: path.join(ROOT, 'data/audio'),
-        NODE_ENV: 'production',
-      },
+  const child = spawn(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['tsx', 'server/index.ts'], {
+    cwd: ROOT,
+    shell: process.platform === 'win32',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: {
+      ...process.env,
+      PORT: String(port),
+      DB_PATH: dbPath,
+      JWT_SECRET: 'e2e-secret',
+      AUDIO_DIR: path.join(ROOT, 'data/audio'),
+      NODE_ENV: 'production',
     },
-  )
+  })
   let log = ''
   child.stdout.on('data', (chunk) => {
     log += chunk.toString()
@@ -115,6 +122,7 @@ async function bootServer() {
   }
   return {
     base,
+    dbPath,
     stop: async () => {
       // Windows 上 spawn(shell:true) 的 pid 是 cmd，真正的 node 是孙子进程：
       // 直接 kill 会留下持锁的 sqlite 句柄，删库时报 EBUSY。
@@ -158,7 +166,7 @@ async function clickByText(page, selector, text) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-async function run(browser, base) {
+async function run(browser, base, dbPath) {
   const page = await browser.newPage()
   await page.setViewport({ width: 1280, height: 900 })
   const consoleErrors = []
@@ -198,6 +206,33 @@ async function run(browser, base) {
   const wordText = await page.$eval('.study-head', (el) => (el.textContent || '').trim()).catch(() => '')
   check('会话页出现待学单词', wordText.length > 0, wordText.slice(0, 40))
 
+  console.log('\n[2b] 题库：卡片 / 行视图可切换且记住选择')
+  await page.goto(`${base}/papers?scope=reading`, { waitUntil: 'networkidle2' })
+  await page.waitForSelector('.papers-panel', { timeout: 20_000 })
+  const cardCount = await page.$$eval('.paper-card', (nodes) => nodes.length).catch(() => 0)
+  check('默认卡片视图有卡片', cardCount > 0, `卡片 ${cardCount}`)
+  const rowSwitch = await clickByText(page, '.view-switch-btn', '行视图')
+  check('能切到行视图', rowSwitch)
+  await page.waitForSelector('.paper-row', { timeout: 10_000 })
+  const rowInfo = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('.paper-row')]
+    const first = rows[0]
+    return {
+      count: rows.length,
+      height: first ? Math.round(first.getBoundingClientRect().height) : 0,
+      hasScore: rows.some((row) => Boolean(row.querySelector('.paper-row-stat'))),
+    }
+  })
+  check('行视图渲染出卷面行', rowInfo.count > 0, `行 ${rowInfo.count}`)
+  check('行高比卡片紧凑', rowInfo.height > 0 && rowInfo.height < 120, `行高 ${rowInfo.height}px`)
+  check('每行带上次成绩栏', rowInfo.hasScore)
+  await page.reload({ waitUntil: 'networkidle2' })
+  await page.waitForSelector('.papers-panel', { timeout: 20_000 })
+  const persistedRows = await page.$$eval('.paper-row', (nodes) => nodes.length).catch(() => 0)
+  check('刷新后仍是行视图', persistedRows > 0, `行 ${persistedRows}`)
+  await clickByText(page, '.view-switch-btn', '卡片')
+  await new Promise((resolve) => setTimeout(resolve, 200))
+
   console.log('\n[3] 作答页：选项与写作草稿经刷新仍在')
   const attemptId = await page.evaluate(async () => {
     const res = await fetch('/api/attempts', {
@@ -232,7 +267,7 @@ async function run(browser, base) {
   const switched = await clickByText(page, '.section-tab', 'Passage')
   check('能切到阅读小节', switched)
   await page.waitForSelector('.option-row', { timeout: 15_000 })
-  await page.click('.option-row')
+  await page.click('.option-row .option-letter')
   const chosen = await page.$eval('.option-row', (el) => el.getAttribute('aria-checked'))
   check('点击后选项变为选中', chosen === 'true', `aria-checked=${chosen}`)
   await sleep(900)
@@ -299,7 +334,9 @@ async function run(browser, base) {
     await clickByText(page, '.section-tab', '写作')
     await page.waitForSelector('.subjective-editor', { timeout: 15_000 })
     await page.click('.subjective-editor')
-    await page.keyboard.type('A book I would recommend to my classmates is The Silk Roads, for it explains how trade shaped the modern world.')
+    await page.keyboard.type(
+      'A book I would recommend to my classmates is The Silk Roads, for it explains how trade shaped the modern world.',
+    )
     await sleep(900)
     await clickByText(page, 'button', '提交作文')
     await sleep(500)
@@ -315,7 +352,9 @@ async function run(browser, base) {
     await clickByText(page, '.section-tab', '翻译')
     await page.waitForSelector('.subjective-editor', { timeout: 15_000 })
     await page.click('.subjective-editor')
-    await page.keyboard.type('There was once a peasant who was unhappy about the slow growth of his seedlings.')
+    await page.keyboard.type(
+      'There was once a peasant who was unhappy about the slow growth of his seedlings.',
+    )
     await sleep(900)
     await clickByText(page, 'button', '提交翻译')
     await sleep(500)
@@ -329,9 +368,179 @@ async function run(browser, base) {
     check('四级翻译提交后出现参考译文卡片', cet4Reference > 300, `card 字符数=${cet4Reference}`)
   }
 
-  console.log('\n[6] 移动端宽度')
+  console.log('\n[5c] 阅读：选项可查词、可选看逐词词义、段译只在提交后')
+  const readingAttemptId = await page.evaluate(async () => {
+    const res = await fetch('/api/attempts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ paperId: 'cet6-2024-06-set-01', scope: 'reading' }),
+    })
+    const data = await res.json()
+    return data.attemptId
+  })
+  check('创建阅读作答', Boolean(readingAttemptId), String(readingAttemptId || ''))
+  if (readingAttemptId) {
+    await page.goto(`${base}/practice/${readingAttemptId}`, { waitUntil: 'networkidle2' })
+    await page.waitForSelector('.section-tabs', { timeout: 20_000 })
+    const readingTabs = await page.$$('.section-tab')
+    await readingTabs[readingTabs.length - 2].click()
+    await page.waitForSelector('.option-row', { timeout: 15_000 })
+    const preState = await page.evaluate(() => ({
+      words: document.querySelectorAll('.option-text .word-token').length,
+      glossButtons: document.querySelectorAll('.option-gloss-toggle').length,
+      zh: document.querySelectorAll('.paragraph-translation').length,
+      note: document.querySelector('.passage-head-tools .micro-note')?.textContent?.trim() || '',
+    }))
+    check('选项里的英文单词都是可点目标', preState.words > 0, `word-token=${preState.words}`)
+    check('每个选项都有「词义」按钮', preState.glossButtons > 0, `gloss=${preState.glossButtons}`)
+    check('未提交时不渲染段落译文', preState.zh === 0, `zh 块=${preState.zh}`)
+    check('未提交时提示「提交本节后才能看段译」', preState.note.includes('提交本节后'), preState.note)
+
+    await page.click('.option-text .word-token')
+    await page.waitForSelector('.lookup-panel', { timeout: 10_000 })
+    const lookupText = await page.evaluate(() =>
+      (document.querySelector('.lookup-panel')?.textContent || '').trim(),
+    )
+    check('点选项里的单词弹出查词卡', lookupText.length > 10, `文本长度=${lookupText.length}`)
+    const stillUnpicked = await page.$$eval('.option-row', (nodes) =>
+      nodes.every((node) => node.getAttribute('aria-checked') !== 'true'),
+    )
+    check('点单词只查词、不会误选这个选项', stillUnpicked)
+    await page.keyboard.press('Escape')
+    await sleep(300)
+
+    await page.click('.option-gloss-toggle')
+    await page.waitForFunction(
+      () =>
+        document.querySelectorAll('.option-gloss-list li').length > 0 ||
+        document.querySelector('.option-gloss-hint.error'),
+      { timeout: 10_000 },
+    )
+    const glossCount = await page.evaluate(() => document.querySelectorAll('.option-gloss-list li').length)
+    check('「词义」列出逐词中文', glossCount > 0, `词条=${glossCount}`)
+
+    await clickByText(page, 'button', '提交本节')
+    await sleep(500)
+    await clickByText(page, 'button', '确认提交')
+    await sleep(2000)
+    const postState = await page.evaluate(() => ({
+      zh: document.querySelectorAll('.paragraph-translation').length,
+      toggle: document.querySelector('.passage-head-tools .btn')?.textContent?.trim() || '',
+    }))
+    check('提交后段落译文自动出现', postState.zh > 0, `zh 块=${postState.zh}`)
+    check('提交后出现段译开关', postState.toggle.includes('段译'), postState.toggle)
+  }
+
+  console.log('\n[5b] 拼写：带连字符 / 空格的词能敲完')
+  if (dbPath && fs.existsSync(dbPath)) {
+    const Database = (await import('better-sqlite3')).default
+    const db = new Database(dbPath)
+    db.pragma('busy_timeout = 5000')
+    const keepOnly = (headword) => {
+      const row = db.prepare('SELECT id FROM words WHERE headword = ?').get(headword)
+      if (!row) return false
+      db.prepare("DELETE FROM wordbook_membership WHERE book_id = 'cet6-core1500'").run()
+      db.prepare(
+        "INSERT INTO wordbook_membership (book_id, word_id, position) VALUES ('cet6-core1500', ?, 0)",
+      ).run(row.id)
+      db.prepare('DELETE FROM word_reviews').run()
+      return true
+    }
+    const readFilled = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('.spell-slot')]
+          .map((node) => (node.textContent || '').trim())
+          .join('')
+          .replace(/·/g, ''),
+      )
+    const hasDone = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('button')].some((node) =>
+          /下一个|完成本轮/.test(node.textContent || ''),
+        ),
+      )
+
+    if (keepOnly('up-to-date')) {
+      await page.goto(`${base}/words/session?deck=all&mode=spell&book=cet6-core1500`, {
+        waitUntil: 'networkidle2',
+      })
+      await page.waitForSelector('.spell-slots', { timeout: 20_000 })
+      await page.evaluate(() => {
+        const input = document.querySelector('input.spell-capture')
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set
+        setter.call(input, 'upt')
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+      await sleep(500)
+      check('连字符位自动补上', (await readFilled()) === 'up-t-', `槽位=${await readFilled()}`)
+
+      // 输入法合成中间态只是候选，不能推进槽位；提交之后才算。
+      await page.evaluate(() => {
+        const input = document.querySelector('input.spell-capture')
+        input.focus()
+        input.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
+        input.value = 'o'
+        input.dispatchEvent(new InputEvent('input', { bubbles: true, isComposing: true, data: 'o' }))
+      })
+      await sleep(300)
+      const duringCompose = await readFilled()
+      check('输入法合成中不误吃字母', duringCompose === 'up-t-', `槽位=${duringCompose}`)
+      await page.evaluate(() => {
+        const input = document.querySelector('input.spell-capture')
+        input.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: 'o' }))
+      })
+      await sleep(300)
+      const afterCompose = await readFilled()
+      check('输入法提交后字母生效', afterCompose === 'up-to-', `槽位=${afterCompose}`)
+
+      // 键声：数一下 AudioContext 真的被调起来多少次（回归：有一版逐字输入静音了）。
+      await page.evaluate(() => {
+        const proto = window.AudioContext.prototype
+        const original = proto.createOscillator
+        window.__osc = 0
+        proto.createOscillator = function patched(...args) {
+          window.__osc += 1
+          return original.apply(this, args)
+        }
+      })
+      await page.focus('input.spell-capture')
+      for (const char of 'date') {
+        await page.keyboard.type(char)
+        await sleep(80)
+      }
+      await sleep(900)
+      const osc = await page.evaluate(() => window.__osc || 0)
+      check('逐字输入有键声', osc >= 3, `振荡器=${osc}`)
+      check('带连字符的词能敲完', await hasDone())
+    } else {
+      note('带连字符的词能敲完', '临时库里没有 up-to-date')
+    }
+
+    if (keepOnly('dispose of')) {
+      await page.goto(`${base}/words/session?deck=all&mode=spell&book=cet6-core1500`, {
+        waitUntil: 'networkidle2',
+      })
+      await page.waitForSelector('.spell-slots', { timeout: 20_000 })
+      await page.focus('input.spell-capture')
+      for (const char of 'disposeof') {
+        await page.keyboard.type(char)
+        await sleep(60)
+      }
+      await sleep(900)
+      check('带空格的词能敲完', await hasDone())
+    } else {
+      note('带空格的词能敲完', '临时库里没有 dispose of')
+    }
+    db.close()
+  } else {
+    note('拼写连字符/空格', '没有临时库（--base 模式跳过）')
+  }
+
+  console.log('\n[6] 移动端 390 宽度')
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true })
-  for (const route of ['/papers', '/words', '/stats']) {
+  const mobileRoutes = ['/papers', '/words', '/stats', '/settings', '/login']
+  if (attemptId) mobileRoutes.push(`/practice/${attemptId}`, `/result/${attemptId}`)
+  for (const route of mobileRoutes) {
     await page.goto(`${base}${route}`, { waitUntil: 'networkidle2' })
     await page.waitForSelector('.page', { timeout: 15_000 })
     const metrics = await page.evaluate(() => ({
@@ -342,8 +551,34 @@ async function run(browser, base) {
       })(),
     }))
     check(`${route} 无横向溢出`, metrics.overflow <= 1, `overflow=${metrics.overflow}px`)
-    check(`${route} 显示底部导航`, metrics.mobileNav)
+    // 作答页刻意收起普通导航（练习条优先），不要求底部导航可见
+    if (!route.startsWith('/practice')) check(`${route} 显示底部导航`, metrics.mobileNav)
   }
+
+  // 行视图是这一轮新增的流程：窄屏下筛选片、视图切换都要够大，行也要撑得住
+  await page.goto(`${base}/papers`, { waitUntil: 'networkidle2' })
+  await page.waitForSelector('.page', { timeout: 15_000 })
+  const mobileRow = await page.evaluate(async () => {
+    const buttons = [...document.querySelectorAll('.view-switch-btn')]
+    const rowBtn = buttons.find((node) => (node.textContent || '').includes('行视图'))
+    if (!rowBtn) return { clicked: false, rows: 0, chipH: 0, switchH: 0, rowH: 0, overflow: 0 }
+    rowBtn.click()
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    const rect = (node) => (node ? Math.round(node.getBoundingClientRect().height) : 0)
+    return {
+      clicked: true,
+      rows: document.querySelectorAll('.paper-row').length,
+      chipH: rect(document.querySelector('.filter-chip')),
+      switchH: rect(document.querySelector('.view-switch-btn')),
+      rowH: rect(document.querySelector('.paper-row')),
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+    }
+  })
+  check('手机端能切到行视图', mobileRow.clicked && mobileRow.rows > 0, `行数=${mobileRow.rows}`)
+  check('手机端筛选片高度不小于 40px', mobileRow.chipH >= 40, `高=${mobileRow.chipH}px`)
+  check('手机端视图切换高度不小于 40px', mobileRow.switchH >= 40, `高=${mobileRow.switchH}px`)
+  check('手机端行视图无横向溢出', mobileRow.overflow <= 1, `overflow=${mobileRow.overflow}px`)
+  check('手机端行高不超过 140px', mobileRow.rows > 0 && mobileRow.rowH <= 140, `行高=${mobileRow.rowH}px`)
 
   check('运行期间无 401 请求', unauthorized.length === 0, unauthorized.slice(0, 5).join(' | '))
   check('运行期间无失败请求', badRequests.length === 0, badRequests.slice(0, 5).join(' | '))
@@ -372,7 +607,7 @@ async function main() {
     defaultViewport: { width: 1280, height: 900 },
   })
   try {
-    await run(browser, server.base)
+    await run(browser, server.base, server.dbPath)
   } catch (error) {
     failures += 1
     console.error('\nE2E 中断：', error instanceof Error ? error.message : error)
@@ -381,7 +616,8 @@ async function main() {
     await server.stop()
   }
   const total = results.length
-  console.log(`\n端到端：${total - failures}/${total} 通过`)
+  const skippedNote = skipped ? `（跳过 ${skipped} 条）` : ''
+  console.log(`\n端到端：${total - failures}/${total} 通过${skippedNote}`)
   if (failures) {
     console.log('失败项：')
     for (const item of results.filter((entry) => !entry.ok)) {
@@ -392,4 +628,3 @@ async function main() {
 }
 
 await main()
-
