@@ -4,7 +4,7 @@ import { api } from '../api'
 import type { WordSessionQuota } from '../api'
 import { useToast } from '../toast'
 import { useAsync } from '../lib/useAsync'
-import { speak, speechAvailable } from '../lib/speech'
+import { speakOrPlay, speechAvailable, stopSpeaking } from '../lib/speech'
 import { playKeySound, primeSound } from '../lib/sound'
 import { readSetting, writeSetting } from '../lib/storage'
 import { backspace, hintLetter, typeLetter, typeText } from '../lib/spell'
@@ -49,7 +49,7 @@ function ExampleLine({
       className="example-speak"
       title="朗读这个例句"
       aria-label="朗读这个例句"
-      onClick={() => speak(example.replace(regex, word))}
+      onClick={() => void speakOrPlay(example.replace(regex, word))}
     >
       听例句
     </button>
@@ -228,7 +228,7 @@ export function WordSessionPage() {
   useEffect(() => {
     if (!soundOn || mode !== 'recall' || !current) return
     const timer = window.setTimeout(() => {
-      if (speechAvailable()) speak(current.headword)
+      if (speechAvailable()) void speakOrPlay(current.headword)
     }, 260)
     return () => window.clearTimeout(timer)
     // 播报只需要在换词时触发：依赖 id 而不是整个 current 对象
@@ -243,7 +243,7 @@ export function WordSessionPage() {
         primeSound()
         playKeySound('key')
       } else if (speechAvailable()) {
-        window.speechSynthesis.cancel()
+        stopSpeaking()
       }
       return next
     })
@@ -277,7 +277,7 @@ export function WordSessionPage() {
         completeWord(result)
       } else if (event.key.toLowerCase() === 'r') {
         event.preventDefault()
-        if (speechAvailable()) speak(current.headword)
+        if (speechAvailable()) void speakOrPlay(current.headword)
         else show('当前浏览器没有可用的语音合成', 'error')
       } else if (event.key.toLowerCase() === 's') {
         event.preventDefault()
@@ -310,7 +310,7 @@ export function WordSessionPage() {
       if (soundOn) {
         playKeySound('done')
         window.setTimeout(() => {
-          if (speechAvailable()) speak(current.headword)
+          if (speechAvailable()) void speakOrPlay(current.headword)
         }, 160)
       }
       if (mode === 'spell') window.setTimeout(() => focusSpellInput(), 0)
@@ -465,7 +465,7 @@ export function WordSessionPage() {
     if (event.nativeEvent.isComposing || composing.current) return
     if (event.altKey && event.key.toLowerCase() === 'r') {
       event.preventDefault()
-      if (completed && speechAvailable()) speak(current?.headword || '')
+      if (completed && speechAvailable()) void speakOrPlay(current?.headword || '')
       else show('拼出单词后再听发音，发音会当成提示', 'info')
       return
     }
