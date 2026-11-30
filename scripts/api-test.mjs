@@ -1389,6 +1389,53 @@ async function run(base) {
     Number(merged.merged?.attempts || 0) >= 1,
     merged.merged?.attempts,
   )
+
+  // 历史记录的两条聚合以前是无条件全表 GROUP BY：谁的提交都算进来。值本身没错
+  // （按 attempt_id 取值），但每次打开今日页都要扫全库。断言的是「值只来自本人」，
+  // 顺带守住「以后改回全表也不会出现串号」。
+  group('18. 历史记录只统计本人')
+  const scopeSavedCookie = cookie
+  const scopeBoot = await fetch(`${base}/auth/guest`, { method: 'POST' })
+  const scopeCookie = (scopeBoot.headers.get('set-cookie') || '').split(';')[0]
+  const scopePapers = await request(base, '/papers?scope=full')
+  const scopePaper = (scopePapers.body?.items || [])[0]
+  const scopeAttempt = await (
+    await fetch(`${base}/attempts`, {
+      method: 'POST',
+      headers: { cookie: scopeCookie, 'content-type': 'application/json' },
+      body: JSON.stringify({ paperId: scopePaper?.id, scope: 'reading' }),
+    })
+  ).json()
+  check('另一个游客也能建作答', Boolean(scopeAttempt.attemptId), scopeAttempt.attemptId)
+  const scopeDetail = await (
+    await fetch(`${base}/attempts/${scopeAttempt.attemptId}`, { headers: { cookie: scopeCookie } })
+  ).json()
+  const scopeTarget = (scopeDetail.attempt?.sections || []).find(
+    (item) => !item.submitted && (item.questions || []).length > 0,
+  )
+  if (scopeTarget) {
+    const scopeSubmit = await fetch(
+      `${base}/attempts/${scopeAttempt.attemptId}/sections/${encodeURIComponent(scopeTarget.id)}/submit`,
+      { method: 'POST', headers: { cookie: scopeCookie, 'content-type': 'application/json' }, body: '{}' },
+    )
+    eq('另一个游客提交一节', scopeSubmit.status, 200)
+  } else {
+    note('另一个游客没有可提交的小节', '跳过交叉污染断言')
+  }
+
+  cookie = scopeSavedCookie
+  const scopeMine = await request(base, '/attempts')
+  const scopeFirst = (scopeMine.body?.items || [])[0]
+  check('本人历史记录不为空', Boolean(scopeFirst), scopeMine.body?.items?.length)
+  if (scopeFirst) {
+    const scopeMineDetail = await request(base, `/attempts/${scopeFirst.id}`)
+    const scopeMineSubmitted = (scopeMineDetail.body?.attempt?.sections || []).filter((item) => item.submitted).length
+    eq('submittedSections 只统计本人已提交的小节', scopeFirst.submittedSections, scopeMineSubmitted)
+    const consistent = (scopeMine.body?.items || []).every(
+      (item) => item.sectionCount === null || item.submittedSections <= item.sectionCount,
+    )
+    check('已提交小节数不超过总小节数', consistent, JSON.stringify(scopeFirst.sectionCount))
+  }
 }
 
 /* ------------------------------------------------------------------ 主流程 */

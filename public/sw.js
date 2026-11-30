@@ -5,7 +5,14 @@
  * 作答数据安全得多（缓存了答案就等于把「服务器说了算」变成了「浏览器说了算」）。
  */
 const VERSION = 'es-shell-v1'
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon.svg']
+const SHELL = [
+  '/',
+  '/index.html',
+  '/theme-init.js',
+  '/manifest.webmanifest',
+  '/icons/icon-192.png',
+  '/icons/icon.svg',
+]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

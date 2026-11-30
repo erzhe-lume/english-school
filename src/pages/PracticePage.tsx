@@ -15,6 +15,7 @@ import { translationCoverage, translationHint } from '../lib/translationState'
 import { SubjectiveWorkspace } from '../components/practice/SubjectiveWorkspace'
 import { countWords, useResponseAutosave } from '../components/practice/useResponseAutosave'
 import { useAttemptLoader } from '../components/practice/useAttemptLoader'
+import { useSectionSubmit } from '../components/practice/useSectionSubmit'
 import { useAnswerSaver } from '../components/practice/useAnswerSaver'
 import { PracticeTimer } from '../components/practice/PracticeTimer'
 import { ReadingScaleControl } from '../components/practice/ReadingScaleControl'
@@ -61,9 +62,6 @@ export function PracticePage() {
   const { attempt, setAttempt, loading, error, reload } = useAttemptLoader(attemptId)
   const [activeSectionIndex, setActiveSectionIndex] = useState(0)
   const [questionIndex, setQuestionIndex] = useState(0)
-  const [submitOpen, setSubmitOpen] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [submitError, setSubmitError] = useState<string | null>(null)
   const [showTranslation, setShowTranslation] = useState(false)
   // 段落译文只在提交后可见。依赖必须从 attempt 里派生：section 在 early return 之后才算得出来，
   // 把 effect 放到那儿会让两次渲染的 hook 数量不一致（React 会直接报 hooks 顺序错误）。
@@ -285,40 +283,15 @@ export function PracticePage() {
     markSaved()
   }
 
-  const openSubmit = () => {
-    if (!section || section.submitted) return
-    setSubmitError(null)
-    setSubmitOpen(true)
-  }
-
-  const submitSection = async () => {
-    if (!attempt || !section) return
-    setSubmitting(true)
-    setSubmitError(null)
-    try {
-      if (section.type === 'writing' || section.type === 'translation') {
-        await flushResponse()
-      } else {
-        await flushSection(section)
-      }
-      await api.attempts.submitSection(attempt.id, section.id)
-      const refreshed = await api.attempts.get(attempt.id)
-      setAttempt(refreshed.attempt)
-      setSubmitOpen(false)
-      markSaved()
-      setMobileTab('question')
-      show(
-        section.type === 'writing' || section.type === 'translation'
-          ? '本节已保存并锁定'
-          : '本节已提交，答案与不确定标记已锁定',
-        'success',
-      )
-    } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : '提交失败')
-    } finally {
-      setSubmitting(false)
-    }
-  }
+  const { submitOpen, submitting, submitError, openSubmit, closeSubmit, submitSection } = useSectionSubmit({
+    attempt,
+    section,
+    flushSection,
+    flushResponse,
+    onAttempt: setAttempt,
+    onSaved: markSaved,
+    notify: show,
+  })
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -1101,10 +1074,10 @@ export function PracticePage() {
       <Modal
         open={submitOpen}
         title={isSubjective ? (section.type === 'writing' ? '提交作文？' : '提交翻译？') : '提交本节？'}
-        onClose={() => (submitting ? null : setSubmitOpen(false))}
+        onClose={closeSubmit}
         footer={
           <>
-            <button className="btn btn-ghost" onClick={() => setSubmitOpen(false)} disabled={submitting}>
+            <button className="btn btn-ghost" onClick={closeSubmit} disabled={submitting}>
               再检查一下
             </button>
             <button className="btn btn-primary" onClick={submitSection} disabled={submitting}>

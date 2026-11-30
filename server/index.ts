@@ -54,10 +54,9 @@ const CSP = [
   "default-src 'self'",
   "img-src 'self' data: blob:",
   "media-src 'self'",
-  // index.html 里那段「先按 localStorage 设主题」的引导脚本是内联的，
-  // 禁掉内联会让首屏闪一下白底再变暗，所以这里保留 'unsafe-inline'；
-  // 想收紧就把那段脚本挪成独立文件（届时删掉 'unsafe-inline' 即可）。
-  "script-src 'self' 'unsafe-inline'",
+  // 主题引导脚本已挪到 public/theme-init.js，所以这里不再需要 'unsafe-inline'；
+  // style-src 仍保留它，因为组件里大量用 style={{…}} 写宽度/进度。
+  "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "connect-src 'self'",
   "font-src 'self' data:",

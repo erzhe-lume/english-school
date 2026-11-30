@@ -266,8 +266,8 @@ English/
 ```bash
 npm run typecheck                # tsc -b
 npm run build                    # 类型检查 + 打包
-npm run test:unit                # 39 条纯逻辑单测（评分归一化、710 估分、四象限、SRS 排程、批注几何、格式化、拼写对齐）
-npm test                         # 156 条 API 断言，自己起临时服务 + 临时库，跑完自动清理
+npm run test:unit                # 75 条纯逻辑单测（评分归一化、710 估分边界、四象限、SRS 排程、听力分段、译文对齐、游客合并、批注几何、格式化、拼写）
+npm test                         # 239 条 API 断言，自己起临时服务 + 临时库，跑完自动清理
 npm run test:e2e                 # 58 条真浏览器 E2E（Chrome/Edge headless，跑构建产物）
 npm run check                    # lint + typecheck + test:unit + test（CI 同一条链）
 npm run lint                     # ESLint（flat config，只查会出错的规则）
@@ -308,9 +308,10 @@ npm run reset:password -- --email me@x.com          # 生成随机新密码并�
 - 128 套全部 7 节齐全，126 套 55 题、`cet6-2018-12-set-03` / `cet6-2020-09-set-02` 各 54 题（源答案表就少 1 条，借同场第一套听力与站点缺的陈述句一并按源补齐，不补造）。选词填空与长篇阅读来自两处：真题 PDF 直接抽取（`extract:extras`）+ 在线题库的 Part III 部分（`import:bfb:reading2`）；写作范文与翻译译文同理（`import:bfb:extra`）。卡片上的节数/题数始终反映实际内容。
 - 仍缺的两处都是源里没有：4 套听力原文（`cet6-2016-12-set-01/03`、`cet6-2019-06-set-01/03`，OCR 文本与站点导出均为空）与阅读段译（只有 42/256 节有逐段译文，缺译时前端直说「这套卷子没有提供段落译文」）。
 - 阅读解析覆盖：选词填空与长篇阅读 100% 有解析（2,560 题带逐题解析），仔细阅读 581/1,280（`cet_train_bank.js` 的 639 条精讲对上 470 题同义替换拆解）；四级 2021 年前的仔细阅读仍是 0，源侧没给。
-- 听力逐句时间戳 90/128 套：靠分组音频缓存的时长累加成绝对偏移；另 38 套只有整卷 mp3，没有分组可对，原文退回按段渲染。
-- 听力音频不入库（约 1.74GB，共 128 份：整卷 27 + 分组合成 94 + 公开视频音轨 7），按 `AUDIO_DIR` 流式读取；仓库内 `data/audio/` 默认可用，换机器时改环境变量或按 `inventory.json` 重新下载（`npm run fetch:bfb:audio`）。
+- 听力逐句时间戳 124/128 套（22,315 句）：靠分组音频缓存的时长累加成绝对偏移；另 4 套的原文由 PDF 补出，没有分组音频可对，按标点逐句渲染（不伪造时间码）。
+- 听力音频不入库（约 1.24GB，共 128 份），按 `AUDIO_DIR` 流式读取；clone 后先 `npm run audio:check` 看缺哪些，补齐用 `npm run fetch:bfb:audio`。
 - SQLite 单文件写入，适合单机与小规模并发；公开部署前应先给试卷列表/详情加分页或缓存。
 - 备份导入是「覆盖学习数据」，不是合并；自定义词书、系统词书显示状态与当前词书一并恢复。
-- 工程规范：ESLint 9（flat config）+ Prettier + `.editorconfig` + GitHub Actions，`npm run check` 一条命令跑完 lint → typecheck → 单测 → API 断言。仍没有组件级测试与视觉回归，`PracticePage.tsx`（1369 行）也还没拆分。
-- `index.html` 的主题引导脚本是内联的，所以 CSP 的 `script-src` 保留了 `'unsafe-inline'`；把它挪成独立文件后即可收紧（`server/index.ts` 里有注释）。
+- 游客账号会长期堆积：`npm run clean:guests` 预览、加 `--apply` 真删「创建超过 30 天」的游客（`--days=60` 可调），级联带走作答、生词与笔记，正式账号不碰。上线后建议进 cron。
+- 工程规范：ESLint 9（flat config）+ Prettier + `.editorconfig` + GitHub Actions，`npm run check` 一条命令跑完 lint → CSS 结构门禁 → 契约门禁 → typecheck → 单测 → API 断言。仍没有组件级测试与视觉回归；`PracticePage.tsx` 1115 行，提交流程已抽成 `useSectionSubmit`。
+- 首屏主题引导已外置成 `public/theme-init.js`，CSP 的 `script-src` 是 `'self'`（`style-src` 仍留 `unsafe-inline`，因为组件用 `style={{…}}`）。

@@ -73,13 +73,27 @@ attemptsRouter.get('/', (req, res) => {
     `)
     .all(user.id) as Array<AttemptRow & { paper_title: string }>
   // 「继续上次」需要知道停在哪一节：光有 status 只能告诉用户「没做完」。
+  // 两条聚合都必须限定在本人 / 本页这几套卷上：原来是无条件全表 GROUP BY，
+  // 用户越多、试卷越多，这条 GET /attempts 就越慢，而它每次打开今日页都会跑。
   const submittedRows = db
-    .prepare(`SELECT attempt_id, COUNT(*) AS n FROM attempt_sections GROUP BY attempt_id`)
-    .all() as Array<{ attempt_id: string; n: number }>
+    .prepare(
+      `SELECT s.attempt_id, COUNT(*) AS n
+       FROM attempt_sections s JOIN attempts a ON a.id = s.attempt_id
+       WHERE a.user_id = ?
+       GROUP BY s.attempt_id`,
+    )
+    .all(user.id) as Array<{ attempt_id: string; n: number }>
   const submittedMap = new Map(submittedRows.map((row) => [row.attempt_id, row.n]))
-  const sectionRows = db
-    .prepare(`SELECT paper_id, COUNT(*) AS n FROM sections GROUP BY paper_id`)
-    .all() as Array<{ paper_id: string; n: number }>
+  const paperIds = [...new Set(rows.map((row) => row.paper_id))]
+  const sectionRows = paperIds.length
+    ? (db
+        .prepare(
+          `SELECT paper_id, COUNT(*) AS n FROM sections
+           WHERE paper_id IN (${paperIds.map(() => '?').join(', ')})
+           GROUP BY paper_id`,
+        )
+        .all(...paperIds) as Array<{ paper_id: string; n: number }>)
+    : []
   const sectionMap = new Map(sectionRows.map((row) => [row.paper_id, row.n]))
   const items: AttemptHistoryItem[] = rows.map((row) => ({
     id: row.id,

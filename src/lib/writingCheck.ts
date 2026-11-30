@@ -34,9 +34,40 @@ export interface TranslationPair {
 }
 
 /**
+ * 兜底对齐：按「中文累计字长占比」切英文句子。
+ *
+ * 只保证两件事——中文句子按顺序全部出现、英文句子既不重复也不遗漏；
+ * 具体哪句配哪句是估算，界面上本来就标着「逐句对照，仅供参考」。
+ */
+function proportionPairs(zh: string[], en: string[]): TranslationPair[] {
+  const totalZh = zh.reduce((sum, line) => sum + line.length, 0) || 1
+  const pairs: TranslationPair[] = []
+  let zhDone = 0
+  let enCursor = 0
+  for (let index = 0; index < zh.length; index += 1) {
+    zhDone += zh[index].length
+    const remainingZh = zh.length - index - 1
+    const remainingEn = en.length - enCursor
+    // 后面每个中文句子至少留一句英文，避免前面把英文吃光。
+    const quota = Math.round((en.length * zhDone) / totalZh)
+    const take =
+      index === zh.length - 1 ? remainingEn : Math.min(Math.max(1, quota), Math.max(1, remainingEn - remainingZh))
+    const slice = en.slice(enCursor, enCursor + take)
+    enCursor += slice.length
+    pairs.push({ zh: zh[index], en: slice.join(' ') })
+  }
+  if (enCursor < en.length) {
+    // 最后一步切得保守时可能剩几尾句，并到最后一段，不丢内容。
+    const last = pairs[pairs.length - 1]
+    last.en = `${last.en} ${en.slice(enCursor).join(' ')}`.trim()
+  }
+  return pairs
+}
+
+/**
  * 把中文原文与英文参考译文按句配对。
  * 句数相等直接一一对应；不相等时用长度比例做单调对齐，允许 1:2 / 2:1 合并，
- * 仍然对不上就把剩下的整段挂到最后一句，绝不丢内容。
+ * 句数差超过两倍时 1:2 / 2:1 走不到终点，改按字长比例硬分块，绝不丢内容。
  */
 export function pairTranslation(source: string, reference: string): TranslationPair[] {
   const zh = splitZh(source)
@@ -80,7 +111,7 @@ export function pairTranslation(source: string, reference: string): TranslationP
       }
     }
   }
-  if (best[n][m] === INF) return []
+  if (best[n][m] === INF) return proportionPairs(zh, en)
 
   const pairs: TranslationPair[] = []
   let i = n
