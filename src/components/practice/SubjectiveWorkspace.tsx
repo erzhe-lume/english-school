@@ -71,6 +71,8 @@ export function SubjectiveWorkspace({
   // 用 effect 载入而不是 useState 初始化函数——页面首帧时 section 可能还是上一节的，
   // 初始化函数只会跑一次，换节时会读到旧稿子。
   const [backDrafts, setBackDrafts] = useState<Record<number, string>>({})
+  // 回译默认收起：五个输入框铺在参考译文里太吵，点一下才展开。
+  const [backOpen, setBackOpen] = useState<Record<number, boolean>>({})
   useEffect(() => {
     try {
       const raw = readSetting(`es:back:${section.id}`)
@@ -447,12 +449,15 @@ export function SubjectiveWorkspace({
                       keyPrefix={`ref-${index}`}
                     />
                   </p>
+                  {backOpen[index] || (backDrafts[index] ?? '').trim() ? (
                   <div className="tp-back">
+                    <span className="tp-back-label">回译</span>
                     <input
                       className="tp-back-input"
                       type="text"
                       value={backDrafts[index] ?? ''}
-                      placeholder="不看英文，试着把这句译回去（只比对关键词，不打分）"
+                      aria-label={`回译第 ${index + 1} 句`}
+                      placeholder="不看英文，把这句译回去（只比对关键词，不打分）"
                       onChange={(event) => saveBackDraft(index, event.target.value)}
                     />
                     {(() => {
@@ -469,6 +474,15 @@ export function SubjectiveWorkspace({
                       )
                     })()}
                   </div>
+                  ) : (
+                    <button
+                      type="button"
+                      className="tp-back-open"
+                      onClick={() => setBackOpen((prev) => ({ ...prev, [index]: true }))}
+                    >
+                      回译这句
+                    </button>
+                  )}
                 </li>
               ))}
             </ol>

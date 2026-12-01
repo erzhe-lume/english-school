@@ -1518,7 +1518,40 @@
 }
 
 .tp-back {
-  margin: 2px 0 10px;
+  /* li 是「26px 序号 + 正文」两列网格，回译这一行必须自己跨满两列，
+     否则会被自动排进 26px 的序号列，输入框挤成一个小方块。 */
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 10px;
+  margin: 6px 0 10px;
+  padding-left: 36px;
+}
+
+.tp-back-open {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 2px 0 8px 36px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--sz-115);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.tp-back-open:hover {
+  color: var(--accent-text);
+}
+
+.tp-back-label {
+  font-size: var(--sz-115);
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
 }
 
 .tp-back-input {
@@ -1540,7 +1573,8 @@
 }
 
 .tp-back-result {
-  margin: 4px 0 0;
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
   font-size: var(--sz-125);
   color: var(--ink-soft);
 }
