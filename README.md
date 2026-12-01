@@ -278,6 +278,17 @@ npm run format                   # Prettier 格式化（风格约定见 .prettie
 
 E2E 依赖 `puppeteer-core`（不下载浏览器，用系统已装的 Chrome 或 Edge；可用 `E2E_BROWSER` 指定路径）。它验的是「页面真的能点」：首页渲染、进单词会话、写作草稿刷新后还在、选项选中态刷新后还在、批注画一笔能落盘、390px 窄屏无横向溢出。
 
+## 前端体检
+
+```powershell
+npm run audit:frontend   # 16 路由 × 3 视口：溢出、控制台错误、点按目标、字号、alt、标题层级
+npm run audit:contrast   # 日/夜两套主题 × 7 页，按 WCAG 算对比度
+npm run audit:tap        # 手机九页的点按目标与 Tab 焦点
+npm run audit:motion     # prefers-reduced-motion 与练习页七节横向溢出
+```
+
+四个脚本都需要 `npm run dev` 起着（5180 前端 / 8787 API），报告写到 `.tmp/*-audit.json`，有问题退出码 1。
+
 ## 运维与部署
 
 ```bash

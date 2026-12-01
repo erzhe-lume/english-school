@@ -63,7 +63,12 @@
     "og:image": "node scripts/make-og.mjs",
     "words:audio": "pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/build-word-audio.ps1",
     "deploy:check": "node scripts/preflight.mjs",
-    "start:prod": "node scripts/start-prod.mjs"
+    "start:prod": "node scripts/start-prod.mjs",
+    "audit:frontend": "node scripts/audit-frontend.mjs",
+    "audit:contrast": "node scripts/audit-contrast.mjs",
+    "audit:tap": "node scripts/audit-tap.mjs",
+    "audit:motion": "node scripts/audit-motion.mjs",
+    "audit": "node scripts/audit-frontend.mjs && node scripts/audit-contrast.mjs && node scripts/audit-tap.mjs && node scripts/audit-motion.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

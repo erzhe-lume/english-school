@@ -31,7 +31,12 @@
   }
 
   .app-shell .accent-switch button {
-    min-height: 36px;
+    min-height: 40px;
+  }
+
+  .app-shell .speaker-button {
+    width: 40px;
+    height: 40px;
   }
 
   .app-shell .theme-toggle {
