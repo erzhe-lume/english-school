@@ -174,37 +174,56 @@ export function speak(text: string, accent: Accent = getAccent()): Promise<Speak
 
 /**
  * 播预生成的单词录音。这是手机上的主路：不依赖设备语音包，任何浏览器都能放。
- * 文件不存在或加载失败时 resolve(false)，交给系统合成去兜。
+ *
+ * 延迟的三个来源，逐一消掉：
+ * 1. 每次点击都 `createElement('audio')` + `load()` —— 等于重新走一次网络；
+ * 2. 等 `canplaythrough` 才播 —— 那要整段缓冲完，小文件也要多等几十到几百毫秒；
+ * 3. 首次播放前没有预取 —— 点下去才开始拉文件。
+ * 所以：同一个地址复用同一个 Audio 元素、直接 `play()`（浏览器会边下边播）、
+ * 并在卡片出现时用 `prefetchWordAudio` 把当前词与后两个词先拉进缓存。
  */
-export function playRecordedWord(word: string): Promise<boolean> {
-  const url = wordAudioUrl(word)
-  if (!url || typeof document === 'undefined') return Promise.resolve(false)
-  return new Promise<boolean>((resolve) => {
-    const audio = document.createElement('audio')
+const audioPool = new Map<string, HTMLAudioElement>()
+/** 204（没有录音）的地址记在这里，下次直接走系统合成，不再白等一次失败。 */
+const unavailable = new Set<string>()
+
+function audioFor(url: string): HTMLAudioElement {
+  let audio = audioPool.get(url)
+  if (!audio) {
+    audio = document.createElement('audio')
     audio.preload = 'auto'
     audio.src = url
+    audioPool.set(url, audio)
+  }
+  return audio
+}
 
-    let settled = false
-    const done = (ok: boolean) => {
-      if (settled) return
-      settled = true
-      window.clearTimeout(timer)
-      audio.oncanplaythrough = null
-      audio.onerror = null
-      resolve(ok)
-    }
-    // 本地文件很快；4 秒还没就绪就当它没有
-    const timer = window.setTimeout(() => done(false), 4000)
+/** 预取当前词（和后两个词）的录音；重复调用只会在未加载时触发一次 load。 */
+export function prefetchWordAudio(word: string): void {
+  if (typeof document === 'undefined') return
+  const url = wordAudioUrl(word)
+  if (!url || unavailable.has(url)) return
+  const audio = audioFor(url)
+  if (audio.readyState === 0) audio.load()
+}
 
-    audio.oncanplaythrough = () => {
-      audio
-        .play()
-        .then(() => done(true))
-        .catch(() => done(false))
-    }
-    audio.onerror = () => done(false)
-    audio.load()
-  })
+export async function playRecordedWord(word: string): Promise<boolean> {
+  if (typeof document === 'undefined') return false
+  const url = wordAudioUrl(word)
+  if (!url || unavailable.has(url)) return false
+  const audio = audioFor(url)
+  try {
+    // 连点两次时从头播，而不是「已经在播就不响」
+    audio.currentTime = 0
+  } catch {
+    // 还没加载到可定位的时长，直接从当前位置播
+  }
+  try {
+    await audio.play()
+    return true
+  } catch {
+    // 自动播放策略拦了，或者文件真的坏了 —— 交给系统合成兜
+    return false
+  }
 }
 
 /**
@@ -213,14 +232,22 @@ export function playRecordedWord(word: string): Promise<boolean> {
  * 返回是否真的响了，供界面决定要不要提示。
  */
 export async function speakOrPlay(word: string, accent: Accent = getAccent()): Promise<boolean> {
-  if (!word.trim()) return false
-  if (accent === 'uk') {
-    const local = await speak(word, accent)
-    if (local === 'started') return true
-    return playRecordedWord(word)
+  const text = word.trim()
+  if (!text) return false
+  // 句子（含空格）没有预生成录音，直接交给系统合成 —— 省掉一次必然落空的请求，
+  // 「听例句」也就不会先卡 100ms 再出声。
+  if (/\s/.test(text)) {
+    const spoken = await speak(text, accent)
+    if (spoken === 'started') return true
+    return playRecordedWord(text)
   }
-  const recorded = await playRecordedWord(word)
+  if (accent === 'uk') {
+    const local = await speak(text, accent)
+    if (local === 'started') return true
+    return playRecordedWord(text)
+  }
+  const recorded = await playRecordedWord(text)
   if (recorded) return true
-  const local = await speak(word, accent)
+  const local = await speak(text, accent)
   return local === 'started'
 }

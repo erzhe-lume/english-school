@@ -2879,6 +2879,13 @@ code {
   font-size: var(--sz-125);
 }
 
+.example-line-cn {
+  margin: 2px 0 6px;
+  color: var(--ink-soft);
+  font-size: var(--sz-14);
+  line-height: 1.6;
+}
+
 .example-source {
   display: block;
   margin: -6px 0 12px;

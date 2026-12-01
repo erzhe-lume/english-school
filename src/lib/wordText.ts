@@ -25,7 +25,13 @@ const POS_FAMILY: Record<string, string[]> = {
 
 /** 剥掉音标自带的斜杠、方括号与多余空白 */
 export function normalizePhonetic(value: string): string {
-  return (value || '').replace(/^[\s/[\]]+|[\s/[\]]+$/g, '').trim()
+  return (value || '')
+    // 数据里有把次重音符写成句点的（`.kɒrә'leiʃәn`），也有写成西里尔 schwa 的
+    .replace(/ә/g, 'ə')
+    // 首尾的斜杠、方括号、句点、逗号、分号都当分隔符去掉：`/əˈbændən/` 与 `.kɒr…` 都回到裸音标
+    .replace(/^[\s/[\].·,;:]+|[\s/[\].·,;:]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
 /** 词性统一带一个句点：pos 本身可能已经是 `v.`，再拼一个点就成了 `v..` */

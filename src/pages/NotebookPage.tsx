@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
+import { phoneticLabel } from '../lib/wordText'
 import { useAsync } from '../lib/useAsync'
 import { dueLabel, masteryBucket, masteryLabel } from '../lib/format'
 import { useToast } from '../toast'
@@ -105,7 +106,7 @@ export function NotebookPage() {
                     <div className="notebook-word">
                       <h2>{item.headword}</h2>
                       {item.pos ? <span className="word-pos">{item.pos}</span> : null}
-                      {item.phonetic ? <span className="word-phonetic">{item.phonetic}</span> : null}
+                      {item.phonetic ? <span className="word-phonetic">{phoneticLabel(item.phonetic)}</span> : null}
                     </div>
                     <p className="notebook-meaning">{item.meaningCn}</p>
                   </div>

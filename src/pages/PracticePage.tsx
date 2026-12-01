@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api'
+import { phoneticLabel } from '../lib/wordText'
 import { useToast } from '../toast'
 import type { AttemptDetail, OptionId, QuestionPractice, SectionPractice } from '../../shared/types'
 import { KeyWordChips } from '../components/KeyWordChips'
@@ -933,7 +934,7 @@ export function PracticePage() {
             <div className="lookup-title">
               <strong>{lookup.entry?.headword || lookup.raw}</strong>
               {lookup.entry?.phonetic ? (
-                <span className="lookup-phonetic">{lookup.entry.phonetic}</span>
+                <span className="lookup-phonetic">{phoneticLabel(lookup.entry.phonetic)}</span>
               ) : null}
               {lookup.entry?.pos ? <span className="word-pos">{lookup.entry.pos}</span> : null}
               {lookup.entry ? <WordSpeaker word={lookup.entry.headword} size="small" /> : null}

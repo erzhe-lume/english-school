@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
+import { phoneticLabel } from '../lib/wordText'
 import type { WordSessionQuota } from '../api'
 import { useToast } from '../toast'
 import { useAsync } from '../lib/useAsync'
-import { speakOrPlay, speechAvailable, stopSpeaking } from '../lib/speech'
+import { prefetchWordAudio, speakOrPlay, speechAvailable, stopSpeaking } from '../lib/speech'
 import { playKeySound, primeSound } from '../lib/sound'
 import { readSetting, writeSetting } from '../lib/storage'
 import { backspace, hintLetter, typeLetter, typeText } from '../lib/spell'
@@ -30,11 +31,13 @@ function ExampleLine({
   word,
   reveal,
   source,
+  cn,
 }: {
   example: string
   word: string
   reveal: boolean
   source?: string
+  cn?: string
 }) {
   if (!example) return null
   const regex = new RegExp(`(${escapeRegExp(word)})`, 'ig')
@@ -63,6 +66,7 @@ function ExampleLine({
     return (
       <>
         <p className="example-line">{example.replace(regex, '______')}</p>
+        {cn ? <p className="example-line-cn">{cn}</p> : null}
         {caption}
         {speakButton}
       </>
@@ -77,6 +81,7 @@ function ExampleLine({
           part.toLowerCase() === word.toLowerCase() ? <mark key={index}>{part}</mark> : <span key={index}>{part}</span>,
         )}
       </p>
+      {cn ? <p className="example-line-cn">{cn}</p> : null}
       {caption}
       {speakButton}
     </>
@@ -224,6 +229,15 @@ export function WordSessionPage() {
     }
     return undefined
   }, [index, mode, current?.id])
+
+  // 预取录音：当前词和后面两个词先拉进浏览器缓存，点播放时只剩一次 play()
+  useEffect(() => {
+    if (!items?.length) return
+    for (let offset = 0; offset < 3; offset += 1) {
+      const next = items[(index + offset) % items.length]
+      if (next?.headword) prefetchWordAudio(next.headword)
+    }
+  }, [index, items])
 
   useEffect(() => {
     if (!soundOn || mode !== 'recall' || !current) return
@@ -648,7 +662,7 @@ export function WordSessionPage() {
             </span>
             <div className="study-word-meta">
               {current.pos ? <span className="word-pos">{current.pos}</span> : null}
-              {current.phonetic ? <span className="study-phonetic">{current.phonetic}</span> : null}
+              {current.phonetic ? <span className="study-phonetic">{phoneticLabel(current.phonetic)}</span> : null}
               {current.isNew && reviewedBox === null ? (
                 <Tag tone="warm">新词</Tag>
               ) : (
@@ -677,12 +691,12 @@ export function WordSessionPage() {
               word={current.exampleForm || current.headword}
               reveal={Boolean(completed)}
               source={current.exampleSource}
+              cn={current.exampleCn}
             />
             {completed ? (
               <div className="revealed-word">
                 <span className="eyebrow">THE WORD</span>
                 <h1>{current.headword}</h1>
-                {current.exampleCn ? <p className="study-example-cn">{current.exampleCn}</p> : null}
               </div>
             ) : (
               <>
@@ -779,8 +793,8 @@ export function WordSessionPage() {
                   word={current.exampleForm || current.headword}
                   reveal
                   source={current.exampleSource}
+                  cn={current.exampleCn}
                 />
-                {current.exampleCn ? <p className="study-example-cn">{current.exampleCn}</p> : null}
                 {!completed ? (
                   <div className="rating-row">
                     <button className="rating-button known" onClick={() => completeWord('known')} disabled={saving}>

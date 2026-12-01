@@ -33,7 +33,7 @@ $failed = @()
 $started = Get-Date
 
 foreach ($word in $words) {
-  $slug = ($word.ToLower() -replace "[^a-z0-9']", "_")
+  $slug = ($word.ToLower() -replace "[^a-z0-9]", "_")
   $mp3 = Join-Path $OutDir ($slug + ".mp3")
   if ((-not $Force) -and (Test-Path $mp3) -and ((Get-Item $mp3).Length -gt 800)) { $skipped++; continue }
 
