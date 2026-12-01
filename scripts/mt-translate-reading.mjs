@@ -19,8 +19,8 @@ import { env, pipeline } from '@huggingface/transformers'
 
 const ROOT = process.cwd()
 const SEED = path.join(ROOT, 'data', 'seed', 'papers.json')
-const OUT = path.join(ROOT, 'data', 'seed', 'zh-mt.json')
-const BATCH = 16
+const OUT = path.join(ROOT, process.env.MT_OUT || path.join('data', 'seed', 'zh-mt.json'))
+const BATCH = Number(process.env.MT_BATCH || 16)
 const LANGS = new Set(['reading', 'cloze', 'matching'])
 
 /** 术语订正：只在机器译里做，人工译文不动。 */
@@ -37,6 +37,18 @@ const GLOSSARY = [
 const args = process.argv.slice(2)
 const flag = (name) => args.includes(`--${name}`)
 const FORCE_MT = args.includes('--force-mt')
+/** 分片：--shard 0/2 只翻 hash(section) % 2 === 0 的节，多个进程可并行跑同一份缓存。 */
+const SHARD = (() => {
+  const index = args.indexOf('--shard')
+  if (index < 0) return null
+  const [i, n] = String(args[index + 1] || '').split('/').map(Number)
+  return Number.isFinite(i) && Number.isFinite(n) && n > 0 && i >= 0 && i < n ? { i, n } : null
+})()
+const shardOf = (id) => {
+  let sum = 0
+  for (const ch of id) sum = (sum * 31 + ch.charCodeAt(0)) % 100003
+  return sum
+}
 const RETRY_EMPTY = args.includes('--retry-empty')
 const value = (name, fallback) => {
   const index = args.indexOf(`--${name}`)
@@ -51,7 +63,8 @@ const hasZh = (input) => typeof input === 'string' && input.trim().length > 0
 /** Marian 输出的中文用半角标点，混排很别扭。 */
 function tidyZh(text) {
   return text
-    .replace(/([\u4e00-\u9fa5]),(?=[\u4e00-\u9fa5])/g, '$1，')
+    .replace(/([\u4e00-\u9fa5])\s*,(?=\s*[\u4e00-\u9fa5])/g, '$1，')
+    .replace(/([\u4e00-\u9fa5])\s*;(?=\s*[\u4e00-\u9fa5])/g, '$1；')
     .replace(/([\u4e00-\u9fa5])\.(?=\s|$)/g, '$1。')
     .replace(/([\u4e00-\u9fa5]);/g, '$1；')
     .replace(/([\u4e00-\u9fa5])\?/g, '$1？')
@@ -107,14 +120,17 @@ function chunk(text, limit = 180) {
   return parts
 }
 
-/** 模型读不懂的下划线占位符，去掉下划线只留数字。 */
-function prepareEnglish(text) {
-  return String(text || '')
+/**
+ * 模型读不懂的下划线占位符，去掉下划线只留数字。
+ * 选词填空的正文里空格是裸题号（26–35），不抹掉模型会翻成「26 项提案」。
+ */
+function prepareEnglish(text, type) {
+  let out = String(text || '')
     // 空格标记（__26__）模型会把数字当数量词，翻出来全是「26 项提案」，直接抹掉最稳。
     .replace(/_{2,}\s*\d{1,2}\s*_{2,}/g, ' ')
     .replace(/_{2,}/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
+  if (type === 'cloze') out = out.replace(/(^|\s)(2[6-9]|3[0-5])(?=\s|[.,;:]|$)/g, ' ')
+  return out.replace(/\s+/g, ' ').trim()
 }
 
 function collect() {
@@ -136,6 +152,7 @@ function collect() {
   for (const paper of papers) {
     for (const section of paper.sections || []) {
       if (!LANGS.has(section.type)) continue
+      if (SHARD && shardOf(section.id) % SHARD.n !== SHARD.i) continue
       const bucket = (existing[section.id] ||= { sentences: {}, paragraphs: {} })
       bucket.sentences ||= {}
       bucket.paragraphs ||= {}
@@ -143,7 +160,7 @@ function collect() {
         const sentences = paragraph.sentences || []
         if (sentences.length === 0) {
           if (!hasZh(paragraph.zh) && hasZh(paragraph.en) && typeof bucket.paragraphs[pi] !== 'string') {
-            jobs.push({ sectionId: section.id, pi, si: -1, en: prepareEnglish(paragraph.en), whole: true })
+            jobs.push({ sectionId: section.id, pi, si: -1, en: prepareEnglish(paragraph.en, section.type), whole: true })
           }
           return
         }
@@ -152,7 +169,7 @@ function collect() {
           const done = bucket.sentences[pi]?.[si]
           // 空串是「试过但质量不合格」的标记，不再重试。
           if (typeof done === 'string') return
-          const en = prepareEnglish(sentence.en)
+          const en = prepareEnglish(sentence.en, section.type)
           if (en.length < 4) return
           jobs.push({ sectionId: section.id, pi, si, en, whole: false })
         })
@@ -189,8 +206,12 @@ if (flag('apply')) {
         })
         if (!hasZh(paragraph.zh)) {
           const own = clean(typeof bucket.paragraphs?.[pi] === 'string' ? bucket.paragraphs[pi] : '')
-          const joined = sentences.length > 0 && sentences.every((item) => hasZh(item.zh))
-            ? sentences.map((item) => item.zh).join(' ')
+          // 全部句子都有译文才拼整段；否则只要覆盖到七成就拼上，并在末尾标省略号，
+          // 免得一两句被判废就让整段连机器译都没有。
+          const translated = sentences.filter((item) => hasZh(item.zh))
+          const coverage = sentences.length > 0 ? translated.length / sentences.length : 0
+          const joined = sentences.length > 0 && coverage >= 0.7
+            ? translated.map((item) => item.zh).join(' ') + (translated.length === sentences.length ? '' : ' …')
             : ''
           const finalText = own || joined
           if (finalText) {
@@ -222,7 +243,7 @@ if (slice.length === 0) {
 
 env.allowRemoteModels = true
 env.remoteHost = process.env.HF_ENDPOINT || 'https://hf-mirror.com'
-console.log(`模型源：${env.remoteHost}`)
+console.log(`模型源：${env.remoteHost}${SHARD ? ` · 分片 ${SHARD.i}/${SHARD.n}` : ''} · batch ${BATCH}`)
 
 const startedAt = Date.now()
 const translator = await pipeline('translation', 'Xenova/opus-mt-en-zh', { quantized: true })
@@ -239,6 +260,7 @@ slice.forEach((job, jobIndex) => {
   for (const piece of chunk(job.en)) parts.push({ jobIndex, text: piece })
 })
 const collected = new Map()
+const partsStartedAt = Date.now()
 for (let offset = 0; offset < parts.length; offset += BATCH) {
   const batch = parts.slice(offset, offset + BATCH)
   const output = await translator(batch.map((part) => part.text), options)
@@ -249,6 +271,29 @@ for (let offset = 0; offset < parts.length; offset += BATCH) {
     if (!piece) return
     collected.set(part.jobIndex, `${collected.get(part.jobIndex) || ''} ${piece}`.trim())
   })
+  if ((offset / BATCH) % 20 === 19) {
+    for (const [jobIndex, text] of collected) {
+      const job = slice[jobIndex]
+      if (!job) continue
+      const zh = clean(text)
+      const bucket = (existing[job.sectionId] ||= { sentences: {}, paragraphs: {} })
+      if (job.whole) {
+        bucket.paragraphs ||= {}
+        bucket.paragraphs[job.pi] = zh
+      } else {
+        bucket.sentences ||= {}
+        bucket.sentences[job.pi] ||= {}
+        bucket.sentences[job.pi][job.si] = zh
+      }
+    }
+    save()
+  }
+  const finishedParts = Math.min(offset + BATCH, parts.length)
+  if ((offset / BATCH) % 20 === 19 || finishedParts === parts.length) {
+    const seconds = (Date.now() - partsStartedAt) / 1000
+    const speed = finishedParts / Math.max(0.01, seconds)
+    console.log(`片段 ${finishedParts}/${parts.length} · ${speed.toFixed(2)} 片/秒 · 预计还要 ${Math.round((parts.length - finishedParts) / Math.max(0.01, speed) / 60)} 分钟`)
+  }
 }
 
 for (let offset = 0; offset < slice.length; offset += BATCH) {

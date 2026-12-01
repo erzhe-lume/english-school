@@ -180,7 +180,9 @@ export function PassageBody({
         <div className="paragraph-translation">
           <span className="zh-mark">中</span>
           <p>{paragraph.zh}</p>
-          {paragraph.zhSource === 'mt' ? <span className="zh-source">机器译</span> : null}
+          {paragraph.zhSource ? (
+            <span className="zh-source">{paragraph.zhSource === 'llm' ? 'AI 译' : '机器译'}</span>
+          ) : null}
         </div>
       )
     }
@@ -235,7 +237,11 @@ export function PassageBody({
                 </p>
                 <p className="cloze-sentence-zh">
                   {sentence.zh}
-                  {sentence.zhSource === 'mt' || paragraph.zhSource === 'mt' ? <span className="zh-source">机器译</span> : null}
+                  {(() => {
+                    const source = sentence.zhSource || paragraph.zhSource
+                    if (!source) return null
+                    return <span className="zh-source">{source === 'llm' ? 'AI 译' : '机器译'}</span>
+                  })()}
                 </p>
               </div>
             ))}

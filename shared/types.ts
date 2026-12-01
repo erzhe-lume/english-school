@@ -224,7 +224,7 @@ export interface SentencePair {
   en: string
   zh: string
   /** 译文来源：机器翻的句子标 mt，界面上会打「机器译」。 */
-  zhSource?: 'mt'
+  zhSource?: 'mt' | 'llm'
 }
 
 export interface CustomWordBook {
@@ -341,7 +341,7 @@ export interface DrillVerdict {
     why?: string
     locate?: string
     zh?: string
-  zhSource?: 'mt'
+  zhSource?: 'mt' | 'llm'
     word?: string
     pos?: string
     mean?: string
@@ -360,7 +360,7 @@ export interface ParagraphPair {
   en: string
   zh: string
   /** 译文来源：人工/源站给的不标，机器翻的统一标 mt，前端会如实标出来。 */
-  zhSource?: 'mt'
+  zhSource?: 'mt' | 'llm'
   sentences?: SentencePair[]
 }
 
