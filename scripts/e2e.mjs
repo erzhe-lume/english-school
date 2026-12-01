@@ -213,6 +213,12 @@ async function run(browser, base, dbPath) {
   check('首页保留 7 天趋势', homeShape.chart)
   check('首页不再放四象限', !homeShape.quadrant)
 
+  // 导航顺序：真题排在单词前面（用户要求「先做真题，再背单词」）
+  const navOrder = await page.$$eval('.desktop-nav a', (nodes) => nodes.map((el) => (el.textContent || '').trim()))
+  const papersAt = navOrder.indexOf('真题')
+  const wordsAt = navOrder.indexOf('单词')
+  check('导航里真题排在单词前', papersAt >= 0 && wordsAt > papersAt, navOrder.join(' → '))
+
   // 我的：四张入口卡 + 账号卡；旧址 /settings 重定向过来
   await page.goto(`${base}/me`, { waitUntil: 'networkidle2' })
   await page.waitForSelector('.me-links', { timeout: 15_000 })
@@ -242,6 +248,8 @@ async function run(browser, base, dbPath) {
   check('开始页标题在', landing.h1.includes('把真题做穿'), landing.h1)
   check('开始页四个数字位', landing.facts === 4, String(landing.facts))
   check('开始页不带应用外框', landing.nav === 0, String(landing.nav))
+  const years = await page.$$eval('.landing-year', (nodes) => nodes.length)
+  check('开始页年份年轮 11 个点', years === 11, String(years))
 
   console.log('\n[2] 单词会话能进入')
   await page.goto(`${base}/words`, { waitUntil: 'networkidle2' })

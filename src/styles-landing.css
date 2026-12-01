@@ -1,9 +1,17 @@
 /* 开始页 ---------------------------------------------------------------
-   这一页在 <Layout> 之外（没有侧栏、没有底部导航），所以选择器统一带 .landing
-   前缀，避免和主界面的卡片样式互相污染。颜色一律取主题变量，夜间模式自动跟随。 */
+   这一页在 <Layout> 之外（没有侧栏、没有底部导航），选择器统一带 .landing
+   前缀，避免和主界面的卡片样式互相污染。颜色全部取主题变量，夜间模式自动跟随。
+
+   动效只用 CSS + 两个 IntersectionObserver（见 LandingPage.tsx），不引动画库：
+   1) 首屏：标题两行从下往上擦出、印章「过」落印、墨团缓慢晕开；
+   2) 滚动：题库规模、三条取舍、赞赏块进视口才浮起；
+   3) 年份点：进场后按 90ms 间隔依次点亮，像一排年轮。
+   全部在 prefers-reduced-motion 下关掉。 */
 
 .landing {
+  position: relative;
   min-height: 100vh;
+  overflow: hidden;
   background:
     radial-gradient(1200px 520px at 12% -8%, var(--vermilion-wash), transparent 62%),
     radial-gradient(900px 480px at 92% 4%, var(--amber-wash), transparent 58%),
@@ -12,7 +20,64 @@
   font-family: var(--font-ui);
 }
 
+/* 纸纹：两条极淡的斜线，只在深色背景上看得见一丝，不用图片。 */
+.landing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(112deg, transparent 0 3px, rgba(120, 96, 62, 0.035) 3px 4px),
+    repeating-linear-gradient(22deg, transparent 0 7px, rgba(120, 96, 62, 0.025) 7px 8px);
+}
+
+/* 墨团：两团模糊的朱砂/赭石，缓慢漂移，给静态页面一点呼吸。 */
+.landing-ink {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.landing-ink span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: 0.55;
+  animation: inkDrift 26s ease-in-out infinite alternate;
+}
+
+.landing-ink span:first-child {
+  top: -120px;
+  left: -80px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(160, 58, 42, 0.16), transparent 68%);
+}
+
+.landing-ink span:last-child {
+  right: -140px;
+  bottom: 8%;
+  width: 620px;
+  height: 620px;
+  background: radial-gradient(circle, rgba(176, 132, 58, 0.14), transparent 70%);
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes inkDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2.5%, 0) scale(1.12);
+  }
+}
+
 .landing-inner {
+  position: relative;
   max-width: 1080px;
   margin: 0 auto;
   padding: 26px clamp(20px, 5vw, 40px) 56px;
@@ -43,8 +108,22 @@
   font-family: var(--font-serif);
   font-size: 1.25rem;
   line-height: 1;
-  transform: rotate(-3deg);
   box-shadow: 0 2px 6px rgba(143, 47, 34, 0.28);
+  animation: sealStamp 620ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes sealStamp {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.7);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
 }
 
 .landing-brand-text {
@@ -87,7 +166,10 @@
 }
 
 .landing-eyebrow {
-  margin: 0 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
   font-family: var(--font-mono);
   font-size: var(--sz-10);
   letter-spacing: 0.18em;
@@ -95,8 +177,16 @@
   color: var(--accent-text);
 }
 
+.landing-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
 .landing-hero {
-  padding: clamp(40px, 9vh, 96px) 0 clamp(28px, 5vh, 48px);
+  padding: clamp(40px, 9vh, 92px) 0 clamp(26px, 4vh, 40px);
   max-width: 780px;
 }
 
@@ -109,12 +199,34 @@
   letter-spacing: -0.01em;
 }
 
+/* 每行一个 span，从下往上「擦」出来；--i 控制两行错开。 */
+.landing-line {
+  display: block;
+  animation: lineRise 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(90ms + var(--i) * 140ms);
+}
+
+@keyframes lineRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.42em, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 -12% 0);
+  }
+}
+
 .landing-lede {
   margin: 22px 0 0;
   max-width: 40em;
   font-size: var(--sz-15);
   line-height: 1.9;
   color: var(--ink-soft);
+  animation: fineIn 700ms ease both;
+  animation-delay: 420ms;
 }
 
 .landing-actions {
@@ -122,16 +234,131 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 30px;
+  animation: fineIn 700ms ease both;
+  animation-delay: 520ms;
 }
 
 .landing-cta {
   min-height: 48px;
   padding: 0 22px;
   font-size: var(--sz-14);
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.landing-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-raise);
+}
+
+.landing-cta svg {
+  transition: transform 160ms ease;
+}
+
+.landing-cta:hover svg {
+  transform: translateX(3px);
 }
 
 .landing-fine {
   margin: 16px 0 0;
+  font-size: var(--sz-12);
+  color: var(--ink-faint);
+  animation: fineIn 700ms ease both;
+  animation-delay: 600ms;
+}
+
+@keyframes fineIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 滚动浮现：JS 只负责加 .is-in，过渡写在这里。 */
+.landing-board,
+.landing-notes,
+.landing-donate {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 620ms ease, transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.landing-board.is-in,
+.landing-notes.is-in,
+.landing-donate.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* 年份年轮 ------------------------------------------------------------- */
+.landing-board {
+  padding: 26px 0 4px;
+  border-top: 1px solid var(--line);
+}
+
+.landing-years {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.landing-years-label {
+  font-family: var(--font-mono);
+  font-size: var(--sz-11);
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.landing-years-track {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 18px;
+}
+
+.landing-years-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.landing-year {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  transform: scale(0.6);
+  opacity: 0.5;
+  transition: transform 320ms ease, opacity 320ms ease, background-color 320ms ease, border-color 320ms ease;
+  transition-delay: calc(var(--i) * 90ms);
+}
+
+.landing-year:nth-child(3n + 1) {
+  width: 9px;
+  height: 9px;
+}
+
+.landing-board.is-in .landing-year {
+  transform: scale(1);
+  opacity: 1;
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+}
+
+.landing-years-note {
+  margin: 12px 0 0;
   font-size: var(--sz-12);
   color: var(--ink-faint);
 }
@@ -140,33 +367,43 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--line);
 }
 
-.landing-facts > div {
+.landing-fact {
   display: grid;
   gap: 4px;
 }
 
-.landing-facts strong {
+.landing-fact strong {
   font-family: var(--font-serif);
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-.landing-facts span {
+.landing-fact span {
   font-size: var(--sz-12);
   color: var(--ink-faint);
 }
 
+/* 三条取舍 ------------------------------------------------------------- */
 .landing-notes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(18px, 3vw, 34px);
-  padding: clamp(30px, 6vh, 54px) 0;
+  padding: clamp(34px, 6vh, 58px) 0 clamp(26px, 4vh, 40px);
+}
+
+.landing-note-index {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--sz-11);
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
 }
 
 .landing-notes h2 {
@@ -183,6 +420,7 @@
   color: var(--ink-soft);
 }
 
+/* 赞赏 ----------------------------------------------------------------- */
 .landing-donate {
   display: flex;
   flex-wrap: wrap;
@@ -193,6 +431,10 @@
   border: 1px dashed var(--line-strong);
   border-radius: 6px;
   background: var(--paper-raised);
+}
+
+.landing-donate .landing-eyebrow {
+  margin-bottom: 10px;
 }
 
 .landing-donate-copy {
@@ -268,19 +510,6 @@
   text-align: center;
 }
 
-@media (max-width: 640px) {
-  /* 手机层（.app-shell）管不到开始页，这里单独把 10px 的几个小字抬到 11px */
-  .landing .landing-eyebrow,
-  .landing .landing-fine,
-  .landing .landing-facts span,
-  .landing .landing-foot,
-  .landing .donate-qr figcaption,
-  .landing .donate-qr-empty small,
-  .landing .landing-brand-text em {
-    font-size: var(--sz-11);
-  }
-}
-
 @media (max-width: 720px) {
   .landing-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -304,5 +533,58 @@
   .landing-donate {
     justify-content: center;
     text-align: center;
+  }
+
+  .landing-years {
+    gap: 10px;
+  }
+
+  .landing-years-track {
+    height: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-ink span,
+  .landing-line,
+  .landing-seal,
+  .landing-lede,
+  .landing-actions,
+  .landing-fine {
+    animation: none;
+  }
+
+  .landing-line {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .landing-board,
+  .landing-notes,
+  .landing-donate {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .landing-year {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 手机层（.app-shell）管不到开始页，这里单独把 10px 的几个小字抬到 11px */
+  .landing .landing-eyebrow,
+  .landing .landing-fine,
+  .landing .landing-facts span,
+  .landing .landing-years-label,
+  .landing .landing-years-note,
+  .landing .landing-note-index,
+  .landing .landing-foot,
+  .landing .donate-qr figcaption,
+  .landing .donate-qr-empty small,
+  .landing .landing-brand-text em {
+    font-size: var(--sz-11);
   }
 }

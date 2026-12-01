@@ -20,16 +20,17 @@ import {
 
 const NAV: Array<{ to: string; label: string; icon: typeof IconHome; end?: boolean }> = [
   { to: '/', label: '今日', icon: IconHome, end: true },
+  { to: '/papers', label: '真题', icon: IconPaper },
   { to: '/words', label: '单词', icon: IconBook },
   { to: '/dictionary', label: '词典', icon: IconSearch },
-  { to: '/papers', label: '真题', icon: IconPaper },
   { to: '/mistakes', label: '错题', icon: IconFlame },
   { to: '/notebook', label: '生词本', icon: IconNotebook },
   { to: '/stats', label: '统计', icon: IconChart },
   { to: '/me', label: '我的', icon: IconUser },
 ]
 
-// 手机底部只有 7 格：词典留在单词页里作二级入口，其余七个一级页各占一格。
+// 手机底部只有 7 格：词典留在单词页里作二级入口，其余七个一级页各占一格；
+// 顺序按「先做真题，再背单词」排，桌面与手机同一套。
 const MOBILE_NAV = NAV.filter((item) => item.to !== '/dictionary')
 
 function ScrollToTop() {

@@ -400,9 +400,26 @@ export function PapersPage() {
                         </>
                       }
                       aside={
-                        scope === 'listening' ? (
-                          <span className="paper-time">{paper.hasAudio ? '含音频' : '无音频'}</span>
-                        ) : undefined
+                        <span className="paper-actions">
+                          {scope === 'listening' ? (
+                            <span className="paper-time">{paper.hasAudio ? '含音频' : '无音频'}</span>
+                          ) : null}
+                          <Link className="btn btn-primary small" to={`/papers/${paper.id}?scope=${scope}`}>
+                            {last?.status === 'in_progress'
+                              ? '继续'
+                              : last?.status === 'finished'
+                                ? subjective
+                                  ? '回看'
+                                  : '再练'
+                                : meta.label}
+                            <IconArrowRight />
+                          </Link>
+                          {last?.status === 'finished' ? (
+                            <Link className="btn btn-ghost small" to={`/result/${last.id}`}>
+                              看结果
+                            </Link>
+                          ) : null}
+                        </span>
                       }
                     />
                     <h2>{paper.title}</h2>
@@ -456,23 +473,6 @@ export function PapersPage() {
                         </div>
                       </div>
                     ) : null}
-                    <div className="button-row">
-                      <Link className="btn btn-primary" to={`/papers/${paper.id}?scope=${scope}`}>
-                        {last?.status === 'in_progress'
-                          ? '查看并继续'
-                          : last?.status === 'finished'
-                            ? subjective
-                              ? '回看 / 重写'
-                              : '再练一次'
-                            : `开始${meta.label}`}
-                        <IconArrowRight />
-                      </Link>
-                      {last?.status === 'finished' ? (
-                        <Link className="btn btn-ghost" to={`/result/${last.id}`}>
-                          看结果
-                        </Link>
-                      ) : null}
-                    </div>
                   </div>
                 </article>
               )

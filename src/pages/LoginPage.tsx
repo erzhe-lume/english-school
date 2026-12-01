@@ -138,6 +138,11 @@ export function LoginPage() {
           <p className="muted">
             游客数据存在本机后端，换浏览器或清空站点数据就会分开。想跨设备，就登录。
           </p>
+          <ul className="guest-points">
+            <li>不用邮箱，打开就能做题</li>
+            <li>进度存在这台机器的数据库里</li>
+            <li>哪天登录，当前进度直接并进账号</li>
+          </ul>
           <Link className="text-link" to="/">
             继续以游客身份练习 <IconArrowRight />
           </Link>

@@ -1000,6 +1000,8 @@ code {
   align-items: flex-start;
   gap: 10px;
   padding: 34px;
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper-raised);
@@ -1018,6 +1020,43 @@ code {
 
 .state-panel.error-state {
   border-color: rgba(180, 67, 47, 0.32);
+}
+
+/* 空状态：右侧一枚淡淡的「空」字印章，像盖在空表格上；
+   纯 CSS、纯装饰，窄屏收掉。 */
+.empty-state {
+  justify-content: center;
+  min-height: 186px;
+}
+
+.empty-state::after {
+  content: '空';
+  position: absolute;
+  top: 50%;
+  right: clamp(28px, 8%, 96px);
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border: 2px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--line-strong);
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  line-height: 1;
+  opacity: 0.5;
+  transform: translateY(-50%) rotate(-7deg);
+  pointer-events: none;
+}
+
+.empty-state .eyebrow {
+  color: var(--accent-text);
+}
+
+@media (max-width: 900px) {
+  .empty-state::after {
+    display: none;
+  }
 }
 
 .state-action {
@@ -2409,6 +2448,7 @@ code {
   gap: 16px;
 }
 
+
 .paper-card {
   display: grid;
   grid-template-columns: 94px minmax(0, 1fr);
@@ -2467,8 +2507,18 @@ code {
 }
 
 .paper-card h2 {
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: var(--sz-25);
+}
+
+/* 卡片右上角的操作：主按钮 + 可选的「看结果」，跟眉标同一行，
+   这样卡片少一整行，一屏能多看两套。 */
+.paper-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .paper-card-body > .muted {
@@ -2519,6 +2569,48 @@ code {
 
 .paper-card .button-row {
   margin-top: 14px;
+}
+
+/* 宽屏两列：12 套一页从 3,900px 压到 1,900px 左右，扫卷更快；
+   印章列同时收窄，标题小一号，四项事实并成一行。 */
+@media (min-width: 1180px) {
+  .paper-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .paper-card {
+    grid-template-columns: 74px minmax(0, 1fr);
+  }
+
+  .paper-card-body {
+    padding: 15px 18px 16px;
+  }
+
+  .paper-card h2 {
+    font-size: var(--sz-19);
+  }
+
+  .paper-stamp strong {
+    font-size: var(--sz-26);
+  }
+
+  .paper-facts {
+    gap: 8px 18px;
+    margin-top: 10px;
+  }
+
+  .paper-fact-label {
+    font-size: var(--sz-95);
+  }
+
+  .paper-fact-value {
+    font-size: var(--sz-125);
+  }
+
+  .attempt-strip {
+    margin-top: 10px;
+  }
 }
 
 .paper-overview {
@@ -5049,6 +5141,35 @@ code {
 
 .login-form .btn {
   margin-top: 5px;
+}
+
+/* 游客卡的三个短句：把「不注册也能用」讲清楚，比一整段解释好读。 */
+.guest-points {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.guest-points li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--ink-soft);
+  font-size: var(--sz-125);
+  line-height: 1.6;
+}
+
+.guest-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  opacity: 0.75;
 }
 
 .guest-card {
@@ -7592,6 +7713,12 @@ code {
   font-weight: 600;
 }
 
+/* .card > ol 有 533px 的阅读宽度上限，会把「现在做」挤到卡片中间；
+   三步清单是操作性列表，放开到整张卡。 */
+.onboarding-card > .onboarding-steps {
+  max-width: none;
+}
+
 .onboarding-steps {
   display: grid;
   gap: 12px;
@@ -8171,10 +8298,37 @@ code {
 
 /* 图表零数据时的空态：不画坐标系，只留一句话。 */
 .chart-blank {
+  position: relative;
   display: grid;
   gap: 6px;
   place-items: start;
-  padding: 18px 4px 6px;
+  padding: 16px 4px 8px;
+  min-height: 116px;
+}
+
+/* 没有数据时右侧给一排虚线柱位：一眼看出「这里将来会长出七天的柱子」，
+   而不是一块空白让人觉得图没加载出来。 */
+.chart-blank::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: 18px;
+  bottom: 16px;
+  width: min(46%, 420px);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--line-strong) 0 1px,
+    transparent 1px calc(100% / 7)
+  );
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .chart-blank::after {
+    display: none;
+  }
 }
 
 .chart-blank p {
