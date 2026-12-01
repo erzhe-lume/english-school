@@ -87,6 +87,32 @@
     gap: var(--gap-tight);
   }
 
+  .app-shell .back-link {
+    min-height: 40px;
+  }
+
+  .app-shell .dict-letter {
+    min-width: 32px;
+    min-height: 34px;
+  }
+
+  .app-shell .word-book-delete {
+    width: 40px;
+    height: 40px;
+  }
+
+  .app-shell .word-book-open {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .app-shell .accent-chips button,
+  .app-shell .category-tabs .category-tab,
+  .app-shell .login-tabs button {
+    min-height: 40px;
+  }
+
   .app-shell .choice-chip {
     min-height: 40px;
   }

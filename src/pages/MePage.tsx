@@ -483,6 +483,8 @@ export function MePage() {
           </p>
           <input
             ref={importInputRef}
+            aria-hidden="true"
+            tabIndex={-1}
             type="file"
             accept="application/json,.json"
             hidden

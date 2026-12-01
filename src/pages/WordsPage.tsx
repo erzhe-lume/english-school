@@ -604,6 +604,8 @@ export function WordsPage() {
       >
         <input
           ref={importInputRef}
+          aria-hidden="true"
+          tabIndex={-1}
           type="file"
           accept=".json,.csv,.tsv,.txt,application/json,text/csv,text/plain"
           hidden

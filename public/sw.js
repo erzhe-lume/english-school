@@ -4,7 +4,7 @@
  * 页面本身能开、能看今日计划骨架，但数据要等联网 —— 这比缓存一份会过期的
  * 作答数据安全得多（缓存了答案就等于把「服务器说了算」变成了「浏览器说了算」）。
  */
-const VERSION = 'es-shell-v1'
+const VERSION = 'es-shell-v2'
 const SHELL = [
   '/',
   '/index.html',
@@ -32,6 +32,9 @@ self.addEventListener('activate', (event) => {
   )
 })
 
+// 没有 hash 的壳文件：每次都要回源确认，但先用缓存把首屏顶住。
+const REVALIDATE = new Set(['/theme-init.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon.svg'])
+
 const isBypass = (url) =>
   url.pathname.startsWith('/api/') ||
   url.pathname.startsWith('/media/') ||
@@ -57,6 +60,26 @@ self.addEventListener('fetch', (event) => {
           const cached = await caches.match('/index.html')
           return cached || new Response('离线了，联网后再打开一次。', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8' } })
         }),
+    )
+    return
+  }
+
+  // 没有 hash 的文件（主题引导、manifest、图标）走 stale-while-revalidate：
+  // 先用缓存保证首屏不闪，同时后台拉一次新的写回缓存。
+  if (REVALIDATE.has(url.pathname)) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        const network = fetch(request)
+          .then((response) => {
+            if (response.ok) {
+              const copy = response.clone()
+              caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {})
+            }
+            return response
+          })
+          .catch(() => cached)
+        return cached || network
+      }),
     )
     return
   }

@@ -321,7 +321,7 @@ code {
   margin-top: 2px;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: var(--sz-95);
+  font-size: var(--sz-11);
   letter-spacing: 0.08em;
 }
 
@@ -815,6 +815,9 @@ code {
   gap: 7px;
   min-height: 40px;
   padding: 9px 16px;
+  /* 不写 background 时会落到 UA 的 ButtonFace：日间是浅灰、夜间是 #6b6b6b，
+     分页这类「没有变体」的按钮就变成一块灰底。这里显式清空。 */
+  background: transparent;
   border: 1px solid transparent;
   border-radius: 3px;
   font-size: var(--sz-135);
@@ -2090,6 +2093,10 @@ code {
   white-space: nowrap;
 }
 
+.word-book-total small {
+  font-size: var(--sz-11);
+}
+
 .word-book-total strong {
   color: var(--ink);
   font-family: var(--font-serif);
@@ -2235,7 +2242,7 @@ code {
   border-radius: 2px;
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: var(--sz-95);
+  font-size: var(--sz-11);
   line-height: 1.5;
   white-space: nowrap;
 }
@@ -2757,7 +2764,7 @@ code {
 .session-timer {
   color: var(--ink-faint);
   font-family: var(--font-mono);
-  font-size: var(--sz-105);
+  font-size: var(--sz-11);
   letter-spacing: 0.04em;
 }
 
@@ -2770,7 +2777,7 @@ code {
   border-radius: 999px;
   background: transparent;
   color: var(--ink-faint);
-  font-size: var(--sz-95);
+  font-size: var(--sz-11);
   white-space: nowrap;
 }
 
@@ -2788,7 +2795,7 @@ code {
 .study-phonetic {
   color: var(--ink-soft);
   font-family: var(--font-mono);
-  font-size: var(--sz-105);
+  font-size: var(--sz-11);
 }
 
 .spell-visible-word {
@@ -3164,7 +3171,7 @@ code {
 .keyboard-help {
   margin-top: 22px;
   color: var(--ink-faint);
-  font-size: var(--sz-105);
+  font-size: var(--sz-11);
 }
 
 .session-footer {
