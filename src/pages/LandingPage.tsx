@@ -57,14 +57,14 @@ export function LandingPage() {
         </header>
 
         <main className="landing-hero">
-          <p className="landing-eyebrow">四六级 · 历年真题 · 单词</p>
+          <p className="landing-eyebrow">英语学习 · 真题 · 单词</p>
           <h1>
             把真题做穿。
             <br />
             把单词记牢。
           </h1>
           <p className="landing-lede">
-            2016 到 2026 的四六级真题，听力有逐句原文与中文对照，写作有范文，翻译有参考译文；单词按遗忘曲线排好，不用自己记着哪天该复习。
+            现在收录 2016–2026 四六级真题 128 套：听力有逐句原文与中文对照，写作有范文，翻译有参考译文；单词按遗忘曲线排好。以后加考研、雅思也还在这一页。
           </p>
           <div className="landing-actions">
             <button className="btn btn-primary landing-cta" type="button" onClick={enter}>

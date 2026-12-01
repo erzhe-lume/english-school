@@ -218,11 +218,13 @@ async function run(browser, base, dbPath) {
   await page.waitForSelector('.me-links', { timeout: 15_000 })
   const meShape = await page.evaluate(() => ({
     links: document.querySelectorAll('.me-link').length,
-    donate: Boolean(document.querySelector('.me-donate-card .donate-qr')),
+    donate: Boolean(document.querySelector('.landing-donate .donate-qr')),
     title: (document.querySelector('.page-header h1')?.textContent || '').trim(),
   }))
   check('我的页有四张入口卡', meShape.links === 4, String(meShape.links))
-  check('我的页有赞赏码位', meShape.donate)
+  check('我的页不再放赞赏码', meShape.donate === false)
+  const rowCount = await page.$$eval('.me-row', (nodes) => nodes.length)
+  check('我的页设置改成行式（≥5 行）', rowCount >= 5, String(rowCount))
   check('我的页标题是「我的」', meShape.title === '我的', meShape.title)
 
   await page.goto(`${base}/settings`, { waitUntil: 'networkidle2' })

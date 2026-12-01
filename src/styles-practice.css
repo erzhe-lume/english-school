@@ -1550,8 +1550,10 @@
   border-radius: 2px;
 }
 
+/* 悬停不铺底色：整句泛色会被当成「选中了一段」。只换手型指针，
+   整句译文走右侧面板，点词仍然只查词。 */
 .sentence-segment.clickable:hover {
-  background: color-mix(in srgb, var(--vermilion) 7%, transparent);
+  background: none;
 }
 
 .sentence-segment.clickable:focus-visible {

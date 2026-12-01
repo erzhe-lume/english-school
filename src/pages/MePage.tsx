@@ -6,17 +6,13 @@ import { useAuth } from '../auth'
 import { useAsync } from '../lib/useAsync'
 import { getAccent, setAccent, speak, speechAvailable, type Accent } from '../lib/speech'
 import { useToast } from '../toast'
-import { CardHead, ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
-import { DonateQr } from '../components/DonateQr'
+import { ErrorState, LoadingBlock, Modal, PageHeader } from '../components/ui'
 import {
   IconArrowRight,
   IconBook,
   IconChart,
   IconFlame,
   IconNotebook,
-  IconSettings,
-  IconTrash,
-  IconUser,
 } from '../components/Icons'
 
 const GOAL_OPTIONS = [10, 20, 30, 40]
@@ -237,14 +233,48 @@ export function MePage() {
   }
 
   return (
-    <div className="page settings-page">
+    <div className="page me-page">
       <PageHeader
         eyebrow="ME"
         title="我的"
-        description="账号、学习记录和偏好都在这；下面每一块都能点进去。"
+        description="账号、学习入口和每天的节奏，都收在这一页。"
       />
 
-      <section className="me-links" aria-label="我的入口">
+      <section className="me-account" aria-label="账号">
+        <span className="me-avatar" aria-hidden="true">
+          {user?.isGuest ? '游' : (user?.nickname || '我').slice(0, 1)}
+        </span>
+        <div className="me-account-body">
+          <strong>{user?.isGuest ? '游客模式' : user?.nickname}</strong>
+          <small>
+            {user?.isGuest
+              ? '记录存在当前浏览器；登录后会把现在的进度并进账号。'
+              : user?.email || '已登录，进度跟着这个账号走。'}
+          </small>
+        </div>
+        <div className="me-account-actions">
+          {user?.isGuest ? (
+            <Link className="btn btn-primary small" to="/login">
+              登录 / 注册 <IconArrowRight />
+            </Link>
+          ) : (
+            <>
+              <button
+                className="btn btn-ghost small"
+                onClick={handleLogoutAll}
+                title="其他设备上的登录会立即失效"
+              >
+                退出所有设备
+              </button>
+              <button className="btn btn-ghost small" onClick={handleLogout}>
+                退出
+              </button>
+            </>
+          )}
+        </div>
+      </section>
+
+      <section className="me-links" aria-label="学习入口">
         <Link className="me-link" to="/stats">
           <IconChart />
           <span>
@@ -279,38 +309,16 @@ export function MePage() {
         </Link>
       </section>
 
-      <section className="settings-grid">
-        <article className="card settings-card">
-          <CardHead eyebrow="ACCOUNT" aside={<IconUser className="card-icon" />} />
-          <h2>{user?.isGuest ? '游客模式' : user?.nickname}</h2>
-          <p className="muted">
-            {user?.isGuest
-              ? '记录已经存在本机后端。注册后会把当前记录升级为账号，换设备也能继续。'
-              : `当前账号：${user?.email || '已登录'}。学习记录跟着这个账号走。`}
-          </p>
-          <div className="button-row">
-            {user?.isGuest ? (
-              <Link className="btn btn-primary" to="/login">
-                注册 / 登录 <IconArrowRight />
-              </Link>
-            ) : (
-              <>
-                <button className="btn btn-ghost" onClick={handleLogoutAll} title="其他设备上的登录会立即失效">
-                  退出所有设备
-                </button>
-                <button className="btn btn-ghost" onClick={handleLogout}>
-                  退出账号
-                </button>
-              </>
-            )}
-          </div>
-        </article>
+      <section className="me-section" aria-label="学习节奏">
+        <h2 className="me-section-title">学习节奏</h2>
 
-        <article className="card settings-card">
-          <CardHead eyebrow="DAILY GOAL" aside={<IconSettings className="card-icon" />} />
-          <h2>每天想学多少个词？</h2>
-          <p className="muted">控制每日目标和一次单词练习的上限；选「不限制」就不截断，到期复习仍优先。</p>
-          <div className="goal-chips" role="group" aria-label="每日目标">
+        <div className="me-panel">
+        <div className="me-row">
+          <div className="me-row-head">
+            <span className="me-row-label">每日新词</span>
+            <span className="me-row-value">{goal === 0 ? '不限制' : `${goal} 词`}</span>
+          </div>
+          <div className="goal-chips" role="group" aria-label="每日新词目标">
             {GOAL_OPTIONS.map((value) => (
               <button
                 key={value}
@@ -320,7 +328,7 @@ export function MePage() {
                 disabled={saving}
                 aria-pressed={goal === value}
               >
-                {value} 词
+                {value}
               </button>
             ))}
             <button
@@ -332,37 +340,30 @@ export function MePage() {
             >
               不限制
             </button>
-          </div>
-          <div className="settings-inline">
-            <label className="settings-input">
-              <span>自定义</span>
+            <label className="me-number">
               <input
                 type="number"
                 min={5}
                 max={100}
                 step={5}
                 value={goal === 0 ? '' : goal}
-                placeholder="不限"
+                placeholder="自定义"
+                aria-label="自定义每日新词"
                 onChange={(event) => setGoal(Number(event.target.value) || 0)}
               />
+              <button className="btn btn-ghost small" onClick={() => saveGoal()} disabled={saving}>
+                {saving ? '保存中…' : '保存'}
+              </button>
             </label>
-            <button className="btn btn-primary small" onClick={() => saveGoal()} disabled={saving}>
-              {saving ? '保存中…' : '保存目标'}
-            </button>
           </div>
-          {goal === 0 ? (
-            <p className="micro-note">当前不限量：一次练习会把当天到期和新词一次排完。</p>
-          ) : null}
-        </article>
+        </div>
 
-        <article className="card settings-card">
-          <CardHead eyebrow="REVIEW QUOTA" aside={<Tag>{reviewCap} 个/天</Tag>} />
-          <h2>到期复习一天做多少个？</h2>
-          <p className="muted">
-            攒了几天没学，到期词会堆到几百个。配额决定一天先放多少个出来，剩下的自动排到明天 ——
-            它只管「到期复习」，不影响上面的每日新词目标。
-          </p>
-          <div className="goal-chips" role="group" aria-label="复习配额">
+        <div className="me-row">
+          <div className="me-row-head">
+            <span className="me-row-label">到期复习上限</span>
+            <span className="me-row-value">{reviewCap} 个/天</span>
+          </div>
+          <div className="goal-chips" role="group" aria-label="到期复习上限">
             {[30, 60, 100, 150].map((value) => (
               <button
                 key={value}
@@ -372,48 +373,41 @@ export function MePage() {
                 disabled={saving}
                 aria-pressed={reviewCap === value}
               >
-                {value} 个
+                {value}
               </button>
             ))}
-          </div>
-          <div className="settings-inline">
-            <label className="settings-input">
-              <span>自定义</span>
+            <label className="me-number">
               <input
                 type="number"
                 min={10}
                 max={200}
                 step={10}
                 value={reviewCap}
+                aria-label="自定义到期复习上限"
                 onChange={(event) => setReviewCap(Number(event.target.value) || 0)}
               />
+              <button className="btn btn-ghost small" onClick={() => saveReviewCap(reviewCap)} disabled={saving}>
+                {saving ? '保存中…' : '保存'}
+              </button>
             </label>
-            <button className="btn btn-primary small" onClick={() => saveReviewCap(reviewCap)} disabled={saving}>
-              {saving ? '保存中…' : '保存配额'}
-            </button>
           </div>
-          <p className="micro-note">
-            配额太小时到期词会一直往后压；太大的话一次做不完，第二天还是同一批。
-          </p>
-        </article>
+          <p className="me-row-hint">攒了几天没学时，配额决定一天先放多少个到期词，剩下的顺延到明天。</p>
+        </div>
 
-        <article className="card settings-card">
-          <CardHead eyebrow="EXAM DATE" aside={<Tag tone="warm">{examDaysLabel(examDate)}</Tag>} />
-          <h2>离考试还有几天？</h2>
-          <p className="muted">
-            记下考试日期，首页会出现倒计时；只剩不到一个月时，建议把每天的题量压到一套听力或一篇阅读。
-          </p>
-          <div className="settings-inline">
-            <label className="settings-input">
-              <span>考试日期</span>
-              <input
-                type="date"
-                value={examDate}
-                onChange={(event) => setExamDate(event.target.value)}
-              />
-            </label>
-            <button className="btn btn-primary small" onClick={() => saveExamDate(examDate)} disabled={saving}>
-              {saving ? '保存中…' : '保存日期'}
+        <div className="me-row">
+          <div className="me-row-head">
+            <span className="me-row-label">考试日期</span>
+            <span className="me-row-value">{examDaysLabel(examDate)}</span>
+          </div>
+          <div className="me-inline">
+            <input
+              type="date"
+              value={examDate}
+              aria-label="考试日期"
+              onChange={(event) => setExamDate(event.target.value)}
+            />
+            <button className="btn btn-ghost small" onClick={() => saveExamDate(examDate)} disabled={saving}>
+              {saving ? '保存中…' : '保存'}
             </button>
             {examDate ? (
               <button className="btn btn-ghost small" onClick={() => saveExamDate('')} disabled={saving}>
@@ -421,41 +415,37 @@ export function MePage() {
               </button>
             ) : null}
           </div>
-          <p className="micro-note">四六级一年两次：6 月中旬、12 月中旬的周六。</p>
-        </article>
+        </div>
 
-        <article className="card settings-card">
-          <CardHead eyebrow="WORD BOOK" aside={<IconSettings className="card-icon" />} />
-          <h2>当前词书</h2>
-          <p className="muted">
-            词书决定「待复习 / 未学」从哪本词表里统计，也决定单词练习默认抽哪本。切换不会清除已学记录。
-          </p>
-          <div className="book-choice-list" role="radiogroup" aria-label="当前词书">
-            {(booksState.data?.items || []).map((book) => (
-              <button
-                key={book.id}
-                type="button"
-                role="radio"
-                aria-checked={book.id === activeBook}
-                className={`book-choice${book.id === activeBook ? ' active' : ''}`}
-                onClick={() => chooseBook(book.id)}
-                disabled={Boolean(switchingBook)}
-              >
-                <span className="book-choice-title">{book.title}</span>
-                <span className="book-choice-meta">
-                  {book.subtitle} · {book.wordCount} 词
-                </span>
-                {book.id === activeBook ? <span className="book-choice-badge">当前</span> : null}
-              </button>
-            ))}
+        <div className="me-row">
+          <div className="me-row-head">
+            <span className="me-row-label">当前词书</span>
+            <span className="me-row-value">
+              {(booksState.data?.items || []).find((book) => book.id === activeBook)?.wordCount ?? '—'} 词
+            </span>
           </div>
-          {booksState.error ? <p className="micro-note">词书列表加载失败：{booksState.error}</p> : null}
-        </article>
+          <div className="me-inline">
+            <select
+              value={activeBook}
+              aria-label="当前词书"
+              onChange={(event) => chooseBook(event.target.value)}
+              disabled={Boolean(switchingBook)}
+            >
+              {(booksState.data?.items || []).map((book) => (
+                <option key={book.id} value={book.id}>
+                  {book.title} · {book.wordCount} 词
+                </option>
+              ))}
+            </select>
+          </div>
+          {booksState.error ? <p className="me-row-hint">词书列表加载失败：{booksState.error}</p> : null}
+        </div>
 
-        <article className="card settings-card">
-          <CardHead eyebrow="PRONUNCIATION" />
-          <h2>单词发音</h2>
-          <p className="muted">使用系统语音合成；选择口音后会影响单词卡和练习里的自动发音。</p>
+        <div className="me-row">
+          <div className="me-row-head">
+            <span className="me-row-label">单词发音</span>
+            <span className="me-row-value">{accent === 'us' ? '美音' : '英音'}</span>
+          </div>
           <div className="accent-chips" role="group" aria-label="发音口音">
             <button
               type="button"
@@ -474,18 +464,22 @@ export function MePage() {
               英音 · UK
             </button>
           </div>
-          <p className="micro-note">
-            {speechAvailable()
-              ? '点击口音会试听一句；设置保存在当前浏览器，也可在单词页右上角随时切换。'
-              : '当前浏览器没有可用的语音合成。'}
+          <p className="me-row-hint">
+            {speechAvailable() ? '换口音会试听一句；单词页右上角随时也能切换。' : '当前浏览器没有可用的语音合成。'}
           </p>
-        </article>
+        </div>
+        </div>
+      </section>
 
-        <article className="card settings-card settings-data-card">
-          <CardHead eyebrow="DATA" aside={<IconTrash className="card-icon" />} />
-          <h2>备份与清空</h2>
-          <p className="muted">
-            导出包含单词复习、生词本、作答、草稿和批注的 JSON。清空学习数据会移除这些记录，但保留账号。
+      <section className="me-section" aria-label="数据">
+        <h2 className="me-section-title">数据</h2>
+        <div className="me-panel">
+        <div className="me-row">
+          <div className="me-row-head">
+            <span className="me-row-label">备份与清空</span>
+          </div>
+          <p className="me-row-hint">
+            导出包含单词复习、生词本、作答、草稿和批注的 JSON；清空只移除学习记录，账号和每日目标留着。
           </p>
           <input
             ref={importInputRef}
@@ -495,18 +489,18 @@ export function MePage() {
             onChange={(event) => chooseImport(event.target.files?.[0] || null)}
           />
           <div className="button-row">
-            <button className="btn btn-ghost" onClick={exportData} disabled={exporting}>
+            <button className="btn btn-ghost small" onClick={exportData} disabled={exporting}>
               {exporting ? '导出中…' : '导出 JSON'}
             </button>
             <button
-              className="btn btn-ghost"
+              className="btn btn-ghost small"
               onClick={() => importInputRef.current?.click()}
               disabled={restoring}
             >
               导入 JSON
             </button>
             <button
-              className="btn btn-danger"
+              className="btn btn-danger small"
               onClick={() => {
                 setClearConfirm('')
                 setClearOpen(true)
@@ -515,16 +509,8 @@ export function MePage() {
               清空学习数据
             </button>
           </div>
-        </article>
-
-        <article className="card settings-card me-donate-card">
-          <CardHead eyebrow="SUPPORT" aside={<Tag>随缘</Tag>} />
-          <h2>赞赏码</h2>
-          <p className="muted">
-            这里没有广告，也没有会员墙，所有功能都开着。如果它帮你省下一点时间，可以扫这里；不打赏也一直能用。
-          </p>
-          <DonateQr size={150} />
-        </article>
+        </div>
+        </div>
       </section>
 
       <Modal

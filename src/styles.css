@@ -5980,40 +5980,169 @@ code {
   color: var(--ink-faint);
 }
 
-.me-donate-card .donate-qr {
-  justify-items: start;
-  margin-top: 14px;
-}
-
-/* ---------- Settings ---------- */
-
-.settings-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  /* 卡片按自身内容取高：右栏（发音）比左栏（词书 7 本）矮很多，
-     默认 stretch 会把矮卡撑出一大片空白。 */
-  align-items: start;
-}
-
-.settings-card {
+/* 账号摘要条：头像 + 身份 + 动作，一条读得完 */
+.me-account {
   display: flex;
-  flex-direction: column;
-  min-height: 238px;
-  padding: var(--pad-card-lg);
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-card);
 }
 
-.settings-card h2 {
-  margin-top: 6px;
-  font-size: var(--sz-25);
+.me-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--vermilion) 10%, transparent);
+  color: var(--accent-text);
+  font-family: var(--font-serif);
+  font-size: var(--sz-20);
 }
 
-.settings-card > p {
-  margin-top: 7px;
+.me-account-body {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.me-account-body strong {
+  font-family: var(--font-serif);
+  font-size: var(--sz-17);
+  font-weight: 600;
+}
+
+.me-account-body small {
+  color: var(--ink-faint);
+  font-size: var(--sz-125);
+  line-height: 1.5;
+}
+
+.me-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* 设置改成「一行一件事」：标签 + 当前值 + 就地控件，不再八张大卡平铺 */
+.me-section {
+  margin-top: var(--space-loose);
+}
+
+.me-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: var(--sz-145);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.me-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* 一组设置收进一张面板，行与行之间只用一条细线 */
+.me-panel {
+  padding: 2px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.me-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 26px;
+  align-items: start;
+  padding: 16px 0;
+}
+
+.me-row + .me-row {
+  border-top: 1px solid var(--line);
+}
+
+.me-row-head {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+}
+
+.me-row-label {
+  font-family: var(--font-serif);
+  font-size: var(--sz-155);
+  font-weight: 600;
+}
+
+.me-row-value {
+  color: var(--ink-faint);
+  font-size: var(--sz-125);
+  font-variant-numeric: tabular-nums;
+}
+
+.me-panel .button-row {
+  grid-column: 2;
+}
+
+.me-row-hint {
+  grid-column: 2;
+  margin-top: 0;
+  color: var(--ink-faint);
+  font-size: var(--sz-12);
+  line-height: 1.6;
+}
+
+.me-row .goal-chips,
+.me-row .accent-chips {
+  margin-top: 0;
+}
+
+.me-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.me-inline select,
+.me-inline input[type='date'] {
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
   font-size: var(--sz-13);
 }
 
-.settings-card .button-row {
-  margin-top: auto;
-  padding-top: 18px;
+.me-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.me-number input {
+  width: 86px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--sz-13);
 }
 
 .goal-chips,

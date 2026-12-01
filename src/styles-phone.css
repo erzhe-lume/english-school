@@ -81,8 +81,9 @@
 
 /* 我的：手机上入口改一列，每张卡 60px 高（含 44px 点按下限） */
 @media (max-width: 640px) {
+  /* 四个入口排成 2×2：说明文字在小屏上省掉，只留图标与名字 */
   .app-shell .me-links {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap-tight);
   }
 
@@ -95,7 +96,129 @@
   }
 
   .app-shell .me-link {
-    min-height: 60px;
-    padding: 14px 16px;
+    min-height: 72px;
+    padding: 12px 13px;
+  }
+
+  .app-shell .me-link small {
+    display: none;
+  }
+
+  .app-shell .me-link strong {
+    font-size: var(--sz-14);
+  }
+}
+
+/* 阅读正文：390px 下 19px 一行只放 ~20 个字符，压到 17.5；A+ 仍保留放大 */
+@media (max-width: 640px) {
+  html[data-reading='md'] {
+    --fs-passage: 17.5px;
+    --fs-zh: 13.5px;
+  }
+
+  html[data-reading='lg'] {
+    --fs-passage: 19.5px;
+    --fs-zh: 14.5px;
+  }
+
+  .app-shell .passage-panel {
+    padding: 16px 14px 14px;
+  }
+
+  .app-shell .passage-head h2 {
+    font-size: var(--sz-19);
+  }
+
+  .app-shell .passage-reading-hint {
+    margin-top: 8px;
+    font-size: var(--sz-115);
+  }
+
+  .app-shell .practice-page {
+    gap: 10px;
+  }
+
+  .app-shell .practice-header {
+    padding-bottom: 8px;
+  }
+
+  .app-shell .practice-toolbar {
+    gap: 8px;
+  }
+
+  .app-shell .practice-toolbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  /* 小节标签：可横滑，右侧渐隐告诉用户「还有下一节」 */
+  .app-shell .section-tabs {
+    scroll-snap-type: x proximity;
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+
+  .app-shell .section-tab {
+    min-height: 40px;
+    scroll-snap-align: start;
+  }
+
+  .app-shell .me-account {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .app-shell .me-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: var(--sz-18);
+  }
+
+  .app-shell .me-account-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .app-shell .me-account-actions .btn {
+    flex: 1;
+    min-height: 40px;
+  }
+
+  .app-shell .me-panel {
+    padding: 0 14px;
+  }
+
+  .app-shell .me-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 14px 0;
+  }
+
+  .app-shell .me-row-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .app-shell .me-row-hint,
+  .app-shell .me-panel .button-row {
+    grid-column: 1;
+  }
+
+  .app-shell .me-row .choice-chip {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  .app-shell .me-number input,
+  .app-shell .me-inline select,
+  .app-shell .me-inline input[type='date'] {
+    min-height: 40px;
+    font-size: var(--sz-14);
+  }
+
+  .app-shell .me-section {
+    margin-top: var(--space-normal);
   }
 }

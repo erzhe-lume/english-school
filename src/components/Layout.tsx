@@ -124,7 +124,7 @@ export function Layout() {
             <span className="brand-seal">过</span>
             <span className="brand-copy">
               <strong>过线</strong>
-              <small>THE LINE · 四六级真题 128 套</small>
+              <small>THE LINE · 英语学习</small>
             </span>
           </Link>
 

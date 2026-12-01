@@ -1,4 +1,4 @@
-# 过线（The Line）· 四六级真题精读
+# 过线（The Line）· 英语学习
 
 **过线（The Line）**：把 2016–2026 的四六级真题（128 套）做成一套能每天打开的自习系统：真题库、逐词词典、生词本、间隔复习、批注、错题与统计，都在一个站点里，数据存在本机。
 
@@ -322,7 +322,8 @@ npm run reset:password -- --email me@x.com          # 生成随机新密码并�
 - 后端分层：`server/dashboard-data.ts`、`server/account-data.ts`、`server/routes/mistakes-*.ts`、`server/rows.ts` —— 路由只负责 HTTP，SQL 与行类型各有归属。
 - 响应式三层：`styles.css`（基础）→ `styles-tablet.css`（641–1200px）→ `styles-phone.css`（≤640px，点按目标 44px、最小字号 11px）；字号全部来自 `:root` 的 `--sz-*` 刻度（rem），改一处即可整体缩放。
 - 三个入口页：`/welcome` 开始页（首次进入，四个数字读 `/api/health`）→ `/` 今日 → `/me` 我的；`/settings` 会重定向到 `/me`。
-- 赞赏码：把图片命名为 `public/donate-qr.png` 放进去即可，开始页与「我的」页同时生效；没有图片时显示虚线占位。
+- 赞赏码：把图片命名为 `public/donate-qr.png` 放进去即可，只在开始页显示；没有图片时显示虚线占位（服务端对该路径返回 204）。
+- 品牌口径：标题与页头写「过线 · 英语学习」，题库现状（四六级 128 套）只作为事实出现在正文，方便以后加考研 / 雅思。
 - 工程规范：ESLint 9（flat config）+ Prettier + `.editorconfig` + GitHub Actions，`npm run check` 一条命令跑完 lint → CSS 结构门禁 → 契约门禁 → typecheck → 单测 → API 断言。仍没有组件级测试与视觉回归；每个响应都带 `x-request-id`，日志一行一个 JSON（`LOG_LEVEL=debug` 能看到每条请求，超过 `SLOW_SQL_MS` 的语句另记一条 `slow-sql`）；设置页的「退出所有设备」靠 `users.token_version` 让旧令牌失效，写接口另有同源校验（`Sec-Fetch-Site` / `Origin`，失败返回 403 `CROSS_ORIGIN`）；`PracticePage.tsx` 1062 行，提交流程与节/题导航已抽成 `useSectionSubmit` / `usePracticeNav`。
 - 首屏主题引导已外置成 `public/theme-init.js`，CSP 的 `script-src` 是 `'self'`（`style-src` 仍留 `unsafe-inline`，因为组件用 `style={{…}}`）。
 
