@@ -60,6 +60,15 @@ test('splitTranscriptSentences 合并空白并按句末标点切分', () => {
   assert.deepEqual(splitTranscriptSentences('   '), [])
 })
 
+test('splitTranscriptSentences 与精读用同一套规则：缩写和小数不切', () => {
+  const text = 'W: Dr. Smith wrote about the U.S. Army. M: It grew 3.5 times. W: Yes.'
+  assert.deepEqual(splitTranscriptSentences(text), [
+    'W: Dr. Smith wrote about the U.S. Army.',
+    'M: It grew 3.5 times.',
+    'W: Yes.',
+  ])
+})
+
 test('kindOf 按组名给出英文种类', () => {
   assert.equal(kindOf('Conversation One'), 'CONVERSATION')
   assert.equal(kindOf('Passage Two'), 'PASSAGE')

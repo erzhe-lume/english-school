@@ -1,4 +1,5 @@
 import type { QuestionPractice, SectionPractice, TranscriptGroup } from '../../shared/types'
+import { splitEnglishSentences } from '../../shared/sentence'
 
 /** 组名里自带题号区间：`Conversation One（1-4）`。这是把题目和原文对上的唯一线索。 */
 export function rangeOfLabel(label: string): { from: number; to: number } | null {
@@ -13,13 +14,14 @@ export function cleanLabel(label: string): string {
   return label.replace(/\s*[（(]\s*\d+\s*[-–—~至]\s*\d+\s*[)）]\s*$/, '').trim()
 }
 
-/** 没有分组音频的卷子：按标点切句。切得粗一点没关系，句子可读、可点词就够了。 */
+/**
+ * 没有分组音频的卷子：按标点切句，切得粗一点没关系，句子可读、可点词就够了。
+ *
+ * 规则与精读共用 `shared/sentence.ts`：`Dr. Smith`、`U.S. Army`、`3.5`、`Lynda.com`
+ * 这类不该断的地方不会断，省得听力原文里出现半句话。
+ */
 export function splitTranscriptSentences(text: string): string[] {
-  return text
-    .replace(/\s+/g, ' ')
-    .split(/(?<=[.!?])\s+(?=[A-Z"'([\]])/)
-    .map((sentence) => sentence.trim())
-    .filter(Boolean)
+  return splitEnglishSentences(text.replace(/\s+/g, ' '))
 }
 
 export interface ListeningUnit {
