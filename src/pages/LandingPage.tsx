@@ -10,7 +10,7 @@ export function LandingPage() {
 
   const enter = () => {
     markEnteredApp()
-    navigate('/', { replace: true })
+    navigate('/today', { replace: true })
   }
 
   const enterWords = () => {

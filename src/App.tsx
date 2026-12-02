@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { SwUpdatePrompt } from './components/SwUpdatePrompt'
-import { hasEnteredApp } from './lib/landing'
 import { TodayPage } from './pages/TodayPage'
 
 // 首屏只留「今日」，其余路由按需加载：作答页带着 PenCanvas、阅读器与五个题型工作区，
@@ -39,15 +38,12 @@ function RouteFallback() {
 }
 
 /**
- * 首次打开先进开始页。
+ * 根路径固定回开始页。
  *
- * 只拦一次：点过「开始使用」（或登录过）就写 `es:entered`，之后打开站点直接进今日。
- * 想再看一遍开始页，点侧栏的品牌名即可（它链到 /welcome）。
+ * 更早的版本是「只拦一次」：点过「开始使用」就写 `es:entered`，之后打开站点直接进今日。
+ * 现在改成每次都先看到开始页 —— 用户原话「我想让你打开就是这个欢迎页」。
+ * 于是「今日」整体挪到 `/today`：侧栏第一项、开始页主按钮、登录成功后的落点都指向它。
  */
-function StartGate() {
-  return hasEnteredApp() ? <TodayPage /> : <Navigate to="/welcome" replace />
-}
-
 export function App() {
   return (
     <>
@@ -57,7 +53,8 @@ export function App() {
         <Routes>
           <Route path="welcome" element={<LandingPage />} />
           <Route element={<Layout />}>
-            <Route index element={<StartGate />} />
+            <Route index element={<Navigate to="/welcome" replace />} />
+            <Route path="today" element={<TodayPage />} />
             <Route path="words" element={<WordsPage />} />
             <Route path="words/session" element={<WordSessionPage />} />
             <Route path="words/books/:bookId" element={<WordBookPage />} />

@@ -5,7 +5,7 @@ import { attachSession, guestCookie, launch, WEB, writeReport, finish } from './
 const cookie = await guestCookie()
 const PAGES = [
   ['开始页', '/welcome'],
-  ['今日', '/'],
+  ['今日', '/today'],
   ['真题', '/papers'],
   ['单词', '/words'],
   ['词典', '/dictionary'],

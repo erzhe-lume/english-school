@@ -19,7 +19,7 @@ import {
 } from './Icons'
 
 const NAV: Array<{ to: string; label: string; icon: typeof IconHome; end?: boolean }> = [
-  { to: '/', label: '今日', icon: IconHome, end: true },
+  { to: '/today', label: '今日', icon: IconHome },
   { to: '/papers', label: '真题', icon: IconPaper },
   { to: '/words', label: '单词', icon: IconBook },
   { to: '/dictionary', label: '词典', icon: IconSearch },

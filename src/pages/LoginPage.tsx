@@ -20,7 +20,7 @@ export function LoginPage() {
   const [error, setError] = useState<string | null>(null)
 
   // 已经登录的人不该停在登录页：账号管理在设置页 ACCOUNT 卡，这里只服务「未登录」。
-  if (user && !user.isGuest) return <Navigate to="/" replace />
+  if (user && !user.isGuest) return <Navigate to="/today" replace />
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()

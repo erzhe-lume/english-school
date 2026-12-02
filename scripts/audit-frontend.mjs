@@ -9,7 +9,7 @@ const attemptId = made.attemptId
 
 const ROUTES = [
   ['开始页', '/welcome'],
-  ['今日', '/'],
+  ['今日', '/today'],
   ['真题列表', '/papers'],
   ['真题详情', `/papers/${process.env.AUDIT_PAPER || 'cet4-2020-12-set-01'}`],
   ['练习', `/practice/${attemptId}`],

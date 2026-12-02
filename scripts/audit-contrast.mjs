@@ -8,7 +8,7 @@ const made = await guestAttempt(cookie)
 
 const PAGES = [
   ['开始页', '/welcome'],
-  ['今日', '/'],
+  ['今日', '/today'],
   ['真题', '/papers'],
   ['练习', `/practice/${made.attemptId}`],
   ['单词', '/words'],

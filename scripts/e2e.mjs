@@ -197,7 +197,7 @@ async function run(browser, base, dbPath) {
   page.on('pageerror', (error) => consoleErrors.push(String(error)))
 
   console.log('\n[1] 首页渲染')
-  await page.goto(`${base}/`, { waitUntil: 'networkidle2' })
+  await page.goto(`${base}/today`, { waitUntil: 'networkidle2' })
   await page.waitForSelector('.page-header h1', { timeout: 15_000 })
   const heading = await page.$eval('.page-header h1', (el) => (el.textContent || '').trim())
   check('首页标题非空', heading.length > 0, heading)
