@@ -4,7 +4,7 @@
  * 页面本身能开、能看今日计划骨架，但数据要等联网 —— 这比缓存一份会过期的
  * 作答数据安全得多（缓存了答案就等于把「服务器说了算」变成了「浏览器说了算」）。
  */
-const VERSION = 'es-shell-v2'
+const VERSION = 'es-shell-v3'
 const SHELL = [
   '/',
   '/index.html',
@@ -30,6 +30,13 @@ self.addEventListener('activate', (event) => {
       .then((keys) => Promise.all(keys.filter((key) => key !== VERSION).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   )
+})
+
+// 页面里那句 `postMessage('SKIP_WAITING')` 的落点。
+// install 里已经自己跳过了等待，这句现在用不上；留着是为了将来真要「等用户点刷新再切换」
+// 时，不用动 service worker 本身 —— 页面那侧的开关在 src/lib/swUpdate.ts。
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') void self.skipWaiting()
 })
 
 // 没有 hash 的壳文件：每次都要回源确认，但先用缓存把首屏顶住。

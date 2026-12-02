@@ -1,494 +1,450 @@
-/* 开始页 ---------------------------------------------------------------
-   这一页在 <Layout> 之外（没有侧栏、没有底部导航），选择器统一带 .landing
-   前缀，避免和主界面的卡片样式互相污染。颜色全部取主题变量，夜间模式自动跟随。
-
-   动效只用 CSS + 两个 IntersectionObserver（见 LandingPage.tsx），不引动画库：
-   1) 首屏：标题两行从下往上擦出、印章「过」落印、墨团缓慢晕开；
-   2) 滚动：题库规模、三条取舍、赞赏块进视口才浮起；
-   3) 年份点：进场后按 90ms 间隔依次点亮，像一排年轮。
-   全部在 prefers-reduced-motion 下关掉。 */
+/* 开始页：一句话的开场。
+   单列、居中、只用字排版；除了标题下那一道朱砂强调，不再放任何装饰。
+   这里是 `<Layout>` 之外的一整屏，选择器一律带 `.landing` 前缀。 */
 
 .landing {
   position: relative;
-  min-height: 100vh;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: clamp(18px, 2.4vw, 28px) clamp(20px, 4vw, 48px) clamp(16px, 2vw, 24px);
   background:
-    radial-gradient(1200px 520px at 12% -8%, var(--vermilion-wash), transparent 62%),
-    radial-gradient(900px 480px at 92% 4%, var(--amber-wash), transparent 58%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E") repeat,
+    radial-gradient(120% 70% at 50% -18%, rgba(180, 67, 47, 0.06), transparent 62%),
     var(--paper);
-  color: var(--ink);
-  font-family: var(--font-ui);
-}
-
-/* 纸纹：两条极淡的斜线，只在深色背景上看得见一丝，不用图片。 */
-.landing::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  background-image:
-    repeating-linear-gradient(112deg, transparent 0 3px, rgba(120, 96, 62, 0.035) 3px 4px),
-    repeating-linear-gradient(22deg, transparent 0 7px, rgba(120, 96, 62, 0.025) 7px 8px);
-}
-
-/* 墨团：两团模糊的朱砂/赭石，缓慢漂移，给静态页面一点呼吸。 */
-.landing-ink {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  background-size: 140px 140px, auto, auto;
   overflow: hidden;
 }
 
-.landing-ink span {
+/* 背景上的三处装饰 ---------------------------------------------------
+   1) 装订线：左侧一条竖虚线，像试卷左边那道缝
+   2) 横格：页脚上方一片极淡的抄写本横线，向右淡淡收掉
+   3) 水印：右侧竖排「过线」，像印在纸背面的字
+   三层都在 z-index 0，正文压在 2 上，点不中、读不到。 */
+.landing-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.landing-bg > span {
   position: absolute;
   display: block;
-  border-radius: 50%;
-  filter: blur(46px);
-  opacity: 0.55;
-  animation: inkDrift 26s ease-in-out infinite alternate;
 }
 
-.landing-ink span:first-child {
-  top: -120px;
-  left: -80px;
-  width: 520px;
-  height: 520px;
-  background: radial-gradient(circle, rgba(160, 58, 42, 0.16), transparent 68%);
+/* ① 装订线 */
+.landing-bg-bind {
+  top: clamp(84px, 13vh, 150px);
+  bottom: clamp(84px, 13vh, 150px);
+  left: clamp(17px, 3vw, 42px);
+  width: 1px;
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--ink) 26%, transparent) 0 5px,
+    transparent 5px 12px
+  );
+  opacity: 0.5;
 }
 
-.landing-ink span:last-child {
-  right: -140px;
-  bottom: 8%;
-  width: 620px;
-  height: 620px;
-  background: radial-gradient(circle, rgba(176, 132, 58, 0.14), transparent 70%);
-  animation-duration: 34s;
-  animation-direction: alternate-reverse;
+/* ② 抄写本横格：紧贴装订线往右长，和左边那道缝是一套 */
+.landing-bg-rule {
+  /* 只占左边那条页边：横格一旦伸到正文底下，线头会停在字中间 */
+  top: 13%;
+  bottom: 12%;
+  left: clamp(17px, 3vw, 42px);
+  width: min(19vw, 210px);
+  background: repeating-linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--ink) 10%, transparent) 0 1px,
+    transparent 1px 30px
+  );
+  -webkit-mask-image:
+    linear-gradient(to right, #000 0, transparent 94%),
+    linear-gradient(to bottom, transparent 0, #000 24%, #000 76%, transparent 100%);
+  mask-image:
+    linear-gradient(to right, #000 0, transparent 94%),
+    linear-gradient(to bottom, transparent 0, #000 24%, #000 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
-@keyframes inkDrift {
+/* ③ 竖排水印 */
+.landing-bg-mark {
+  top: 50%;
+  right: clamp(6px, 2.4vw, 40px);
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: clamp(84px, 9vw, 132px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  opacity: 0.04;
+}
+
+/* 窄屏把水印与装订线收掉：390 宽下它们只剩干扰 */
+@media (max-width: 900px) {
+  /* 选择器要压过上面的 .landing-bg > span，否则 display:block 还在 */
+  .landing-bg > .landing-bg-bind,
+  .landing-bg > .landing-bg-mark {
+    display: none;
+  }
+
+  /* 手机上正文占满宽度，横格会钻到字底下，直接收掉 */
+  .landing-bg-rule {
+    display: none;
+  }
+}
+
+/* 标题背后那团光：极淡，24s 漂一次，只为让纸看起来是活的 */
+.landing-halo {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: min(760px, 120vw);
+  height: min(520px, 70vh);
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(180, 67, 47, 0.07), transparent 74%);
+  filter: blur(14px);
+  pointer-events: none;
+  animation: haloDrift 26s ease-in-out infinite alternate;
+}
+
+@keyframes haloDrift {
   from {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate(-52%, -4%) scale(1);
   }
   to {
-    transform: translate3d(3%, 2.5%, 0) scale(1.12);
+    transform: translate(-48%, 4%) scale(1.08);
   }
 }
 
-.landing-inner {
-  position: relative;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 26px clamp(20px, 5vw, 40px) 56px;
-}
-
+/* 顶栏 ---------------------------------------------------------------- */
 .landing-top {
+  position: relative;
+  z-index: 2;
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  min-height: 44px;
 }
 
 .landing-brand {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.landing-seal {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 3px;
-  background: var(--vermilion);
-  color: #fdf8ef;
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  line-height: 1;
-  box-shadow: 0 2px 6px rgba(143, 47, 34, 0.28);
-  animation: sealStamp 620ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-
-@keyframes sealStamp {
-  from {
-    opacity: 0;
-    transform: rotate(-16deg) scale(1.7);
-  }
-  60% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: rotate(-3deg) scale(1);
-  }
-}
-
-.landing-brand-text {
-  display: inline-flex;
   align-items: baseline;
   gap: 8px;
   font-family: var(--font-serif);
-  font-size: 1.125rem;
-  letter-spacing: 0.04em;
+  font-size: var(--sz-18);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink);
 }
 
-.landing-brand-text em {
+.landing-brand em {
   font-family: var(--font-mono);
+  font-size: var(--sz-11);
   font-style: normal;
-  font-size: var(--sz-10);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.24em;
   color: var(--ink-faint);
 }
 
-.landing-top-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.landing-textlink {
+.landing-top-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  /* 点按目标要 40px：正文只有 13px，靠行高把它撑起来 */
+  min-height: 40px;
+  padding: 0 2px;
+  font-size: var(--sz-13);
   color: var(--ink-soft);
-  font-size: var(--sz-125);
   text-decoration: none;
   border-bottom: 1px solid transparent;
+  transition: color 160ms ease, border-color 160ms ease;
 }
 
-.landing-textlink:hover {
-  color: var(--accent-text);
-  border-bottom-color: currentColor;
+.landing-top-link:hover,
+.landing-top-link:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--vermilion);
 }
 
-.landing-eyebrow {
+.landing-top-link:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 4px;
+}
+
+/* 主体 ---------------------------------------------------------------- */
+.landing-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vh, 20px);
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+  padding: clamp(28px, 6vh, 64px) 0 clamp(24px, 5vh, 56px);
+  text-align: center;
+}
+
+/* 卷首小引 ----------------------------------------------------------- */
+.landing-kicker {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 16px;
+  margin: 0 0 2px;
   font-family: var(--font-mono);
-  font-size: var(--sz-10);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-text);
+  font-size: var(--sz-11);
+  letter-spacing: 0.32em;
+  color: var(--ink-faint);
 }
 
-.landing-eyebrow::before {
-  content: '';
+.landing-kicker-dash {
+  display: block;
   width: 22px;
   height: 1px;
-  background: currentColor;
+  background: var(--vermilion);
+}
+
+/* 地平线：两端淡出的一条细红线，压在标题和按钮之间 */
+.landing-horizon {
+  display: block;
+  width: clamp(112px, 13vw, 152px);
+  height: 1px;
+  margin: 2px 0 0;
+  background: linear-gradient(90deg, transparent, var(--vermilion) 50%, transparent);
   opacity: 0.6;
+  transform: scaleX(0.2);
+  animation: horizonDraw 620ms cubic-bezier(0.2, 0.7, 0.2, 1) 420ms forwards;
 }
 
-.landing-hero {
-  padding: clamp(40px, 9vh, 92px) 0 clamp(26px, 4vh, 40px);
-  max-width: 780px;
+/* 线从中间往两边长出来，长完停住 */
+@keyframes horizonDraw {
+  to {
+    transform: scaleX(1);
+  }
 }
 
-.landing-hero h1 {
+.landing-title {
   margin: 0;
   font-family: var(--font-serif);
+  font-size: clamp(2.3rem, 5.4vw, 3.9rem);
   font-weight: 600;
-  font-size: clamp(2.4rem, 6.2vw, 4rem);
-  line-height: 1.14;
-  letter-spacing: -0.01em;
+  line-height: 1.24;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
-/* 每行一个 span，从下往上「擦」出来；--i 控制两行错开。 */
+/* 每一行各自擦出，第二行晚 90ms */
 .landing-line {
   display: block;
-  animation: lineRise 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(90ms + var(--i) * 140ms);
+  clip-path: inset(0 0 100% 0);
+  animation: lineReveal 620ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 120ms);
 }
 
-@keyframes lineRise {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 0.42em, 0);
-    clip-path: inset(0 0 100% 0);
-  }
+@keyframes lineReveal {
   to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
     clip-path: inset(0 0 -12% 0);
   }
 }
 
-.landing-lede {
-  margin: 22px 0 0;
-  max-width: 40em;
-  font-size: var(--sz-15);
-  line-height: 1.9;
-  color: var(--ink-soft);
-  animation: fineIn 700ms ease both;
-  animation-delay: 420ms;
+/* 只给「终点线」三个字上朱砂：整页唯一的彩色 */
+.landing-line-accent em {
+  font-style: normal;
+  color: var(--vermilion);
 }
 
-.landing-actions {
+.landing-sub {
+  margin: 6px 0 0;
+  max-width: 100%;
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.9;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.landing-note {
+  margin: 0;
+  /* 别用 ch 限宽：中文里 1ch 只有半个字宽，46ch 会把这句挤成两行 */
+  max-width: 100%;
+  font-size: var(--sz-13);
+  text-wrap: balance;
+  line-height: 1.8;
+  color: var(--ink-faint);
+}
+
+/* 入口 ---------------------------------------------------------------- */
+.landing-ctas {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 12px;
-  margin-top: 30px;
-  animation: fineIn 700ms ease both;
-  animation-delay: 520ms;
+  margin-top: clamp(8px, 2vh, 16px);
 }
 
 .landing-cta {
-  min-height: 48px;
-  padding: 0 22px;
-  font-size: var(--sz-14);
-  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  display: inline-flex;
+  min-width: 208px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--sz-15);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease,
+    background 180ms ease, color 180ms ease;
 }
 
 .landing-cta:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-raise);
+  transform: translateY(-2px);
+  border-color: var(--ink-faint);
+}
+
+.landing-cta:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+.landing-cta-primary {
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+  color: var(--on-accent-solid);
+  box-shadow: 0 10px 24px rgba(46, 38, 28, 0.14);
+}
+
+.landing-cta-primary:hover {
+  border-color: var(--accent-solid);
+  box-shadow: 0 14px 30px rgba(46, 38, 28, 0.2);
 }
 
 .landing-cta svg {
-  transition: transform 160ms ease;
+  width: 17px;
+  height: 17px;
+  transition: transform 180ms ease;
 }
 
-.landing-cta:hover svg {
+.landing-cta-primary:hover svg {
   transform: translateX(3px);
 }
 
-.landing-fine {
-  margin: 16px 0 0;
-  font-size: var(--sz-12);
-  color: var(--ink-faint);
-  animation: fineIn 700ms ease both;
-  animation-delay: 600ms;
-}
+/* 一行数据：留出高度，接口回来时不推页脚（CLS） */
 
-@keyframes fineIn {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-/* 滚动浮现：JS 只负责加 .is-in，过渡写在这里。 */
-.landing-board,
-.landing-notes,
-.landing-donate {
-  opacity: 0;
-  transform: translate3d(0, 20px, 0);
-  transition: opacity 620ms ease, transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.landing-board.is-in,
-.landing-notes.is-in,
-.landing-donate.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-/* 年份年轮 ------------------------------------------------------------- */
-.landing-board {
-  padding: 26px 0 4px;
-  border-top: 1px solid var(--line);
-}
-
-.landing-years {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.landing-years-label {
-  font-family: var(--font-mono);
-  font-size: var(--sz-11);
-  letter-spacing: 0.08em;
-  color: var(--ink-faint);
-  font-variant-numeric: tabular-nums;
-}
-
-.landing-years-track {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  height: 18px;
-}
-
-.landing-years-track::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--line);
-}
-
-.landing-year {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1px solid var(--line-strong);
-  transform: scale(0.6);
-  opacity: 0.5;
-  transition: transform 320ms ease, opacity 320ms ease, background-color 320ms ease, border-color 320ms ease;
-  transition-delay: calc(var(--i) * 90ms);
-}
-
-.landing-year:nth-child(3n + 1) {
-  width: 9px;
-  height: 9px;
-}
-
-.landing-board.is-in .landing-year {
-  transform: scale(1);
-  opacity: 1;
-  border-color: var(--vermilion);
-  background: var(--vermilion);
-}
-
-.landing-years-note {
-  margin: 12px 0 0;
-  font-size: var(--sz-12);
-  color: var(--ink-faint);
-}
-
-.landing-facts {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 26px;
-  padding-top: 22px;
-  border-top: 1px dashed var(--line);
-}
-
-.landing-fact {
-  display: grid;
-  gap: 4px;
-}
-
-.landing-fact strong {
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.landing-fact span {
-  font-size: var(--sz-12);
-  color: var(--ink-faint);
-}
-
-/* 三条取舍 ------------------------------------------------------------- */
-.landing-notes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 3vw, 34px);
-  padding: clamp(34px, 6vh, 58px) 0 clamp(26px, 4vh, 40px);
-}
-
-.landing-note-index {
-  display: block;
-  margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: var(--sz-11);
-  letter-spacing: 0.1em;
-  color: var(--accent-text);
-}
-
-.landing-notes h2 {
-  margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: var(--sz-17);
-  font-weight: 600;
-}
-
-.landing-notes p {
-  margin: 0;
-  font-size: var(--sz-125);
-  line-height: 1.8;
-  color: var(--ink-soft);
-}
-
-/* 赞赏 ----------------------------------------------------------------- */
-.landing-donate {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 24px clamp(20px, 3vw, 30px);
-  border: 1px dashed var(--line-strong);
-  border-radius: 6px;
-  background: var(--paper-raised);
-}
-
-.landing-donate .landing-eyebrow {
-  margin-bottom: 10px;
-}
-
-.landing-donate-copy {
-  max-width: 34em;
-}
-
-.landing-donate-copy h2 {
-  margin: 0 0 8px;
-  font-family: var(--font-serif);
-  font-size: var(--sz-19);
-  font-weight: 600;
-}
-
-.landing-donate-copy p {
-  margin: 0;
-  font-size: var(--sz-125);
-  line-height: 1.8;
-  color: var(--ink-soft);
-}
-
+/* 页脚 ---------------------------------------------------------------- */
 .landing-foot {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 44px;
-  padding-top: 16px;
+  gap: 10px 20px;
+  padding-top: clamp(12px, 1.6vw, 18px);
   border-top: 1px solid var(--line);
-  font-size: var(--sz-11);
+  font-size: var(--sz-12);
   color: var(--ink-faint);
+}
+
+.landing-donate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.landing-donate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px dashed var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--sz-12);
+  cursor: pointer;
+}
+
+.landing-donate-link:hover,
+.landing-donate-link:focus-visible {
+  color: var(--ink);
+  border-bottom-color: var(--vermilion);
+}
+
+.landing-donate-link:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+.landing-donate-pop {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 6;
+  display: block;
+  /* 绝对定位按包含块一半算宽度，必须写死，否则二维码被挤成一条 */
+  width: 160px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-raised);
+  box-shadow: 0 18px 44px rgba(46, 38, 28, 0.16);
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.landing-donate-pop.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  pointer-events: auto;
+}
+
+.landing-donate-pop .donate-qr figcaption {
+  white-space: nowrap;
 }
 
 /* 赞赏码（开始页与「我的」共用） */
 .donate-qr {
   display: grid;
   justify-items: center;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
 }
 
-.donate-qr img,
+.donate-qr img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
 .donate-qr-empty {
   display: grid;
   place-content: center;
   gap: 4px;
   padding: 6px;
-  border: 1px solid var(--line);
+  border: 1px dashed var(--line-strong);
   border-radius: 4px;
-  background: #fff;
-}
-
-.donate-qr-empty {
-  border-style: dashed;
-  border-color: var(--line-strong);
   background: var(--paper-deep);
   color: var(--ink-faint);
   text-align: center;
@@ -501,7 +457,7 @@
 }
 
 .donate-qr-empty small {
-  font-size: var(--sz-10);
+  font-size: var(--sz-11);
 }
 
 .donate-qr figcaption {
@@ -510,81 +466,76 @@
   text-align: center;
 }
 
-@media (max-width: 720px) {
-  .landing-facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 18px;
+/* 窄屏 ---------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .landing {
+    padding: 16px 20px 14px;
   }
 
-  .landing-notes {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .landing-stage {
+    gap: 12px;
+    padding: clamp(24px, 5vh, 44px) 0 clamp(20px, 4vh, 36px);
   }
 
-  .landing-hero h1 {
-    font-size: clamp(2rem, 9vw, 2.6rem);
+  .landing-title {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+    line-height: 1.3;
   }
 
-  .landing-actions .landing-cta {
-    flex: 1 1 100%;
-    justify-content: center;
+  .landing-sub {
+    max-width: 100%;
+    font-size: var(--sz-15);
   }
 
-  .landing-donate {
-    justify-content: center;
-    text-align: center;
+  /* 手机上这句一行放得下，别让它断成两行 */
+  .landing-note {
+    font-size: var(--sz-12);
   }
 
-  .landing-years {
+  .landing-ctas {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
     gap: 10px;
   }
 
-  .landing-years-track {
-    height: 14px;
+  .landing-cta {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .landing-foot {
+    justify-content: center;
+    text-align: center;
+    gap: 6px 16px;
   }
 }
 
+/* 平板：标题不要大到压住按钮 */
+@media (min-width: 561px) and (max-width: 900px) {
+  .landing-title {
+    font-size: clamp(2.2rem, 5.6vw, 3rem);
+  }
+}
+
+/* 减少动效：全部直接到位 ------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
-  .landing-ink span,
-  .landing-line,
-  .landing-seal,
-  .landing-lede,
-  .landing-actions,
-  .landing-fine {
+  .landing-line {
+    animation: none;
+    clip-path: none;
+  }
+
+  .landing-horizon {
+    transform: scaleX(1);
     animation: none;
   }
 
-  .landing-line {
-    clip-path: none;
-    opacity: 1;
-    transform: none;
-  }
 
-  .landing-board,
-  .landing-notes,
-  .landing-donate {
-    opacity: 1;
-    transform: none;
+  .landing-halo,
+  .landing-cta,
+  .landing-cta svg,
+  .landing-donate-pop {
     transition: none;
-  }
-
-  .landing-year {
-    transition: none;
-  }
-}
-
-@media (max-width: 640px) {
-  /* 手机层（.app-shell）管不到开始页，这里单独把 10px 的几个小字抬到 11px */
-  .landing .landing-eyebrow,
-  .landing .landing-fine,
-  .landing .landing-facts span,
-  .landing .landing-years-label,
-  .landing .landing-years-note,
-  .landing .landing-note-index,
-  .landing .landing-foot,
-  .landing .donate-qr figcaption,
-  .landing .donate-qr-empty small,
-  .landing .landing-brand-text em {
-    font-size: var(--sz-11);
+    animation: none;
   }
 }

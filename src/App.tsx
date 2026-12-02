@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { SwUpdatePrompt } from './components/SwUpdatePrompt'
 import { hasEnteredApp } from './lib/landing'
 import { TodayPage } from './pages/TodayPage'
 
@@ -49,29 +50,33 @@ function StartGate() {
 
 export function App() {
   return (
-    <Suspense fallback={<RouteFallback />}>
-      <Routes>
-        <Route path="welcome" element={<LandingPage />} />
-        <Route element={<Layout />}>
-          <Route index element={<StartGate />} />
-          <Route path="words" element={<WordsPage />} />
-          <Route path="words/session" element={<WordSessionPage />} />
-          <Route path="words/books/:bookId" element={<WordBookPage />} />
-          <Route path="dictionary" element={<DictionaryPage />} />
-          <Route path="notebook" element={<NotebookPage />} />
-          <Route path="papers" element={<PapersPage />} />
-          <Route path="papers/:paperId" element={<PaperPage />} />
-          <Route path="practice/:attemptId" element={<PracticePage />} />
-          <Route path="result/:attemptId" element={<ResultPage />} />
-          <Route path="stats" element={<StatsPage />} />
-          <Route path="me" element={<MePage />} />
-          <Route path="settings" element={<Navigate to="/me" replace />} />
-          <Route path="mistakes" element={<MistakesPage />} />
-          <Route path="mistakes/drill" element={<DrillPage />} />
-          <Route path="login" element={<LoginPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </Suspense>
+    <>
+      {/* 换版提示挂在路由外面：它跟当前在哪一页无关，换页也不该把它卸载重挂。 */}
+      <SwUpdatePrompt />
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="welcome" element={<LandingPage />} />
+          <Route element={<Layout />}>
+            <Route index element={<StartGate />} />
+            <Route path="words" element={<WordsPage />} />
+            <Route path="words/session" element={<WordSessionPage />} />
+            <Route path="words/books/:bookId" element={<WordBookPage />} />
+            <Route path="dictionary" element={<DictionaryPage />} />
+            <Route path="notebook" element={<NotebookPage />} />
+            <Route path="papers" element={<PapersPage />} />
+            <Route path="papers/:paperId" element={<PaperPage />} />
+            <Route path="practice/:attemptId" element={<PracticePage />} />
+            <Route path="result/:attemptId" element={<ResultPage />} />
+            <Route path="stats" element={<StatsPage />} />
+            <Route path="me" element={<MePage />} />
+            <Route path="settings" element={<Navigate to="/me" replace />} />
+            <Route path="mistakes" element={<MistakesPage />} />
+            <Route path="mistakes/drill" element={<DrillPage />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </>
   )
 }

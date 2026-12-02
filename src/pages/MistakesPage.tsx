@@ -4,6 +4,7 @@ import { api } from '../api'
 import { useAuthGate } from '../lib/authGate'
 import { useDebounced } from '../lib/useDebounced'
 import { useAsync } from '../lib/useAsync'
+import { useRevealGroup } from '../lib/motion'
 import { formatDate } from '../lib/format'
 import { EmptyState, ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
 import { IconArrowRight, IconChevronLeft } from '../components/Icons'
@@ -30,6 +31,7 @@ export function MistakesPage() {
   const gate = useAuthGate()
   const [search, setSearch] = useState('')
   const query = useDebounced(search, 240)
+  const pageRef = useRevealGroup<HTMLDivElement>()
   const { data, loading, error, reload } = useAsync(
     () =>
       api.mistakes.list({
@@ -149,7 +151,7 @@ export function MistakesPage() {
   if (!data) return null
 
   return (
-    <div className="page mistakes-page">
+    <div className="page mistakes-page" ref={pageRef}>
       <Link className="back-link" to="/">
         <IconChevronLeft /> 今日
       </Link>
@@ -185,7 +187,7 @@ export function MistakesPage() {
       ) : (
         <>
           {stats.data ? (
-            <section className="card mistake-stats">
+            <section className="card mistake-stats reveal" data-reveal>
               <div className="mistake-rate">
                 <p className="eyebrow">MASTERY</p>
                 <strong>
@@ -365,7 +367,7 @@ export function MistakesPage() {
             </p>
           </Modal>
 
-          <div className="mistake-toolbar">
+          <div className="mistake-toolbar reveal" data-reveal>
             <label className="mistake-search">
               <span>搜题干</span>
               <input
@@ -430,7 +432,7 @@ export function MistakesPage() {
               <MistakeUnits units={units.data?.units ?? []} onRefresh={units.reload} />
             )
           ) : (
-          <section className="card mistake-list-card">
+          <section className="card mistake-list-card reveal" data-reveal>
             {items.length === 0 ? (
               <p className="micro-note">这一档没有错题了，换个筛选或者回「复习册」看看。</p>
             ) : null}

@@ -5,6 +5,7 @@ import { App } from './App'
 import { AuthProvider } from './auth'
 import { preloadRoutes } from './lib/preload'
 import { applyReadingScale, readReadingScale } from './lib/readingScale'
+import { startSwUpdateWatch } from './lib/swUpdate'
 import { ToastProvider } from './toast'
 import './styles.css'
 import './styles-practice.css'
@@ -17,14 +18,8 @@ import './theme.css'
 applyReadingScale(readReadingScale())
 
 // 只在生产构建里注册 Service Worker：开发时它会把 vite 的模块请求也缓存起来，
-// 改一行代码刷新还看旧版本，排查半天。
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      /* 注册失败不影响使用，浏览器可能在 http 下直接禁止 */
-    })
-  })
-}
+// 改一行代码刷新还看旧版本，排查半天。换版检测也一起挂在里面。
+startSwUpdateWatch()
 
 preloadRoutes()
 

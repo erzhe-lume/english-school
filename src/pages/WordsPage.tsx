@@ -4,9 +4,10 @@ import { api } from '../api'
 import { newIdempotencyKey } from '../lib/idempotency'
 import { useAsync } from '../lib/useAsync'
 import { useToast } from '../toast'
+import { useCountUp, useRevealGroup } from '../lib/motion'
 import { getAccent, setAccent, speak, speechAvailable, type Accent } from '../lib/speech'
 import { MasteryBars } from '../components/Charts'
-import { CardHead, ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
+import { ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
 import { WordBookPanel } from '../components/words/WordBookPanel'
 import {
   IconArrowRight,
@@ -17,7 +18,6 @@ import {
   IconPlus,
   IconSearch,
   IconSpeaker,
-  IconTrash,
 } from '../components/Icons'
 import type { SystemWordBook } from '../../shared/types'
 import { parseWordbookFile, type ImportedWordBook } from '../lib/wordbook-import'
@@ -32,6 +32,10 @@ export function WordsPage() {
     return { books: list.items, hiddenSystem: list.hiddenSystem ?? [] }
   }, [])
   const { show } = useToast()
+  const pageRef = useRevealGroup<HTMLDivElement>()
+  const dueCount = useCountUp(dashboardState.data?.dueWords ?? 0)
+  const newCount = useCountUp(dashboardState.data?.newWords ?? 0)
+  const todayCount = useCountUp(dashboardState.data?.todayWords ?? 0)
   const [accent, setAccentState] = useState<Accent>(getAccent())
   const [openBookId, setOpenBookId] = useState<string | null>(null)
   const [importOpen, setImportOpen] = useState(false)
@@ -67,13 +71,18 @@ export function WordsPage() {
 
   const dashboard = dashboardState.data
   if (!dashboard) return null
-  const learned = dashboard.mastery.reduce((sum, value) => sum + value, 0)
   const unlimitedGoal = dashboard.dailyGoal <= 0
   const dailyGoal = Math.max(1, dashboard.dailyGoal)
   const goalProgress = unlimitedGoal
     ? 0
     : Math.min(100, Math.round((dashboard.todayWords / dailyGoal) * 100))
-  const hasStudyWords = dashboard.dueWords > 0 || dashboard.newWords > 0
+  const dailyNote = [
+    unlimitedGoal ? '不限量。' : '',
+    dashboard.reviewQuota.deferred > 0
+      ? `今天的复习配额是 ${dashboard.reviewQuota.cap} 个，剩下 ${dashboard.reviewQuota.deferred} 个排到明天。`
+      : '',
+  ].join('')
+    const hasStudyWords = dashboard.dueWords > 0 || dashboard.newWords > 0
 
   const chooseAccent = (next: Accent) => {
     setAccentState(next)
@@ -95,7 +104,6 @@ export function WordsPage() {
     custom: false,
   })
   const visibleSystemBooks = systemBooks.filter((book) => !hiddenSystemSet.has(book.id)).map(toRow)
-  const removedSystemBooks = systemBooks.filter((book) => hiddenSystemSet.has(book.id)).map(toRow)
   const customBookRows = customBooks.map((book) => ({
     id: book.id,
     title: book.title,
@@ -178,7 +186,7 @@ export function WordsPage() {
   }
 
   const removeCustomBook = async (bookId: string, title: string) => {
-    if (!window.confirm(`删除词书「${title}」？已导入的复习记录不会跟着删除，但词表会移除。`)) return
+    if (!window.confirm(`删除词书「${title}」？导入的词会一起删掉，复习记录也清空。`)) return
     try {
       await api.wordbooks.remove(bookId)
       setOpenBookId(null)
@@ -200,48 +208,23 @@ export function WordsPage() {
   const removeSystemBook = async (bookId: string, title: string) => {
     if (
       !window.confirm(
-        `删除本地词书「${title}」？会从词书列表移除，可在下方恢复；核心词和每日计划不受影响。`,
+        `删除词书「${title}」？这本书的复习记录会一起清掉，词回到没学过的状态；生词本里手动收藏的词不受影响。`,
       )
     )
       return
     try {
-      await api.wordbooks.hideSystem(bookId)
+      await api.wordbooks.removeSystem(bookId)
       setOpenBookId(null)
-      const snapshot = customBooksState.data
-      if (snapshot) {
-        customBooksState.setData({
-          ...snapshot,
-          hiddenSystem: [...new Set([...snapshot.hiddenSystem, bookId])],
-        })
-      } else {
-        customBooksState.reload()
-      }
-      show('已从词书列表移除', 'info')
+      customBooksState.reload()
+      dashboardState.reload()
+      show(`已删除「${title}」`, 'info')
     } catch (error) {
       show(error instanceof Error ? error.message : '删除失败', 'error')
     }
   }
 
-  const restoreSystemBook = async (bookId: string, title: string) => {
-    try {
-      await api.wordbooks.restoreSystem(bookId)
-      const snapshot = customBooksState.data
-      if (snapshot) {
-        customBooksState.setData({
-          ...snapshot,
-          hiddenSystem: snapshot.hiddenSystem.filter((id) => id !== bookId),
-        })
-      } else {
-        customBooksState.reload()
-      }
-      show(`已恢复「${title}」`, 'info')
-    } catch (error) {
-      show(error instanceof Error ? error.message : '恢复失败', 'error')
-    }
-  }
-
   return (
-    <div className="page words-page">
+    <div className="page words-page" ref={pageRef}>
       <PageHeader
         eyebrow="WORDS"
         title="把词放回句子里记。"
@@ -279,7 +262,7 @@ export function WordsPage() {
         }
       />
 
-      <section className="card words-daily" aria-label="今日词单">
+      <section className="card words-daily reveal" data-reveal aria-label="今日词单">
         <div className="words-daily-main">
           <div className="words-daily-top">
             <span className="eyebrow">TODAY'S WORDS</span>
@@ -289,18 +272,18 @@ export function WordsPage() {
           </div>
           <div className="words-daily-numbers">
             <div className="words-daily-stat">
-              <strong>{dashboard.dueWords}</strong>
+              <strong>{dueCount}</strong>
               <span>待复习</span>
             </div>
             <span className="words-daily-plus" aria-hidden="true">+</span>
             <div className="words-daily-stat">
-              <strong>{dashboard.newWords}</strong>
+              <strong>{newCount}</strong>
               <span>未学</span>
             </div>
             <div className="words-daily-goal">
               <span>今日目标</span>
               <strong>
-                {dashboard.todayWords} <small>/ {unlimitedGoal ? '不限' : dashboard.dailyGoal}</small>
+                {todayCount} <small>/ {unlimitedGoal ? '不限' : dashboard.dailyGoal}</small>
               </strong>
             </div>
           </div>
@@ -316,17 +299,9 @@ export function WordsPage() {
               <span style={{ width: `${goalProgress}%` }} />
             </div>
           )}
-          <p className="words-daily-note">
-            {unlimitedGoal ? '不限量；' : ''}
-            {dashboard.dueWords > 0
-              ? `先清 ${dashboard.dueWords} 个到期词，再学新词。`
-              : dashboard.newWords > 0
-                ? '今天没有到期词，从新词开始。'
-                : '今日词单已经清空，可以去真题里捡几个生词。'}
-            {dashboard.reviewQuota.deferred > 0
-              ? ` 今天的复习配额是 ${dashboard.reviewQuota.cap} 个，剩下 ${dashboard.reviewQuota.deferred} 个排到明天。`
-              : ''}
-          </p>
+          {/* 上面那排数字已经把「今天」说清楚了（待复习 / 未学 / 目标），
+              这里只补数字说不出来的那句；没有额外信息就不占一行。 */}
+          {dailyNote ? <p className="words-daily-note">{dailyNote}</p> : null}
         </div>
         <div className="words-daily-actions">
           {hasStudyWords ? (
@@ -355,82 +330,60 @@ export function WordsPage() {
         </div>
       </section>
 
-      <section className="deck-grid">
-        <article className="card deck-card core-deck">
-          <div className="deck-head">
-            <span className="deck-icon"><IconBook /></span>
-            <span className="eyebrow">CORE</span>
-          </div>
-          <h2>真题核心词</h2>
-          <p className="muted">
-            当前词书 {dashboard.wordBook ? `「${dashboard.wordBook.title}」${dashboard.wordBook.total} 词` : '未选择'} ·
-            待复习 {dashboard.coreDueWords} · 未学 {dashboard.newWords}
-          </p>
-          <div className="deck-stats">
-            <span><strong>{learned}</strong> 已学</span>
-            <span><strong>{dashboard.mastery[5]}</strong> 很熟</span>
-          </div>
-          <div className="button-row">
-            <Link className="btn btn-primary" to="/words/session?deck=core&mode=spell">
-              <IconKeyboard />
-              键盘拼写
-            </Link>
-            <Link className="btn btn-ghost" to="/words/session?deck=core&mode=recall">
-              认词
-            </Link>
-          </div>
-        </article>
-
-        <article className="card deck-card notebook-deck">
-          <div className="deck-head">
-            <span className="deck-icon"><IconNotebook /></span>
-            <span className="eyebrow">FROM PAPERS</span>
-          </div>
-          <h2>真题生词</h2>
-          <p className="muted">
-            {dashboard.notebookCount > 0
-              ? '做题时从解析里加入的词。它们会自动排进复习队列，并保留来源原句。'
-              : '还没有生词。阅读时遇到不认识的词，点一下就能带着原句收进来。'}
-          </p>
-          <div className="deck-stats">
-            <strong>{dashboard.notebookCount}</strong>
-            <span>个生词</span>
-          </div>
-          {dashboard.notebookCount === 0 ? (
-            <div className="notebook-path" aria-label="收集生词的步骤">
-              <span>打开阅读</span>
-              <span className="notebook-path-arrow" aria-hidden="true">→</span>
-              <span>点生词</span>
-              <span className="notebook-path-arrow" aria-hidden="true">→</span>
-              <span>加入生词本</span>
-            </div>
-          ) : null}
-          <div className="button-row">
-            {dashboard.notebookCount > 0 ? (
-              <>
-                <Link className="btn btn-primary" to="/words/session?deck=notebook&mode=spell">
-                  <IconKeyboard />
-                  拼写生词
-                </Link>
-                <Link className="btn btn-ghost" to="/words/session?deck=notebook&mode=recall">
-                  认词
-                </Link>
-                <Link className="text-link" to="/notebook">
-                  打开生词本
-                  <IconArrowRight />
-                </Link>
-              </>
-            ) : (
-              <Link className="btn btn-primary" to="/papers">
-                去真题捡词
-                <IconArrowRight />
-              </Link>
-            )}
-          </div>
-        </article>
+      {/* 两张入口卡改成两行：这里只回答「还能从哪儿背」，不重复今日卡的按钮 */}
+      <section className="words-decks reveal" data-reveal aria-label="其它词单">
+        <Link className="words-deck-row" to="/words/session?deck=core&mode=spell">
+          <span className="words-deck-icon" aria-hidden="true">
+            <IconBook />
+          </span>
+          <span className="words-deck-copy">
+            <span className="words-deck-title">真题核心词</span>
+            <span className="words-deck-meta">
+              {dashboard.wordBook
+                ? `「${dashboard.wordBook.title}」${dashboard.wordBook.total} 词`
+                : '未选择词书'}
+              {' · '}待复习 {dashboard.coreDueWords}{' · '}未学 {dashboard.newWords}
+            </span>
+          </span>
+          <span className="words-deck-go">
+            开始
+            <IconArrowRight />
+          </span>
+        </Link>
+        {dashboard.notebookCount > 0 ? (
+          <Link className="words-deck-row" to="/words/session?deck=notebook&mode=spell">
+            <span className="words-deck-icon" aria-hidden="true">
+              <IconNotebook />
+            </span>
+            <span className="words-deck-copy">
+              <span className="words-deck-title">真题生词</span>
+              <span className="words-deck-meta">
+                {dashboard.notebookCount} 个词 · 做题时收进来的，带原句
+              </span>
+            </span>
+            <span className="words-deck-go">
+              开始
+              <IconArrowRight />
+            </span>
+          </Link>
+        ) : (
+          <Link className="words-deck-row is-muted" to="/papers">
+            <span className="words-deck-icon" aria-hidden="true">
+              <IconNotebook />
+            </span>
+            <span className="words-deck-copy">
+              <span className="words-deck-title">真题生词</span>
+              <span className="words-deck-meta">还没有生词 · 阅读时点一下词就能收进来</span>
+            </span>
+            <span className="words-deck-go">
+              去真题
+              <IconArrowRight />
+            </span>
+          </Link>
+        )}
       </section>
 
-      <section className="card word-books-card">
+      <section className="card word-books-card reveal" data-reveal>
         <div className="word-books-head">
           <div>
             <span className="eyebrow">WORD BOOKS</span>
@@ -492,26 +445,6 @@ export function WordsPage() {
                       </span>
                     </span>
                   </button>
-                  <Link
-                    className="word-book-open"
-                    to={`/words/books/${encodeURIComponent(book.id)}`}
-                    title={`翻完整词表：${book.title}`}
-                  >
-                    翻词表
-                  </Link>
-                  <button
-                    type="button"
-                    className="word-book-delete"
-                    title={`删除词书「${book.title}」`}
-                    aria-label={`删除词书「${book.title}」`}
-                    onClick={() =>
-                      book.custom
-                        ? removeCustomBook(book.id, book.title)
-                        : removeSystemBook(book.id, book.title)
-                    }
-                  >
-                    <IconTrash />
-                  </button>
                 </h3>
                 {open ? (
                   <WordBookPanel
@@ -540,48 +473,31 @@ export function WordsPage() {
         </div>
         {wordBooks.length === 0 ? (
           <p className="muted empty-inline word-books-empty">
-            词书都已移除，可以在下方恢复，或导入一本自己的词书。
+            还没有词书。导入一本自己的词表，或者从左侧词书里挑一本。
           </p>
-        ) : null}
-        {removedSystemBooks.length > 0 ? (
-          <div className="word-book-restore">
-            <span>已移除 {removedSystemBooks.length} 本本地词书</span>
-            <div className="word-book-restore-actions">
-              {removedSystemBooks.map((book) => (
-                <button
-                  type="button"
-                  className="text-link small"
-                  key={book.id}
-                  onClick={() => restoreSystemBook(book.id, book.title)}
-                >
-                  恢复「{book.title}」
-                </button>
-              ))}
-            </div>
-          </div>
         ) : null}
       </section>
 
-      <section className="two-column-lower">
-        <article className="card mastery-card">
-          <CardHead eyebrow="MASTERY" aside={<span className="muted small">十阶曲线，间隔复习</span>} />
+      {/* 掌握曲线与规则收进折叠：默认只回答「今天怎么背」，想看算法再展开 */}
+      <details className="card words-guide">
+        <summary>
+          <span className="eyebrow">MASTERY</span>
+          <span>记多久、怎么算熟</span>
+        </summary>
+        <div className="words-guide-body">
           <MasteryBars mastery={dashboard.mastery} newWords={dashboard.newWords} />
           <p className="micro-note">
             间隔从 5 分钟起步，按 5/30 分钟、12 小时、1/2/4/7/15/30/60 天递进。一次拼对升一阶（连对三次且没错可跳两阶），
             有错误或提示就留在原阶，查看答案回到待复习。
           </p>
-        </article>
-
-        <article className="card how-card">
-          <CardHead eyebrow="HOW IT WORKS" />
           <ol className="how-list">
             <li><span>01</span><p><strong>先看释义</strong>中文、词性和例句一起出现，先知道这个词在说什么。</p></li>
             <li><span>02</span><p><strong>再敲字母</strong>拼错不会前进，三次错误自动给一个字母；Tab 也可以提示。</p></li>
             <li><span>03</span><p><strong>回流真题</strong>从阅读解析加入的生词会带着原句，回到这里继续复习。</p></li>
             <li><span>04</span><p><strong>到期优先</strong>先清到期词，再学新词；一轮按每日目标，不贪多。</p></li>
           </ol>
-        </article>
-      </section>
+        </div>
+      </details>
 
       <Modal
         open={importOpen}

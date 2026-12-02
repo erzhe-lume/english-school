@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
+import { useRevealGroup } from '../lib/motion'
 import { formatDate, levelLabel } from '../lib/format'
 import { readSetting, writeSetting } from '../lib/storage'
 import type { Scope, SectionType } from '../../shared/types'
@@ -68,6 +69,8 @@ export function PapersPage() {
   const [scope, setScope] = useState<Scope>(initialScope)
   const [year, setYear] = useState<string>('all')
   const [level, setLevel] = useState<string>('all')
+  // 说明在手机上默认只留一句；点「怎么用」才展开细节（桌面/平板始终全展开）。
+  const [noteOpen, setNoteOpen] = useState(false)
   const [view, setView] = useState<PaperView>(initialView)
   const [page, setPage] = useState(Math.max(1, Number(params.get('page') || 1) || 1))
   // 组卷视图：128 行摊平看不出「这套缺听力」；按场次收成一个单元才看得见。
@@ -77,6 +80,7 @@ export function PapersPage() {
     [groupMode, level],
   )
   const panelRef = useRef<HTMLDivElement | null>(null)
+  const pageRef = useRevealGroup<HTMLDivElement>()
   const { data, loading, error, reload } = useAsync(() => api.papers.list(scope), [scope])
   const historyState = useAsync(() => api.attempts.history(), [])
   // 「继续上次」只认没交卷的：交了的进结果页，占着首页只会挡路。当前分类里的优先。
@@ -142,28 +146,40 @@ export function PapersPage() {
     }
   }, [data])
 
-  if (loading) return <LoadingBlock lines={5} />
+  // 「继续上次」是另一条请求：等它和题库一起回来再画整页。
+  // 否则先画筛选条、后插一张 resume 卡，手机上这一下会把下面顶下去 ~110px（CLS 0.13）。
+  if (loading || historyState.loading) return <LoadingBlock lines={5} />
   if (error) return <ErrorState message={error} onRetry={reload} />
   if (!data) return null
 
   return (
-    <div className="page papers-page">
+    <div className="page papers-page" ref={pageRef}>
       <PageHeader
         eyebrow={scopeCounts.total ? `PAPERS · ${scopeCounts.from}—${scopeCounts.to}` : 'PAPERS'}
         title="真题，慢慢读。"
         description={`${scopeCounts.from} 至 ${scopeCounts.to} 年四六级真题，本分类共 ${scopeCounts.total} 套（六级 ${scopeCounts.cet6} / 四级 ${scopeCounts.cet4}）。按阅读、听力、写作、翻译或整卷进入。`}
       />
 
-      <div className="paper-note">
+      <div className={`paper-note${noteOpen ? ' is-open' : ''}`}>
         <IconPaper />
         <p>
-          {meta.description}
-          阅读里的单词可以点查、加入生词本；每个模块都能手写批注。
+          <span className="paper-note-lead">{meta.description}</span>
+          <span className="paper-note-more">
+            阅读里的单词可以点查、加入生词本；每个模块都能手写批注。
+          </span>
         </p>
+        <button
+          type="button"
+          className="paper-note-toggle"
+          aria-expanded={noteOpen}
+          onClick={() => setNoteOpen((open) => !open)}
+        >
+          {noteOpen ? '收起' : '怎么用'}
+        </button>
       </div>
 
       {resume ? (
-        <section className="card resume-card">
+        <section className="card resume-card reveal" data-reveal>
           <div className="resume-body">
             <div className="resume-text">
               <span className="resume-eyebrow">CONTINUE · {SCOPE_META[resume.scope].label}</span>
@@ -287,7 +303,7 @@ export function PapersPage() {
         className="papers-panel"
       >
         {groupMode ? (
-          <section className="group-board" aria-label="按组卷查看">
+          <section className="group-board reveal" aria-label="按组卷查看" data-reveal>
             <p className="group-board-note">
               共 {groupState.data?.total ?? 0} 套，其中 {groupState.data?.complete ?? 0} 套七种题型齐全。
               「残组」是只收进了部分题型的场次，练之前先看它缺什么。
@@ -326,7 +342,7 @@ export function PapersPage() {
             <p>换一个分类或年份看看。</p>
           </div>
         ) : view === 'row' ? (
-          <section className="paper-rows" aria-label={`${meta.label}真题列表`}>
+          <section className="paper-rows reveal" aria-label={`${meta.label}真题列表`} data-reveal>
             {visible.map((paper, index) => {
               const last = paper.lastAttempt
               const subjective = scope === 'writing' || scope === 'translation'
@@ -379,7 +395,7 @@ export function PapersPage() {
             })}
           </section>
         ) : (
-          <section className="paper-grid">
+          <section className="paper-grid reveal" data-reveal>
             {visible.map((paper, index) => {
               const last = paper.lastAttempt
               const submitted = last?.submittedSections ?? 0

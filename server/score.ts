@@ -1,14 +1,17 @@
 /**
  * 四六级 710 分制估分。
  *
- * 官方分项满分：听力 248.5 / 阅读 248.5 / 写作 106.25 + 翻译 106.25（合 212.5）。
+ * 官方分项满分：听力 248.5（35%）/ 阅读 248.5（35%）/ 写作 106.5 + 翻译 106.5（合 213，30%），
+ * 三项相加正好 710。早先这里写的是 106.25 × 2 = 212.5，导致 SCORE_MAX 只有 709.5，
+ * 界面又用 Math.round 显示成 710，两头对不上，2026-12-01 一并改正。
+ *
  * 我们没有官方的「原始分 → 报道分」常模，所以按「本项正确率 × 本项满分」线性折算，
  * 写作与翻译用自评档位（1–5）折成比例。误差主要来自写译，界面上按 ±20 分标注。
  *
  * 纯函数，便于单测；不碰数据库。
  */
 
-export const PART_MAX = { listening: 248.5, reading: 248.5, writing: 212.5 } as const
+export const PART_MAX = { listening: 248.5, reading: 248.5, writing: 213 } as const
 export const SCORE_MAX = PART_MAX.listening + PART_MAX.reading + PART_MAX.writing
 export const PASS_LINE = 425
 

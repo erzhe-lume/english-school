@@ -4,6 +4,7 @@ import { ApiError, api } from '../api'
 import { newIdempotencyKey } from '../lib/idempotency'
 import { useAuth } from '../auth'
 import { useAsync } from '../lib/useAsync'
+import { useRevealGroup } from '../lib/motion'
 import { getAccent, setAccent, speak, speechAvailable, type Accent } from '../lib/speech'
 import { useToast } from '../toast'
 import { ErrorState, LoadingBlock, Modal, PageHeader } from '../components/ui'
@@ -30,6 +31,7 @@ function examDaysLabel(date: string): string {
 
 export function MePage() {
   const { user, logout, logoutEverywhere } = useAuth()
+  const pageRef = useRevealGroup<HTMLDivElement>()
   const { show } = useToast()
   const settingsState = useAsync(() => api.settings.get(), [])
   const booksState = useAsync(() => api.wordbooks.system(), [])
@@ -139,7 +141,9 @@ export function MePage() {
       const link = document.createElement('a')
       const date = new Date().toISOString().slice(0, 10)
       link.href = url
-      link.download = `english-school-backup-${date}.json`
+      // 文件名给用户看，用现在的品牌；JSON 里的 app 字段是**备份格式标识**，
+      // 仍是 english-school（改了就导不进老备份），两件事不要混。
+      link.download = `the-line-backup-${date}.json`
       document.body.appendChild(link)
       link.click()
       link.remove()
@@ -233,14 +237,16 @@ export function MePage() {
   }
 
   return (
-    <div className="page me-page">
+    <div className="page me-page" ref={pageRef}>
+      <div className="reveal" data-reveal>
       <PageHeader
         eyebrow="ME"
         title="我的"
         description="账号、学习入口和每天的节奏，都收在这一页。"
       />
+      </div>
 
-      <section className="me-account" aria-label="账号">
+      <section className="me-account reveal" aria-label="账号" data-reveal>
         <span className="me-avatar" aria-hidden="true">
           {user?.isGuest ? '游' : (user?.nickname || '我').slice(0, 1)}
         </span>
@@ -274,7 +280,7 @@ export function MePage() {
         </div>
       </section>
 
-      <section className="me-links" aria-label="学习入口">
+      <section className="me-links reveal" aria-label="学习入口" data-reveal>
         <Link className="me-link" to="/stats">
           <IconChart />
           <span>
@@ -309,7 +315,7 @@ export function MePage() {
         </Link>
       </section>
 
-      <section className="me-section" aria-label="学习节奏">
+      <section className="me-section reveal" aria-label="学习节奏" data-reveal>
         <h2 className="me-section-title">学习节奏</h2>
 
         <div className="me-panel">
@@ -471,7 +477,7 @@ export function MePage() {
         </div>
       </section>
 
-      <section className="me-section" aria-label="数据">
+      <section className="me-section reveal" aria-label="数据" data-reveal>
         <h2 className="me-section-title">数据</h2>
         <div className="me-panel">
         <div className="me-row">

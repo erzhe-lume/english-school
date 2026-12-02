@@ -8,25 +8,24 @@ const made = await guestAttempt(cookie)
 const browser = await launch()
 const problems = []
 
-// 1) 减少动效：开始页应当直接可见、印章动画为 none
+// 1) 减少动效：开始页应当直接可见、标题两行不擦出
 const rm = await browser.newPage()
 await rm.setViewport({ width: 1440, height: 900 })
 await rm.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }])
 await rm.goto(WEB + '/welcome', { waitUntil: 'networkidle2' })
 await new Promise((r) => setTimeout(r, 1200))
 const motion = await rm.evaluate(() => {
-  const board = document.querySelector('.landing-board')
+  const board = document.querySelector('.landing-stage')
   const line = document.querySelector('.landing-line')
-  const seal = document.querySelector('.landing-seal')
   return {
     board: board ? getComputedStyle(board).opacity : 'n/a',
     h1: line ? getComputedStyle(line).clipPath : 'n/a',
-    anim: seal ? getComputedStyle(seal).animationName : 'n/a',
+    anim: line ? getComputedStyle(line).animationName : 'n/a',
   }
 })
 if (motion.board !== '1') problems.push(`reduced-motion 下开始页 opacity=${motion.board}`)
 if (motion.h1 !== 'none') problems.push(`reduced-motion 下标题仍有 clip-path=${motion.h1}`)
-if (motion.anim !== 'none') problems.push(`reduced-motion 下印章仍在动：${motion.anim}`)
+if (motion.anim !== 'none') problems.push(`reduced-motion 下标题仍在动：${motion.anim}`)
 
 // 2) 练习页各节的横向溢出（正文长词、选项、表格）
 const page = await browser.newPage()

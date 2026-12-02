@@ -5,6 +5,7 @@ import { phoneticLabel } from '../lib/wordText'
 import { useAsync } from '../lib/useAsync'
 import { dueLabel, masteryBucket, masteryLabel } from '../lib/format'
 import { useToast } from '../toast'
+import { useCountUp, useRevealGroup } from '../lib/motion'
 import type { NotebookItem } from '../../shared/types'
 import { EmptyState, ErrorState, LoadingBlock, Modal, PageHeader, Tag } from '../components/ui'
 import { WordSpeaker } from '../components/WordSpeaker'
@@ -23,6 +24,8 @@ export function NotebookPage() {
   const { show } = useToast()
 
   const items = useMemo(() => data?.items ?? [], [data?.items])
+  const pageRef = useRevealGroup<HTMLDivElement>()
+  const totalCount = useCountUp(items.length)
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return items
@@ -53,7 +56,7 @@ export function NotebookPage() {
   if (error) return <ErrorState message={error} onRetry={reload} />
 
   return (
-    <div className="page notebook-page">
+    <div className="page notebook-page" ref={pageRef}>
       <PageHeader
         eyebrow="NOTEBOOK"
         title="带着原句回来的词。"
@@ -80,10 +83,10 @@ export function NotebookPage() {
         />
       ) : (
         <>
-          <div className="notebook-toolbar">
+          <div className="notebook-toolbar reveal" data-reveal>
             <div className="notebook-summary">
               <IconNotebook />
-              <span><strong>{items.length}</strong> 个生词</span>
+              <span><strong>{totalCount}</strong> 个生词</span>
               <Tag tone="warm">
                 {items.filter((item) => item.dueAt && new Date(item.dueAt) <= new Date()).length} 个现在到期
               </Tag>
@@ -98,7 +101,7 @@ export function NotebookPage() {
             </label>
           </div>
 
-          <section className="notebook-grid">
+          <section className="notebook-grid reveal" data-reveal>
             {filtered.map((item) => (
               <article className="notebook-card" key={item.id}>
                 <div className="notebook-card-top">

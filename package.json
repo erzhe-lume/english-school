@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/dev-guard.mjs",
     "dev": "concurrently -k -n web,api -c cyan,magenta \"vite --port 5180\" \"tsx watch server/index.ts\"",
     "dev:web": "vite --port 5180",
     "dev:api": "tsx watch server/index.ts",
@@ -22,7 +23,7 @@
     "typecheck": "tsc -b --pretty false",
     "test": "node scripts/api-test.mjs",
     "test:api": "node scripts/api-test.mjs",
-    "test:unit": "node --import tsx --test tests/scoring.test.ts tests/pen-geometry.test.ts tests/format.test.ts tests/srs.test.ts tests/spell.test.ts tests/score.test.ts tests/listening-units.test.ts tests/translation-pairs.test.ts tests/guest-merge.test.ts tests/word-audio-url.test.ts tests/writing-check.test.ts tests/day.test.ts tests/dashboard-data.test.ts tests/account-backup.test.ts tests/log.test.ts tests/word-phonetic.test.ts",
+    "test:unit": "node --import tsx --test tests/sentence.test.ts tests/scoring.test.ts tests/pen-geometry.test.ts tests/format.test.ts tests/srs.test.ts tests/spell.test.ts tests/score.test.ts tests/listening-units.test.ts tests/translation-pairs.test.ts tests/guest-merge.test.ts tests/word-audio-url.test.ts tests/writing-check.test.ts tests/day.test.ts tests/dashboard-data.test.ts tests/account-backup.test.ts tests/log.test.ts tests/word-phonetic.test.ts",
     "test:e2e": "node scripts/e2e.mjs",
     "check": "npm run lint && npm run check:structure && npm run check:contracts && npm run typecheck && npm run test:unit && npm test",
     "clean:guests": "tsx scripts/clean-guests.ts",
@@ -53,7 +54,8 @@
     "import:bfb:clean": "node scripts/clean-translation-refs.mjs --write",
     "import:listening:ts": "node scripts/import-listening-timestamps.mjs --write",
     "build:examples": "node scripts/build-vocab-examples.mjs",
-    "import:bfb:structure": "node scripts/structure-passages.mjs --write",
+    "import:bfb:structure": "tsx scripts/structure-passages.ts --write",
+    "fix:passage-sentences": "tsx scripts/fix-passage-sentences.ts",
     "import:bfb:sentence-zh": "node scripts/inject-sentence-zh.mjs --write",
     "reset:password": "node scripts/reset-password.mjs",
     "import:auto:explain": "node scripts/backfill-auto-explanations.mjs --write",
@@ -68,7 +70,9 @@
     "audit:contrast": "node scripts/audit-contrast.mjs",
     "audit:tap": "node scripts/audit-tap.mjs",
     "audit:motion": "node scripts/audit-motion.mjs",
-    "audit": "node scripts/audit-frontend.mjs && node scripts/audit-contrast.mjs && node scripts/audit-tap.mjs && node scripts/audit-motion.mjs"
+    "audit:flow": "node scripts/audit-flow.mjs",
+    "audit": "node scripts/audit-frontend.mjs && node scripts/audit-contrast.mjs && node scripts/audit-tap.mjs && node scripts/audit-motion.mjs",
+    "loadtest": "node scripts/loadtest.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

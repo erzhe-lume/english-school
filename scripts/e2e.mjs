@@ -242,14 +242,20 @@ async function run(browser, base, dbPath) {
   await page.waitForSelector('.landing', { timeout: 15_000 })
   const landing = await page.evaluate(() => ({
     h1: (document.querySelector('.landing h1')?.textContent || '').replace(/\s+/g, ''),
-    facts: document.querySelectorAll('.landing-facts strong').length,
+    brand: (document.querySelector('.landing-brand')?.textContent || '').replace(/\s+/g, ''),
+    ctas: document.querySelectorAll('.landing-cta').length,
+    note: (document.querySelector('.landing-note')?.textContent || '').trim(),
     nav: document.querySelectorAll('.mobile-nav, .side-nav').length,
   }))
-  check('开始页标题在', landing.h1.includes('把真题做穿'), landing.h1)
-  check('开始页四个数字位', landing.facts === 4, String(landing.facts))
+  check(
+    '开始页站名与标语在',
+    landing.brand.includes('过线') && landing.h1.includes('所谓过线'),
+    `${landing.brand} / ${landing.h1.slice(0, 20)}`,
+  )
+  check('开始页两个入口', landing.ctas === 2, String(landing.ctas))
   check('开始页不带应用外框', landing.nav === 0, String(landing.nav))
-  const years = await page.$$eval('.landing-year', (nodes) => nodes.length)
-  check('开始页年份年轮 11 个点', years === 11, String(years))
+  check('开始页考试注释在', landing.note.includes('再通往世界'), landing.note.slice(0, 40))
+  check('开始页不放题库数字', !/道题|套真题/.test(await page.$eval('.landing', (el) => el.textContent || '')))
 
   console.log('\n[2] 单词会话能进入')
   await page.goto(`${base}/words`, { waitUntil: 'networkidle2' })
@@ -281,11 +287,30 @@ async function run(browser, base, dbPath) {
   check('行视图渲染出卷面行', rowInfo.count > 0, `行 ${rowInfo.count}`)
   check('行高比卡片紧凑', rowInfo.height > 0 && rowInfo.height < 120, `行高 ${rowInfo.height}px`)
   check('每行带上次成绩栏', rowInfo.hasScore)
+  // 切视图会把列表节点换掉，动效观察器若不跟着重扫，新列表会停在 opacity:0，
+  // 行就在 DOM 里但一眼看不见 —— 这里直接量「肉眼可见」（等淡入结束再量）。
+  const settled = (selector) =>
+    page
+      .waitForFunction(
+        (sel) => {
+          const node = document.querySelector(sel)
+          return Boolean(node) && node.classList.contains('is-in') && getComputedStyle(node).opacity === '1'
+        },
+        { timeout: 6_000 },
+        selector,
+      )
+      .then(() => true)
+      .catch(() => false)
+  const rowVisible = await settled('.paper-rows')
+  check('切到行视图后列表真的看得见', rowVisible, rowVisible ? 'opacity 1' : '仍是半透明或没有 is-in')
   await page.reload({ waitUntil: 'networkidle2' })
   await page.waitForSelector('.papers-panel', { timeout: 20_000 })
   const persistedRows = await page.$$eval('.paper-row', (nodes) => nodes.length).catch(() => 0)
   check('刷新后仍是行视图', persistedRows > 0, `行 ${persistedRows}`)
   await clickByText(page, '.view-switch-btn', '卡片')
+  await page.waitForSelector('.paper-grid', { timeout: 10_000 })
+  const cardVisible = await settled('.paper-grid')
+  check('切回卡片后列表真的看得见', cardVisible, cardVisible ? 'opacity 1' : '仍是半透明或没有 is-in')
   await new Promise((resolve) => setTimeout(resolve, 200))
 
   console.log('\n[3] 作答页：选项与写作草稿经刷新仍在')

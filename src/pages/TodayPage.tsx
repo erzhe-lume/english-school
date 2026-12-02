@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
+import { useCountUp, useRevealGroup } from '../lib/motion'
 import { localTodayLabel } from '../lib/format'
 import { readSetting, writeSetting } from '../lib/storage'
 import { WeekChart } from '../components/Charts'
@@ -17,13 +18,20 @@ export function TodayPage() {
     () => api.dashboard.get().then((result) => result.dashboard),
     [],
   )
+  // 动效要在早返回之前挂上：hook 顺序必须稳定（见 AGENTS.md）。
+  const pageRef = useRevealGroup<HTMLDivElement>()
+  const dueCount = useCountUp(data?.dueWords)
+  const newCount = useCountUp(data?.newWords)
+  const todayCount = useCountUp(data?.todayWords)
+  const streakCount = useCountUp(data?.streak)
+  const notebookCount = useCountUp(data?.notebookCount)
+  const learnedCount = useCountUp(data?.mastery.reduce((sum, value) => sum + value, 0))
 
   if (loading) return <LoadingBlock lines={7} />
   if (error) return <ErrorState message={error} onRetry={reload} />
   if (!data) return null
 
   const availableWords = data.dueWords + data.newWords
-  const learnedWords = data.mastery.reduce((sum, value) => sum + value, 0)
   const unlimitedGoal = data.dailyGoal <= 0
   const progress = unlimitedGoal
     ? 0
@@ -51,15 +59,17 @@ export function TodayPage() {
     .sort((a, b) => a.accuracy - b.accuracy)[0]
 
   return (
-    <div className="page today-page">
+    <div className="page today-page" ref={pageRef}>
+      <div className="reveal" data-reveal>
       <PageHeader
         eyebrow="TODAY"
         title="今天，读一页，记一个词。"
         description={`${localTodayLabel()} · 不用急着刷完，先把眼前这一段读懂。`}
       />
+      </div>
 
       {showOnboarding ? (
-        <section className="card onboarding-card">
+        <section className="card onboarding-card reveal" data-reveal>
           <CardHead
             eyebrow="GET STARTED"
             aside={
@@ -98,7 +108,8 @@ export function TodayPage() {
 
       {data.exam ? (
         <section
-          className={`exam-banner${data.exam.daysLeft >= 0 && data.exam.daysLeft <= 30 ? ' urgent' : ''}${
+          data-reveal
+          className={`exam-banner reveal${data.exam.daysLeft >= 0 && data.exam.daysLeft <= 30 ? ' urgent' : ''}${
             data.exam.daysLeft < 0 ? ' past' : ''
           }`}
         >
@@ -129,25 +140,25 @@ export function TodayPage() {
       ) : null}
 
       <section className="today-grid">
-        <article className="card plan-card">
+        <article className="card plan-card reveal" data-reveal>
           <CardHead
             eyebrow="DAILY PLAN"
-            aside={<Tag tone="warm">{data.streak > 0 ? `连续 ${data.streak} 天` : '今天开始'}</Tag>}
+            aside={<Tag tone="warm">{streakCount > 0 ? `连续 ${streakCount} 天` : '今天开始'}</Tag>}
           />
           <h2>今天的词</h2>
           <div className="plan-numbers">
             <div>
-              <strong>{data.dueWords}</strong>
+              <strong>{dueCount}</strong>
               <span>待复习</span>
             </div>
             <div className="plan-plus">+</div>
             <div>
-              <strong>{data.newWords}</strong>
+              <strong>{newCount}</strong>
               <span>未学</span>
             </div>
             <div className="plan-total">
               <span>今日目标</span>
-              <strong>{data.todayWords} / {unlimitedGoal ? '不限' : data.dailyGoal}</strong>
+              <strong>{todayCount} / {unlimitedGoal ? '不限' : data.dailyGoal}</strong>
             </div>
           </div>
           {unlimitedGoal ? null : (
@@ -191,11 +202,11 @@ export function TodayPage() {
             </Link>
           </div>
           <p className="micro-note">
-            已掌握 {learnedWords} 词 · 生词本 {data.notebookCount} 词
+            已掌握 {learnedCount} 词 · 生词本 {notebookCount} 词
           </p>
         </article>
 
-        <div className="today-side">
+        <div className="today-side reveal" data-reveal>
           <article className="card continue-card">
             <CardHead eyebrow="PAPER" aside={<IconPaper className="card-icon" />} />
             {lastAttempt ? (
@@ -250,7 +261,7 @@ export function TodayPage() {
 
           <article className="card notebook-hint-card">
             <CardHead eyebrow="NOTEBOOK" aside={<IconNotebook className="card-icon" />} />
-            <h2>{data.notebookCount} 个生词</h2>
+            <h2>{notebookCount} 个生词</h2>
             <p className="muted">从真题解析里点关键词，它们会回到你的拼写队列。</p>
             <Link className="text-link" to="/notebook">
               打开生词本 <IconArrowRight />
@@ -259,12 +270,12 @@ export function TodayPage() {
         </div>
       </section>
 
-      <section className="card chart-card today-chart">
+      <section className="card chart-card today-chart reveal" data-reveal>
         <CardHead
           eyebrow="LAST 7 DAYS"
           aside={
             <span className="muted small">
-              连续 {data.streak} 天 · 真题 {data.papers.finishedAttempts} 套 · 生词 {data.notebookCount} 个
+              连续 {data.streak} 天 · 真题 {data.papers.finishedAttempts} 套 · 生词 {notebookCount} 个
             </span>
           }
         />

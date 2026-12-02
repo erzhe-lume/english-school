@@ -227,6 +227,31 @@ export function unhideSystemBook(userId: string, bookId: string): void {
   db.prepare('DELETE FROM hidden_system_wordbooks WHERE user_id = ? AND book_id = ?').run(userId, bookId)
 }
 
+/**
+ * 真删本地词书：除了从列表里藏起来，还清掉这本书在**本人**身上的复习记录。
+ *
+ * 词表本身是全局共享的（`wordbook_membership` 只有 book_id + word_id，没有 user_id），
+ * 所以删一本词书不能真从库里抹掉那些词 —— 别人还在用。能动的只有「我的进度」：
+ * 复习记录删掉之后，这本书的词回到「没学过」，重新加回来是干净的一张白纸。
+ *
+ * 正在学的那本不许删（前端也会拦），否则会掉进「当前词书不存在」的空状态。
+ */
+export function deleteSystemBook(userId: string, bookId: string): boolean {
+  if (!isSystemBook(bookId)) return false
+  if (getActiveBook(userId) === bookId) return false
+  db.transaction(() => {
+    hideSystemBook(userId, bookId)
+    db.prepare(
+      `
+      DELETE FROM word_reviews
+      WHERE user_id = ?
+        AND word_id IN (SELECT word_id FROM wordbook_membership WHERE book_id = ?)
+    `,
+    ).run(userId, bookId)
+  })()
+  return true
+}
+
 export function findCustomBook(userId: string, bookId: string): CustomWordBook | undefined {
   return listCustomBooks(userId).find((item) => item.id === bookId)
 }
@@ -360,6 +385,14 @@ export function deleteCustomBook(userId: string, bookId: string): boolean {
   const book = db.prepare('SELECT id FROM custom_wordbooks WHERE id = ? AND user_id = ?').get(bookId, userId)
   if (!book) return false
   db.transaction(() => {
+    // 先按住在这本书里的词，把「我的进度」清掉，再删书和孤儿词。
+    db.prepare(
+      `
+      DELETE FROM word_reviews
+      WHERE user_id = ?
+        AND word_id IN (SELECT word_id FROM wordbook_words WHERE book_id = ?)
+    `,
+    ).run(userId, bookId)
     db.prepare('DELETE FROM custom_wordbooks WHERE id = ? AND user_id = ?').run(bookId, userId)
     // 只删真正没人用的行：还在别的词书、生词本或复习记录里的词条必须留着。
     db.prepare(

@@ -7,6 +7,7 @@ const cookie = await guestCookie()
 const made = await guestAttempt(cookie)
 
 const PAGES = [
+  ['开始页', '/welcome'],
   ['今日', '/'],
   ['真题', '/papers'],
   ['练习', `/practice/${made.attemptId}`],

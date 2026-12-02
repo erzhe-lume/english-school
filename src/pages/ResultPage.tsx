@@ -5,6 +5,7 @@ import { useAsync } from '../lib/useAsync'
 import { formatDate } from '../lib/format'
 import { anchorFor } from '../lib/rubric'
 import { useToast } from '../toast'
+import { useCountUp, useRevealGroup } from '../lib/motion'
 import type { QuestionPractice, ResultSection } from '../../shared/types'
 import { QuadrantGrid } from '../components/Charts'
 import { CardHead, ErrorState, LoadingBlock, PageHeader, Tag } from '../components/ui'
@@ -20,6 +21,11 @@ function questionState(question: QuestionPractice) {
   if (!question.checked) return 'pending'
   if (!question.selected) return 'blank'
   return question.isCorrect ? 'correct' : 'wrong'
+}
+
+/** 分项满分是 248.5 / 248.5 / 213，听力与阅读带半分；整数的原样显示，带半分的保留一位。 */
+function formatScore(value: number) {
+  return Number.isInteger(value) ? String(value) : value.toFixed(1)
 }
 
 function ResultSectionCard({
@@ -134,6 +140,8 @@ export function ResultPage() {
     [attemptId],
   )
   const [restarting, setRestarting] = useState(false)
+  const pageRef = useRevealGroup<HTMLDivElement>()
+  const totalScore = useCountUp(Math.round(data?.score?.total ?? 0), 1100)
 
   if (loading) return <LoadingBlock lines={7} />
   if (error) return <ErrorState message={error} onRetry={reload} />
@@ -167,7 +175,7 @@ export function ResultPage() {
   }
 
   return (
-    <div className="page result-page">
+    <div className="page result-page" ref={pageRef}>
       <Link className="back-link" to={`/papers?scope=${data.scope}`}>
         <IconChevronLeft /> 真题
       </Link>
@@ -202,7 +210,7 @@ export function ResultPage() {
       />
 
       {data.score?.hasData ? (
-        <section className="card score-card">
+        <section className="card score-card reveal" data-reveal>
           <CardHead
             eyebrow="SCORE ESTIMATE"
             aside={
@@ -217,7 +225,7 @@ export function ResultPage() {
           />
           <div className="score-card-body">
             <div className="score-total">
-              <strong>{Math.round(data.score.total)}</strong>
+              <strong>{totalScore}</strong>
               <span>/ {Math.round(data.score.max)}</span>
               <small>按本项正确率折算，写译取自评档位，误差约 ±20 分</small>
             </div>
@@ -226,7 +234,7 @@ export function ResultPage() {
                 [
                   ['听力', data.score.listening, 248.5],
                   ['阅读', data.score.reading, 248.5],
-                  ['写译', data.score.writing, 212.5],
+                  ['写译', data.score.writing, 213],
                 ] as Array<[string, number, number]>
               ).map(([label, value, max]) => (
                 <li key={label}>
@@ -235,7 +243,8 @@ export function ResultPage() {
                     <i style={{ width: `${Math.min(100, Math.round((value / max) * 100))}%` }} />
                   </span>
                   <span className="score-part-value">
-                    {Math.round(value)}<em> / {Math.round(max)}</em>
+                    {formatScore(value)}
+                    <em> / {formatScore(max)}</em>
                   </span>
                 </li>
               ))}
@@ -251,7 +260,7 @@ export function ResultPage() {
       ) : null}
 
       {data.totalCount > 0 ? (
-        <section className="result-hero">
+        <section className="result-hero reveal" data-reveal>
           <div className="score-ring" style={{ '--score': `${percent}%` } as React.CSSProperties}>
             <div>
               <strong>{percent}</strong>

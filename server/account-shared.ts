@@ -53,6 +53,12 @@ const MAX_RECORDS: Record<string, number> = {
   customWordbooks: 200,
 }
 
+/**
+ * 备份文件的格式标识（写进 JSON 的 app 字段）。
+ * 品牌在 v0.63 改成了「过线 / The Line」，但**这个值不能动**：
+ * 改了就认不出用户手里的老备份，导入会直接拒绝。
+ * 用户看到的文件名已经换成 the-line-backup-<日期>.json（见 src/pages/MePage.tsx）。
+ */
 export const BACKUP_APP = 'english-school'
 export const BACKUP_VERSION = 1
 

@@ -9,6 +9,7 @@ import {
   activateSystemBook,
   createCustomBook,
   deleteCustomBook,
+  deleteSystemBook,
   findCustomBook,
   hideSystemBook,
   isSystemBook,
@@ -91,6 +92,21 @@ wordbooksRouter.post('/hidden', (req, res) => {
 wordbooksRouter.delete('/hidden/:bookId', (req, res) => {
   const user = currentUser(res)
   unhideSystemBook(user.id, req.params.bookId)
+  res.status(204).end()
+})
+
+/**
+ * 删本地词书。跟 `/hidden` 的区别是它连「我的复习记录」一起清掉：
+ * 用户点删除，期望的是这本书真的没了，而不是换个地方躺着等恢复。
+ */
+wordbooksRouter.delete('/system/:id', (req, res) => {
+  const user = currentUser(res)
+  const bookId = req.params.id
+  if (!isSystemBook(bookId)) notFound('本地词书不存在')
+  if (getActiveBook(user.id) === bookId) {
+    badRequest('正在使用的词书不能删除，请先切换到其他词书')
+  }
+  deleteSystemBook(user.id, bookId)
   res.status(204).end()
 })
 

@@ -101,17 +101,6 @@
     min-height: 34px;
   }
 
-  .app-shell .word-book-delete {
-    width: 40px;
-    height: 40px;
-  }
-
-  .app-shell .word-book-open {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-  }
-
   .app-shell .accent-chips button,
   .app-shell .category-tabs .category-tab,
   .app-shell .login-tabs button {
@@ -182,10 +171,106 @@
     justify-content: flex-end;
   }
 
-  /* 小节标签：可横滑，右侧渐隐告诉用户「还有下一节」 */
+  /* 真题页说明：手机上只留一句，细节收进「怎么用」——原来 3 行导语 + 4 行音频提示
+     挡在列表前，用户要划一下才看到第一套卷。 */
+  .app-shell .paper-note {
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: var(--sz-12);
+  }
+
+  .app-shell .paper-note-more {
+    display: none;
+  }
+
+  .app-shell .paper-note.is-open {
+    align-items: flex-start;
+  }
+
+  .app-shell .paper-note.is-open .paper-note-more {
+    display: inline;
+  }
+
+  .app-shell .paper-note-toggle {
+    display: inline-flex;
+  }
+
+  /* 练习页头部：手机上「FULL PAPER / READING PRACTICE」这类小标只占一行、
+     也不带信息（下面那排小节标签已经说明了在做什么），收掉省出 20px 正文。 */
+  .app-shell .practice-header .eyebrow {
+    display: none;
+  }
+
+  .app-shell .practice-title h1 {
+    font-size: var(--sz-18);
+  }
+
+  /* 批注：手机上收成右下角一颗 46px 的浮动按钮。
+     原来它单独占一整行，正文被推下去 56px；长文滚到哪儿都能点也更合理。
+     底部让过 62px 的手机操作条。 */
+  .app-shell .practice-toolbar-actions {
+    width: auto;
+    margin-left: auto;
+  }
+
+  .app-shell .annotation-entry {
+    position: fixed;
+    right: 14px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: grid;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    place-items: center;
+    border-radius: 50%;
+    border-color: var(--line-strong);
+    background: rgba(251, 247, 239, 0.96);
+    box-shadow: 0 8px 22px rgba(30, 27, 23, 0.16);
+    font-size: 0;
+  }
+
+  .app-shell .annotation-entry svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .app-shell .annotation-entry.active {
+    background: var(--vermilion-wash);
+    border-color: rgba(180, 67, 47, 0.42);
+  }
+
+  /* 小节标签：可横滑，右侧渐隐告诉用户「还有下一节」。
+     右内边距留出来，最后一项才滑得到底；切小节时 JS 会把当前项滚进视野。 */
   .app-shell .section-tabs {
     scroll-snap-type: x proximity;
-    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    scroll-padding-inline: 12px;
+    padding-right: 26px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
+  }
+
+  /* 阅读字号三档：手机上按钮要够 40px，原来只有 24 */
+  .app-shell .reading-scale-btn {
+    min-width: 34px;
+    min-height: 40px;
+    padding: 0 6px;
+  }
+
+  /* 分类条：手机上一行放不下，副标先让位 */
+  .app-shell .category-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .app-shell .category-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-shell .category-tab small {
+    display: none;
   }
 
   .app-shell .section-tab {
@@ -252,4 +337,9 @@
   .app-shell .me-section {
     margin-top: var(--space-normal);
   }
+}
+
+/* 手机屏外的正文段落与真题卡片：估值按手机实测（段落 398、卡片 268）。 */
+@media (max-width: 640px) {
+  .app-shell .passage-text .paragraph-pair { contain-intrinsic-size: auto 398px; }
 }

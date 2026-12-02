@@ -132,11 +132,6 @@
     font-size: var(--sz-135);
   }
 
-  .app-shell .word-book-delete {
-    width: 44px;
-    height: 44px;
-  }
-
   .app-shell select,
   .app-shell .settings-input {
     min-height: 44px;
@@ -439,10 +434,6 @@
     font-size: var(--sz-12);
   }
 
-  .app-shell .deck-stats {
-    font-size: var(--sz-125);
-  }
-
   .app-shell .word-pos {
     font-size: var(--sz-12);
   }
@@ -487,8 +478,6 @@
   .app-shell .paper-stamp span,
   .app-shell .paper-meta span,
   .app-shell .how-list li > span,
-  .app-shell .notebook-path span,
-  .app-shell .notebook-path-arrow,
   .app-shell .words-daily-goal span,
   .app-shell .words-daily-stat span,
   .app-shell .plan-numbers span,
@@ -709,9 +698,7 @@
   .app-shell .dict-meaning {
     font-size: var(--sz-15);
   }
-
-  .app-shell .word-book-open,
-  .app-shell .book-word-add {
+.app-shell .book-word-add {
     min-height: 40px;
     padding: 0 12px;
     font-size: var(--sz-13);
@@ -828,5 +815,22 @@
 @media (min-width: 641px) and (max-width: 1200px) {
   .app-shell .me-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 真题卡片：641–1179 是单列，印章列却一直停在桌面的 94px——
+   窄一点的平板上它要吃掉卡宽的一成半，标题和元信息都被挤。这里收到 80px，
+   章号跟着小一号；到 1180px 两列断点接管（那边是 74px），两边只差 6px，看不出来。
+   纯布局，不随视口高度变，所以不挂 main 的 min-height 条件。 */
+@media (min-width: 641px) and (max-width: 1179px) {
+  /* 屏幕外正文/卡片的高度估值跟平板实测对齐（段落 396、卡片 232）。 */
+  .app-shell .passage-text .paragraph-pair { contain-intrinsic-size: auto 396px; }
+
+  .app-shell .paper-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .app-shell .paper-stamp strong {
+    font-size: var(--sz-30);
   }
 }

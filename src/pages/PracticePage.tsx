@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api'
 import { phoneticLabel } from '../lib/wordText'
@@ -65,6 +65,9 @@ export function PracticePage() {
   // 换节前要先补存主观题草稿、收起译文、关掉查词面板 —— 用 ref 递进去，
   // 因为那些状态在文件更下面才算得出来。
   const sectionChangeRef = useRef<() => void>(() => {})
+  // 手机上的小节标签是横滑的：切换小节后把当前项滚进视野，
+  // 否则「长篇阅读」「翻译」这类靠右的小节被裁在屏幕外，看不出自己在哪一节。
+  const sectionTabsRef = useRef<HTMLDivElement | null>(null)
   const {
     activeSectionIndex,
     activeSectionId,
@@ -283,7 +286,13 @@ export function PracticePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attempt, section, question, questionIndex, activeSectionIndex, submitOpen, showTranslation])
 
-  const handlePassageSelection = () => {
+  // 句译卡的回调也要稳定：PassageText 的 memo 靠浅比较，内联箭头每次渲染都是新函数。
+  const handleSentenceClick = useCallback(
+    (sentence: { en: string; zh: string }) => showSentence(sentence.en, sentence.zh),
+    [showSentence],
+  )
+
+  const handlePassageSelection = useCallback(() => {
     window.setTimeout(() => {
       const selection = window.getSelection()
       if (!selection || selection.isCollapsed) return
@@ -294,7 +303,7 @@ export function PracticePage() {
       const paragraph = element?.closest('.paragraph-pair')?.querySelector('p')?.textContent || text
       openLookup(text, sentenceAround(paragraph, text))
     }, 0)
-  }
+  }, [openLookup])
 
   const handleArticleSelection = (
     event?: React.MouseEvent<HTMLDivElement> | React.TouchEvent<HTMLDivElement>,
@@ -350,6 +359,26 @@ export function PracticePage() {
     )
   }
 
+  // 同一节的段落数组必须稳定引用，否则 PassageText 的 memo 每次都被打破（整棵正文重渲染）。
+  // 这个 hook 必须待在所有早返回之前（React 的 hook 顺序不能随渲染分支变化）。
+  const paragraphs: Array<{ en: string; zh: string }> = useMemo(
+    () =>
+      section?.paragraphs?.length
+        ? section.paragraphs
+        : (section?.passage ?? '')
+            .split(/\n{2,}/)
+            .filter(Boolean)
+            .map((en) => ({ en, zh: '' })),
+    [section?.paragraphs, section?.passage],
+  )
+
+  useEffect(() => {
+    const container = sectionTabsRef.current
+    if (!container || container.scrollWidth <= container.clientWidth) return
+    const active = container.querySelector<HTMLElement>('.section-tab.active')
+    active?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [activeSectionIndex])
+
   if (loading) return <LoadingBlock lines={7} />
   if (error) return <ErrorState message={error} onRetry={reload} />
   if (!attempt || !section) {
@@ -384,12 +413,6 @@ export function PracticePage() {
           : '已保存'
   const countdown = attempt.scope === 'full'
   const onTimerExpire = () => setTimerExpired(true)
-  const paragraphs: Array<{ en: string; zh: string }> = section.paragraphs?.length
-    ? section.paragraphs
-    : section.passage
-        .split(/\n{2,}/)
-        .filter(Boolean)
-        .map((en) => ({ en, zh: '' }))
   // 段级中文优先；段级不够时退回句子粒度（158 个阅读小节的译文只到句级）。
   const paragraphCoverage = translationCoverage(paragraphs, activeSectionSubmitted, 'paragraph')
   const sentenceCoverage = translationCoverage(paragraphs, activeSectionSubmitted, 'sentence')
@@ -439,7 +462,9 @@ export function PracticePage() {
           <h1>{attempt.paperTitle}</h1>
         </div>
         <div className="practice-header-tools">
-          <ReadingScaleControl />
+          {/* 字号三档只影响正文 / 对照 / 释义的 --fs-passage；
+              写作与翻译页没有这几块，按钮在那儿只是噪声。 */}
+          {section.type === 'reading' || section.type === 'listening' ? <ReadingScaleControl /> : null}
           <PracticeTimer
             startedAt={attempt.startedAt}
             finishedAt={attempt.finishedAt}
@@ -483,7 +508,7 @@ export function PracticePage() {
       ) : null}
 
       <div className="practice-toolbar">
-        <div className="section-tabs" role="tablist" aria-label="文章小节">
+        <div className="section-tabs" role="tablist" aria-label="文章小节" ref={sectionTabsRef}>
           {attempt.sections.map((item, index) => {
             const answered = item.questions.filter((questionItem) => questionItem.selected).length
             return (
@@ -615,7 +640,7 @@ export function PracticePage() {
                 activeWord={lookup?.raw || ''}
                 onWordClick={openLookup}
                 onSelection={handlePassageSelection}
-                onSentenceClick={(sentence) => showSentence(sentence.en, sentence.zh)}
+                onSentenceClick={handleSentenceClick}
               />
 
               <p className="passage-footnote">
@@ -835,7 +860,7 @@ export function PracticePage() {
             onSubmit={openSubmit}
             lookedUp={lookedUp}
             onOpenLookup={openLookup}
-            onSentenceClick={(sentence) => showSentence(sentence.en, sentence.zh)}
+            onSentenceClick={handleSentenceClick}
           />
         </PenCanvas>
       ) : section.type === 'matching' ? (

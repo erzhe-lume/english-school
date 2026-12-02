@@ -6,7 +6,12 @@ import { PART_MAX, PASS_LINE, SCORE_MAX, estimateScore } from '../server/score'
 const r1 = (value: number) => Math.round(value * 10) / 10
 
 describe('estimateScore', () => {
-  it('满分时三项都拿满，总分 709.5', () => {
+  it('三项满分相加正好 710', () => {
+    assert.equal(PART_MAX.listening + PART_MAX.reading + PART_MAX.writing, SCORE_MAX)
+    assert.equal(SCORE_MAX, 710)
+  })
+
+  it('满分时三项都拿满，总分会到 710 附近（写译封顶 90%）', () => {
     const result = estimateScore({
       listening: { correct: 25, total: 25 },
       reading: { correct: 30, total: 30 },

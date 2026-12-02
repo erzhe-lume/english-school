@@ -4,6 +4,7 @@ import { attachSession, guestCookie, launch, WEB, writeReport, finish } from './
 
 const cookie = await guestCookie()
 const PAGES = [
+  ['开始页', '/welcome'],
   ['今日', '/'],
   ['真题', '/papers'],
   ['单词', '/words'],
@@ -64,7 +65,7 @@ const file = writeReport('tap-audit.json', { rows, focus: focus.filter(Boolean) 
 const bad = rows.filter((r) => r.count > 0)
 for (const row of bad) console.log(`${row.name}：${row.count} 个  ${row.sample.join(' | ')}`)
 const noFocus = focus.filter((item) => item && item.outline.startsWith('none'))
-console.log(bad.length ? '' : '九页没有小于 ' + MIN_TAP + 'px 的目标')
+console.log(bad.length ? '' : PAGES.length + ' 页没有小于 ' + MIN_TAP + 'px 的目标')
 console.log(`焦点样式：${JSON.stringify(focus.filter(Boolean).slice(0, 6))}`)
 console.log(`报告：${file}`)
 finish(bad.length + (noFocus.length ? 1 : 0), `点按目标：${bad.length} 页有问题`)

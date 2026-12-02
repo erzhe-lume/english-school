@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { api } from '../../api'
 import type { ToastTone } from '../../toast'
 import type { LookupEntry } from '../../../shared/types'
@@ -50,7 +50,7 @@ export function useLookupPanel({ questionId, notify }: Options) {
   const lookupDragMoved = useRef(false)
   const lookupDragEndedAt = useRef(0)
 
-  const openLookup = (raw: string, context: string) => {
+  const openLookup = useCallback((raw: string, context: string) => {
     setSentenceLookup(null)
     setLookup({ raw, entry: null, context, loading: true, error: null, adding: false })
     setLookedUp((list) => {
@@ -78,16 +78,16 @@ export function useLookupPanel({ questionId, notify }: Options) {
             : current,
         )
       })
-  }
+  }, [])
 
-  const closeLookup = () => setLookup(null)
+  const closeLookup = useCallback(() => setLookup(null), [])
 
-  const showSentence = (en: string, zh: string) => {
+  const showSentence = useCallback((en: string, zh: string) => {
     setLookup(null)
     setSentenceLookup({ en, zh })
-  }
+  }, [])
 
-  const closeSentence = () => setSentenceLookup(null)
+  const closeSentence = useCallback(() => setSentenceLookup(null), [])
 
   /** 换小节 / 换作答时把这一篇临时收着的词清掉。 */
   const resetLookup = () => {

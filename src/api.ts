@@ -249,6 +249,9 @@ export const api = {
     remove: (bookId: string) =>
       request<void>(`/wordbooks/${encodeURIComponent(bookId)}`, { method: 'DELETE' }),
     hideSystem: (bookId: string) => request<void>('/wordbooks/hidden', { method: 'POST', body: { bookId } }),
+    /** 真删本地词书：连「我的复习记录」一起清，不给恢复入口。 */
+    removeSystem: (bookId: string) =>
+      request<void>(`/wordbooks/system/${encodeURIComponent(bookId)}`, { method: 'DELETE' }),
     restoreSystem: (bookId: string) =>
       request<void>(`/wordbooks/hidden/${encodeURIComponent(bookId)}`, { method: 'DELETE' }),
   },

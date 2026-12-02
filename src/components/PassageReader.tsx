@@ -1,3 +1,4 @@
+import { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import type { ReactNode } from 'react'
 import type { ParagraphPair } from '../../shared/types'
 
@@ -53,6 +54,7 @@ export function WordTokens({
           <button
             type="button"
             className={`word-token${active ? ' active' : ''}`}
+            data-word={part.toLowerCase()}
             key={`${keyPrefix}-${index}`}
             onClick={(event) => {
               if (stopPropagation) event.stopPropagation()
@@ -107,20 +109,34 @@ export function PassageBody({
   renderSegment?: (text: string, keyPrefix: string) => ReactNode
   translationLayout?: 'below' | 'paired'
 }) {
-  const tokens = (text: string, keyPrefix: string) =>
-    renderSegment ? (
-      renderSegment(text, keyPrefix)
-    ) : (
-      <WordTokens
-        text={text}
-        context={text}
-        activeWord={activeWord}
-        onWordClick={onWordClick}
-        keyPrefix={keyPrefix}
-      />
-    )
+  // 高亮不走 React：点一个词如果让 1257 个节点重渲染，手机上就是一次 190ms 的卡顿。
+  // 这里把「哪一个词是当前词」交给一次 DOM 切换（正文里每个词都带 data-word）。
+  const rootRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    for (const node of root.querySelectorAll<HTMLElement>('.word-token.active')) {
+      node.classList.remove('active')
+    }
+    const key = activeWord.trim().toLowerCase()
+    if (!key) return
+    for (const node of root.querySelectorAll<HTMLElement>('.word-token')) {
+      if (node.dataset.word === key) node.classList.add('active')
+    }
+  }, [activeWord, showTranslation])
 
-  const sentenceSpans = (paragraph: ParagraphPair, paragraphIndex: number) => {
+  const tokens = useCallback(
+    (text: string, keyPrefix: string) =>
+      renderSegment ? (
+        renderSegment(text, keyPrefix)
+      ) : (
+        <WordTokens text={text} context={text} onWordClick={onWordClick} keyPrefix={keyPrefix} />
+      ),
+    [renderSegment, onWordClick],
+  )
+
+  const sentenceSpans = useCallback(
+    (paragraph: ParagraphPair, paragraphIndex: number) => {
     const sentences = paragraph.sentences || []
     const fallback = <>{tokens(paragraph.en, String(paragraphIndex))}</>
     if (!sentences.length) return fallback
@@ -170,10 +186,13 @@ export function PassageBody({
     if (cursor < paragraph.en.length) {
       nodes.push(<span key="tail">{paragraph.en.slice(cursor)}</span>)
     }
-    return <>{nodes}</>
-  }
+      return <>{nodes}</>
+    },
+    [tokens, onSentenceClick],
+  )
 
-  const translationBlock = (paragraph: ParagraphPair) => {
+  const translationBlock = useCallback(
+    (paragraph: ParagraphPair) => {
     if (!showTranslation) return null
     if (paragraph.zh) {
       return (
@@ -196,12 +215,16 @@ export function PassageBody({
         <span className="zh-mark">句</span>
         <p>{sentenceZh.join(' ')}</p>
       </div>
-    )
-  }
+      )
+    },
+    [showTranslation],
+  )
 
-  return (
-    <div className={className} onMouseUp={onSelection}>
-      {paragraphs.map((paragraph, paragraphIndex) => {
+  // 正文节点只在「段落 / 译文开关 / 回调换了」时重建：点选项、切题、词高亮都不再碰这棵树。
+  // 依赖里没有 activeWord —— 高亮由上面的 effect 直接改 DOM。
+  const rendered = useMemo(
+    () =>
+      paragraphs.map((paragraph, paragraphIndex) => {
         const pairs = paragraph.sentences || []
         const paired = translationLayout === 'paired' && showTranslation && pairs.length > 0
         const body = paired ? (
@@ -261,12 +284,31 @@ export function PassageBody({
             {copyClassName ? <div className={copyClassName}>{body}</div> : body}
           </div>
         )
-      })}
+      }),
+    [
+      paragraphs,
+      showTranslation,
+      translationLayout,
+      onSentenceClick,
+      renderParagraphStart,
+      sentenceSpans,
+      translationBlock,
+      tokens,
+      paragraphClassName,
+      textClassName,
+      copyClassName,
+    ],
+  )
+
+  return (
+    <div className={className} onMouseUp={onSelection} ref={rootRef}>
+      {rendered}
     </div>
   )
 }
 
-export function PassageText({
+/** 正文在作答、查词、切题时都不该重渲染，所以整棵子树按 memo 处理。 */
+export const PassageText = memo(function PassageText({
   paragraphs,
   showTranslation,
   activeWord,
@@ -293,4 +335,4 @@ export function PassageText({
       paragraphClassName="paragraph-pair"
     />
   )
-}
+})

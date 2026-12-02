@@ -5,7 +5,7 @@ import { phoneticLabel } from '../lib/wordText'
 import type { WordSessionQuota } from '../api'
 import { useToast } from '../toast'
 import { useAsync } from '../lib/useAsync'
-import { prefetchWordAudio, speakOrPlay, speechAvailable, stopSpeaking } from '../lib/speech'
+import { prefetchWordAudio, primeSpeech, speakOrPlay, speechAvailable, stopSpeaking } from '../lib/speech'
 import { playKeySound, primeSound } from '../lib/sound'
 import { readSetting, writeSetting } from '../lib/storage'
 import { backspace, hintLetter, typeLetter, typeText } from '../lib/spell'
@@ -18,7 +18,6 @@ import {
   IconChevronLeft,
   IconClose,
   IconEye,
-  IconKeyboard,
   IconSpeaker,
 } from '../components/Icons'
 
@@ -229,6 +228,12 @@ export function WordSessionPage() {
     }
     return undefined
   }, [index, mode, current?.id])
+
+  // 「听例句」走系统合成，第一次出声要先把语音服务拉起来（实测多约 170ms）。
+  // 卡片一出现就空念一句（音量 0）把这笔付掉，点按钮时才不用等引擎热身。
+  useEffect(() => {
+    if (speechAvailable()) primeSpeech()
+  }, [])
 
   // 预取录音：当前词和后面两个词先拉进浏览器缓存，点播放时只剩一次 play()
   useEffect(() => {
@@ -708,29 +713,32 @@ export function WordSessionPage() {
                     active={!revealedAnswer}
                   />
                 </div>
+                {/* 一屏只留两个决定「这一题怎么办」的按钮；提示、看词、屏幕键盘都算拐杖，收进「更多」 */}
                 <div className="spell-actions">
-                  <button className="btn btn-ghost" onClick={handleHint} disabled={Boolean(completed)}>
-                    <IconEye /> 提示一个字母
-                  </button>
                   <button className="btn btn-ghost" onClick={revealSpelling} disabled={Boolean(completed)}>
-                    <IconClose /> 查看答案
+                    <IconEye /> 查看答案
                   </button>
                   <button className="btn btn-ghost" onClick={skipWord} disabled={Boolean(completed)}>
-                    跳过
+                    <IconClose /> 跳过
                   </button>
-                  <button
-                    className={`btn btn-ghost${visualWord ? ' active-toggle' : ''}`}
-                    onClick={() => setVisualWord((value) => !value)}
-                    disabled={Boolean(completed)}
-                  >
-                    <IconEye /> {visualWord ? '隐藏单词' : '看词拼写'}
-                  </button>
-                  <button
-                    className="btn btn-ghost keypad-toggle"
-                    onClick={() => setShowKeypad((value) => !value)}
-                  >
-                    <IconKeyboard /> {showKeypad ? '收起屏幕键盘' : '屏幕键盘'}
-                  </button>
+                  <details className="session-more">
+                    <summary>更多</summary>
+                    <div className="session-more-body">
+                      <button className="btn btn-ghost small" onClick={handleHint} disabled={Boolean(completed)}>
+                        提示一个字母
+                      </button>
+                      <button
+                        className={`btn btn-ghost small${visualWord ? ' active-toggle' : ''}`}
+                        onClick={() => setVisualWord((value) => !value)}
+                        disabled={Boolean(completed)}
+                      >
+                        {visualWord ? '隐藏单词' : '看词拼写'}
+                      </button>
+                      <button className="btn btn-ghost small keypad-toggle" onClick={() => setShowKeypad((value) => !value)}>
+                        {showKeypad ? '收起屏幕键盘' : '屏幕键盘'}
+                      </button>
+                    </div>
+                  </details>
                 </div>
                 {showKeypad ? (
                   <div className="keypad" role="group" aria-label="屏幕键盘">

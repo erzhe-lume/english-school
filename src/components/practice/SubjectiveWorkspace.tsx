@@ -5,7 +5,7 @@ import { compareBackTranslation } from '../../lib/backTranslate'
 import { checkWriting, pairTranslation } from '../../lib/writingCheck'
 import { anchorFor, scoreWriting, writingFeedback } from '../../lib/rubric'
 import { WordTokens } from '../PassageReader'
-import { IconArrowRight, IconCheck, IconClock } from '../Icons'
+import { IconArrowRight } from '../Icons'
 import { ReverseLookup } from './ReverseLookup'
 import { readSetting, writeSetting } from '../../lib/storage'
 
@@ -114,21 +114,28 @@ export function SubjectiveWorkspace({
           ? '草稿已保存'
           : '自动保存'
 
+  // 作文的 meta.title 是题干开头的一份截断拷贝（128 套全是这样），
+  // 直接当标题渲染就会「标题 = 正文前 90 字」，而且截在半个词上（…that beg）。
+  // 只在它确实不是正文开头时才算标题。
+  const rawTitle = (section.meta.title || '').trim()
+  const rawBody = (section.passage || '').trim()
+  const heading = rawTitle && !rawBody.startsWith(rawTitle.slice(0, Math.min(rawTitle.length, 48)))
+    ? rawTitle
+    : ''
+
   return (
     <div className="subjective-workspace">
       <article className="card subjective-prompt-card">
+        {/* 保存状态只在吸顶工具栏显示一次；这里只在写失败时补一句，免得用户看不见 */}
         <CardHead
           eyebrow={<>{isWriting ? 'WRITING · 30 MINUTES' : 'TRANSLATION · 30 MINUTES'}</>}
           aside={
-            <span className="subjective-status">
-                        {status === 'saved' ? <IconCheck /> : <IconClock />}
-                        {statusText}
-                      </span>
+            status === 'error' ? <span className="subjective-status">{statusText}</span> : undefined
           }
         />
         {isWriting ? (
           <>
-            {section.meta.title ? <h2>{section.meta.title}</h2> : null}
+            {heading ? <h2>{heading}</h2> : null}
             {section.meta.opening ? (
               <blockquote className="writing-opening">
                 “<WordTokens

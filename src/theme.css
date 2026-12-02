@@ -23,6 +23,17 @@ html[data-theme='night'] {
   --amber-wash: rgba(210, 160, 76, 0.12);
   --success: #92ad97;
   --success-wash: rgba(146, 173, 151, 0.09);
+  /* 语义色只在夜间改值：组件规则（.btn-primary / .btn-danger / .tag-warm /
+     .dict-level …）一条都不用覆写，改这里就等于改全站。 */
+  --accent-solid: var(--amber); /* 夜间主按钮用琥珀实底，比浅红叠浅字稳 */
+  --accent-solid-hover: #ddad60;
+  --on-accent-solid: #1b1712; /* 琥珀实底上的深墨字 */
+  --danger-solid: #a4432f; /* 夜间 --vermilion 浅红配浅字只有 3.3:1，危险按钮换深红实底 */
+  --danger-solid-hover: #b5503a;
+  --warm-ink: #dcb061;
+  --warm-ink-deep: #dcb061;
+  --level-cet4: #8fc9ac; /* 日间的深绿 #3f6b52 在夜间纸色上只有 2.55:1 */
+  --level-cet6: #e2957c; /* 日间吃 --vermilion，夜间同样只有 4.44:1 */
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.16), 0 16px 36px rgba(0, 0, 0, 0.14);
 }
 
@@ -32,16 +43,6 @@ html[data-theme='night'] body {
     radial-gradient(900px 540px at 4% -10%, rgba(211, 107, 82, 0.045), transparent 62%),
     radial-gradient(800px 480px at 100% 0%, rgba(210, 160, 76, 0.04), transparent 58%),
     repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 32px);
-}
-
-/* 夜间的 --vermilion 是浅红，当按钮底色配浅字只有 3.3:1；危险按钮改用深红底，语义不变。 */
-html[data-theme='night'] .btn-danger {
-  background: #a4432f;
-  border-color: #a4432f;
-}
-
-html[data-theme='night'] .btn-danger:hover {
-  background: #b5503a;
 }
 
 html[data-theme='night'] .site-header {
@@ -57,7 +58,6 @@ html[data-theme='night'] .account-chip {
 }
 
 html[data-theme='night'] .option-row,
-html[data-theme='night'] .quick-link,
 html[data-theme='night'] .paper-note,
 html[data-theme='night'] .paragraph-translation,
 html[data-theme='night'] .reference-translation,
@@ -104,17 +104,6 @@ html[data-theme='night'] .subjective-editor {
     repeating-linear-gradient(0deg, transparent 0 31px, rgba(255, 255, 255, 0.055) 31px 32px), var(--paper);
 }
 
-html[data-theme='night'] .btn-primary {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: #1b1712;
-}
-
-html[data-theme='night'] .btn-primary:hover {
-  background: #ddad60;
-  border-color: #ddad60;
-}
-
 html[data-theme='night'] .section-tab.active {
   background: rgba(210, 160, 76, 0.16);
   border-color: var(--amber);
@@ -129,27 +118,14 @@ html[data-theme='night'] .segmented a.active,
 html[data-theme='night'] .login-tabs button.active,
 html[data-theme='night'] .mobile-submit,
 html[data-theme='night'] .question-dot.answered {
-  border-color: var(--amber);
-  background: var(--amber);
-  color: #1b1712;
+  border-color: var(--accent-solid);
+  background: var(--accent-solid);
+  color: var(--on-accent-solid);
 }
 
 html[data-theme='night'] .question-dot.current {
   border-color: var(--ink-soft);
   color: var(--ink);
-}
-
-html[data-theme='night'] .tag-warm,
-html[data-theme='night'] .active-toggle,
-html[data-theme='night'] .uncertain-chip.active,
-html[data-theme='night'] .blank-uncertain.active,
-html[data-theme='night'] .blank-uncertain-flag,
-html[data-theme='night'] .group-chip.active {
-  color: #dcb061;
-}
-
-html[data-theme='night'] .question-dot.uncertain {
-  color: #dcb061;
 }
 
 html[data-theme='night'] .mastery-badge {
@@ -162,7 +138,7 @@ html[data-theme='night'] .mastery-badge.box-5 {
 }
 
 html[data-theme='night'] .brand-seal {
-  color: #1b1712;
+  color: var(--on-accent-solid);
 }
 
 html[data-theme='night'] .lookup-panel {
@@ -197,13 +173,6 @@ html[data-theme='night'] .subjective-result blockquote {
   background: rgba(255, 250, 240, 0.04);
 }
 
-/* 四级标签用了深绿 #3f6b52，在夜间纸色上只有 2.55:1；换成同色系的浅绿。 */
-html[data-theme='night'] .dict-level.cet4 {
-  color: #8fc9ac;
-  background: color-mix(in srgb, #8fc9ac 12%, transparent);
-  border-color: color-mix(in srgb, #8fc9ac 30%, transparent);
-}
-
 /* 首页配比里的「最弱一档」与词典里的小号词性/选中字母，
    原本直接吃 --vermilion（夜间 4.44:1，正文要 4.5:1），改用专门给夜间小字的 accent-text。 */
 html[data-theme='night'] .plan-mix-weak,
@@ -214,11 +183,4 @@ html[data-theme='night'] .dict-letter.active {
 
 html[data-theme='night'] .dict-letter.active {
   border-color: var(--accent-text);
-}
-
-/* 同一条标签的六级版本也吃的是 --vermilion，夜间同样只有 4.44:1。 */
-html[data-theme='night'] .dict-level.cet6 {
-  color: #e2957c;
-  background: color-mix(in srgb, #e2957c 12%, transparent);
-  border-color: color-mix(in srgb, #e2957c 30%, transparent);
 }

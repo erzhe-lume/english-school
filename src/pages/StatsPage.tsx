@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { api } from '../api'
 import { useAsync } from '../lib/useAsync'
+import { useCountUp, useRevealGroup } from '../lib/motion'
 import { MasteryBars, QuadrantGrid, TrendChart, WeekChart } from '../components/Charts'
 import { CardHead, ErrorState, LoadingBlock, PageHeader, StatTile } from '../components/ui'
 import { IconArrowRight } from '../components/Icons'
@@ -10,38 +11,45 @@ export function StatsPage() {
     () => api.dashboard.get().then((result) => result.dashboard),
     [],
   )
+  // hook 一律写在早返回之前（见 AGENTS.md）。
+  const pageRef = useRevealGroup<HTMLDivElement>()
+  const streak = useCountUp(data?.streak)
+  const todayWords = useCountUp(data?.todayWords)
+  const finished = useCountUp(data?.papers.finishedAttempts)
+  const learnedCount = useCountUp(data?.mastery.reduce((sum, value) => sum + value, 0))
 
   if (loading) return <LoadingBlock lines={6} />
   if (error) return <ErrorState message={error} onRetry={reload} />
   if (!data) return null
 
-  const learned = data.mastery.reduce((sum, value) => sum + value, 0)
   const due = data.dueWords
 
   return (
-    <div className="page stats-page">
-      <PageHeader
-        eyebrow="STATS"
-        title="看见自己的节奏。"
-        description="不追连续打卡，先看今天有没有留下痕迹。"
-      />
+    <div className="page stats-page" ref={pageRef}>
+      <div className="reveal" data-reveal>
+        <PageHeader
+          eyebrow="STATS"
+          title="看见自己的节奏。"
+          description="不追连续打卡，先看今天有没有留下痕迹。"
+        />
+      </div>
 
-      <section className="stat-grid">
-        <StatTile label="连续学习" value={`${data.streak} 天`} hint="单词或真题都算" accent />
+      <section className="stat-grid reveal" data-reveal>
+        <StatTile label="连续学习" value={`${streak} 天`} hint="单词或真题都算" accent />
         <StatTile
           label="今天单词"
-          value={data.todayWords}
+          value={todayWords}
           hint={data.dailyGoal > 0 ? `目标 ${data.dailyGoal}` : '目标不限'}
         />
         <StatTile
           label="真题完成"
-          value={data.papers.finishedAttempts}
+          value={finished}
           hint={`平均正确率 ${data.papers.averageAccuracy}%`}
         />
-        <StatTile label="已学单词" value={learned} hint={`${due} 个待复习`} />
+        <StatTile label="已学单词" value={learnedCount} hint={`${due} 个待复习`} />
       </section>
 
-      <section className="stats-two-column">
+      <section className="stats-two-column reveal" data-reveal>
         <article className="card">
           <CardHead eyebrow="RHYTHM · 7 DAYS" />
           <WeekChart data={data.week} />
@@ -59,7 +67,7 @@ export function StatsPage() {
       </section>
 
       {data.papers.byType.length ? (
-        <section className="card stats-by-type">
+        <section className="card stats-by-type reveal" data-reveal>
           <CardHead
             eyebrow="BY QUESTION TYPE"
             aside={<span className="muted small">只统计已提交的题目</span>}
@@ -97,7 +105,7 @@ export function StatsPage() {
         </section>
       ) : null}
 
-      <section className="card stats-confidence">
+      <section className="card stats-confidence reveal" data-reveal>
         <CardHead eyebrow="CONFIDENCE CALIBRATION" aside={<span className="muted small">只统计已完成的真题</span>} />
         <QuadrantGrid quadrants={data.papers.quadrants} />
         <div className="insight-line">
@@ -112,7 +120,7 @@ export function StatsPage() {
         </div>
       </section>
 
-      <section className="card stats-next">
+      <section className="card stats-next reveal" data-reveal>
         <div>
           <span className="eyebrow">NEXT</span>
           <h2>今天还剩 {due} 个待复习词</h2>
