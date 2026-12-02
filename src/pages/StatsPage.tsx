@@ -23,6 +23,8 @@ export function StatsPage() {
   if (!data) return null
 
   const due = data.dueWords
+  const q = data.papers.quadrants
+  const quadrantTotal = q.confidentCorrect + q.uncertainCorrect + q.confidentWrong + q.uncertainWrong
 
   return (
     <div className="page stats-page" ref={pageRef}>
@@ -54,16 +56,17 @@ export function StatsPage() {
           <CardHead eyebrow="RHYTHM · 7 DAYS" />
           <WeekChart data={data.week} />
         </article>
-        <section className="card stats-trend">
-          <CardHead eyebrow="PROGRESS · 30 DAYS" aside={<span className="muted small">前一半 vs 后一半</span>} />
-          <TrendChart data={data.trend} />
-        </section>
 
         <article className="card">
           <CardHead eyebrow="MASTERY" />
           <MasteryBars mastery={data.mastery} newWords={data.newWords} />
           <p className="micro-note">按下次复习的远近分段 + 未学，比一个“已掌握”总数更有用。</p>
         </article>
+      </section>
+
+      <section className="card stats-trend reveal" data-reveal>
+        <CardHead eyebrow="PROGRESS · 30 DAYS" aside={<span className="muted small">前一半 vs 后一半</span>} />
+        <TrendChart data={data.trend} />
       </section>
 
       {data.papers.byType.length ? (
@@ -107,7 +110,9 @@ export function StatsPage() {
 
       <section className="card stats-confidence reveal" data-reveal>
         <CardHead eyebrow="CONFIDENCE CALIBRATION" aside={<span className="muted small">只统计已完成的真题</span>} />
-        <QuadrantGrid quadrants={data.papers.quadrants} />
+        {quadrantTotal > 0 ? (
+          <QuadrantGrid quadrants={data.papers.quadrants} />
+        ) : null}
         <div className="insight-line">
           <p>
             {data.papers.quadrants.uncertainCorrect > 0

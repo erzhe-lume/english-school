@@ -388,12 +388,20 @@ export function ListeningWorkspace({
                             const active =
                               loopA !== null && loopB !== null && Math.abs(loopA - line.t0 / 1000) < 0.01
                             return (
-                              <button
+                              // 这一行里还有逐词的按钮（点词查义），所以外壳不能是 <button>
+                              // —— 按钮不能嵌套按钮，浏览器解析会错位，React 也会报警。
+                              <div
                                 key={`${line.t0}-${index}`}
-                                type="button"
+                                role="button"
+                                tabIndex={0}
                                 className={`transcript-line${active ? ' active' : ''}`}
                                 title={`${formatTime(line.t0 / 1000)} · 点一下循环这一句`}
                                 onClick={(event) => playSentence(line, event.shiftKey)}
+                                onKeyDown={(event) => {
+                                  if (event.key !== 'Enter' && event.key !== ' ') return
+                                  event.preventDefault()
+                                  playSentence(line, event.shiftKey)
+                                }}
                               >
                                 <span className="transcript-time">{formatTime(line.t0 / 1000)}</span>
                                 <span className="transcript-en">
@@ -414,7 +422,7 @@ export function ListeningWorkspace({
                                 {showZh && line.zh ? (
                                   <span className="transcript-line-zh">{line.zh}</span>
                                 ) : null}
-                              </button>
+                              </div>
                             )
                           })}
                         </div>

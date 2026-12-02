@@ -323,6 +323,7 @@ export function MePage() {
           <div className="me-row-head">
             <span className="me-row-label">每日新词</span>
             <span className="me-row-value">{goal === 0 ? '不限制' : `${goal} 词`}</span>
+            <p className="me-row-hint">每天新学多少个词；复习不算在这份额度里。</p>
           </div>
           <div className="goal-chips" role="group" aria-label="每日新词目标">
             {GOAL_OPTIONS.map((value) => (
@@ -356,10 +357,17 @@ export function MePage() {
                 placeholder="自定义"
                 aria-label="自定义每日新词"
                 onChange={(event) => setGoal(Number(event.target.value) || 0)}
+                onBlur={() => {
+                  if (settingsState.data && goal !== settingsState.data.settings.dailyGoal) void saveGoal()
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    void saveGoal()
+                  }
+                }}
               />
-              <button className="btn btn-ghost small" onClick={() => saveGoal()} disabled={saving}>
-                {saving ? '保存中…' : '保存'}
-              </button>
+              <span className="me-number-unit">词</span>
             </label>
           </div>
         </div>
@@ -368,6 +376,7 @@ export function MePage() {
           <div className="me-row-head">
             <span className="me-row-label">到期复习上限</span>
             <span className="me-row-value">{reviewCap} 个/天</span>
+            <p className="me-row-hint">攒了几天没学时，配额决定一天先放多少个到期词，剩下的顺延到明天。</p>
           </div>
           <div className="goal-chips" role="group" aria-label="到期复习上限">
             {[30, 60, 100, 150].map((value) => (
@@ -391,32 +400,41 @@ export function MePage() {
                 value={reviewCap}
                 aria-label="自定义到期复习上限"
                 onChange={(event) => setReviewCap(Number(event.target.value) || 0)}
+                onBlur={() => {
+                  if (settingsState.data && reviewCap !== settingsState.data.settings.reviewCap) void saveReviewCap(reviewCap)
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    void saveReviewCap(reviewCap)
+                  }
+                }}
               />
-              <button className="btn btn-ghost small" onClick={() => saveReviewCap(reviewCap)} disabled={saving}>
-                {saving ? '保存中…' : '保存'}
-              </button>
+              <span className="me-number-unit">个/天</span>
             </label>
           </div>
-          <p className="me-row-hint">攒了几天没学时，配额决定一天先放多少个到期词，剩下的顺延到明天。</p>
         </div>
 
         <div className="me-row">
           <div className="me-row-head">
             <span className="me-row-label">考试日期</span>
             <span className="me-row-value">{examDaysLabel(examDate)}</span>
+            <p className="me-row-hint">设一个日期，今日配比和倒计时都按它算。</p>
           </div>
           <div className="me-inline">
             <input
               type="date"
               value={examDate}
               aria-label="考试日期"
-              onChange={(event) => setExamDate(event.target.value)}
+              onChange={(event) => {
+                const next = event.target.value
+                setExamDate(next)
+                // 选完日期即存：少一个「保存」按钮，也少一次「我到底存上了没」的犹豫
+                void saveExamDate(next)
+              }}
             />
-            <button className="btn btn-ghost small" onClick={() => saveExamDate(examDate)} disabled={saving}>
-              {saving ? '保存中…' : '保存'}
-            </button>
             {examDate ? (
-              <button className="btn btn-ghost small" onClick={() => saveExamDate('')} disabled={saving}>
+              <button type="button" className="text-link" onClick={() => void saveExamDate('')} disabled={saving}>
                 清除
               </button>
             ) : null}
@@ -439,7 +457,7 @@ export function MePage() {
             >
               {(booksState.data?.items || []).map((book) => (
                 <option key={book.id} value={book.id}>
-                  {book.title} · {book.wordCount} 词
+                  {book.title}
                 </option>
               ))}
             </select>
@@ -451,6 +469,9 @@ export function MePage() {
           <div className="me-row-head">
             <span className="me-row-label">单词发音</span>
             <span className="me-row-value">{accent === 'us' ? '美音' : '英音'}</span>
+            <p className="me-row-hint">
+              {speechAvailable() ? '换口音会试听一句；单词页右上角随时也能切换。' : '当前浏览器没有可用的语音合成。'}
+            </p>
           </div>
           <div className="accent-chips" role="group" aria-label="发音口音">
             <button
@@ -470,9 +491,6 @@ export function MePage() {
               英音 · UK
             </button>
           </div>
-          <p className="me-row-hint">
-            {speechAvailable() ? '换口音会试听一句；单词页右上角随时也能切换。' : '当前浏览器没有可用的语音合成。'}
-          </p>
         </div>
         </div>
       </section>
@@ -480,13 +498,13 @@ export function MePage() {
       <section className="me-section reveal" aria-label="数据" data-reveal>
         <h2 className="me-section-title">数据</h2>
         <div className="me-panel">
-        <div className="me-row">
+        <div className="me-row me-row-note-first">
           <div className="me-row-head">
             <span className="me-row-label">备份与清空</span>
+            <p className="me-row-hint">
+              导出包含单词复习、生词本、作答、草稿和批注的 JSON；清空只移除学习记录，账号和每日目标留着。
+            </p>
           </div>
-          <p className="me-row-hint">
-            导出包含单词复习、生词本、作答、草稿和批注的 JSON；清空只移除学习记录，账号和每日目标留着。
-          </p>
           <input
             ref={importInputRef}
             aria-hidden="true"
@@ -594,3 +612,4 @@ export function MePage() {
     </div>
   )
 }
+

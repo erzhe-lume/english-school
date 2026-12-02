@@ -57,6 +57,8 @@ export function TodayPage() {
   const weakest = (data.papers.byType || [])
     .filter((item) => item.total >= 5)
     .sort((a, b) => a.accuracy - b.accuracy)[0]
+  // 七根几乎为零的柱子看着像坏了：一条记录都没有时改成一句话
+  const weekTotal = data.week.reduce((sum, point) => sum + point.words + point.questions, 0)
 
   return (
     <div className="page today-page" ref={pageRef}>
@@ -92,10 +94,11 @@ export function TodayPage() {
                 <span className="onboarding-index">{step.done ? <IconCheck /> : index + 1}</span>
                 <div>
                   <strong>{step.label}</strong>
-                  <small>{step.note}</small>
+                  {/* 做完的那几步不用再解释一遍，没做的那一步才需要 */}
+                  {step.done ? null : <small>{step.note}</small>}
                 </div>
                 <div className="onboarding-actions">
-                  {step.done ? <Tag>已完成</Tag> : null}
+                  {/* 勾已经在左边了，再写一遍「已完成」是废话，手机上还会把链接挤到下一行 */}
                   <Link className="text-link" to={step.to}>
                     {step.done ? '去看看' : '现在做'} <IconArrowRight />
                   </Link>
@@ -166,21 +169,6 @@ export function TodayPage() {
               <span style={{ width: `${progress}%` }} />
             </div>
           )}
-          <p className="plan-note">
-            {availableWords > 0
-              ? '先复习到期的词，再学新词。拼写时会逐字母校验，错三次自动给一个提示。'
-              : '今天没有到期的词。可以去真题里捡几个生词，或者重读一篇做过的文章。'}
-            {data.reviewQuota.deferred > 0
-              ? ` 到期词攒得多了些：今天先做 ${data.reviewQuota.cap} 个，其余 ${data.reviewQuota.deferred} 个排到明天，不用一次清空。`
-              : ''}
-          </p>
-          <p className="micro-note">
-            每天能复习多少由「复习配额」（现在 {data.reviewQuota.cap} 个）决定，
-            <Link className="text-link" to="/me">
-              去「我的」里改
-            </Link>
-            ；生词本里加的也会自动排进这条队列。
-          </p>
           <div className="plan-mix" aria-label="今日配比">
             <span className="plan-mix-item">单词 {100 - paperShare}%</span>
             <span className="plan-mix-item">真题 {paperShare}%</span>
@@ -188,9 +176,7 @@ export function TodayPage() {
               <span className="plan-mix-weak">
                 最弱一档：{weakest.label} {weakest.accuracy}%（{weakest.correct}/{weakest.total}）
               </span>
-            ) : (
-              <span className="plan-mix-weak">还没做过题，先各题型各来一节</span>
-            )}
+            ) : null}
           </div>
           <div className="button-row">
             <Link className="btn btn-primary" to="/words/session?deck=all&mode=spell">
@@ -201,7 +187,16 @@ export function TodayPage() {
               认词
             </Link>
           </div>
+          {/* 一张卡只留一句解释：怎么复习由下面的细则管，首屏不摊开 */}
           <p className="micro-note">
+            {availableWords > 0
+              ? `先复习到期的词，再学新词；拼写逐字母校验，错三次给一个提示。`
+              : '今天没有到期的词，去真题里捡几个生词也好。'}
+            {data.reviewQuota.deferred > 0
+              ? ` 另有 ${data.reviewQuota.deferred} 个到期词排到明天。`
+              : ''}
+          </p>
+          <p className="plan-meta">
             已掌握 {learnedCount} 词 · 生词本 {notebookCount} 词
           </p>
         </article>
@@ -259,14 +254,23 @@ export function TodayPage() {
             )}
           </article>
 
-          <article className="card notebook-hint-card">
-            <CardHead eyebrow="NOTEBOOK" aside={<IconNotebook className="card-icon" />} />
-            <h2>{notebookCount} 个生词</h2>
-            <p className="muted">从真题解析里点关键词，它们会回到你的拼写队列。</p>
-            <Link className="text-link" to="/notebook">
-              打开生词本 <IconArrowRight />
+          {notebookCount > 0 ? (
+            <article className="card notebook-hint-card">
+              <CardHead eyebrow="NOTEBOOK" aside={<IconNotebook className="card-icon" />} />
+              <h2>{notebookCount} 个生词</h2>
+              <p className="muted">从真题解析里点关键词，它们会回到你的拼写队列。</p>
+              <Link className="text-link" to="/notebook">
+                打开生词本 <IconArrowRight />
+              </Link>
+            </article>
+          ) : (
+            /* 一个词都没有的时候别占一整张卡：留一行，够点进去就行 */
+            <Link className="card notebook-empty" to="/notebook">
+              <span className="notebook-empty-text">生词本还是空的</span>
+              <small>在真题解析里点关键词，就会收进来</small>
+              <IconArrowRight />
             </Link>
-          </article>
+          )}
         </div>
       </section>
 
@@ -279,7 +283,11 @@ export function TodayPage() {
             </span>
           }
         />
-        <WeekChart data={data.week} />
+        {weekTotal > 0 ? (
+          <WeekChart data={data.week} />
+        ) : (
+          <p className="week-empty">这七天还没有记录 —— 今天读一页，这里就会亮起来。</p>
+        )}
       </section>
     </div>
   )

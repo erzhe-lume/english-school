@@ -99,15 +99,34 @@ export function TrendChart({ data }: { data: TrendPoint[] }) {
     )
   }
 
+  const summary = [
+    overall === null
+      ? '还没有可以比较的正确率'
+      : `30 天做了 ${counted.reduce((sum, point) => sum + point.questions, 0)} 道题，整体正确率 ${Math.round(overall * 100)}%`,
+    delta === null
+      ? '再攒几天数据，就能看出前后两段的差距'
+      : delta >= 0
+        ? `后一半比前一半高 ${delta} 个百分点`
+        : `后一半比前一半低 ${Math.abs(delta)} 个百分点，回头看看错题本`,
+    `累计学过 ${data[data.length - 1]?.learned ?? 0} 个词`,
+  ].join('；') + '。'
+
+  // 只有一两天数据时，折线只是一段孤零零的斜线，读不出趋势。
+  // 少于三天就只留这句话，等数据攒够再把图放出来。
+  if (counted.length < 3) {
+    return (
+      <div className="trend-chart trend-thin">
+        <p className="trend-summary">{summary}</p>
+      </div>
+    )
+  }
+
   return (
     <div className="trend-chart">
       <div className="chart-legend">
         <span><i className="legend-dot accuracy" />正确率</span>
         <span><i className="legend-dot learned" />累计学过的词</span>
       </div>
-      {counted.length === 0 ? (
-        <span className="chart-empty">这 30 天还没有做题记录，做一套卷子这条线就会起来。</span>
-      ) : null}
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="最近三十天正确率与词汇量趋势">
         <line className="trend-axis" x1={padX} y1={padY + innerH} x2={width - padX} y2={padY + innerH} />
         <polyline className="trend-line learned" points={learnedPoints} />
@@ -128,19 +147,7 @@ export function TrendChart({ data }: { data: TrendPoint[] }) {
         <text className="trend-tick" x={padX} y={height - 3}>{data[0]?.label ?? ''}</text>
         <text className="trend-tick end" x={width - padX} y={height - 3}>{data[data.length - 1]?.label ?? ''}</text>
       </svg>
-      <p className="trend-summary">
-        {[
-          overall === null
-            ? '还没有可以比较的正确率'
-            : `30 天做了 ${counted.reduce((sum, point) => sum + point.questions, 0)} 道题，整体正确率 ${Math.round(overall * 100)}%`,
-          delta === null
-            ? '再攒几天数据，就能看出前后两段的差距'
-            : delta >= 0
-              ? `后一半比前一半高 ${delta} 个百分点`
-              : `后一半比前一半低 ${Math.abs(delta)} 个百分点，回头看看错题本`,
-          `累计学过 ${data[data.length - 1]?.learned ?? 0} 个词`,
-        ].join('；')}。
-      </p>
+      <p className="trend-summary">{summary}</p>
     </div>
   )
 }

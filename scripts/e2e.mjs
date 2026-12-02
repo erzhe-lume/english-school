@@ -540,10 +540,54 @@ async function run(browser, base, dbPath) {
         ),
       )
 
+    // 两个模式各干一件事：拼写进去就是中文 + 书写线，不再先认一遍
+    {
+      await page.goto(`${base}/words/session?deck=all&mode=spell&book=cet6-core1500`, {
+        waitUntil: 'networkidle2',
+      })
+      await page.waitForSelector('.spell-slots', { timeout: 20_000 })
+      const spellStart = await page.evaluate(() => ({
+        hasMeaning: Boolean(document.querySelector('.spell-study .study-meaning')),
+        hasSlots: Boolean(document.querySelector('.spell-slots')),
+        hasRecall: Boolean(document.querySelector('.recall-study')),
+        leaked: Boolean(document.querySelector('.recognize-word, .spell-visible-word')),
+        count: document.querySelector('.session-count')?.textContent?.trim() || '',
+        step: document.querySelector('.session-meta .eyebrow, .eyebrow')?.textContent?.trim() || '',
+      }))
+      check('拼写模式直接进书写线，不再先认一轮', spellStart.hasSlots && !spellStart.hasRecall, JSON.stringify(spellStart))
+      check('拼写第一屏先给中文', spellStart.hasMeaning, `中文=${spellStart.hasMeaning}`)
+      check('拼写第一屏不把词形摆出来', spellStart.leaked === false, `露词=${spellStart.leaked}`)
+      check('计数从 1 开始（没有预热段）', spellStart.count.startsWith('1 /'), spellStart.count)
+    }
+
+    // 认词模式走自己的那一套：先看词、再谈认不认识
+    {
+      await page.goto(`${base}/words/session?deck=all&mode=recall&book=cet6-core1500`, {
+        waitUntil: 'networkidle2',
+      })
+      await page.waitForSelector('.recall-study .recall-word', { timeout: 20_000 })
+      const recallStart = await page.evaluate(() => ({
+        word: document.querySelector('.recall-word')?.textContent || '',
+        hasMeaning: Boolean(document.querySelector('.recall-study .study-meaning')),
+        hasSlots: Boolean(document.querySelector('.spell-slots')),
+      }))
+      check('认词模式给词形、不给释义', recallStart.word.length > 0 && !recallStart.hasMeaning, JSON.stringify(recallStart))
+      check('认词模式没有拼写格子', recallStart.hasSlots === false, `格子=${recallStart.hasSlots}`)
+      await page.evaluate(() => {
+        const btn = [...document.querySelectorAll('button')].find((node) => /看释义/.test(node.textContent || ''))
+        btn?.click()
+      })
+      await page.waitForFunction(() => Boolean(document.querySelector('.recall-study .study-meaning')), {
+        timeout: 5_000,
+      })
+      check('认词翻开后才有释义', true)
+    }
+
     if (keepOnly('up-to-date')) {
       await page.goto(`${base}/words/session?deck=all&mode=spell&book=cet6-core1500`, {
         waitUntil: 'networkidle2',
       })
+      // 拼写模式直接就是书写线
       await page.waitForSelector('.spell-slots', { timeout: 20_000 })
       await page.evaluate(() => {
         const input = document.querySelector('input.spell-capture')
@@ -600,6 +644,7 @@ async function run(browser, base, dbPath) {
       await page.goto(`${base}/words/session?deck=all&mode=spell&book=cet6-core1500`, {
         waitUntil: 'networkidle2',
       })
+      // 拼写模式直接就是书写线
       await page.waitForSelector('.spell-slots', { timeout: 20_000 })
       await page.focus('input.spell-capture')
       for (const char of 'disposeof') {

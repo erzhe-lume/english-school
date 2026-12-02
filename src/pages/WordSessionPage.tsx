@@ -5,7 +5,17 @@ import { phoneticLabel } from '../lib/wordText'
 import type { WordSessionQuota } from '../api'
 import { useToast } from '../toast'
 import { useAsync } from '../lib/useAsync'
-import { prefetchWordAudio, primeSpeech, speakOrPlay, speechAvailable, stopSpeaking } from '../lib/speech'
+import {
+  getAccent,
+  prefetchWordAudio,
+  primeSpeech,
+  setAccent,
+  speak,
+  speakOrPlay,
+  speechAvailable,
+  stopSpeaking,
+  type Accent,
+} from '../lib/speech'
 import { playKeySound, primeSound } from '../lib/sound'
 import { readSetting, writeSetting } from '../lib/storage'
 import { backspace, hintLetter, typeLetter, typeText } from '../lib/spell'
@@ -99,8 +109,37 @@ function SpellSlots({
   active: boolean
 }) {
   const chars = Array.from(word)
+  const letters = chars.filter((char) => /[a-z]/i.test(char)).length
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const [size, setSize] = useState(0)
+
+  // 一行放下为准：长词自动收字号，宁可小一点，也不要折成两行把基线打断。
+  // 量的是外层容器的宽度 —— 这一行本身是 max-content，量自己会越量越小。
+  useEffect(() => {
+    const el = wrapRef.current
+    const host = el?.parentElement ?? el
+    if (!host) return
+    const fit = () => {
+      const width = host.clientWidth
+      if (!width || !letters) return
+      const next = Math.floor((width - 2 * letters) / (0.96 * letters))
+      setSize(Math.min(52, Math.max(18, next)))
+    }
+    fit()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(fit)
+    observer.observe(host)
+    return () => observer.disconnect()
+  }, [letters])
+
   return (
-    <div className={`spell-slots${shake ? ' shake' : ''}`} key={shake} aria-label={`单词共 ${chars.filter((char) => /[a-z]/i.test(char)).length} 个字母`}>
+    <div
+      ref={wrapRef}
+      className={`spell-slots${shake ? ' shake' : ''}`}
+      key={shake}
+      style={size ? { fontSize: `${size}px` } : undefined}
+      aria-label={`单词共 ${letters} 个字母`}
+    >
       {chars.map((char, index) => {
         if (!/[a-z]/i.test(char)) {
           return (
@@ -114,9 +153,9 @@ function SpellSlots({
         return (
           <span
             key={index}
-            className={`spell-slot${letter ? ' filled' : ''}${isCurrent ? ' current' : ''}`}
+            className={`spell-slot${letter ? ' filled' : ' pending'}${isCurrent ? ' current' : ''}`}
           >
-            {letter || (isCurrent ? '·' : '')}
+            {letter}
           </span>
         )
       })}
@@ -160,6 +199,8 @@ export function WordSessionPage() {
   // 刚评完这一张时，阶梯标签要立刻反映服务端算出的新箱位（否则会一直停在进入时的阶数）
   const [reviewedBox, setReviewedBox] = useState<number | null>(null)
   const [recallRevealed, setRecallRevealed] = useState(false)
+  // 口音跟着全站设置走：这里改了存 localStorage，与单词页、词典页共用同一个键。
+  const [accent, setAccentState] = useState<Accent>(getAccent())
   const [showKeypad, setShowKeypad] = useState(() =>
     typeof window === 'undefined'
       ? false
@@ -253,6 +294,15 @@ export function WordSessionPage() {
     // 播报只需要在换词时触发：依赖 id 而不是整个 current 对象
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current?.id, mode, soundOn])
+
+  // 换口音：存设置，并立刻用新口音把当前这个词念一遍 —— 光切换不听，等于没切。
+  // 有录音的词放的是录音（录音只有一种口音），没录音才走系统语音，所以切完没差别是正常的。
+  const chooseAccent = (next: Accent) => {
+    setAccentState(next)
+    setAccent(next)
+    // 录音只有一种口音，所以试听刻意走系统语音：点一下就该听见差别。
+    if (soundOn && current && speechAvailable()) void speak(current.headword, next)
+  }
 
   const toggleSound = () => {
     setSoundOn((value) => {
@@ -624,7 +674,9 @@ export function WordSessionPage() {
           </Link>
         </div>
         <div className="session-meta">
-          <span className="session-count">{index + 1} / {items.length}</span>
+          <span className="session-count">
+            {index + 1} / {items.length}
+          </span>
           <span className="session-timer">{clock}</span>
           <button
             type="button"
@@ -640,7 +692,7 @@ export function WordSessionPage() {
       </div>
 
       <div className="session-progress">
-        <span style={{ width: `${((index + (completed ? 1 : 0)) / items.length) * 100}%` }} />
+        <span style={{ width: `${(index + (completed ? 1 : 0)) / items.length * 100}%` }} />
       </div>
       {quota ? (
         <p className="session-quota">
@@ -662,49 +714,76 @@ export function WordSessionPage() {
                     ? 'CORE'
                     : book
                       ? 'WORD BOOK'
-                      : 'CORE'} ·{' '}
-              {mode === 'spell' ? 'SPELL' : 'RECALL'}
+                      : 'CORE'}
+              {/* 手机上不摆这两段：模式已经由上面的 tab 说清楚了 */}
+              <span className="study-eyebrow-mode"> · {mode === 'spell' ? 'SPELL' : 'RECALL'}</span>
             </span>
             <div className="study-word-meta">
-              {current.pos ? <span className="word-pos">{current.pos}</span> : null}
-              {current.phonetic ? <span className="study-phonetic">{phoneticLabel(current.phonetic)}</span> : null}
-              {current.isNew && reviewedBox === null ? (
+              {current?.pos ? <span className="word-pos">{current.pos}</span> : null}
+              {current?.phonetic ? (
+                <span className="study-phonetic">{phoneticLabel(current.phonetic)}</span>
+              ) : null}
+              {current?.isNew && reviewedBox === null ? (
                 <Tag tone="warm">新词</Tag>
-              ) : (
+              ) : current ? (
                 <Tag>第 {(reviewedBox ?? current.box) + 1} 阶</Tag>
-              )}
+              ) : null}
             </div>
           </div>
           <div className="study-audio">
-            <WordSpeaker word={current.headword} />
+            <div className="accent-switch compact" role="group" aria-label="单词发音口音">
+              <button
+                type="button"
+                className={accent === 'us' ? 'active' : ''}
+                onClick={() => chooseAccent('us')}
+                aria-pressed={accent === 'us'}
+                title="美音：点喇叭试听；没有录音的词用系统美音"
+              >
+                美
+              </button>
+              <button
+                type="button"
+                className={accent === 'uk' ? 'active' : ''}
+                onClick={() => chooseAccent('uk')}
+                aria-pressed={accent === 'uk'}
+                title="英音：点喇叭试听；没有录音的词用系统英音"
+              >
+                英
+              </button>
+            </div>
+            {current ? <WordSpeaker word={current.headword} /> : null}
           </div>
         </div>
 
         {mode === 'spell' ? (
-          <div className="spell-study">
-            <p className="study-meaning">{current.meaningCn}</p>
-            <p className="study-submeaning">把中文对应的英文敲出来。</p>
-            {visualWord && !completed ? (
-              <div className="spell-visible-word">
-                <span className="eyebrow">COPY SPELLING</span>
-                <strong>{current.headword}</strong>
-                <small>看词拼写会按「模糊」记录，最后再用默写复习一次。</small>
-              </div>
-            ) : null}
-            <ExampleLine
-              example={current.exampleEn}
-              word={current.exampleForm || current.headword}
-              reveal={Boolean(completed)}
-              source={current.exampleSource}
-              cn={current.exampleCn}
-            />
+          <div className={`spell-study${completed ? ' is-revealed' : ''}`}>
+            <div className="spell-prompt">
+              <p className="study-meaning">{current.meaningCn}</p>
+              {completed ? null : <p className="study-submeaning">把中文对应的英文敲出来。</p>}
+              {visualWord && !completed ? (
+                <div className="spell-visible-word">
+                  <span className="eyebrow">COPY SPELLING</span>
+                  <strong>{current.headword}</strong>
+                  <small>看词拼写会按「模糊」记录，最后再用默写复习一次。</small>
+                </div>
+              ) : null}
+              <ExampleLine
+                example={current.exampleEn}
+                word={current.exampleForm || current.headword}
+                reveal={Boolean(completed)}
+                source={current.exampleSource}
+                cn={current.exampleCn}
+              />
+            </div>
+
             {completed ? (
               <div className="revealed-word">
                 <span className="eyebrow">THE WORD</span>
                 <h1>{current.headword}</h1>
               </div>
             ) : (
-              <>
+              <div className="spell-answer">
+                <span className="eyebrow spell-answer-label">SPELL IT</span>
                 <div className="spell-slots-wrap" onClick={() => inputRef.current?.focus()}>
                   <SpellSlots
                     word={current.headword}
@@ -713,32 +792,29 @@ export function WordSessionPage() {
                     active={!revealedAnswer}
                   />
                 </div>
-                {/* 一屏只留两个决定「这一题怎么办」的按钮；提示、看词、屏幕键盘都算拐杖，收进「更多」 */}
+                {/* 主行两个按钮决定「这一题怎么办」；提示、看词、屏幕键盘降一级，常驻在下面一行 */}
                 <div className="spell-actions">
-                  <button className="btn btn-ghost" onClick={revealSpelling} disabled={Boolean(completed)}>
+                  <button className="btn btn-primary" onClick={revealSpelling} disabled={Boolean(completed)}>
                     <IconEye /> 查看答案
                   </button>
                   <button className="btn btn-ghost" onClick={skipWord} disabled={Boolean(completed)}>
                     <IconClose /> 跳过
                   </button>
-                  <details className="session-more">
-                    <summary>更多</summary>
-                    <div className="session-more-body">
-                      <button className="btn btn-ghost small" onClick={handleHint} disabled={Boolean(completed)}>
-                        提示一个字母
-                      </button>
-                      <button
-                        className={`btn btn-ghost small${visualWord ? ' active-toggle' : ''}`}
-                        onClick={() => setVisualWord((value) => !value)}
-                        disabled={Boolean(completed)}
-                      >
-                        {visualWord ? '隐藏单词' : '看词拼写'}
-                      </button>
-                      <button className="btn btn-ghost small keypad-toggle" onClick={() => setShowKeypad((value) => !value)}>
-                        {showKeypad ? '收起屏幕键盘' : '屏幕键盘'}
-                      </button>
-                    </div>
-                  </details>
+                  <div className="spell-aids">
+                    <button className="btn btn-ghost small" onClick={handleHint} disabled={Boolean(completed)}>
+                      提示一个字母
+                    </button>
+                    <button
+                      className={`btn btn-ghost small${visualWord ? ' active-toggle' : ''}`}
+                      onClick={() => setVisualWord((value) => !value)}
+                      disabled={Boolean(completed)}
+                    >
+                      {visualWord ? '隐藏单词' : '看词拼写'}
+                    </button>
+                    <button className="btn btn-ghost small keypad-toggle" onClick={() => setShowKeypad((value) => !value)}>
+                      {showKeypad ? '收起屏幕键盘' : '屏幕键盘'}
+                    </button>
+                  </div>
                 </div>
                 {showKeypad ? (
                   <div className="keypad" role="group" aria-label="屏幕键盘">
@@ -757,7 +833,7 @@ export function WordSessionPage() {
                     </button>
                   </div>
                 ) : null}
-              </>
+              </div>
             )}
             <input
               ref={inputRef}
@@ -838,7 +914,7 @@ export function WordSessionPage() {
 
       <div className="session-footer">
         <span className="muted small">
-          一次通过率 {accuracy}% · 已过 {stats.known + stats.fuzzy + stats.unknown} / {items.length}
+          {`一次通过率 ${accuracy}% · 已过 ${stats.known + stats.fuzzy + stats.unknown} / ${items.length}`}
         </span>
         <span className="keyboard-help">
           {mode === 'spell'

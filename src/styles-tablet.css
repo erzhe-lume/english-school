@@ -750,7 +750,7 @@
   }
 
   /* 错题册 */
-  .app-shell .unit-head h3 {
+  .app-shell .unit-head h2 {
     font-size: var(--sz-21);
   }
   .app-shell .unit-paragraph {

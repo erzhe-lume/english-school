@@ -13,15 +13,16 @@ npm install
 npm run seed          # 幂等导入 data/seed/*.json；改数据后必跑
 npm run dev           # web 5180 + api 8787（concurrently，双端口）
 npm run check         # lint + structure + contracts + tsc + 单测 + API 测试（当前 255）
-npm run test:e2e      # 真 Chrome，自起隔离服务（当前 73）
+npm run test:e2e      # 真 Chrome，自起隔离服务（当前 80）
 npm run audit         # 四个体检串行：frontend / contrast / tap / motion
+npm run smoke         # 全功能冒烟：18 条 API + 10 页 × 2 视口 + 6 段交互（先起 dev）
 npm run loadtest      # 压测：读混合爬坡 + 真实写链路（先起好被测服务，默认打 8787）
 npm run audit:flow    # 流畅度：3 视口 × 8 页（含开始页），长任务 / CLS / 滚动帧间隔 / 点击延迟
 npm run build         # tsc -b && vite build
 npm run fix:passage-sentences   # 重切精读句子（默认预演，--write 才落盘）
 ```
 
-**验收口径**：任何改动都要 `npm run check` + `npm run test:e2e`；界面改动另加 `npm run audit:frontend` 与 `npm run audit:tap`。基线是 check 255 / e2e 73 / 四个 audit 全 0（外加 audit:flow 不触发阈值），数字对不上先怀疑自己的改动。
+**验收口径**：任何改动都要 `npm run check` + `npm run test:e2e`；界面改动另加 `npm run audit:frontend` 与 `npm run audit:tap`。基线是 check 255 / e2e 80 / smoke 44 / 四个 audit 全 0（外加 audit:flow 不触发阈值），数字对不上先怀疑自己的改动。
 
 ## 数据
 
@@ -30,6 +31,9 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - 句子结构 `{ en, zh?, zhSource?: 'llm' | 'mt' }`；`zhSource` 丢了配对视图的「AI 译」标记就没了，搬运时必须带上。
 - 备份文件里的 `app: "english-school"` 是**格式标识**，别改成 guoxian（改了就导不进老备份）；给用户看的文件名是 `the-line-backup-<日期>.json`。
 - 句切分只有一个来源：`shared/sentence.ts`。不要在各脚本里另写正则。
+- 已退役的词书：`2026-06`（本套核心词）、`all-papers`（全题库高频词）。`RETIRED_BOOKS` 会在 `npm run seed` 时删书、清隐藏记录、把还停在上面的 `users.active_book` 迁到 `DEFAULT_BOOK`；`getActiveBook()` 有「书不存在就回退」的兜底。默认书是 **`cet6-core1500`（六级核心 1500 词）**。`words.book` 这一列的默认值 `'2026-06'` 是**词条来源标记**，别跟着改。
+- 词书数量跟着 `data/seed/vocab` 走，现在是 **5 本**；`scripts/api-test.mjs` 里有两条「至少 5 项 / 至少 5 本」的断言，加删词书要同步改它。
+- 「四级高频词」（`all-papers-cet4`）还在，是刚退掉那本的四级版；用户没点名之前别自作主张删。
 
 ## 样式
 
@@ -47,9 +51,19 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - 手机端的小节标签（`.section-tabs`）是横滑的：右缘靠 `mask-image` 渐隐，`PracticePage` 里有个**早返回之前**的 effect 在切节时把当前项 `scrollIntoView`。加新标签时别把这两个配套删了。
 - 手机上「批注」是右下角 46px 浮动按钮（`bottom: calc(76px + env(safe-area-inset-bottom))`），别改回独占一行；练习页头部的 `FULL PAPER` 小标在手机上收掉。
 - 真题页说明分 `.paper-note-lead`（始终可见）/ `.paper-note-more`（手机折叠，靠「怎么用」展开），桌面不显示开关。
-- 单词页只保留三条主路径：今日卡（唯一的「开始学新词」）、`.words-decks` 两行入口（核心词 / 生词本）、词书列表。词书行头不要再放「翻词表」「删除」——展开的 `WordBookPanel` 里已经有了；掌握曲线与 HOW IT WORKS 收在 `details.words-guide` 里，别摊回首屏。
+- 我的页是「一行一件事」：标签与当前值同一行（.me-row-head 是 flex，.me-row-hint 用 flex-basis:100% 落到第二行），右边就是它的控件。**切换类设置不要加「保存」按钮**（chip 点选即存；数字框 blur / 回车才存；日期选完即存），用户已经点过一次的东西不该再确认一次。手机用 .me-row-head{display:contents} + order 重排成「标签+值 → 控件 → 解释」。e2e 锁着 .me-link=4 与 .me-row≥5，改版式别改这两个类名。
+- 今日页只回答两个问题：今天做什么、上次做到哪。计划卡只留**一层** `.micro-note`（别再塞「复习配额」那段），三个数字用 `.plan-meta` 压成一行等宽小字；起步三步里 `done` 的行不再渲染 `note`。
+- **空态也是版面**：生词本 0 个词时用一行 `.notebook-empty`（不渲染整卡），七天全 0 时用 `.week-empty` 一句话换掉 `WeekChart`（**别叫 `.chart-empty`**，那是图表里绝对定位的「NO DATA YET」胶囊）；`.bar` 的 `min-height` 是 0，零值那天不留假柱子。
+- 拍全页截图前先把 `reveal` 滚一遍（`fullPage` 不滚动，下半页会空白），并给 `.mobile-nav` 加 `display:none`（`position: fixed` 会在全页图里飘到页面中间）。
+- 生词本是**索引行**，不是卡片墙：左侧 236px sticky 筛选栏 + 右侧 `.notebook-row`（序号 / 词与释义 / 一行原句 / 到期）。手机上序号收掉、音标收进单词卡、原句两行截断。1440 页高 1487。
+- **体检只量得到渲染出来的东西**：错题本 / 生词本 / 统计在空态下不渲染控件，`audit:tap` 与 `audit:frontend` 会一直是绿的假象。改这三页的样式，先用 `.tmp/seed-mistakes.mjs` 造数据（19 道错题 + 12 个生词）再跑 audit。有数据时暴露过：60 个 <40px 的目标、错题单元卡 `<h3>` 造成的「标题跳级 1→3」、图表日期 9.5px。
+- 单词页只保留三条主路径：今日卡（唯一的「开始学新词」）、`.words-shortcuts` 两枚胶囊（当前词书 / 生词本，40px 高）、词书列表。词书行头不要再放「翻词表」「删除」——展开的 `WordBookPanel` 里已经有了；掌握曲线与 HOW IT WORKS 收在 `details.words-guide` 里，别摊回首屏。词书行高统一 65px，手机上收掉 CET 级别标签（`.app-shell .word-book-level { display: none }`），标题 `nowrap + ellipsis`。
 - **词书删除是真删**：`DELETE /api/wordbooks/system/:id` 会同时清掉这本书的 `word_reviews`（`deleteSystemBook`），自定义书同理（`deleteCustomBook`）。正在学的那本返回 400。不要再做「已移除 / 恢复」这种只是藏起来的出口。`/api/wordbooks/system` 仍返回隐藏书并带 `hidden: true`，api-test 靠它断言，别在后端过滤。
-- 背单词的主行只放「查看答案」「跳过」，提示一个字母 / 看词拼写 / 屏幕键盘收进 `details.session-more`「更多」。
+- 背单词的拼写阶段是**竖着一列**（`.spell-study` 封顶 760、`.spell-answer` 720 居中）：中文释义 `clamp(26px, 2.8vw, 36px)` → 例句块（朱砂书脊、`max-width: 620px` 兜底）→ **书写线** → 动作 → 键盘。不要改回左右两栏 —— 试过一版（左题右答、竖线分隔），长词被 344px 的右栏挤到 21px，还把视线拉成两半。
+- 作答区不是「一排带框的格子」，而是**一行写在横线上的字**：`.spell-slots` 是 `width: max-content` + 底边 1px 横线，敲进去的字母是墨色（`.spell-slot.filled`），没敲的位置只有一道 `--ink-faint` 短线（`.pending::after`），当前位是朱砂竖线光标（`.current::before` + `caretBlink`）。**字号由 `SpellSlots` 按容器宽度算**（`min(52, max(18, (宽 - 2N) / 0.96N))`，量的是父容器，因为自己已经是 max-content），长词自动收字，绝不折成两行。
+- 主行只放「查看答案（primary）」「跳过（ghost）」；提示一个字母 / 看词拼写 / 屏幕键盘是**常驻一行**的 `.spell-aids`（34px 灰字），**不要再改回弹层** —— 矮卡片里 `<details>` 的浮层会压到页脚或溢出去。
+- 会话卡头的口音开关是 `.accent-switch.compact`（「美」「英」两个单字），与单词页共用 `es:accent`；手机层必须把 `min-width` 补到 40，不然 `audit:tap` 会点名。**录音只有一种口音**，开关只影响退回系统语音的词与切换时那声试听 —— 别写成「切了口音录音就变」。
+- **两个模式互不重叠**：`mode=spell` 进去就是「中文 + 例句 + 一道书写线 + 键盘」，`mode=recall` 才是「词形 + 看释义 + 认识/模糊/不认识」。别再加「先认 N 个再拼 N 个」的预热轮 —— 用户原话「都是先认 20 个单词，然再次拼写」，等于同一批词过两遍（交接文档 §98）。新旧词都能拼：辅助行里「看词拼写」摆出词形按「模糊」记，「提示一个字母」按位给首字母。**也别再给卡片加背景大字** —— 试过一版 `clamp(120px, 26vw, 300px)` 的 `.study-wordbg`，用户一句「好丑啊」否掉，而且在拼写屏它等于把答案印在卷面上。
 - 主观题（`writing` / `translation`）页面不显示阅读字号控件（`.reading-scale` 只影响 `--fs-passage`），卡头也不要再写一遍保存状态。
 - `section.meta.title` 在 128 套作文里都是题干前 90 字的截断拷贝，**是正文前缀就别当标题渲染**（`SubjectiveWorkspace` 里已有判断）。
 - `content-visibility: auto` 只用在长正文（`.passage-text .paragraph-pair`），`contain-intrinsic-size` 必须按断点给实测值（桌面 260 / 平板 396 / 手机 398）。估算高度与实际差 1–2px，放到卡片列表上会累积成 CLS。

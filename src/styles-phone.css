@@ -11,6 +11,18 @@
  *    引导卡的「现在做」只有 22px 高，手指很难点中。
  */
 @media (max-width: 640px) {
+  /* 词书行：手机宽度只够「标题 + 词数」，CET 级别标签是次要信息 */
+  .app-shell .word-book-level {
+    display: none;
+  }
+
+  /* 词书卡头部压成一行：标题在左、导入在右 */
+  .app-shell .word-books-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
   .app-shell {
     --sz-8: 0.6875rem; /* 11px */
     --sz-85: 0.6875rem;
@@ -32,6 +44,29 @@
 
   .app-shell .accent-switch button {
     min-height: 40px;
+  }
+
+  /* 会话卡头那枚小开关：高度跟着上面的规矩走 40px，宽度也补到 40，拇指才按得准。 */
+  .app-shell .accent-switch.compact button {
+    min-width: 40px;
+  }
+
+  /* 卡头在手机上只有一行半的空间：模式名收掉，元信息允许换行，别把音标挤断 */
+  .app-shell .study-head {
+    gap: 10px;
+  }
+
+  .app-shell .study-head > div:first-child {
+    min-width: 0;
+  }
+
+  .app-shell .study-eyebrow-mode {
+    display: none;
+  }
+
+  .app-shell .study-word-meta {
+    flex-wrap: wrap;
+    row-gap: 4px;
   }
 
   .app-shell .speaker-button {
@@ -304,22 +339,51 @@
     padding: 0 14px;
   }
 
+  /* 手机上标签和取值同一行，控件整行，解释压最后一行 —— 顺序用 order 排，不动 DOM */
   .app-shell .me-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    align-items: baseline;
     padding: 14px 0;
   }
 
   .app-shell .me-row-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 10px;
+    display: contents;
   }
 
-  .app-shell .me-row-hint,
-  .app-shell .me-panel .button-row {
+  .app-shell .me-row-label {
+    order: 1;
     grid-column: 1;
+  }
+
+  .app-shell .me-row-value {
+    order: 1;
+    grid-column: 2;
+  }
+
+  .app-shell .me-row > .goal-chips,
+  .app-shell .me-row > .me-inline,
+  .app-shell .me-row > .accent-chips,
+  .app-shell .me-panel .button-row {
+    order: 2;
+    grid-column: 1 / -1;
+  }
+
+  .app-shell .me-row-hint {
+    order: 3;
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+
+  /* 备份与清空这一行，字在前按钮在后：先看清代价再按 */
+  .app-shell .me-row-note-first .me-row-hint {
+    order: 2;
+  }
+
+  .app-shell .me-row-note-first .button-row {
+    order: 3;
+    justify-content: flex-start;
   }
 
   .app-shell .me-row .choice-chip {
@@ -342,4 +406,34 @@
 /* 手机屏外的正文段落与真题卡片：估值按手机实测（段落 398、卡片 268）。 */
 @media (max-width: 640px) {
   .app-shell .passage-text .paragraph-pair { contain-intrinsic-size: auto 398px; }
+}
+
+/* 手机上生词本一屏放得下更多词：原句收成一行，点一下才展开。 */
+@media (max-width: 640px) {
+  .app-shell .notebook-context {
+    -webkit-line-clamp: 1;
+  }
+  .app-shell .notebook-card {
+    gap: 9px;
+    padding: 15px;
+  }
+}
+
+/* 错题复习册：小节标题右侧的两个按钮在 390 宽会顶出屏幕（实测右缘 400）。
+   让整行换行、按钮均分一行，比缩字号更像话。 */
+@media (max-width: 640px) {
+  .app-shell .unit-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .app-shell .unit-head-actions {
+    display: flex;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .app-shell .unit-head-actions .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
 }

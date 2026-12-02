@@ -274,7 +274,7 @@ export function buildAccountBackup(
     user: { id: user.id, email: user.email, nickname: user.nickname, isGuest: user.isGuest },
     settings: {
       dailyGoal: settingsRow?.daily_goal ?? 20,
-      activeBook: settingsRow?.active_book ?? '2026-06',
+      activeBook: settingsRow?.active_book ?? 'cet6-core1500',
     },
     wordReviews: reviews,
     wordLogs: logs,

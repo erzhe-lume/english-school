@@ -44,13 +44,13 @@ function UnitCard({ unit, onRefresh }: { unit: MistakeUnit; onRefresh?: () => vo
             {unit.paperTitle} · {label}
             {unit.passageTitle ? ` · ${unit.passageTitle}` : ''}
           </p>
-          <h3>
+          <h2>
             {unit.total} 道错题
             <span className="unit-split">
               待订正 {unit.todo}
               {unit.mastered ? ` · 已掌握 ${unit.mastered}` : ''}
             </span>
-          </h3>
+          </h2>
         </div>
         <div className="unit-head-actions">
           <button
@@ -131,8 +131,11 @@ function QuestionRow({ question }: { question: MistakeUnitQuestion }) {
   const [savedNote, setSavedNote] = useState(question.note)
   const [saving, setSaving] = useState(false)
   const [favorited, setFavorited] = useState(question.favorited)
+  // 备注是「偶尔写一句」的东西：默认收成一行，点开才出现输入框。
+  const [editing, setEditing] = useState(false)
 
   const dirty = note.trim() !== savedNote.trim()
+  const hasNote = Boolean(savedNote.trim())
 
   async function saveNote() {
     if (!dirty || saving) return
@@ -176,23 +179,37 @@ function QuestionRow({ question }: { question: MistakeUnitQuestion }) {
           >
             <IconStar />
           </button>
-          <input
-            className="unit-note-input"
-            value={note}
-            maxLength={500}
-            placeholder="写一句提醒自己的话，比如「not until 倒装没看出来」"
-            onChange={(event) => setNote(event.target.value)}
-            onBlur={saveNote}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') {
-                event.preventDefault()
+          {editing || hasNote ? (
+            <input
+              className="unit-note-input"
+              value={note}
+              maxLength={500}
+              autoFocus={editing && !hasNote}
+              placeholder="写一句提醒自己的话，比如「not until 倒装没看出来」"
+              onChange={(event) => setNote(event.target.value)}
+              onBlur={() => {
                 void saveNote()
-                event.currentTarget.blur()
-              }
-            }}
-          />
+                setEditing(false)
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') {
+                  event.preventDefault()
+                  void saveNote()
+                  event.currentTarget.blur()
+                }
+                if (event.key === 'Escape') {
+                  setNote(savedNote)
+                  event.currentTarget.blur()
+                }
+              }}
+            />
+          ) : (
+            <button type="button" className="unit-note-add" onClick={() => setEditing(true)}>
+              写备注
+            </button>
+          )}
           <span className="unit-note-state">
-            {saving ? '保存中…' : dirty ? '未保存' : note.trim() ? '已保存' : ''}
+            {saving ? '保存中…' : dirty ? '未保存' : ''}
           </span>
         </span>
       </span>

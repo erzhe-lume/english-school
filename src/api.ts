@@ -256,7 +256,7 @@ export const api = {
       request<void>(`/wordbooks/hidden/${encodeURIComponent(bookId)}`, { method: 'DELETE' }),
   },
   notebook: {
-    list: (level = 'cet6', q = '') =>
+    list: (level = 'all', q = '') =>
       request<{ items: NotebookItem[] }>(`/notebook?level=${level}&q=${encodeURIComponent(q)}`),
     add: (input: { headword: string; form?: string; contextEn: string; questionId?: number | null }) =>
       request<{ item: NotebookItem }>('/notebook', { method: 'POST', body: input }),

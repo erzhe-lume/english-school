@@ -240,9 +240,10 @@ async function run(base) {
 
   const books = await request(base, '/settings/books')
   eq('GET /settings/books 返回 200', books.status, 200)
+  // 词书数量跟着 data/seed/vocab 走：本套核心词、全题库高频词相继退役后是 5 本
   check(
-    '词书下拉至少 6 项',
-    Array.isArray(books.body?.items) && books.body.items.length >= 6,
+    '词书下拉至少 5 项',
+    Array.isArray(books.body?.items) && books.body.items.length >= 5,
     books.body?.items?.length,
   )
 
@@ -265,7 +266,7 @@ async function run(base) {
   const system = await request(base, '/wordbooks/system')
   eq('GET /wordbooks/system 返回 200', system.status, 200)
   const bookList = system.body?.items ?? []
-  check('至少 6 本系统词书', bookList.length >= 6, bookList.length)
+  check('至少 5 本系统词书', bookList.length >= 5, bookList.length)
   check(
     '每本都有 wordCount/dueCount/newCount',
     bookList.every(

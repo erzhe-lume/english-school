@@ -72,7 +72,8 @@
     "audit:motion": "node scripts/audit-motion.mjs",
     "audit:flow": "node scripts/audit-flow.mjs",
     "audit": "node scripts/audit-frontend.mjs && node scripts/audit-contrast.mjs && node scripts/audit-tap.mjs && node scripts/audit-motion.mjs",
-    "loadtest": "node scripts/loadtest.mjs"
+    "loadtest": "node scripts/loadtest.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

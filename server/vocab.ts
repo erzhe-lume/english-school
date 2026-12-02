@@ -13,34 +13,25 @@ interface VocabBookSpec {
   file?: string
 }
 
-const LEGACY_BOOKS: VocabBookSpec[] = [
-  {
-    id: '2026-06',
-    title: '本套核心词',
-    subtitle: '2026-06 · 三套阅读',
-    level: 'cet6',
-    kind: 'exam',
-    sortOrder: 10,
-    source: '真题原文',
-  },
-]
+/**
+ * 已退役的词书：早期 db 里有一本「本套核心词」（id 2026-06），是从 2026-06 那一套
+ * 阅读的 is_core 词反查出来的 71 个词。它的内容与「全题库高频词」「六级大纲词汇」
+ * 高度重叠，用户点名把它从词书列表里删掉 —— 所以这里只留「退役清单」，
+ * 由 retireLegacyBooks() 在 seed 时把老库里的行一并清掉。
+ */
+const RETIRED_BOOKS = ['2026-06', 'all-papers']
 
 /**
- * 「全题库高频词」早先是 linkLegacy 从 words.is_core 反查出来的 200 个手工样本，
- * 名不副实。现在由 scripts/build-frequency-book.mjs 按 128 套真题正文的真实词频
- * 生成 data/seed/vocab/top800.json，这里整体替换这本书的成员。
- * 四级侧同理（top-cet4.json）：池子取四级核心词表，避免 question/new/study 霸榜。
+ * 「开始学新词」落在哪本书：默认用六级核心 1500 词（高频、体量适中），
+ * 用户自己切换过就按 users.active_book 走。默认值同时是 active_book 的兜底。
  */
-const FREQUENCY_BOOK: VocabBookSpec = {
-  id: 'all-papers',
-  title: '全题库高频词',
-  level: 'cet6',
-  kind: 'exam',
-  sortOrder: 20,
-  source: '真题原文',
-  file: 'top800',
-}
+export const DEFAULT_BOOK = 'cet6-core1500'
 
+/**
+ * 「四级高频词」由 scripts/build-frequency-book.mjs 按 128 套真题正文的真实词频生成
+ * data/seed/vocab/top-cet4.json（池子取四级核心词表，避免 question/new/study 霸榜）。
+ * 六级那本「全题库高频词」已被用户点名删掉，只剩这本四级侧。
+ */
 const FREQUENCY_CET4_BOOK: VocabBookSpec = {
   id: 'all-papers-cet4',
   title: '四级高频词',
@@ -56,7 +47,6 @@ const FREQUENCY_CET4_BOOK: VocabBookSpec = {
  * 不放在 ensureVocab 里按「成员数是否为 0」判断，是因为成员一直在，判断不出内容过期。
  */
 const FREQUENCY_BOOKS: Array<{ spec: VocabBookSpec; flag: string }> = [
-  { spec: FREQUENCY_BOOK, flag: 'vocab:all-papers:top800' },
   { spec: FREQUENCY_CET4_BOOK, flag: 'vocab:all-papers-cet4:top-cet4' },
 ]
 
@@ -125,24 +115,46 @@ function upsertSystemBook(spec: VocabBookSpec, count: number) {
 }
 
 /**
+ * 退掉 RETIRED_BOOKS 里列出的词书，并把 active_book 归一。
+ *
+ * 做四件事：删书（membership 靠外键级联）、删它的隐藏记录、把 `users.active_book`
+ * 指向「已不存在的书」的人统一迁到「全题库高频词」、最后清掉「不在任何词书里」的
+ * 复习记录 —— 这些词本来就是这本书独有的，留着只会让 SRS 队列指向不存在的书。
+ *
+ * 归一那一句每轮都跑：老库的 `users.active_book` 是建表时写死的 DEFAULT '2026-06'，
+ * 改 ensureColumn 的字符串对已建好的表无效，新游客还会继续落在这个默认值上。
+ */
+function retireLegacyBooks() {
+  const present = db
+    .prepare(`SELECT id FROM system_wordbooks WHERE id IN (${RETIRED_BOOKS.map(() => '?').join(', ')})`)
+    .all(...RETIRED_BOOKS) as Array<{ id: string }>
+  const ids = present.map((row) => row.id)
+
+  db.transaction(() => {
+    for (const id of ids) {
+      db.prepare('DELETE FROM hidden_system_wordbooks WHERE book_id = ?').run(id)
+      db.prepare('DELETE FROM system_wordbooks WHERE id = ?').run(id)
+    }
+    const moved = db
+      .prepare(
+        `UPDATE users SET active_book = ?
+         WHERE active_book NOT IN (SELECT id FROM system_wordbooks)`,
+      )
+      .run(DEFAULT_BOOK).changes
+    db.prepare('DELETE FROM word_reviews WHERE word_id NOT IN (SELECT word_id FROM wordbook_membership)').run()
+    if (ids.length || moved) {
+      console.log(`[db] retired word books: ${ids.join(', ') || 'none'} · active_book 归一 ${moved}`)
+    }
+  })()
+}
+
+/**
  * Import the outline/core word lists that ship in data/seed/vocab/*.json.
  * Idempotent: a book is only imported while it has no membership rows, and every
  * write is INSERT OR IGNORE so an interrupted run can simply be repeated.
  */
 export function ensureVocab() {
-  const linkLegacy = () => {
-    const link = db.prepare(`
-      INSERT OR IGNORE INTO wordbook_membership (book_id, word_id, position)
-      SELECT ?, id, ROW_NUMBER() OVER (ORDER BY id) - 1
-      FROM words WHERE is_core = 1 AND book = ?
-    `)
-    for (const spec of LEGACY_BOOKS) {
-      upsertSystemBook(spec, bookWordCount(spec.id))
-      if (bookWordCount(spec.id) === 0) link.run(spec.id, spec.id)
-      upsertSystemBook(spec, bookWordCount(spec.id))
-    }
-  }
-  linkLegacy()
+  retireLegacyBooks()
 
   const selectWord = db.prepare('SELECT id FROM words WHERE headword = ? COLLATE NOCASE')
   const insertWord = db.prepare(`
@@ -379,7 +391,10 @@ export function getActiveBook(userId: string): string {
   const row = db.prepare('SELECT active_book FROM users WHERE id = ?').get(userId) as
     | { active_book: string }
     | undefined
-  return row?.active_book || '2026-06'
+  const id = row?.active_book || DEFAULT_BOOK
+  // 书被退役（或老库里的默认值指向已删的词书）时回退，别让整个背单词页落在空书上。
+  const exists = db.prepare('SELECT 1 FROM system_wordbooks WHERE id = ?').get(id)
+  return exists ? id : DEFAULT_BOOK
 }
 
 export function setActiveBook(userId: string, bookId: string) {

@@ -96,7 +96,8 @@ export function WordsPage() {
     id: book.id,
     title: book.title,
     level: book.level === 'cet4' ? 'CET-4' : 'CET-6',
-    meta: book.subtitle,
+    // 服务端的 subtitle 末尾带着「· 798 词」，右侧已经有词数了，重复一遍只是噪音
+    meta: book.subtitle.replace(/\s*·\s*\d+\s*词$/, ''),
     count: book.wordCount,
     due: book.dueCount,
     fresh: book.newCount,
@@ -330,57 +331,21 @@ export function WordsPage() {
         </div>
       </section>
 
-      {/* 两张入口卡改成两行：这里只回答「还能从哪儿背」，不重复今日卡的按钮 */}
-      <section className="words-decks reveal" data-reveal aria-label="其它词单">
-        <Link className="words-deck-row" to="/words/session?deck=core&mode=spell">
-          <span className="words-deck-icon" aria-hidden="true">
-            <IconBook />
-          </span>
-          <span className="words-deck-copy">
-            <span className="words-deck-title">真题核心词</span>
-            <span className="words-deck-meta">
-              {dashboard.wordBook
-                ? `「${dashboard.wordBook.title}」${dashboard.wordBook.total} 词`
-                : '未选择词书'}
-              {' · '}待复习 {dashboard.coreDueWords}{' · '}未学 {dashboard.newWords}
-            </span>
-          </span>
-          <span className="words-deck-go">
-            开始
-            <IconArrowRight />
-          </span>
+      {/* 两枚胶囊：核心词直接开背、生词本去收词；词书本身在下面那张卡里 */}
+      <section className="words-shortcuts reveal" data-reveal aria-label="快捷入口">
+        <Link className="words-shortcut" to="/words/session?deck=core&mode=spell">
+          <IconBook aria-hidden="true" />
+          当前词书
+          <strong>{dashboard.wordBook ? dashboard.wordBook.total : 0}</strong>
         </Link>
-        {dashboard.notebookCount > 0 ? (
-          <Link className="words-deck-row" to="/words/session?deck=notebook&mode=spell">
-            <span className="words-deck-icon" aria-hidden="true">
-              <IconNotebook />
-            </span>
-            <span className="words-deck-copy">
-              <span className="words-deck-title">真题生词</span>
-              <span className="words-deck-meta">
-                {dashboard.notebookCount} 个词 · 做题时收进来的，带原句
-              </span>
-            </span>
-            <span className="words-deck-go">
-              开始
-              <IconArrowRight />
-            </span>
-          </Link>
-        ) : (
-          <Link className="words-deck-row is-muted" to="/papers">
-            <span className="words-deck-icon" aria-hidden="true">
-              <IconNotebook />
-            </span>
-            <span className="words-deck-copy">
-              <span className="words-deck-title">真题生词</span>
-              <span className="words-deck-meta">还没有生词 · 阅读时点一下词就能收进来</span>
-            </span>
-            <span className="words-deck-go">
-              去真题
-              <IconArrowRight />
-            </span>
-          </Link>
-        )}
+        <Link
+          className="words-shortcut"
+          to={dashboard.notebookCount > 0 ? '/notebook' : '/papers'}
+        >
+          <IconNotebook aria-hidden="true" />
+          生词本
+          <strong>{dashboard.notebookCount}</strong>
+        </Link>
       </section>
 
       <section className="card word-books-card reveal" data-reveal>
@@ -390,7 +355,7 @@ export function WordsPage() {
             <h2>词书</h2>
           </div>
           <div className="word-books-head-actions">
-            <span className="muted small">按套收起，展开看词表</span>
+            <span className="muted small">点开看词表</span>
             <button
               type="button"
               className="btn btn-ghost small"
