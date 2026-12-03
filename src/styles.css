@@ -4127,6 +4127,62 @@ code {
   }
 }
 
+/* 触摸设备上的批注工具与词卡按钮：桌面那套 27 / 32px 是给鼠标的，
+   平板上手指按不准。这里统一抬到 40px；手机一行排不下就换行，而不是把按钮缩回去。 */
+@media (hover: none) and (pointer: coarse) {
+  .pen-toolbar .tool-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  .pen-toolbar .tool-done {
+    display: inline-flex;
+    height: 40px;
+    align-items: center;
+    padding: 0 14px;
+  }
+
+  .pen-draw-toggle {
+    min-width: 56px;
+  }
+
+  .pen-width-chip {
+    min-height: 40px;
+  }
+
+  .lookup-panel .icon-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* 手机上九个 42px 排不进 390 一行。换行会把胶囊拉成一大块、状态字还会飘出来，
+     所以这里改成：单行不换行，隐掉「已保存」和少用的「重做」——剩下六个 + 完成正好 334px。 */
+  html[data-device='phone'] .pen-toolbar-wrap {
+    max-width: calc(100vw - 16px);
+  }
+
+  /* 手机 390 一行要放 8 个按钮：42px 排不下（会挤出去），40px 正好 355px；
+     40px 是触屏目标的底线，所以这里不再用 42。只收起状态文字，撤销/重做/清空都留着。 */
+  html[data-device='phone'] .pen-toolbar {
+    max-width: calc(100vw - 16px);
+    flex-wrap: nowrap;
+  }
+
+  html[data-device='phone'] .pen-toolbar .toolbar-status {
+    display: none;
+  }
+
+  html[data-device='phone'] .pen-toolbar .tool-button {
+    width: 40px;
+    height: 40px;
+  }
+
+  html[data-device='phone'] .pen-toolbar .tool-done {
+    height: 40px;
+    padding: 0 12px;
+  }
+}
+
 .lookup-translation {
   padding-left: 10px;
   border-left: 2px solid var(--line-strong);
@@ -4795,6 +4851,32 @@ code {
   align-items: flex-end;
 }
 
+/* 平板上把批注工具条挪到右下角：顶部那一条是练习题自己的工具栏（字号 / 计时 /
+   「先离开」都在里面，而且是 sticky 的），工具条钉在顶部会压住它们的上半截 ——
+   手指点到的是胶囊底而不是按钮。底部动作条 54px，这里留 12px 间隙。 */
+html[data-device='tablet'] .pen-area.is-annotating .pen-toolbar-wrap {
+  top: auto;
+  bottom: calc(66px + env(safe-area-inset-bottom));
+}
+
+/* 批注时给正文末尾让出一条带子（用 margin 而不是 padding：画布按区域高度归一化，
+   改 padding 会让已有笔迹整体漂移）。这样滚到底时最后几行不会被工具条压住。 */
+html[data-device='tablet'] .pen-area.is-annotating {
+  margin-bottom: 104px;
+}
+
+/* 手机同理，而且要躲开底部那条「文章 / 题目 1/5 / 提交」的横栏（约 76px）。
+   原来钉在顶部时，42px 高的胶囊正好压住「‹ 真题」那行面包屑。 */
+html[data-device='phone'] .pen-area.is-annotating .pen-toolbar-wrap {
+  top: auto;
+  right: 12px;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+}
+
+html[data-device='phone'] .pen-area.is-annotating {
+  margin-bottom: 150px;
+}
+
 .pen-toggle,
 .pen-toolbar,
 .pen-options,
@@ -4895,9 +4977,30 @@ code {
   letter-spacing: 0.02em;
 }
 
+/* 42px 是平板上一根手指能按准的下限；批注态 audit:tap 走不到，只能在这里保证。 */
 html[data-device='tablet'] .pen-toolbar .tool-button {
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
+}
+
+html[data-device='tablet'] .pen-toolbar .tool-done {
+  height: 42px;
+}
+
+/* 「已保存」在练习工具栏里已经有一处了；这里再留一个 42px 宽的位置，
+   又窄又会被省略号切开，不如直接收掉，把宽度让给按钮。 */
+html[data-device='tablet'] .pen-toolbar .toolbar-status {
+  display: none;
+}
+
+/* 平板上的工具条是右对齐的，状态文字一变宽（空 → 保存中… → 已保存），
+   左边那排按钮就整体左移。手指记的是旧位置的坐标，点空的那一下会落在画布上，
+   直接表现为「点了滚动，还是出墨」。所以平板把这格宽度钉死。 */
+html[data-device='tablet'] .toolbar-status {
+  width: 2.6rem;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
 }
 
 html[data-device='tablet'] .pen-toolbar .pen-draw-toggle {
@@ -5034,10 +5137,9 @@ html[data-device='tablet'] .pen-toolbar .pen-draw-toggle {
 }
 
 .pen-mode-hint {
-  position: absolute;
-  top: 5px;
-  left: 0;
-  z-index: 6;
+  /* 跟着工具条走：绝对定位贴纸面左上角会压住 PASSAGE 小标，滚走了也看不见。 */
+  position: static;
+  margin: 0 6px 6px 0;
   padding: 3px 7px;
   border: 1px solid rgba(180, 67, 47, 0.28);
   border-radius: 999px;

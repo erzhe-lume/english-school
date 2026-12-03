@@ -83,6 +83,13 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - `.pen-area.is-annotating` 不要加 padding：笔迹按区域高度归一化，一开关就变高会让已有笔迹整体漂移。批注工具条是 `fixed`（`top: calc(var(--header-h) + 8px)`），不需要预留行高。
 - 批注期间题目面板必须解除 sticky（`.pen-area.is-annotating .question-panel`）：批注层是整块区域上的一张绝对定位画布，sticky + 内部滚动会让笔迹与题面各走各的。
 - 词卡拖动挂在整张面板上（不是只挂 `.lookup-head`）：触摸设备要 `touch-action: none`，否则浏览器把拖动判成滚动并发 `pointercancel`；守卫只排除 `a, input, textarea, .icon-button`，内容区能滚时优先滚。
+- 词卡的正文区要按「能不能滚」回填内联 `touch-action`（能滚 `pan-y` / 不能滚 `none`）：浏览器**按手势起点元素**定性，`.lookup-body` 一律 `pan-y` 的话，从正文按下拖动会被判成滚动，位移只落一小截。
+- 批注工具条是右对齐的，**平板档要把状态文字宽度钉死**（`html[data-device='tablet'] .toolbar-status { width: 2.6rem }`；别用 em —— 字号 8px 时 `3.4em` 装不下「保存中…」）。宽度一变，右侧按钮整体左移，用户按记忆里的位置点空，点空那一下落在画布上就出墨 —— 这就是「切到滚动后第一下还出墨」的真因。桌面不用占位。
+- 「滚动 / 手写」开关用 `onPointerDown`，不要用 `onClick`：写完一笔后浏览器偶发吞掉 click。
+- 手指「点一下不落墨」靠的是 pending 挂起：**起笔阈值必须按 `event.clientX/clientY` 的像素差比**（`pointFromClient` 返回的是归一化坐标，拿它比 4 等于 4 个页面宽，手指怎么划都不会起笔，且毫无报错）。
+- 批注提示（`.pen-mode-hint`）挂在 `.pen-toolbar-wrap` 里，不要在纸面左上角 absolute 定位（压 PASSAGE 小标、滚走就看不见）。浮动工具条遮挡正文靠 `.pen-area.is-annotating` 的 **margin-bottom**（平板 104 / 手机 150）让位 —— 不能改 padding，画布按区域高度归一化，padding 会让笔迹整体漂移。
+- 手机工具条是单行 40px（`.tool-button` 40×40、`.tool-done` 40 高），重做/撤销/清空都在，只隐藏状态文字；不要为了塞进一行去砍按钮。
+- 批注工具按钮在触摸设备上是 **42px**（平板与手机都算），而且**停在右下**（平板 `bottom: 66px`、手机 `bottom: 88px`）：顶部是练习页自己的 sticky 工具栏，「A- A A+ / 先离开」都在那儿，钉在顶部会压住它们的上半截，手指点到的是胶囊底。手机上收起「已保存」（重做保留，见下条）。
 
 - 形态分三档（`src/lib/device.ts` → `<html data-device>`）：手机 ≤640、平板 641–1200 且 `pointer: coarse`、其余桌面。**平板不是窄的桌面**：批注中默认「手指滚页、笔落墨」，工具条有「滚动 / 手写」开关；桌面 `touch-action: none` 与鼠标行为不要动。
 - 判断输入形态一律用 `readDeviceMode()` / `watchDeviceMode()`，不要在组件里另写 `innerWidth` 判断。

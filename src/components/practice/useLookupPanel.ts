@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../../api'
 import type { ToastTone } from '../../toast'
 import type { LookupEntry } from '../../../shared/types'
@@ -44,11 +44,19 @@ export function useLookupPanel({ questionId, notify }: Options) {
   const [sentenceLookup, setSentenceLookup] = useState<SentenceLookup | null>(null)
   const [lookupPos, setLookupPos] = useState<{ x: number; y: number } | null>(null)
   const [draggingLookup, setDraggingLookup] = useState(false)
+  // 正文区能不能滚：能滚的时候手势归它，不能滚的时候手势归卡片（拖动）。
+  // 浏览器是按「手势起点元素的 touch-action」给手势定性的，所以这个结论要落到内联样式上。
+  const [lookupBodyScrollable, setLookupBodyScrollable] = useState(false)
 
   const lookupRef = useRef<HTMLDivElement>(null)
   const lookupDrag = useRef<{ pointerId: number; offsetX: number; offsetY: number } | null>(null)
   const lookupDragMoved = useRef(false)
   const lookupDragEndedAt = useRef(0)
+
+  useEffect(() => {
+    const body = lookupRef.current?.querySelector('.lookup-body')
+    setLookupBodyScrollable(Boolean(body && body.scrollHeight > body.clientHeight + 2))
+  }, [lookup?.entry, lookup?.loading, lookup?.error, sentenceLookup])
 
   const openLookup = useCallback((raw: string, context: string) => {
     setSentenceLookup(null)
@@ -110,15 +118,24 @@ export function useLookupPanel({ questionId, notify }: Options) {
     const rect = panel.getBoundingClientRect()
     const pointerId = event.pointerId
     const previousSelect = document.body.style.userSelect
-    setLookupPos({ x: rect.left, y: rect.top })
+    // 先把卡片夹回视口：上次拖到边缘、这次内容更长的卡片，起点可能已经在屏幕外。
+    const startX = Math.min(Math.max(8, window.innerWidth - rect.width - 8), Math.max(8, rect.left))
+    const startY = Math.min(Math.max(8, window.innerHeight - rect.height - 8), Math.max(8, rect.top))
+    setLookupPos({ x: startX, y: startY })
     lookupDragMoved.current = false
     lookupDrag.current = {
       pointerId,
-      offsetX: event.clientX - rect.left,
-      offsetY: event.clientY - rect.top,
+      offsetX: event.clientX - startX,
+      offsetY: event.clientY - startY,
     }
     setDraggingLookup(true)
     event.preventDefault()
+    // 抓住指针：手指划出卡片边界之后 pointermove 仍然回到这张卡片，不会中途丢手势。
+    try {
+      panel.setPointerCapture(pointerId)
+    } catch {
+      /* Safari 少数情况下会拒绝，丢了也无妨 —— window 上的监听还在 */
+    }
     document.body.style.userSelect = 'none'
 
     const finish = (cancel = false) => {
@@ -129,6 +146,11 @@ export function useLookupPanel({ questionId, notify }: Options) {
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onCancel)
+      try {
+        panel.releasePointerCapture(pointerId)
+      } catch {
+        /* 已经自动释放 */
+      }
       if (!cancel && lookupDragMoved.current) {
         lookupDragEndedAt.current = Date.now()
       }
@@ -190,6 +212,7 @@ export function useLookupPanel({ questionId, notify }: Options) {
     sentenceLookup,
     lookupPos,
     draggingLookup,
+    lookupBodyScrollable,
     lookupRef,
     openLookup,
     closeLookup,

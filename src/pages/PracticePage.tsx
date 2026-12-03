@@ -108,6 +108,7 @@ export function PracticePage() {
     sentenceLookup,
     lookupPos,
     draggingLookup,
+  lookupBodyScrollable,
     lookupRef,
     lookupDragEndedAt,
     openLookup,
@@ -986,7 +987,10 @@ export function PracticePage() {
             </p>
           ) : null}
 
-          <div className="lookup-body">
+          <div
+            className="lookup-body"
+            style={{ touchAction: lookupBodyScrollable ? 'pan-y' : 'none' }}
+          >
             {lookup.loading ? (
               <p className="muted">查词中…</p>
             ) : lookup.entry ? (
@@ -1052,7 +1056,10 @@ export function PracticePage() {
               <IconClose />
             </button>
           </div>
-          <div className="lookup-body sentence-lookup-body">
+          <div
+            className="lookup-body sentence-lookup-body"
+            style={{ touchAction: lookupBodyScrollable ? 'pan-y' : 'none' }}
+          >
             <p className="sentence-lookup-en">{sentenceLookup.en}</p>
             <div className={`sentence-lookup-zh${sentenceLookup.zh ? '' : ' is-empty'}`}>
               {sentenceLookup.zh || '这句还没有译文。可以先用点词查几个生词，或者把整段当泛读懂个大意。'}

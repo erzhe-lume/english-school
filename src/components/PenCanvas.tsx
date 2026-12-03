@@ -210,6 +210,17 @@ export function PenCanvas({
   const rafRef = useRef(false)
   const saveTimerRef = useRef<number | null>(null)
   const suppressClickRef = useRef(false)
+  // 手指点一下会留一个点，很难看；但「手指书写」又要支持拖动。折中：手指按下先记成
+  // 待定点，位移超过阈值才真正起笔。笔（pointerType === 'pen'）仍然按下去就落墨。
+  const pendingRef = useRef<{
+    pointerId: number
+    cx: number
+    cy: number
+    x: number
+    y: number
+    tool: Exclude<Tool, 'eraser'>
+    meta: { color: string; width: number }
+  } | null>(null)
   const key = useMemo(() => localKey(targetType, targetId), [targetType, targetId])
 
   useEffect(() => {
@@ -527,6 +538,19 @@ export function PenCanvas({
       tool === 'pen'
         ? { color: penColorValue(penColorMode), width: penWidth }
         : TOOL_META[tool]
+    if (event.pointerType !== 'pen') {
+      // 手指先挂起：pointerup 之前没有位移，就当它是一次「点」，什么也不画。
+      pendingRef.current = {
+        pointerId: event.pointerId,
+        cx: event.clientX,
+        cy: event.clientY,
+        x: point.x,
+        y: point.y,
+        tool,
+        meta,
+      }
+      return
+    }
     const stroke: Stroke = {
       id: `s_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       tool,
@@ -546,6 +570,35 @@ export function PenCanvas({
   }
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const pending = pendingRef.current
+    if (pending && pending.pointerId === event.pointerId) {
+      const moved = pointFromClient(event.clientX, event.clientY)
+      if (!moved) return
+      // 阈值按屏幕像素比：pointFromClient 给的是归一化坐标，直接比 4 等于「4 个页面宽」。
+      if (Math.hypot(event.clientX - pending.cx, event.clientY - pending.cy) < 4) return
+      // 越过阈值：从按下那一点补一笔，手感上等于「按下即起笔」。
+      pendingRef.current = null
+      const stroke: Stroke = {
+        id: `s_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        tool: pending.tool,
+        color: pending.meta.color,
+        width: pending.meta.width,
+        points: [[pending.x, pending.y]],
+      }
+      liveRef.current = stroke
+      liveDrawnRef.current = 0
+      drawingRef.current = {
+        pointerId: event.pointerId,
+        eraser: false,
+        changed: true,
+        snapshot: strokesRef.current,
+      }
+      event.preventDefault()
+      event.stopPropagation()
+      stroke.points.push([moved.x, moved.y])
+      scheduleRedraw()
+      return
+    }
     const drawing = drawingRef.current
     if (!drawing || drawing.pointerId !== event.pointerId) return
     event.preventDefault()
@@ -566,6 +619,17 @@ export function PenCanvas({
   }
 
   const finishPointer = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (pendingRef.current?.pointerId === event.pointerId) {
+      // 挂起的这一下从没越过阈值 —— 当作点按，丢弃，不落墨、不触发保存。
+      pendingRef.current = null
+      if (wrapRef.current?.hasPointerCapture(event.pointerId)) {
+        wrapRef.current.releasePointerCapture(event.pointerId)
+      }
+      window.setTimeout(() => {
+        suppressClickRef.current = false
+      }, 120)
+      return
+    }
     const drawing = drawingRef.current
     if (!drawing || drawing.pointerId !== event.pointerId) return
     if (!drawing.eraser && liveRef.current) {
@@ -653,6 +717,8 @@ export function PenCanvas({
       {children}
 
       <div className="pen-toolbar-wrap" data-no-annotate ref={toolbarWrapRef}>
+        {/* 提示跟着工具条走：钉在纸面左上角会压住 PASSAGE 小标，而且滚走了就看不见。 */}
+        {active ? <div className="pen-mode-hint">{touchTablet && !fingerDraw ? '批注中 · 手指滚动、笔书写' : '批注中 · 完成后可作答'}</div> : null}
         {active ? (
           <>
             <div className="pen-toolbar" role="toolbar" aria-label="批注工具">
@@ -701,7 +767,14 @@ export function PenCanvas({
                 <button
                   type="button"
                   className={`tool-button pen-draw-toggle${fingerDraw ? ' active' : ''}`}
-                  onClick={() => setFingerDraw((value) => !value)}
+                  // 用 pointerdown 而不是 click：写完一笔之后浏览器偶尔会把紧跟其后的
+                  // click 吞掉（touch-action: none 的手势收尾），这一下点空就直接表现为
+                  // 「点了滚动，还是出墨」。按下即切换，不受 click 抑制影响。
+                  onPointerDown={(event) => {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    setFingerDraw((value) => !value)
+                  }}
                   aria-pressed={fingerDraw}
                   title={fingerDraw ? '手指也能书写（点一下改成只用笔）' : '手指滚动、笔书写（点一下改成手指书写）'}
                 >
@@ -789,11 +862,6 @@ export function PenCanvas({
         )}
       </div>
 
-      {active ? (
-        <div className="pen-mode-hint" data-no-annotate>
-          {touchTablet && !fingerDraw ? '批注中 · 手指滚动、笔书写' : '批注中 · 完成后可作答'}
-        </div>
-      ) : null}
     </div>
   )
 }
