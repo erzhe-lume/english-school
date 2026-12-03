@@ -14,6 +14,10 @@ const ROOT = path.resolve(HERE, '..')
 let cachedAt = 0
 let cachedCounts: Record<string, number> = {}
 
+/** 1.3 GB 的音频目录每次健康检查都 readdir + stat 一遍太贵（探针几秒一次），也缓存 60 秒。 */
+let audioCachedAt = 0
+let audioCached: { exists: boolean; files: number; bytes: number } = { exists: false, files: 0, bytes: 0 }
+
 function safeCount(sql: string): number {
   try {
     const row = db.prepare(sql).get() as { n: number } | undefined
@@ -65,10 +69,13 @@ function dbInfo() {
   } catch {
     readable = false
   }
-  return { file, sizeBytes, walBytes, readable }
+  // 不返回绝对路径：/api/health 在线上是公开接口，暴露 /srv/the-line 这种目录
+  // 等于给扫描器递路线图。要排查目录就 SSH 上去看。
+  return { sizeBytes, walBytes, readable }
 }
 
 function audioInfo() {
+  if (Date.now() - audioCachedAt < 60_000) return audioCached
   // 与 server/index.ts 保持同一口径：环境变量优先，否则项目内 data/audio。
   // 不要再回退到某台机器的外盘路径——监控会照着这个目录报数，回退到错目录等于报错数。
   const dir = path.resolve(process.env.AUDIO_DIR || path.join(ROOT, 'data/audio'))
@@ -90,7 +97,9 @@ function audioInfo() {
   } catch {
     exists = false
   }
-  return { dir, exists, files, bytes }
+  audioCached = { exists, files, bytes }
+  audioCachedAt = Date.now()
+  return audioCached
 }
 
 export function healthSnapshot(version: string) {

@@ -107,6 +107,11 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   }
   if (!res.ok) {
     const error = (data as { error?: { code?: string; message?: string } })?.error
+    // 会话过期由一处统一处理（AuthProvider 监听后补一个游客会话），
+    // 不再让每个页面各自弹一句「请先建立会话」。
+    if (res.status === 401 && error?.code === 'UNAUTHENTICATED' && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('es:unauthenticated'))
+    }
     throw new ApiError(res.status, error?.code || 'REQUEST_FAILED', error?.message || '请求失败')
   }
   // 接口声称是 JSON 却给了空响应：明确报错，别把 null 当成对象扔给调用方解构。

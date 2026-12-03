@@ -60728,6 +60728,10 @@
               "text": "responsible"
             },
             {
+              "id": "J",
+              "text": "retained"
+            },
+            {
               "id": "K",
               "text": "still"
             },
@@ -72314,7 +72318,7 @@
             "no": "41",
             "stem": "According to Tocqueville, unlike our ancestors, we and the people we do trade with are strangers to each other.",
             "options": [],
-            "answer": "O",
+            "answer": "J",
             "explanation": {
               "why": "该陈述对应段落J。定位句：「By and large, when we trade, we trade with strangers; when we vote, we vote for strangers」。"
             },
@@ -81376,6 +81380,10 @@
               "text": "incorrectly"
             },
             {
+              "id": "J",
+              "text": "normal"
+            },
+            {
               "id": "K",
               "text": "observed"
             },
@@ -88986,7 +88994,7 @@
             "no": "42",
             "stem": "Perfectionists focus too much on their big target and neglect celebrating the small gains they make in the process. 编者注：“长阅读”题型Directions规定：You may choose a paragraph more than once,即同一个段落可能不止针对一 道题，故会出现本套题第39题和第45题同选K段的情况，请读者知悉。",
             "options": [],
-            "answer": "N",
+            "answer": "J",
             "explanation": {
               "why": "该陈述对应段落J。段落J中提到'They focus too much on the big goal and don't take the time to celebrate the small progress they make in the process'（他们过于关注大目标，没有花时间去庆祝他们在过程中取得的小进步），与陈述中的'Perfectionists focus too much on their big target and neglect celebrating the small gains they make in the process'（完美主义者过于关注他们的大目标，忽视了庆祝他们在过程中取得的小收获）相匹配。关键词匹配：focus too much on their big target对应focus too much on the big goal，neglect celebrating对应don't take the time to celebrate。"
             },
@@ -89016,7 +89024,7 @@
             "no": "45",
             "stem": "Without a happy mood, it seems that our wisdom to adopt a different behavior vanishes.",
             "options": [],
-            "answer": "O",
+            "answer": "K",
             "explanation": {
               "why": "该陈述对应段落K。段落K中提到'If our mood is low, the wisdom to behave differently seems to disappear and we go back to eating more and exercising less'（如果我们的情绪低落，行为不同的智慧似乎就会消失，我们就会回到吃得更多和锻炼更少的状态），与陈述中的'Without a happy mood, it seems that our wisdom to adopt a different behavior vanishes'（没有快乐的情绪，似乎我们采纳不同行为的智慧就会消失）相匹配。关键词匹配：mood对应happy mood，wisdom to behave differently对应wisdom to adopt a different behavior。"
             },
@@ -113344,6 +113352,10 @@
             {
               "id": "N",
               "text": "type"
+            },
+            {
+              "id": "O",
+              "text": "upper"
             }
           ]
         },
@@ -116682,6 +116694,10 @@
             {
               "id": "N",
               "text": "shaped"
+            },
+            {
+              "id": "O",
+              "text": "surprisingly"
             }
           ]
         },
@@ -119850,6 +119866,10 @@
             {
               "id": "N",
               "text": "story"
+            },
+            {
+              "id": "O",
+              "text": "strongly"
             }
           ]
         },
@@ -137483,6 +137503,10 @@
             {
               "id": "H",
               "text": "located"
+            },
+            {
+              "id": "I",
+              "text": "mostly"
             },
             {
               "id": "J",
@@ -201830,6 +201854,10 @@
             {
               "id": "N",
               "text": "thoroughly"
+            },
+            {
+              "id": "O",
+              "text": "unique"
             }
           ]
         },
@@ -208637,6 +208665,10 @@
               "text": "limited"
             },
             {
+              "id": "J",
+              "text": "result"
+            },
+            {
               "id": "K",
               "text": "review"
             },
@@ -212197,6 +212229,10 @@
             {
               "id": "J",
               "text": "safeguarded"
+            },
+            {
+              "id": "K",
+              "text": "secondary"
             },
             {
               "id": "L",
@@ -257296,16 +257332,6 @@
           },
           {
             "no": 42,
-            "stem": "states, many regarding what services Medicaid will cover and whether payers should",
-            "options": [],
-            "answer": "M",
-            "explanation": {
-              "why": "该陈述对应段落G。定位句：「The fastest-growing services in telemedicine connect consumers with clinicians they've never met for a phone, video…」。"
-            },
-            "keyWords": []
-          },
-          {
-            "no": 42,
             "stem": "The fastest growing area fbr telemedicine services is fbr lesser health problems.",
             "options": [],
             "answer": "M",
@@ -264103,7 +264129,7 @@
             "no": 39,
             "stem": "No Asian Americans were included in the list of historical figures recommended fbr study in K-12",
             "options": [],
-            "answer": "O",
+            "answer": "F",
             "explanation": {
               "why": "该陈述对应段落F。定位句：「Of the nearly 100 Americans recommended to be studied, 77% were white ... None were Asian American.」。"
             },
@@ -264143,7 +264169,7 @@
             "no": 43,
             "stem": "A study of some K-12 textbooks and teacher manuals showed that Asian Americans were",
             "options": [],
-            "answer": "M",
+            "answer": "G",
             "explanation": {
               "why": "该陈述对应段落G。定位句：「His 2016 study of K-12 social studies textbooks and teacher manuals found that Asian Americans were poorly represented at best, and subjected to racist caricatures(拙劣的模仿) at worst.」。"
             },
@@ -299723,7 +299749,7 @@
             "no": 45,
             "stem": "AMSAT operates on the principle of having all its technical data accessible to its members,",
             "options": [],
-            "answer": "O",
+            "answer": "J",
             "explanation": {
               "why": "该陈述对应段落J。定位句：「Within the organization, AMSAT has a philosophy of open sourcing everything making technical data on all aspects of…」。"
             },
@@ -312847,7 +312873,7 @@
             "no": 39,
             "stem": "According to a study, more children than parents think there should be rules on parents' sharing.",
             "options": [],
-            "answer": "O",
+            "answer": "E",
             "explanation": {
               "why": "段落E中提到的一项研究显示，与父母相比，有两倍多的孩子希望对父母可以分享的内容制定规则，这表明更多的孩子比父母认为应该有关于父母分享的规则。"
             },
@@ -329195,6 +329221,10 @@
             {
               "id": "N",
               "text": "tremble"
+            },
+            {
+              "id": "O",
+              "text": "worse"
             }
           ]
         },
@@ -387940,6 +387970,10 @@
               "text": "limited"
             },
             {
+              "id": "I",
+              "text": "claim"
+            },
+            {
               "id": "J",
               "text": "preventing"
             },
@@ -399501,7 +399535,7 @@
             "no": 34,
             "stem": "第 34 空",
             "options": [],
-            "answer": "I",
+            "answer": "B",
             "explanation": {
               "word": "",
               "pos": "",
@@ -409475,6 +409509,10 @@
             {
               "id": "N",
               "text": "tastes"
+            },
+            {
+              "id": "O",
+              "text": "direction"
             }
           ]
         },

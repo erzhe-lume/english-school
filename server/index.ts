@@ -12,6 +12,7 @@ import { sameOriginOnly } from './csrf'
 import { requestLogger } from './log'
 import { verifyMediaFile } from './media-sign'
 import { readSessionUser } from './auth'
+import { writeRateLimit } from './rate-limit'
 import { errorHandler } from './http'
 import { authRouter } from './routes/auth'
 import { wordsRouter } from './routes/words'
@@ -142,6 +143,8 @@ app.get('/api/words/audio/:file', (req, res) => {
   res.sendFile(fullPath)
 })
 
+// 写接口总闸：只拦 POST/PUT/PATCH/DELETE，按会话限 120 次/分钟（读接口不碰）。
+app.use('/api', writeRateLimit)
 app.use('/api/auth', authRouter)
 app.use('/api/words', wordsRouter)
 app.use('/api/notebook', notebookRouter)

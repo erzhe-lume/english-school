@@ -52,6 +52,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [refresh])
 
+  // cookie 过期/被 logout-all 踢掉时，由 api.ts 统一抛出一次事件，这里补建游客会话，
+  // 页面不用各自处理 401：用户看到的是「还在用，只是变回游客了」。
+  useEffect(() => {
+    let busy = false
+    const onUnauthenticated = () => {
+      if (busy) return
+      busy = true
+      void refresh()
+        .catch(() => undefined)
+        .finally(() => {
+          busy = false
+        })
+    }
+    window.addEventListener('es:unauthenticated', onUnauthenticated)
+    return () => window.removeEventListener('es:unauthenticated', onUnauthenticated)
+  }, [refresh])
+
   const login = useCallback(async (email: string, password: string) => {
     const result = await api.auth.login({ email, password })
     setUser(result.user)

@@ -205,7 +205,7 @@ export function DrillPage() {
                   {verdict.explanation.why}
                 </p>
               ) : null}
-              {verdict.explanation?.zh ? (
+              {verdict.explanation?.zh && verdict.explanation.zh !== verdict.explanation.why ? (
                 <p className="drill-explain">
                   <span className="eyebrow">句意</span>
                   {verdict.explanation.zh}

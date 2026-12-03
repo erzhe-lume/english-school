@@ -5,12 +5,18 @@ import { HttpError } from './http'
 import type { User } from '../shared/types'
 
 export const SESSION_COOKIE = 'es_session'
-const SECRET = process.env.JWT_SECRET || 'english-school-local-dev-secret'
-if (
-  process.env.NODE_ENV === 'production' &&
-  (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'change-me-in-local')
-) {
-  throw new Error('生产环境必须设置非默认的 JWT_SECRET')
+const DEV_DEFAULT_SECRET = 'english-school-local-dev-secret'
+const SECRET = process.env.JWT_SECRET || DEV_DEFAULT_SECRET
+if (process.env.NODE_ENV === 'production') {
+  // 只拦「缺失」和「change-me」是不够的：代码里的开发默认值同样能被猜中，
+  // 用它签出来的 cookie 可以在生产环境里伪造任意用户。
+  const secret = process.env.JWT_SECRET
+  if (!secret || secret === 'change-me-in-local' || secret === DEV_DEFAULT_SECRET) {
+    throw new Error('生产环境必须设置非默认的 JWT_SECRET（不能用开发默认值）')
+  }
+  if (secret.length < 24) {
+    throw new Error('生产环境的 JWT_SECRET 太短，至少 24 个字符')
+  }
 }
 const MAX_AGE = 30 * 24 * 60 * 60 * 1000
 

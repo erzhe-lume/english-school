@@ -4,6 +4,39 @@ import type { AttemptDetail, SectionPractice } from '../../../shared/types'
 
 type SaveStatus = 'idle' | 'saving' | 'saved' | 'error'
 
+/**
+ * 草稿先落本地再上云的兜底：接口挂了、网断了、页面被关掉，
+ * 至少下一次打开这一节还能把字捞回来（原来只在内存里，关页即丢）。
+ */
+function draftKey(attemptId: string, sectionId: string) {
+  return `es:draft:${attemptId}:${sectionId}`
+}
+
+function readDraft(attemptId: string, sectionId: string): string {
+  try {
+    return window.localStorage.getItem(draftKey(attemptId, sectionId)) || ''
+  } catch {
+    return ''
+  }
+}
+
+function writeDraft(attemptId: string, sectionId: string, content: string) {
+  try {
+    if (!content.trim()) window.localStorage.removeItem(draftKey(attemptId, sectionId))
+    else window.localStorage.setItem(draftKey(attemptId, sectionId), content)
+  } catch {
+    /* 隐私模式下 localStorage 会抛，忽略即可 */
+  }
+}
+
+function clearDraft(attemptId: string, sectionId: string) {
+  try {
+    window.localStorage.removeItem(draftKey(attemptId, sectionId))
+  } catch {
+    /* ignore */
+  }
+}
+
 /** 主观题草稿的自动保存：草稿状态、600ms 防抖、切节清理、离开页面补存。 */
 export function countWords(text: string): number {
   return (text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g) || []).length
@@ -43,8 +76,11 @@ export function useResponseAutosave(options: {
   useEffect(() => {
     if (!section) return
     if (section.type === 'writing' || section.type === 'translation') {
-      setResponseDraft(section.response || '')
-      setResponseStatus(section.response ? 'saved' : 'idle')
+      // 服务端没存住（上次断网/关页）时，用本地草稿顶上，别让辛苦写的字消失。
+      const stored = attempt ? readDraft(attempt.id, section.id) : ''
+      const next = section.response || stored || ''
+      setResponseDraft(next)
+      setResponseStatus(next ? 'saved' : 'idle')
     }
     if (responseTimer.current) {
       window.clearTimeout(responseTimer.current)
@@ -52,19 +88,21 @@ export function useResponseAutosave(options: {
     }
     // 只在换小节时清定时器；这里读的是 ref，不需要把 section 整个塞进依赖
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [section?.id])
+  }, [section?.id, attempt?.id])
 
   const queueResponseSave = useCallback(
     (content: string) => {
       if (!attempt || !section || section.submitted) return
       const generation = ++responseGeneration.current
       setResponseStatus('saving')
+      writeDraft(attempt.id, section.id, content.slice(0, 30000))
       if (responseTimer.current) window.clearTimeout(responseTimer.current)
       responseTimer.current = window.setTimeout(async () => {
         responseTimer.current = null
         try {
           await api.attempts.saveResponse(attempt.id, section.id, content.slice(0, 30000))
           patchSection(section.id, content.slice(0, 30000))
+          clearDraft(attempt.id, section.id)
           if (generation === responseGeneration.current) setResponseStatus('saved')
         } catch (err) {
           // 提交与自动保存天然会撞：这一节刚被提交，迟到的保存请求拿到 409。
@@ -107,6 +145,7 @@ export function useResponseAutosave(options: {
       throw err
     }
     patchSection(section.id, responseDraft.slice(0, 30000))
+    clearDraft(attempt.id, section.id)
     setResponseStatus('saved')
   }, [attempt, section, responseDraft, patchSection])
 
@@ -117,6 +156,7 @@ export function useResponseAutosave(options: {
     if (!content || content === (section.response || '')) return
     // 草稿还没写完就离开页面时，用 keepalive 请求补一次保存；
     // 走 PUT 而不是 sendBeacon，因为 beacon 只能发 POST。
+    writeDraft(attempt.id, section.id, content)
     void fetch(
       `/api/attempts/${encodeURIComponent(attempt.id)}/sections/${encodeURIComponent(section.id)}/response`,
       {

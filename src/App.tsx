@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { Component, lazy, Suspense } from 'react'
+import type { ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { SwUpdatePrompt } from './components/SwUpdatePrompt'
@@ -44,9 +45,49 @@ function RouteFallback() {
  * 现在改成每次都先看到开始页 —— 用户原话「我想让你打开就是这个欢迎页」。
  * 于是「今日」整体挪到 `/today`：侧栏第一项、开始页主按钮、登录成功后的落点都指向它。
  */
+/**
+ * 根级兜底。
+ *
+ * 之前 `/welcome`、`/login` 在 `<Layout>` 之外，懒加载 chunk 拉不下来（换版后旧 chunk 被删、
+ * 断网、CDN 抖一下）时整站直接白屏 —— 用户看不到任何东西，也点不动。
+ * 这里至少把「刷新重试」摆到脸上。
+ */
+class RootErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error }
+  }
+
+  componentDidCatch(error: Error) {
+    // 页面已经炸了，日志里留一条，别指望用户复述。
+    console.error('页面渲染失败：', error)
+  }
+
+  render() {
+    if (!this.state.error) return this.props.children
+    return (
+      <div className="route-loading" role="alert">
+        <p className="route-loading-text">这一页没能打开。</p>
+        <p className="muted" style={{ fontSize: 'var(--sz-12)', maxWidth: '36em', textAlign: 'center' }}>
+          多半是版本刚更新、本地缓存还是旧的。刷新一次就能好；反复出现请把控制台截图发给作者。
+        </p>
+        <div style={{ display: 'flex', gap: 12 }}>
+          <button type="button" className="btn btn-primary" onClick={() => window.location.reload()}>
+            刷新重试
+          </button>
+          <a className="btn btn-ghost" href="/welcome">
+            回到开始页
+          </a>
+        </div>
+      </div>
+    )
+  }
+}
+
 export function App() {
   return (
-    <>
+    <RootErrorBoundary>
       {/* 换版提示挂在路由外面：它跟当前在哪一页无关，换页也不该把它卸载重挂。 */}
       <SwUpdatePrompt />
       <Suspense fallback={<RouteFallback />}>
@@ -74,6 +115,6 @@ export function App() {
           </Route>
         </Routes>
       </Suspense>
-    </>
+    </RootErrorBoundary>
   )
 }

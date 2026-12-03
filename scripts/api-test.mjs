@@ -145,7 +145,7 @@ async function bootServer(attempt = 1) {
         ...process.env,
         PORT: String(port),
         DB_PATH: TMP_DB_REL,
-        JWT_SECRET: 'api-test-secret',
+        JWT_SECRET: 'api-test-secret-0123456789abcdef0123',
         AUDIO_DIR,
         NODE_ENV: 'test',
       },

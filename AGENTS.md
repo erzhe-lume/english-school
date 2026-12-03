@@ -16,6 +16,7 @@ npm run check         # lint + structure + contracts + tsc + 单测 + API 测试
 npm run test:e2e      # 真 Chrome，自起隔离服务（当前 80）
 npm run audit         # 四个体检串行：frontend / contrast / tap / motion
 npm run smoke         # 全功能冒烟：18 条 API + 10 页 × 2 视口 + 6 段交互（先起 dev）
+npm run validate:seed # 题目答案 / 词库 / 段落 / 题号重复体检（不改数据，有问题退出码 1）
 npm run loadtest      # 压测：读混合爬坡 + 真实写链路（先起好被测服务，默认打 8787）
 npm run audit:flow    # 流畅度：3 视口 × 8 页（含开始页），长任务 / CLS / 滚动帧间隔 / 点击延迟
 npm run build         # tsc -b && vite build
@@ -38,6 +39,16 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - **词典是「真题里出现过的词都要查得到」**：`scripts/build-dictionary.py` 的 article_words 必须覆盖 title / 题干 / 选项 / 解析 / 听力原文；ECDICT 里没有的词写进 `data/seed/dictionary-extra.json`（`scripts/merge-dictionary-extra.mjs` 只补缺不覆盖）。
 - 词典种子按 `dictionary.json` 指纹重灌（`server/seed-data.ts`），改词表要重新生成 `data/seed/dictionary.json` 再 `npm run seed`；只改 JSON 不重灌，库里还是旧词表。
 - 重建词典：`npm pack ecdict`（放在 `.tmp-dict/`）→ `python scripts/build-dictionary.py .tmp-dict/package/assets/ecdict.csv .tmp-dict/package/assets/lemma.en.txt` → `node scripts/merge-dictionary-extra.mjs`。
+
+- **答案必须能在选项/段落里找到**：`npm run validate:seed` 查 cloze 答案是否在 `meta.bank`、matching 答案是否在 `meta.paragraphs`、选择题答案是否在 `options`、同小节同题号是否重复；它已挂进 `npm run check`。删干扰项后**必须重排字母** —— 曾因跳过某个字母没重排，20 道题判分必错。
+- 同一个 (小节, 题号) 不能有两条：入库是 `ON CONFLICT DO UPDATE`，后一条静默覆盖前一条，种子和库就会差 1 题（7,041 vs 7,040 就是这么来的）。
+
+## 安全
+
+- 写接口有总闸：`server/index.ts` 的 `app.use('/api', writeRateLimit)`（只拦 POST/PUT/PATCH/DELETE，按会话 120 次/分钟，读接口不碰）。新写接口不用接线，但别把 GET 也挡掉。
+- 生产的 `JWT_SECRET` 至少 24 位随机串：`server/auth.ts` 会拒绝缺失、`change-me-in-local` 与开发默认值 `english-school-local-dev-secret`；`scripts/api-test.mjs` / `scripts/e2e.mjs` 里的长密钥是故意的，别改短。
+- `/api/health` 是公开接口：不加绝对路径、内部地址、用户名；计数与音频统计都走 60 秒缓存（音频目录 1.3 GB，逐个 stat 会把接口拖慢）。
+- 客观题答案靠 `useAnswerSaver` 的 keepalive 补发、主观题草稿靠 `useResponseAutosave` 落 `es:draft:*`：这两个兜底不要为了「少一次请求」删掉，删了就是「做了题没记上」。
 
 ## 样式
 

@@ -25,7 +25,7 @@
     "test:api": "node scripts/api-test.mjs",
     "test:unit": "node --import tsx --test tests/sentence.test.ts tests/scoring.test.ts tests/pen-geometry.test.ts tests/format.test.ts tests/srs.test.ts tests/spell.test.ts tests/score.test.ts tests/listening-units.test.ts tests/translation-pairs.test.ts tests/guest-merge.test.ts tests/word-audio-url.test.ts tests/writing-check.test.ts tests/day.test.ts tests/dashboard-data.test.ts tests/account-backup.test.ts tests/log.test.ts tests/word-phonetic.test.ts",
     "test:e2e": "node scripts/e2e.mjs",
-    "check": "npm run lint && npm run check:structure && npm run check:contracts && npm run typecheck && npm run test:unit && npm test",
+    "check": "npm run lint && npm run check:structure && npm run check:contracts && npm run validate:seed && npm run typecheck && npm run test:unit && npm test",
     "clean:guests": "tsx scripts/clean-guests.ts",
     "backup": "node scripts/backup-db.mjs",
     "backup:list": "node scripts/backup-db.mjs --list",
@@ -73,7 +73,8 @@
     "audit:flow": "node scripts/audit-flow.mjs",
     "audit": "node scripts/audit-frontend.mjs && node scripts/audit-contrast.mjs && node scripts/audit-tap.mjs && node scripts/audit-motion.mjs",
     "loadtest": "node scripts/loadtest.mjs",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "validate:seed": "node scripts/validate-seed.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",

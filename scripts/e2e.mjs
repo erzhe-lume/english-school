@@ -102,7 +102,7 @@ async function bootServer() {
       ...process.env,
       PORT: String(port),
       DB_PATH: dbPath,
-      JWT_SECRET: 'e2e-secret',
+      JWT_SECRET: 'e2e-secret-0123456789abcdef0123456',
       AUDIO_DIR: path.join(ROOT, 'data/audio'),
       NODE_ENV: 'production',
     },
