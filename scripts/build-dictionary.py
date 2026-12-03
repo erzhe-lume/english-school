@@ -76,6 +76,31 @@ def main():
                     article_words.add(normalize(word))
             for word in ARTICLE_RE.findall(section.get('passage', '')):
                 article_words.add(normalize(word))
+            # 题干、选项、解析、听力原文里出现的词同样要能查到 —— 用户点的是正文里任一个词，
+            # 只收段落会让 help / woman / heard 这类高频词查不到（见交接文档 §110）。
+            texts = [section.get('title') or '']
+            blocks = list(section.get('questions', []) or [])
+            for group in section.get('groups', []) or []:
+                blocks.extend(group.get('questions', []) or [])
+            for block in blocks:
+                texts.append(block.get('stem') or '')
+                texts.append(block.get('explanation') or '')
+                for option in block.get('options', []) or []:
+                    texts.append(option if isinstance(option, str) else (option.get('text') or ''))
+                for line in block.get('transcript', []) or []:
+                    texts.append(line if isinstance(line, str) else (line.get('en') or ''))
+            meta = section.get('meta') or {}
+            for group in meta.get('transcripts', []) or []:
+                texts.append(group.get('transcript') or '')
+                for line in group.get('lines', []) or []:
+                    texts.append(line.get('en') or '')
+            for statement in meta.get('statements', []) or []:
+                texts.append(statement.get('en') or '')
+            for text in texts:
+                if not isinstance(text, str):
+                    continue
+                for word in ARTICLE_RE.findall(text):
+                    article_words.add(normalize(word))
 
     lemma_map = {}
     with open(LEMMA_PATH, encoding='utf-8', errors='ignore') as f:

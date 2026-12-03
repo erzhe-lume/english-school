@@ -70,7 +70,11 @@ export function ensureSeed() {
   // 题库按文件指纹判断：papers.json 改过就重新同步，而不是只在空库时导入一次。
   const paperFingerprint = seedFingerprint('papers.json')
   const needPapers = paperCount === 0 || readSeedState('papers') !== paperFingerprint
-  const needDictionary = dictionaryCount === 0 || formCount === 0
+  // 词典也按文件指纹同步：词表扩了（比如补进真题里出现的词）就要重新灌，
+  // 否则只靠「空库才导」会永远停在旧词表上（交接文档 §110 的坑）。
+  const dictionaryFingerprint = seedFingerprint('dictionary.json')
+  const needDictionary =
+    dictionaryCount === 0 || formCount === 0 || readSeedState('dictionary') !== dictionaryFingerprint
   pruneStalePapers()
   if (!needWords && !needPapers && !needDictionary) return
 
@@ -199,6 +203,9 @@ export function ensureSeed() {
 
   db.transaction(() => {
     if (needDictionary) {
+      // 整表替换：词表是对齐种子的一份快照，留着旧行会让「已删掉的词」永远查得到。
+      db.prepare('DELETE FROM dictionary_forms').run()
+      db.prepare('DELETE FROM dictionary').run()
       for (const entry of dictionary.entries) insertDictionary.run(entry)
       const entryKeys = new Map(
         dictionary.entries.map((entry) => [entry.word.toLowerCase(), entry.word]),
@@ -258,6 +265,7 @@ export function ensureSeed() {
         })
       }
     }
+    if (needDictionary) writeSeedState('dictionary', dictionaryFingerprint)
     if (needPapers) writeSeedState('papers', paperFingerprint)
 
   })()

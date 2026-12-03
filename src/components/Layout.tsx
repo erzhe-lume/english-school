@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { ErrorBoundary } from './ErrorBoundary'
 import { RouteTransition } from './RouteTransition'
+import { watchDeviceMode } from '../lib/device'
 import { readSetting, writeSetting } from '../lib/storage'
 import { useToast } from '../toast'
 import {
@@ -58,6 +59,15 @@ export function Layout() {
     document.documentElement.dataset.theme = theme
     writeSetting('es:theme', theme)
   }, [theme])
+
+  // 手机 / 平板 / 桌面三种形态挂到 <html data-device>，样式层按它分叉。
+  useEffect(
+    () =>
+      watchDeviceMode((mode) => {
+        document.documentElement.dataset.device = mode
+      }),
+    [],
+  )
 
   const retry = async () => {
     setRetrying(true)

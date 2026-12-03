@@ -4107,6 +4107,24 @@ code {
   min-height: 0;
   margin-top: 10px;
   overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  /* 触摸设备上，head 的默认手势会让浏览器把「拖动」判成滚动并立刻发 pointercancel，
+     卡片于是完全拖不动 —— 手指只有按住内容区才会滚。关掉 head 的默认手势，拖动才接得住。 */
+  .lookup-panel {
+    touch-action: none;
+  }
+
+  .lookup-panel .lookup-head {
+    touch-action: none;
+  }
+
+  .lookup-panel .lookup-body {
+    touch-action: pan-y;
+  }
 }
 
 .lookup-translation {
@@ -4214,6 +4232,16 @@ code {
 }
 
 .question-panel.is-reviewed {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+
+/* 批注期间把题目面板从 sticky 里放出来。批注层是整块 .practice-grid 上的一张绝对定位画布，
+   而 sticky + overflow:auto 的面板会让笔迹和题面各走各的：面板钉住不动，笔迹跟着页面滚，
+   面板内部一滚更是整片错位 —— 这就是「问题与答案那一块批注有问题」。
+   批注期间整页一起滚，写完（点「完成」）再恢复原样。 */
+.pen-area.is-annotating .question-panel {
   position: static;
   max-height: none;
   overflow: visible;
@@ -4720,7 +4748,10 @@ code {
 }
 
 .pen-area.is-annotating {
-  padding-top: 44px;
+  /* 这里不要再加 padding：批注层是「按区域高度归一化」的，一开关就变高的话，
+     之前画的笔迹会整体上下漂移（长篇阅读那种七八千像素的页面能漂几十像素）。
+     工具条现在是 fixed、提示条 absolute，都不需要预留行高。 */
+  padding-top: 0;
   outline: 1px dashed rgba(180, 67, 47, 0.45);
   outline-offset: 5px;
   border-radius: 2px;
@@ -4748,6 +4779,20 @@ code {
   right: 0;
   z-index: 6;
   pointer-events: none;
+}
+
+/* 批注时工具条改成 fixed：长篇阅读一张纸有七八千像素高，工具条钉在区域顶部的话，
+   滚到下半页就够不到「完成 / 撤销 / 清空」。
+   不用 sticky —— .app-shell 上的 overflow-x: hidden 会把 sticky 的参照物变成那个容器，
+   表现就是「完全不跟手」。fixed 只看视口，反而稳。 */
+.pen-area.is-annotating .pen-toolbar-wrap {
+  position: fixed;
+  top: calc(var(--header-h) + 8px);
+  right: 16px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .pen-toggle,
@@ -4836,6 +4881,28 @@ code {
 .tool-button.danger:hover:not(:disabled) {
   background: var(--vermilion-wash);
   color: var(--vermilion);
+}
+
+/* 平板专属：工具条上的「滚动 / 手写」开关，以及更适合触控的按钮尺寸。
+   桌面端不触发（`html[data-device]` 由 src/lib/device.ts 在运行时挂上）。 */
+.pen-draw-toggle {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: var(--sz-11);
+  letter-spacing: 0.02em;
+}
+
+html[data-device='tablet'] .pen-toolbar .tool-button {
+  width: 34px;
+  height: 34px;
+}
+
+html[data-device='tablet'] .pen-toolbar .pen-draw-toggle {
+  width: auto;
+  padding: 0 12px;
 }
 
 .tool-button:disabled {

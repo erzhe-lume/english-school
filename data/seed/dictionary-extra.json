@@ -1,0 +1,477 @@
+{
+  "note": "ECDICT 里没有、但真题正文/题干/听力里出现过的词。由 scripts/merge-dictionary-extra.mjs 合进 data/seed/dictionary.json。",
+  "entries": [
+    {
+      "word": "gamification",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "游戏化",
+      "translation": "游戏化；把游戏机制用于非游戏场景",
+      "tag": ""
+    },
+    {
+      "word": "crowdfunding",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "众筹",
+      "translation": "众筹；向大众募集资金",
+      "tag": ""
+    },
+    {
+      "word": "microplastics",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "微塑料",
+      "translation": "微塑料（直径小于 5 毫米的塑料颗粒）",
+      "tag": ""
+    },
+    {
+      "word": "cyberloafing",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "网络怠工",
+      "translation": "上班时间上网摸鱼；网络怠工",
+      "tag": ""
+    },
+    {
+      "word": "e-bike",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "电动自行车",
+      "translation": "电动自行车",
+      "tag": ""
+    },
+    {
+      "word": "e-bikes",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "电动自行车",
+      "translation": "电动自行车（复数）",
+      "tag": ""
+    },
+    {
+      "word": "pre-k",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "学前班",
+      "translation": "学前班（pre-kindergarten）",
+      "tag": ""
+    },
+    {
+      "word": "year-old",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "…岁的",
+      "translation": "……岁的；一年的",
+      "tag": ""
+    },
+    {
+      "word": "low-income",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "低收入的",
+      "translation": "低收入的",
+      "tag": ""
+    },
+    {
+      "word": "work-life",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "工作与生活",
+      "translation": "工作与生活（的平衡）",
+      "tag": ""
+    },
+    {
+      "word": "plant-based",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "植物基的",
+      "translation": "以植物为基础的；纯植物的",
+      "tag": ""
+    },
+    {
+      "word": "grass-fed",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "草饲的",
+      "translation": "用草饲养的",
+      "tag": ""
+    },
+    {
+      "word": "long-term",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "长期的",
+      "translation": "长期的",
+      "tag": ""
+    },
+    {
+      "word": "short-term",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "短期的",
+      "translation": "短期的",
+      "tag": ""
+    },
+    {
+      "word": "high-income",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "高收入的",
+      "translation": "高收入的",
+      "tag": ""
+    },
+    {
+      "word": "well-being",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "福祉",
+      "translation": "幸福；健康；福祉",
+      "tag": ""
+    },
+    {
+      "word": "face-to-face",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "面对面的",
+      "translation": "面对面的",
+      "tag": ""
+    },
+    {
+      "word": "up-to-date",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "最新的",
+      "translation": "最新的；跟上时代的",
+      "tag": ""
+    },
+    {
+      "word": "self-driving",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "自动驾驶的",
+      "translation": "自动驾驶的",
+      "tag": ""
+    },
+    {
+      "word": "machine-learning",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "机器学习",
+      "translation": "机器学习",
+      "tag": ""
+    },
+    {
+      "word": "screen-time",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "屏幕时间",
+      "translation": "屏幕使用时间",
+      "tag": ""
+    },
+    {
+      "word": "stay-at-home",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "全职在家的",
+      "translation": "全职在家的（家长）",
+      "tag": ""
+    },
+    {
+      "word": "part-time",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "兼职的",
+      "translation": "兼职的",
+      "tag": ""
+    },
+    {
+      "word": "full-time",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "全职的",
+      "translation": "全职的",
+      "tag": ""
+    },
+    {
+      "word": "money-back",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "退款的",
+      "translation": "退款的",
+      "tag": ""
+    },
+    {
+      "word": "one-size-fits-all",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "一刀切的",
+      "translation": "一刀切的；通用的",
+      "tag": ""
+    },
+    {
+      "word": "doesn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不（do 的否定）",
+      "translation": "doesn’t 的漏写形式（do 的第三人称否定）",
+      "tag": ""
+    },
+    {
+      "word": "didn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不（过去否定）",
+      "translation": "didn’t 的漏写形式（do 的过去否定）",
+      "tag": ""
+    },
+    {
+      "word": "isn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不是",
+      "translation": "isn’t 的漏写形式（is 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "aren",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不是",
+      "translation": "aren’t 的漏写形式（are 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "wasn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不是",
+      "translation": "wasn’t 的漏写形式（was 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "weren",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不是",
+      "translation": "weren’t 的漏写形式（were 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "hasn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "没有",
+      "translation": "hasn’t 的漏写形式（has 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "haven",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "没有",
+      "translation": "haven’t 的漏写形式（have 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "hadn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "没有",
+      "translation": "hadn’t 的漏写形式（had 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "wouldn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不会",
+      "translation": "wouldn’t 的漏写形式（would 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "couldn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不能",
+      "translation": "couldn’t 的漏写形式（could 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "shouldn",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不应该",
+      "translation": "shouldn’t 的漏写形式（should 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "won",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不会／赢了",
+      "translation": "won’t 的漏写形式（will 的否定）／win 的过去式",
+      "tag": ""
+    },
+    {
+      "word": "don",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning": "不",
+      "translation": "don’t 的漏写形式（do 的否定）",
+      "tag": ""
+    },
+    {
+      "word": "qr",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "二维码",
+      "translation": "二维码（QR code 的缩写）",
+      "tag": ""
+    },
+    {
+      "word": "app",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "应用",
+      "translation": "应用程序",
+      "tag": ""
+    },
+    {
+      "word": "apps",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "应用",
+      "translation": "应用程序（复数）",
+      "tag": ""
+    },
+    {
+      "word": "smartphone",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "智能手机",
+      "translation": "智能手机",
+      "tag": ""
+    },
+    {
+      "word": "smartphones",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "智能手机",
+      "translation": "智能手机（复数）",
+      "tag": ""
+    },
+    {
+      "word": "online",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "在线的",
+      "translation": "在线的；联网的",
+      "tag": ""
+    },
+    {
+      "word": "offline",
+      "phonetic": "",
+      "pos": "a.",
+      "meaning": "离线的",
+      "translation": "离线的；不联网的",
+      "tag": ""
+    },
+    {
+      "word": "website",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "网站",
+      "translation": "网站",
+      "tag": ""
+    },
+    {
+      "word": "websites",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "网站",
+      "translation": "网站（复数）",
+      "tag": ""
+    },
+    {
+      "word": "email",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "电子邮件",
+      "translation": "电子邮件",
+      "tag": ""
+    },
+    {
+      "word": "emails",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "电子邮件",
+      "translation": "电子邮件（复数）",
+      "tag": ""
+    },
+    {
+      "word": "podcast",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "播客",
+      "translation": "播客",
+      "tag": ""
+    },
+    {
+      "word": "podcasts",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "播客",
+      "translation": "播客（复数）",
+      "tag": ""
+    },
+    {
+      "word": "startup",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "初创公司",
+      "translation": "初创公司",
+      "tag": ""
+    },
+    {
+      "word": "startups",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "初创公司",
+      "translation": "初创公司（复数）",
+      "tag": ""
+    },
+    {
+      "word": "freelancer",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "自由职业者",
+      "translation": "自由职业者",
+      "tag": ""
+    },
+    {
+      "word": "freelancers",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "自由职业者",
+      "translation": "自由职业者（复数）",
+      "tag": ""
+    },
+    {
+      "word": "gig",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "零工",
+      "translation": "零工；短期工作",
+      "tag": ""
+    },
+    {
+      "word": "gigs",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning": "零工",
+      "translation": "零工（复数）",
+      "tag": ""
+    }
+  ]
+}

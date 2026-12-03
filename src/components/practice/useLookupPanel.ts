@@ -97,7 +97,13 @@ export function useLookupPanel({ questionId, notify }: Options) {
   }
 
   const startLookupDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest('button, a')) return
+    const target = event.target as HTMLElement
+    // 只放开关闭按钮与真正的输入控件；喇叭按钮也允许起拖 ——
+    // 拖动之后那一下 click 会被 lookupDragEndedAt 吞掉，不会误触播放。
+    if (target.closest('a, input, textarea, .icon-button')) return
+    // 内容区自己还能滚的时候，让手势去滚它 —— 卡片只在「按在空白/标题上」时才跟着走。
+    const body = target.closest('.lookup-body')
+    if (body && body.scrollHeight > body.clientHeight + 2) return
     if (lookupDrag.current) return
     const panel = lookupRef.current
     if (!panel) return

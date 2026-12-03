@@ -895,7 +895,16 @@
    每组独占一行横滑（右缘渐隐），组名 sticky 钉在左侧，滑到 2016 也知道在筛年份。 */
 @media (min-width: 641px) and (max-width: 1179px) {
   .app-shell .papers-filter {
-    gap: 6px 18px;
+    gap: 4px 18px;
+    padding: 8px 0 0;
+  }
+
+  /* 阅读字号三档：平板上原来只有 23px 高，手指按不准（手机层已抬到 40，这里补上） */
+  .app-shell .reading-scale-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 8px;
+    font-size: var(--sz-12);
   }
 
   .app-shell .papers-filter .filter-group {

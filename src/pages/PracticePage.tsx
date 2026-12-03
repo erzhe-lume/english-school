@@ -958,13 +958,14 @@ export function PracticePage() {
         <div
           ref={lookupRef}
           className={`lookup-panel lookup-dictionary${draggingLookup ? ' dragging' : ''}`}
+          onPointerDown={startLookupDrag}
           style={
             lookupPos ? { left: lookupPos.x, top: lookupPos.y, right: 'auto', bottom: 'auto' } : undefined
           }
           role="dialog"
           aria-label="查词"
         >
-          <div className="lookup-head" onPointerDown={startLookupDrag}>
+          <div className="lookup-head">
             <span className="lookup-grip" aria-hidden="true" />
             <div className="lookup-title">
               <strong>{lookup.entry?.headword || lookup.raw}</strong>
@@ -1001,7 +1002,12 @@ export function PracticePage() {
                 {lookup.context ? <p className="lookup-context">{lookup.context}</p> : null}
               </>
             ) : (
-              <p className="muted">{lookup.error || '词典暂未收录这个词'}</p>
+              <p className="muted">
+                {lookup.error ||
+                  (lookup.raw
+                    ? `「${lookup.raw}」词典里没有 —— 多半是人名、地名或生造词。`
+                    : '词典暂未收录这个词')}
+              </p>
             )}
           </div>
 
@@ -1029,13 +1035,14 @@ export function PracticePage() {
         <div
           ref={lookupRef}
           className={`lookup-panel lookup-sentence${draggingLookup ? ' dragging' : ''}`}
+          onPointerDown={startLookupDrag}
           style={
             lookupPos ? { left: lookupPos.x, top: lookupPos.y, right: 'auto', bottom: 'auto' } : undefined
           }
           role="dialog"
           aria-label="句子翻译"
         >
-          <div className="lookup-head" onPointerDown={startLookupDrag}>
+          <div className="lookup-head">
             <span className="lookup-grip" aria-hidden="true" />
             <div className="lookup-title">
               <strong>句译</strong>

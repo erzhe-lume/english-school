@@ -35,6 +35,10 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - 词书数量跟着 `data/seed/vocab` 走，现在是 **5 本**；`scripts/api-test.mjs` 里有两条「至少 5 项 / 至少 5 本」的断言，加删词书要同步改它。
 - 「四级高频词」（`all-papers-cet4`）还在，是刚退掉那本的四级版；用户没点名之前别自作主张删。
 
+- **词典是「真题里出现过的词都要查得到」**：`scripts/build-dictionary.py` 的 article_words 必须覆盖 title / 题干 / 选项 / 解析 / 听力原文；ECDICT 里没有的词写进 `data/seed/dictionary-extra.json`（`scripts/merge-dictionary-extra.mjs` 只补缺不覆盖）。
+- 词典种子按 `dictionary.json` 指纹重灌（`server/seed-data.ts`），改词表要重新生成 `data/seed/dictionary.json` 再 `npm run seed`；只改 JSON 不重灌，库里还是旧词表。
+- 重建词典：`npm pack ecdict`（放在 `.tmp-dict/`）→ `python scripts/build-dictionary.py .tmp-dict/package/assets/ecdict.csv .tmp-dict/package/assets/lemma.en.txt` → `node scripts/merge-dictionary-extra.mjs`。
+
 ## 样式
 
 - 四层：`styles.css`（基础 + 组件）→ `styles-practice.css` → `styles-tablet.css`（641–1200px）→ `styles-phone.css`（≤640px）；`theme.css` 只管颜色变量。导入顺序在 `src/main.tsx`。
@@ -48,6 +52,7 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - 同一元素上不要叠两套 transform 动画（`.today-page > *` 的 `rise-in` 与 `.reveal` 会互相抵消，动画的 `both` 会把终态写死）。
 - `.reveal` 默认 `opacity: 0`，靠 `useRevealGroup` 补 `.is-in`。容器里换节点的列表（切视图 / 换筛选 / 数据晚到）靠那段 **MutationObserver 重扫**兜住，别删；断「列表渲染出来了」要连 `opacity` 一起看 —— e2e 里用 `waitForFunction` 等淡入结束，直接读会读到 0.77 这种中间值。
 - **全站字号下限 11px**（`--sz-11`，与 `audit:frontend` 的阈值一致）：9–10.5px 的标签会被体检点名，也真的读不出来。
+- 阅读字号三档（`.reading-scale`）在平板层与手机层都要 `min-height: 40px`：手机层早就补了，平板层漏过一轮，1024 上只有 23px 高，手指按不准。
 - 手机端的小节标签（`.section-tabs`）是横滑的：右缘靠 `mask-image` 渐隐，`PracticePage` 里有个**早返回之前**的 effect 在切节时把当前项 `scrollIntoView`。加新标签时别把这两个配套删了。
 - **触摸设备上，选项里的单词不接管点击**：`@media (hover: none) and (pointer: coarse)` 里给 `.option-text .word-token` 加 `pointer-events: none`。手指落点几乎必然在某个词上，而这些词带 `stopPropagation` —— 不拦掉就会出现「点选项弹出词典、答案没记上」，用户会报「反应慢」。要查词用行尾「词义」胶囊；桌面端保留「点单词就查」的手感，别一起删掉。
 - 手机上「批注」是右下角 46px 浮动按钮（`bottom: calc(76px + env(safe-area-inset-bottom))`），别改回独占一行；练习页头部的 `FULL PAPER` 小标在手机上收掉。
@@ -73,6 +78,14 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - **「哪个词被点」不进 React**：正文高亮由 `PracticePage` 的 effect 改 `.word-token` 的 class（`data-word` 匹配）。别再把 `activeWord` 传回 `PassageText` —— 那会让 1,257 个节点重渲染，iPad 上表现为「点一个词，整句往下跳」。
 - 触摸设备关掉正文的 `content-visibility`（估算 396px 与实测 261–559px 差太多）；`:hover` 样式一律放 `@media (hover: hover)`，否则 iOS 抬手后一直亮着。
 - 工作树是 CRLF（`core.autocrlf`）：node 改文件先 `replace(/\r\n/g,'\n')` 再写回原换行符，否则替换一处都不中且静默成功。
+
+- 批注画布有像素上限：`PenCanvas` 的 `MAX_BACKING_PIXELS`（650 万）不能删。iPad Safari 单张 canvas 只给约 1670 万像素，长篇阅读不封顶就是 1920×15252，笔迹会退化成软件光栅 —— 表现是「只有仔细阅读写字顺畅」。
+- `.pen-area.is-annotating` 不要加 padding：笔迹按区域高度归一化，一开关就变高会让已有笔迹整体漂移。批注工具条是 `fixed`（`top: calc(var(--header-h) + 8px)`），不需要预留行高。
+- 批注期间题目面板必须解除 sticky（`.pen-area.is-annotating .question-panel`）：批注层是整块区域上的一张绝对定位画布，sticky + 内部滚动会让笔迹与题面各走各的。
+- 词卡拖动挂在整张面板上（不是只挂 `.lookup-head`）：触摸设备要 `touch-action: none`，否则浏览器把拖动判成滚动并发 `pointercancel`；守卫只排除 `a, input, textarea, .icon-button`，内容区能滚时优先滚。
+
+- 形态分三档（`src/lib/device.ts` → `<html data-device>`）：手机 ≤640、平板 641–1200 且 `pointer: coarse`、其余桌面。**平板不是窄的桌面**：批注中默认「手指滚页、笔落墨」，工具条有「滚动 / 手写」开关；桌面 `touch-action: none` 与鼠标行为不要动。
+- 判断输入形态一律用 `readDeviceMode()` / `watchDeviceMode()`，不要在组件里另写 `innerWidth` 判断。
 
 ## 测试
 

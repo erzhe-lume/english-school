@@ -84,6 +84,8 @@ export default tseslint.config(
       'node_modules/**',
       'data/**',
       '.tmp/**',
+      // ECDICT 源 csv 解包在这里（npm pack ecdict），是第三方包，别让 lint 进去扫
+      '.tmp-dict/**',
       'backups/**',
       'server/data/**',
     ],

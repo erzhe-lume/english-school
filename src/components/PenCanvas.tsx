@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import { api } from '../api'
+import { watchDeviceMode, type DeviceMode } from '../lib/device'
 import { clampPoint, strokeNear } from '../lib/pen-geometry'
 import type { AnnotationDoc, AnnotationTargetType, Stroke } from '../../shared/types'
 import {
@@ -126,6 +127,18 @@ function drawStroke(ctx: CanvasRenderingContext2D, stroke: Stroke, width: number
   ctx.restore()
 }
 
+// iPad Safari 对单张 canvas 的可分配像素有上限（约 1670 万），越过这条线就分不到显存，
+// 之后每一笔都退化成软件光栅：笔迹延迟、发灰、甚至整张空白。长篇阅读在 1024 宽、DPR 2 下
+// 是 1920×15252 ≈ 2900 万像素 —— 这正是「除了仔细阅读，其它几节写字都不流畅」的原因。
+// 封顶 650 万像素（配 DPR 上限），画布尺寸一变大就等比降采样，笔迹仍在原位。
+const MAX_BACKING_PIXELS = 6_500_000
+
+function backingScale(width: number, height: number, dpr: number) {
+  if (!width || !height) return dpr
+  const byArea = Math.sqrt(MAX_BACKING_PIXELS / (width * height))
+  return Math.max(0.5, Math.min(dpr, byArea))
+}
+
 function localKey(targetType: AnnotationTargetType, targetId: string) {
   return `es:annotation:${targetType}:${targetId}`
 }
@@ -169,6 +182,11 @@ export function PenCanvas({
   const [redoDepth, setRedoDepth] = useState(0)
   const [size, setSize] = useState({ w: 0, h: 0 })
   const [internalActive, setInternalActive] = useState(false)
+  // 平板上默认让手指滚页、笔写字：手指落下去就画画的话，整页都滚不动（用户原话
+  // 「后面页面往下滑这个没有跟着下来」）。要纯手指写字，工具条里有「手写」开关。
+  const [device, setDevice] = useState<DeviceMode>('desktop')
+  const [fingerDraw, setFingerDraw] = useState(false)
+  const touchTablet = device === 'tablet'
   const active = controlledActive ?? internalActive
   const changeActive = (next: boolean) => {
     if (controlledActive === undefined) setInternalActive(next)
@@ -214,10 +232,15 @@ export function PenCanvas({
     if (!active) setPenOptionsOpen(false)
   }, [active])
 
+  useEffect(() => watchDeviceMode(setDevice), [])
+
+  // 平板：手指落下去先当滚动，只有笔才落墨；开了「手写」才让手指也画。
+  const fingerDraws = !touchTablet || fingerDraw
+
   const redraw = useCallback(() => {
     const canvas = canvasRef.current
     if (!canvas || !size.w || !size.h) return
-    const dpr = window.devicePixelRatio || 1
+    const dpr = backingScale(size.w, size.h, window.devicePixelRatio || 1)
     const pixelWidth = Math.max(1, Math.round(size.w * dpr))
     const pixelHeight = Math.max(1, Math.round(size.h * dpr))
     if (canvas.width !== pixelWidth) canvas.width = pixelWidth
@@ -237,7 +260,7 @@ export function PenCanvas({
     const canvas = canvasRef.current
     const stroke = liveRef.current
     if (!canvas || !stroke || !size.w || !size.h) return
-    const dpr = window.devicePixelRatio || 1
+    const dpr = backingScale(size.w, size.h, window.devicePixelRatio || 1)
     const pixelWidth = Math.max(1, Math.round(size.w * dpr))
     const pixelHeight = Math.max(1, Math.round(size.h * dpr))
     if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
@@ -479,6 +502,7 @@ export function PenCanvas({
     if (target.closest('[data-no-annotate]')) return
     if (!active && (requireActivation || event.pointerType !== 'pen')) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
+    if (active && !fingerDraws && event.pointerType !== 'pen') return
     liveRectRef.current = wrapRef.current?.getBoundingClientRect() ?? null
     const point = pointFromClient(event.clientX, event.clientY)
     if (!point) return
@@ -623,7 +647,7 @@ export function PenCanvas({
           event.stopPropagation()
         }
       }}
-      style={{ touchAction: active ? 'none' : undefined }}
+      style={{ touchAction: active ? (fingerDraws ? 'none' : 'pan-y') : undefined }}
     >
       <canvas ref={canvasRef} className="pen-canvas" aria-hidden="true" />
       {children}
@@ -673,6 +697,17 @@ export function PenCanvas({
                   }}
                 />
               </button>
+              {touchTablet ? (
+                <button
+                  type="button"
+                  className={`tool-button pen-draw-toggle${fingerDraw ? ' active' : ''}`}
+                  onClick={() => setFingerDraw((value) => !value)}
+                  aria-pressed={fingerDraw}
+                  title={fingerDraw ? '手指也能书写（点一下改成只用笔）' : '手指滚动、笔书写（点一下改成手指书写）'}
+                >
+                  {fingerDraw ? '手写' : '滚动'}
+                </button>
+              ) : null}
               <span className="tool-divider" />
               <button className="tool-button" onClick={undo} disabled={!undoDepth} aria-label="撤销" title="撤销">
                 <IconUndo />
@@ -756,7 +791,7 @@ export function PenCanvas({
 
       {active ? (
         <div className="pen-mode-hint" data-no-annotate>
-          批注中 · 完成后可作答
+          {touchTablet && !fingerDraw ? '批注中 · 手指滚动、笔书写' : '批注中 · 完成后可作答'}
         </div>
       ) : null}
     </div>
