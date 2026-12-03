@@ -1389,6 +1389,23 @@
   cursor: pointer;
 }
 
+/*
+ * 手指点选项时，落点大概率落在某个单词上 —— 而选项里的单词是可点的（查词），
+ * 于是一次「选中」变成了「弹词典」，答案压根没记上，用户会以为点了没反应。
+ * 触摸设备上让选项里的单词不接管点击：整行都是选中区；要查词用行尾的「词义」。
+ * 鼠标仍然保留「点单词就查」的手感（见上面的 cursor: zoom-in）。
+ */
+@media (hover: none) and (pointer: coarse) {
+  .option-row {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .option-text .word-token {
+    pointer-events: none;
+    cursor: inherit;
+  }
+}
+
 /* ---------- Listening transcript: Chinese toggle ---------- */
 .transcript-zh-toggle {
   padding: 4px 10px;
@@ -1906,4 +1923,15 @@
   font-size: var(--sz-115);
   line-height: 1.6;
   color: var(--ink-faint);
+}
+
+/* ---------- 触摸设备：正文不参与 content-visibility ----------
+   段落高度在手机上波动很大（实测 261–559px），contain-intrinsic-size 的估算
+   和实际差几十像素；用户在正文里点一个词，Safari 会重算这块的布局，看上去
+   就是「点了这个单词，整个句子往下跳了一下」。触摸设备直接不做这个优化。 */
+@media (hover: none) and (pointer: coarse) {
+  .passage-text .paragraph-pair {
+    content-visibility: visible;
+    contain-intrinsic-size: auto;
+  }
 }

@@ -3969,7 +3969,16 @@ code {
   transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
 }
 
-.word-token:hover,
+/* 悬停底色只在真指针设备上生效：iPad 上 :hover 会在抬手后粘住，
+   点过的那个词一直亮着，看着像「选中了半句」。 */
+@media (hover: hover) {
+  .word-token:hover {
+    border-bottom-color: var(--amber);
+    background: var(--amber-wash);
+    color: var(--ink);
+  }
+}
+
 .word-token:focus-visible {
   border-bottom-color: var(--amber);
   background: var(--amber-wash);

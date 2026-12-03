@@ -9,7 +9,6 @@ import type { LookedUpWord } from './useLookupPanel'
 
 export function MatchingWorkspace({
   section,
-  activeWord,
   onWordClick,
   onSelect,
   onUncertain,
@@ -19,7 +18,6 @@ export function MatchingWorkspace({
   onSentenceClick,
 }: {
   section: SectionPractice
-  activeWord: string
   onWordClick: (word: string, sentence: string, paragraph: string) => void
   onSelect: (question: QuestionPractice, option: string) => void
   onUncertain: (question: QuestionPractice, option: string) => void
@@ -96,7 +94,6 @@ export function MatchingWorkspace({
         <PassageBody
           paragraphs={bodyParagraphs}
           showTranslation={section.submitted && showTranslation}
-          activeWord={activeWord}
           onWordClick={onWordClick}
           onSentenceClick={onSentenceClick}
           className="matching-passage"
@@ -128,7 +125,6 @@ export function MatchingWorkspace({
                   <WordTokens
                     text={question.stem}
                     context={question.stem}
-                    activeWord={activeWord}
                     onWordClick={onWordClick}
                     keyPrefix={`stem-${question.id}`}
                   />

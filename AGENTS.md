@@ -49,6 +49,7 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - `.reveal` 默认 `opacity: 0`，靠 `useRevealGroup` 补 `.is-in`。容器里换节点的列表（切视图 / 换筛选 / 数据晚到）靠那段 **MutationObserver 重扫**兜住，别删；断「列表渲染出来了」要连 `opacity` 一起看 —— e2e 里用 `waitForFunction` 等淡入结束，直接读会读到 0.77 这种中间值。
 - **全站字号下限 11px**（`--sz-11`，与 `audit:frontend` 的阈值一致）：9–10.5px 的标签会被体检点名，也真的读不出来。
 - 手机端的小节标签（`.section-tabs`）是横滑的：右缘靠 `mask-image` 渐隐，`PracticePage` 里有个**早返回之前**的 effect 在切节时把当前项 `scrollIntoView`。加新标签时别把这两个配套删了。
+- **触摸设备上，选项里的单词不接管点击**：`@media (hover: none) and (pointer: coarse)` 里给 `.option-text .word-token` 加 `pointer-events: none`。手指落点几乎必然在某个词上，而这些词带 `stopPropagation` —— 不拦掉就会出现「点选项弹出词典、答案没记上」，用户会报「反应慢」。要查词用行尾「词义」胶囊；桌面端保留「点单词就查」的手感，别一起删掉。
 - 手机上「批注」是右下角 46px 浮动按钮（`bottom: calc(76px + env(safe-area-inset-bottom))`），别改回独占一行；练习页头部的 `FULL PAPER` 小标在手机上收掉。
 - 真题页说明分 `.paper-note-lead`（始终可见）/ `.paper-note-more`（手机折叠，靠「怎么用」展开），桌面不显示开关。
 - 我的页是「一行一件事」：标签与当前值同一行（.me-row-head 是 flex，.me-row-hint 用 flex-basis:100% 落到第二行），右边就是它的控件。**切换类设置不要加「保存」按钮**（chip 点选即存；数字框 blur / 回车才存；日期选完即存），用户已经点过一次的东西不该再确认一次。手机用 .me-row-head{display:contents} + order 重排成「标签+值 → 控件 → 解释」。e2e 锁着 .me-link=4 与 .me-row≥5，改版式别改这两个类名。
@@ -67,6 +68,11 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - 主观题（`writing` / `translation`）页面不显示阅读字号控件（`.reading-scale` 只影响 `--fs-passage`），卡头也不要再写一遍保存状态。
 - `section.meta.title` 在 128 套作文里都是题干前 90 字的截断拷贝，**是正文前缀就别当标题渲染**（`SubjectiveWorkspace` 里已有判断）。
 - `content-visibility: auto` 只用在长正文（`.passage-text .paragraph-pair`），`contain-intrinsic-size` 必须按断点给实测值（桌面 260 / 平板 396 / 手机 398）。估算高度与实际差 1–2px，放到卡片列表上会累积成 CLS。
+
+- 手写笔只补活笔画的新线段（`PenCanvas` 的 `paintLiveTail`），不要改回每帧 `clearRect` 整张重画；荧光笔是 `multiply` + 半透明，只能整张重画。
+- **「哪个词被点」不进 React**：正文高亮由 `PracticePage` 的 effect 改 `.word-token` 的 class（`data-word` 匹配）。别再把 `activeWord` 传回 `PassageText` —— 那会让 1,257 个节点重渲染，iPad 上表现为「点一个词，整句往下跳」。
+- 触摸设备关掉正文的 `content-visibility`（估算 396px 与实测 261–559px 差太多）；`:hover` 样式一律放 `@media (hover: hover)`，否则 iOS 抬手后一直亮着。
+- 工作树是 CRLF（`core.autocrlf`）：node 改文件先 `replace(/\r\n/g,'\n')` 再写回原换行符，否则替换一处都不中且静默成功。
 
 ## 测试
 

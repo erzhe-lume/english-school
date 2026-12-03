@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef } from 'react'
+import { memo, useCallback, useMemo } from 'react'
 import type { ReactNode } from 'react'
 import type { ParagraphPair } from '../../shared/types'
 
@@ -82,7 +82,6 @@ export function WordTokens({
 export function PassageBody({
   paragraphs,
   showTranslation,
-  activeWord,
   onWordClick,
   onSelection,
   className,
@@ -96,7 +95,6 @@ export function PassageBody({
 }: {
   paragraphs: ParagraphPair[]
   showTranslation: boolean
-  activeWord: string
   onWordClick: (word: string, sentence: string, paragraph: string) => void
   onSelection?: () => void
   /** 点某一句：把英文与中文交给页面（阅读类三个小节共用）。 */
@@ -109,28 +107,21 @@ export function PassageBody({
   renderSegment?: (text: string, keyPrefix: string) => ReactNode
   translationLayout?: 'below' | 'paired'
 }) {
-  // 高亮不走 React：点一个词如果让 1257 个节点重渲染，手机上就是一次 190ms 的卡顿。
-  // 这里把「哪一个词是当前词」交给一次 DOM 切换（正文里每个词都带 data-word）。
-  const rootRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    for (const node of root.querySelectorAll<HTMLElement>('.word-token.active')) {
-      node.classList.remove('active')
-    }
-    const key = activeWord.trim().toLowerCase()
-    if (!key) return
-    for (const node of root.querySelectorAll<HTMLElement>('.word-token')) {
-      if (node.dataset.word === key) node.classList.add('active')
-    }
-  }, [activeWord, showTranslation])
+  // 「哪个词被点」不再经过 React：正文每个词都带 data-word，PracticePage 里那个
+  // effect 直接改 class。这样点词不会重渲染整棵正文，滚动位置与行高都不会动。
 
   const tokens = useCallback(
     (text: string, keyPrefix: string) =>
       renderSegment ? (
         renderSegment(text, keyPrefix)
       ) : (
-        <WordTokens text={text} context={text} onWordClick={onWordClick} keyPrefix={keyPrefix} />
+        <WordTokens
+          text={text}
+          context={text}
+          onWordClick={onWordClick}
+          keyPrefix={keyPrefix}
+          stopPropagation
+        />
       ),
     [renderSegment, onWordClick],
   )
@@ -301,7 +292,7 @@ export function PassageBody({
   )
 
   return (
-    <div className={className} onMouseUp={onSelection} ref={rootRef}>
+    <div className={className} onMouseUp={onSelection}>
       {rendered}
     </div>
   )
@@ -311,14 +302,12 @@ export function PassageBody({
 export const PassageText = memo(function PassageText({
   paragraphs,
   showTranslation,
-  activeWord,
   onWordClick,
   onSelection,
   onSentenceClick,
 }: {
   paragraphs: ParagraphPair[]
   showTranslation: boolean
-  activeWord: string
   onWordClick: (word: string, sentence: string, paragraph: string) => void
   onSelection?: () => void
   onSentenceClick?: (sentence: { en: string; zh: string }) => void
@@ -327,7 +316,6 @@ export const PassageText = memo(function PassageText({
     <PassageBody
       paragraphs={paragraphs}
       showTranslation={showTranslation}
-      activeWord={activeWord}
       onWordClick={onWordClick}
       onSelection={onSelection}
       onSentenceClick={onSentenceClick}

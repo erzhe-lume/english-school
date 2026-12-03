@@ -406,7 +406,7 @@ export function PapersPage() {
                   <div className="paper-stamp" aria-hidden="true">
                     <span>{paper.title.slice(0, 4)}</span>
                     <strong>{String(pageOffset + index + 1).padStart(2, '0')}</strong>
-                    <span>{paper.title.slice(5, 7)}月</span>
+                    <span>{paper.title.slice(5, 6)}月</span>
                   </div>
                   <div className="paper-card-body">
                     <CardHead

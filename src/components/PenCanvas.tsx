@@ -160,6 +160,9 @@ export function PenCanvas({
   const [strokes, setStrokes] = useState<Stroke[]>([])
   const strokesRef = useRef<Stroke[]>([])
   const liveRef = useRef<Stroke | null>(null)
+  // 已经画到画布上的活笔画点数：抬手前只补新线段，不再每帧清空整张重画。
+  const liveDrawnRef = useRef(0)
+  const liveRectRef = useRef<DOMRect | null>(null)
   const undoRef = useRef<Stroke[][]>([])
   const redoRef = useRef<Stroke[][]>([])
   const [undoDepth, setUndoDepth] = useState(0)
@@ -225,16 +228,74 @@ export function PenCanvas({
     ctx.clearRect(0, 0, size.w, size.h)
     for (const stroke of strokesRef.current) drawStroke(ctx, stroke, size.w, size.h)
     if (liveRef.current) drawStroke(ctx, liveRef.current, size.w, size.h)
+    liveDrawnRef.current = liveRef.current ? liveRef.current.points.length : 0
   }, [size])
+
+  // 只补画活笔画末尾的新线段。荧光笔是 multiply + 半透明，重复叠同一段会变深，
+  // 所以它仍然走整张重画；钢笔线宽 2–5px，增量画和整张重画肉眼没有差别。
+  const paintLiveTail = useCallback(() => {
+    const canvas = canvasRef.current
+    const stroke = liveRef.current
+    if (!canvas || !stroke || !size.w || !size.h) return
+    const dpr = window.devicePixelRatio || 1
+    const pixelWidth = Math.max(1, Math.round(size.w * dpr))
+    const pixelHeight = Math.max(1, Math.round(size.h * dpr))
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      redraw()
+      return
+    }
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    const points = stroke.points
+    const from = liveDrawnRef.current
+    if (points.length <= from) return
+    ctx.save()
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    ctx.strokeStyle = stroke.color
+    ctx.fillStyle = stroke.color
+    ctx.lineWidth = Math.max(1.2, stroke.width)
+    if (from === 0) {
+      const [x, y] = points[0]
+      ctx.beginPath()
+      ctx.arc(x * size.w, y * size.h, ctx.lineWidth / 2, 0, Math.PI * 2)
+      ctx.fill()
+      if (points.length === 1) {
+        liveDrawnRef.current = 1
+        ctx.restore()
+        return
+      }
+    }
+    const start = Math.max(1, from)
+    const [sx, sy] = points[start - 1]
+    ctx.beginPath()
+    ctx.moveTo(sx * size.w, sy * size.h)
+    // 和整张重画用同一套二次曲线：以相邻两点的中点为拐点、原顶点为控制点，
+    // 抬手时不会出现「直线忽然变圆」的跳变。
+    for (let index = start; index < points.length; index += 1) {
+      const [cx, cy] = points[index - 1]
+      const [px, py] = points[index]
+      ctx.quadraticCurveTo(cx * size.w, cy * size.h, ((cx + px) / 2) * size.w, ((cy + py) / 2) * size.h)
+    }
+    ctx.stroke()
+    ctx.restore()
+    liveDrawnRef.current = points.length
+  }, [redraw, size])
 
   const scheduleRedraw = useCallback(() => {
     if (rafRef.current) return
     rafRef.current = true
     requestAnimationFrame(() => {
       rafRef.current = false
+      const live = liveRef.current
+      if (live && live.tool === 'pen' && live.points.length > liveDrawnRef.current) {
+        paintLiveTail()
+        return
+      }
       redraw()
     })
-  }, [redraw])
+  }, [paintLiveTail, redraw])
 
   const applyStrokes = useCallback(
     (next: Stroke[]) => {
@@ -396,7 +457,9 @@ export function PenCanvas({
   const pointFromClient = (clientX: number, clientY: number) => {
     const element = wrapRef.current
     if (!element) return null
-    return clampPoint(clientX, clientY, element.getBoundingClientRect())
+    // 一次落笔一帧里会有 5–10 个合并事件，缓存矩形省掉反复读布局。
+    const rect = liveRectRef.current ?? element.getBoundingClientRect()
+    return clampPoint(clientX, clientY, rect)
   }
 
   const eraseAt = (x: number, y: number) => {
@@ -416,6 +479,7 @@ export function PenCanvas({
     if (target.closest('[data-no-annotate]')) return
     if (!active && (requireActivation || event.pointerType !== 'pen')) return
     if (event.pointerType === 'mouse' && event.button !== 0) return
+    liveRectRef.current = wrapRef.current?.getBoundingClientRect() ?? null
     const point = pointFromClient(event.clientX, event.clientY)
     if (!point) return
 
@@ -447,6 +511,7 @@ export function PenCanvas({
       points: [[point.x, point.y]],
     }
     liveRef.current = stroke
+    liveDrawnRef.current = 0
     drawingRef.current = {
       pointerId: event.pointerId,
       eraser: false,
@@ -482,12 +547,14 @@ export function PenCanvas({
     if (!drawing.eraser && liveRef.current) {
       const stroke = liveRef.current
       liveRef.current = null
+      liveDrawnRef.current = 0
       commit([...strokesRef.current, stroke])
     }
     drawingRef.current = null
     if (wrapRef.current?.hasPointerCapture(event.pointerId)) {
       wrapRef.current.releasePointerCapture(event.pointerId)
     }
+    liveRectRef.current = null
     scheduleRedraw()
     window.setTimeout(() => {
       suppressClickRef.current = false

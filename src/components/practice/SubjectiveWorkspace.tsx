@@ -16,7 +16,6 @@ export function SubjectiveWorkspace({
   status,
   wordCount,
   assessment,
-  activeWord,
   onWordClick,
   onSaveAssessment,
   onSubmit,
@@ -28,7 +27,6 @@ export function SubjectiveWorkspace({
   status: 'idle' | 'saving' | 'saved' | 'error'
   wordCount: number
   assessment: SelfAssessment | null
-  activeWord: string
   onWordClick: (word: string, sentence: string, paragraph: string) => void
   onSaveAssessment: (input: { scores: Record<string, number>; note: string }) => Promise<void>
   onSubmit: () => void
@@ -141,7 +139,6 @@ export function SubjectiveWorkspace({
                 “<WordTokens
                   text={section.meta.opening}
                   context={section.meta.opening}
-                  activeWord={activeWord}
                   onWordClick={onWordClick}
                   keyPrefix="opening"
                 />”
@@ -151,7 +148,6 @@ export function SubjectiveWorkspace({
               <WordTokens
                 text={section.passage}
                 context={section.passage}
-                activeWord={activeWord}
                 onWordClick={onWordClick}
                 keyPrefix="prompt"
               />
@@ -163,7 +159,6 @@ export function SubjectiveWorkspace({
                     <WordTokens
                       text={item}
                       context={item}
-                      activeWord={activeWord}
                       onWordClick={onWordClick}
                       keyPrefix={`material-${index}`}
                     />
@@ -431,7 +426,6 @@ export function SubjectiveWorkspace({
             <WordTokens
               text={section.meta.model}
               context={section.meta.model}
-              activeWord={activeWord}
               onWordClick={onWordClick}
               keyPrefix="model"
             />
@@ -451,7 +445,6 @@ export function SubjectiveWorkspace({
                     <WordTokens
                       text={pair.en}
                       context={pair.en}
-                      activeWord={activeWord}
                       onWordClick={onWordClick}
                       keyPrefix={`ref-${index}`}
                     />
@@ -498,7 +491,6 @@ export function SubjectiveWorkspace({
               <WordTokens
                 text={section.meta.reference}
                 context={section.meta.reference}
-                activeWord={activeWord}
                 onWordClick={onWordClick}
                 keyPrefix="reference"
               />

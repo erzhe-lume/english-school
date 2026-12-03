@@ -550,6 +550,13 @@
     font-size: var(--sz-12);
   }
 
+  /* 选项里的「词义」胶囊：桌面 23px 高是给鼠标的，平板上要能一指点中 */
+  .app-shell .option-gloss-toggle {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: var(--sz-12);
+  }
+
   .app-shell .blank-uncertain {
     min-width: 32px;
     min-height: 32px;
@@ -832,5 +839,140 @@
 
   .app-shell .paper-stamp strong {
     font-size: var(--sz-30);
+  }
+}
+
+/* ——— 平板两列卡片（760–1179px）———
+   820/1024 竖屏原来是一列 760px 宽的卡，一屏只看到两张半；两列之后一屏四张，
+   纵向滚动少一半。印章列从 80px 收到 62px，四格读数用 auto-fit 自己变 2×2，
+   标题降一档，避免「2026年6月 六级真题·第1套」在 290px 里折成三行。 */
+@media (min-width: 760px) and (max-width: 1179px) {
+  .app-shell .paper-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  .app-shell .paper-card {
+    grid-template-columns: 62px minmax(0, 1fr);
+  }
+
+  .app-shell .paper-stamp {
+    font-size: var(--sz-95);
+  }
+
+  .app-shell .paper-stamp strong {
+    font-size: var(--sz-26);
+  }
+
+  .app-shell .paper-card-body {
+    padding: 15px 16px 16px;
+  }
+
+  .app-shell .paper-card-body h2 {
+    font-size: var(--sz-17);
+    line-height: 1.4;
+  }
+
+  .app-shell .paper-card-body .muted {
+    font-size: var(--sz-12);
+  }
+
+  .app-shell .paper-actions {
+    gap: 6px;
+  }
+
+  /* 两个操作按钮在 370px 的卡里并排会折行，收一档字号，高度仍按 40px */
+  .app-shell .paper-actions .btn {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: var(--sz-12);
+  }
+}
+
+/* ——— 平板的筛选条：一组一排横滑，不再折成两行 ———
+   12 个年份原来折两行，连同级别与视图开关一共吃掉 250px，第一张卡片被推到 665px。
+   每组独占一行横滑（右缘渐隐），组名 sticky 钉在左侧，滑到 2016 也知道在筛年份。 */
+@media (min-width: 641px) and (max-width: 1179px) {
+  .app-shell .papers-filter {
+    gap: 6px 18px;
+  }
+
+  .app-shell .papers-filter .filter-group {
+    flex: 1 1 100%;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 2px 0 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+  }
+
+  .app-shell .papers-filter .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-shell .papers-filter .filter-group .filter-chip {
+    flex: 0 0 auto;
+  }
+
+  .app-shell .papers-filter .filter-group .filter-label {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    flex: 0 0 auto;
+    padding-right: 10px;
+    background: var(--paper);
+  }
+}
+
+/* ——— 作答页工具栏：900–1200px 回到一行 ———
+   平板层原本把标签钉成 width:100% + order:5，1024 上「已答 1/5 · 批注 · 提交本节」
+   就抢在小节标签上面一排，读起来像先操作再选文章。宽度够时回到「标签 | 进度 | 操作」，
+   标签自己横滑，不再把工具栏撑成两行。 */
+@media (min-width: 900px) and (max-width: 1200px) {
+  .app-shell .practice-toolbar {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .app-shell .section-tabs {
+    order: 0;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent);
+  }
+}
+
+/* ——— 作答页工具栏：641–899px 竖屏 ———
+   820 竖屏放不下 7 个小节标签，原来标签占一行、批注又占一行。
+   改成一行：标签横滑（右缘渐隐），批注缩成右侧一个 44px 的按钮，省下 54px 纵向。 */
+@media (min-width: 641px) and (max-width: 899px) {
+  .app-shell .practice-toolbar {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .app-shell .section-tabs {
+    order: 0;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent);
+  }
+
+  .app-shell .practice-toolbar-actions {
+    flex: 0 0 auto;
+    margin-left: 8px;
+  }
+
+  .app-shell .annotation-entry {
+    min-height: 44px;
+    padding: 0 12px;
   }
 }

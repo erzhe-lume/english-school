@@ -292,6 +292,20 @@ export function PracticePage() {
     [showSentence],
   )
 
+  // 词高亮不进 React：正文里每个词都带 data-word，点词只改一遍 class。
+  // 以前把 activeWord 当 props 传进 PassageText，点一次词就要把整棵正文（1257 个节点）
+  // 重渲一遍 —— iPad 上看到的就是「点了这个单词，整个句子跟着跳一下」。
+  useEffect(() => {
+    const key = (lookup?.raw || '').trim().toLowerCase()
+    for (const root of document.querySelectorAll('.passage-text, .cloze-passage, .matching-passage')) {
+      for (const node of root.querySelectorAll('.word-token.active')) node.classList.remove('active')
+      if (!key) continue
+      for (const node of root.querySelectorAll<HTMLElement>('.word-token')) {
+        if (node.dataset.word === key) node.classList.add('active')
+      }
+    }
+  }, [lookup?.raw, showTranslation])
+
   const handlePassageSelection = useCallback(() => {
     window.setTimeout(() => {
       const selection = window.getSelection()
@@ -637,7 +651,6 @@ export function PracticePage() {
               <PassageText
                 paragraphs={paragraphs}
                 showTranslation={section.submitted && showTranslation}
-                activeWord={lookup?.raw || ''}
                 onWordClick={openLookup}
                 onSelection={handlePassageSelection}
                 onSentenceClick={handleSentenceClick}
@@ -853,7 +866,6 @@ export function PracticePage() {
         >
           <ClozeWorkspace
             section={section}
-            activeWord={lookup?.raw || ''}
             onWordClick={openLookup}
             onSelect={selectAnswer}
             onUncertain={toggleUncertain}
@@ -875,7 +887,6 @@ export function PracticePage() {
         >
           <MatchingWorkspace
             section={section}
-            activeWord={lookup?.raw || ''}
             onWordClick={openLookup}
             onSelect={selectAnswer}
             onUncertain={toggleUncertain}
@@ -901,7 +912,6 @@ export function PracticePage() {
             status={responseStatus}
             wordCount={responseWordCount}
             assessment={section.selfAssessment ?? null}
-            activeWord={lookup?.raw || ''}
             onWordClick={openLookup}
             onSaveAssessment={(input) => saveSelfAssessment(section, input)}
             onSubmit={openSubmit}

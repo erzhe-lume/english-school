@@ -14,7 +14,6 @@ function explainLine(explanation: QuestionPractice['explanation']): string[] {
 
 export function ClozeWorkspace({
   section,
-  activeWord,
   onWordClick,
   onSelect,
   onUncertain,
@@ -24,7 +23,6 @@ export function ClozeWorkspace({
   onSentenceClick,
 }: {
   section: SectionPractice
-  activeWord: string
   onWordClick: (word: string, sentence: string, paragraph: string) => void
   onSelect: (question: QuestionPractice, option: string) => void
   onUncertain: (question: QuestionPractice, option: string) => void
@@ -69,7 +67,6 @@ export function ClozeWorkspace({
             key={`${keyPrefix}-${index}`}
             text={part}
             context={text}
-            activeWord={activeWord}
             onWordClick={onWordClick}
                         keyPrefix={`${keyPrefix}-${index}`}
           />
@@ -181,7 +178,6 @@ export function ClozeWorkspace({
           paragraphs={paragraphs}
           showTranslation={section.submitted && showTranslation && coverage.hasAny}
           onSentenceClick={onSentenceClick}
-          activeWord={activeWord}
           onWordClick={onWordClick}
           className="cloze-passage"
           paragraphClassName="cloze-paragraph-pair"
@@ -205,7 +201,6 @@ export function ClozeWorkspace({
               <WordTokens
                 text={option.text}
                 context={option.text}
-                activeWord={activeWord}
                 onWordClick={onWordClick}
                 keyPrefix={`bank-${option.id}`}
               />
