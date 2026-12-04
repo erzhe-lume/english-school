@@ -66,6 +66,8 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - 阅读字号三档（`.reading-scale`）在平板层与手机层都要 `min-height: 40px`：手机层早就补了，平板层漏过一轮，1024 上只有 23px 高，手指按不准。
 - 手机端的小节标签（`.section-tabs`）是横滑的：右缘靠 `mask-image` 渐隐，`PracticePage` 里有个**早返回之前**的 effect 在切节时把当前项 `scrollIntoView`。加新标签时别把这两个配套删了。
 - **触摸设备上，选项里的单词不接管点击**：`@media (hover: none) and (pointer: coarse)` 里给 `.option-text .word-token` 加 `pointer-events: none`。手指落点几乎必然在某个词上，而这些词带 `stopPropagation` —— 不拦掉就会出现「点选项弹出词典、答案没记上」，用户会报「反应慢」。要查词用行尾「词义」胶囊；桌面端保留「点单词就查」的手感，别一起删掉。
+- **触摸设备上选项里不建词按钮**：`OptionRow` 的 `isCoarsePointer()` 为真时直接渲染纯文本（`@media (hover: none) and (pointer: coarse)`，判据与上面那条 `pointer-events: none` 一致）。一套听力 100 个选项 ≈ 294 个 `<button>`，点不到就不该建 —— 建了只是把开销压到「切小节」那一帧上。桌面必须保留（`optionTokens` 由探针盯着：桌面 669、平板 0）。
+- 听力原文栏是 `TranscriptPanel`（`memo`）+ **按段延迟挂载**（`readyUnits`，每段 60ms 递进）：已提交的听力节三段原文全展开是 2,700 多个词按钮，一次性渲染要 240ms 才出第一帧。改原文结构别在父组件里直接 `unit.transcripts.map(...)`，塞进那个组件；`playSentence` 依赖 `loopA/loopB`，身份每次都变，父组件用 `playSentenceRef` 转一道交给 `onPlayLine`，否则 memo 立刻失效。
 - 手机上「批注」是右下角 46px 浮动按钮（`bottom: calc(76px + env(safe-area-inset-bottom))`），别改回独占一行；练习页头部的 `FULL PAPER` 小标在手机上收掉。
 - 真题页说明分 `.paper-note-lead`（始终可见）/ `.paper-note-more`（手机折叠，靠「怎么用」展开），桌面不显示开关。
 - 我的页是「一行一件事」：标签与当前值同一行（.me-row-head 是 flex，.me-row-hint 用 flex-basis:100% 落到第二行），右边就是它的控件。**切换类设置不要加「保存」按钮**（chip 点选即存；数字框 blur / 回车才存；日期选完即存），用户已经点过一次的东西不该再确认一次。手机用 .me-row-head{display:contents} + order 重排成「标签+值 → 控件 → 解释」。e2e 锁着 .me-link=4 与 .me-row≥5，改版式别改这两个类名。
@@ -96,7 +98,11 @@ npm run fix:passage-sentences   # 重切精读句子（默认预演，--write �
 - 词卡拖动挂在整张面板上（不是只挂 `.lookup-head`）：触摸设备要 `touch-action: none`，否则浏览器把拖动判成滚动并发 `pointercancel`；守卫只排除 `a, input, textarea, .icon-button`，内容区能滚时优先滚。
 - 词卡的正文区要按「能不能滚」回填内联 `touch-action`（能滚 `pan-y` / 不能滚 `none`）：浏览器**按手势起点元素**定性，`.lookup-body` 一律 `pan-y` 的话，从正文按下拖动会被判成滚动，位移只落一小截。
 - 批注工具条是右对齐的，**平板档要把状态文字宽度钉死**（`html[data-device='tablet'] .toolbar-status { width: 2.6rem }`；别用 em —— 字号 8px 时 `3.4em` 装不下「保存中…」）。宽度一变，右侧按钮整体左移，用户按记忆里的位置点空，点空那一下落在画布上就出墨 —— 这就是「切到滚动后第一下还出墨」的真因。桌面不用占位。
-- 「滚动 / 手写」开关用 `onPointerDown`，不要用 `onClick`：写完一笔后浏览器偶发吞掉 click。
+- 「滚动 / 手写」是**两枚并排**的选项（`.pen-mode-switch`，当前项实心），不是一枚会翻转的按钮：按钮上写着「滚动」而当前已在滚动模式时，用户点它是想「切到滚动」，实际切成了手写 —— 这就是「切了滚动第一下还出墨」。两枚都用 `onPointerDown`（写完一笔后浏览器偶发吞掉 click），并且 `switchFingerDraw(false)` 要作废 `pendingRef` / `liveRef`，否则手指还按着时切模式，松手前还会补一道。
+- 批注工具条左边有 `.pen-toolbar-grip`（桌面 14×34、平板 20×42、**手机隐藏** —— 那行 8 个 40px 按钮 + 完成已经塞满，加 16px 就溢出），按住可拖、双击复位，位置存 `es:penToolbar`。拖动只写 `transform`、抬手才 setState —— 每个 move setState 会把整棵练习页重渲，拖起来一跳一跳。按钮上的按下要排除（`closest('button, input, select, a')`），不然工具条会抢掉点击。
+- 词卡拖动同理：`useLookupPanel` 里 rAF 合并 + `translate3d`，抬手才 `setLookupPos`，并在下一帧 rAF 清 transform。别改回每个 pointermove 一次 setState。
+- **进场动画别用 `fill-mode: both`**：动画终帧的 `transform` 优先级高于内联样式，元素之后再要命令式 `transform`（拖动 / 跟随 / 视差）就会「过程位移恒为 0、抬手跳到终点」。`.lookup-panel` 就是这么被 `toast-in ... both` 压住的（§117）。要保留起始态用 `backwards`，或者干脆去掉 fill-mode 并在开始拖时 `el.style.animation = 'none'`。
+- 量拖动/跟手类交互，必须量**过程中**的帧（逐次 `getBoundingClientRect()`）；只看「按下前 / 抬手后」两点，这种压制型 bug 会一路绿灯通过。
 - 手指「点一下不落墨」靠的是 pending 挂起：**起笔阈值必须按 `event.clientX/clientY` 的像素差比**（`pointFromClient` 返回的是归一化坐标，拿它比 4 等于 4 个页面宽，手指怎么划都不会起笔，且毫无报错）。
 - 批注提示（`.pen-mode-hint`）挂在 `.pen-toolbar-wrap` 里，不要在纸面左上角 absolute 定位（压 PASSAGE 小标、滚走就看不见）。浮动工具条遮挡正文靠 `.pen-area.is-annotating` 的 **margin-bottom**（平板 104 / 手机 150）让位 —— 不能改 padding，画布按区域高度归一化，padding 会让笔迹整体漂移。
 - 手机工具条是单行 40px（`.tool-button` 40×40、`.tool-done` 40 高），重做/撤销/清空都在，只隐藏状态文字；不要为了塞进一行去砍按钮。
