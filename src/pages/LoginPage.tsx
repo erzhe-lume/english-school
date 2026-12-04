@@ -10,8 +10,11 @@ export function LoginPage() {
   const { show } = useToast()
   const navigate = useNavigate()
   // ?next=... 是「被拦下来之前想去的地方」，登录完直接送回去，不用再自己找一遍。
+  // 但只接受站内路径：?next=//evil.com 这种协议相对地址交给 history.pushState
+  // 会抛 SecurityError（浏览器把它当成跨域跳转），也等于给了一个开放重定向。
   const [params] = useSearchParams()
-  const next = params.get('next') || '/'
+  const requestedNext = params.get('next') || ''
+  const next = /^\/(?!\/)/.test(requestedNext) ? requestedNext : '/today'
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

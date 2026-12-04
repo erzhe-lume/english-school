@@ -527,11 +527,12 @@
     font-size: var(--sz-115);
   }
 
-  /* 正文里的词是行内点击目标（和行内链接同理），不给 44px 方框，
-     但保证足够的高度容错与字号，别让人点空 */
+  /* 正文里的词是行内点击目标：不给方框，但把可点区撑到 40px 高，
+     再用负 margin 收回行距 —— 28px 时手指点空率很高。 */
   .app-shell .word-token {
-    min-height: 28px;
-    padding: 2px 1px;
+    min-height: 40px;
+    padding: 8px 2px;
+    margin: -8px 0;
     font-size: var(--sz-17);
   }
 }
@@ -689,8 +690,8 @@
   }
 
   .app-shell .dict-letter {
-    min-width: 34px;
-    min-height: 34px;
+    min-width: 40px;
+    min-height: 40px;
     font-size: var(--sz-13);
   }
 
@@ -739,8 +740,8 @@
   }
 
   .app-shell .dict-add {
-    min-height: 36px;
-    padding: 0 8px;
+    min-height: 40px;
+    padding: 0 10px;
     font-size: var(--sz-13);
     display: inline-flex;
     align-items: center;

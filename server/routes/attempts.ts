@@ -28,9 +28,11 @@ import {
 } from '../attempt-data'
 import { submitSectionData } from '../attempt-submit'
 
+// 选项标识 A–R：单选是 A–D，matching（信息匹配）小节最多有 17–18 个段落，
+// 答案会一直用到 Q/R。早先只放行到 P，选 Q/R 的题 PUT 直接 400、交卷按未答判错。
 const answerSchema = z.object({
-  selected: z.string().regex(/^[A-P]$/).nullable().default(null),
-  uncertain: z.string().regex(/^[A-P]$/).nullable().default(null),
+  selected: z.string().regex(/^[A-R]$/).nullable().default(null),
+  uncertain: z.string().regex(/^[A-R]$/).nullable().default(null),
   timeMs: z.number().int().min(0).max(30 * 60 * 1000).default(0),
 })
 

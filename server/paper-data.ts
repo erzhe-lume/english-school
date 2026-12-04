@@ -294,12 +294,13 @@ export function sumQuadrants(sections: SectionPractice[]): QuadrantTally {
   return tallyQuadrants(items)
 }
 
-/** 把若干小节按题型合成一个「正确数 / 总数」，供估分使用。 */
+/** 把若干小节按题型合成一个「正确数 / 总数」，供估分使用。未提交的小节不算分母：
+ *  做到一半刷新成绩页时，如果把「打算做的 3 节」全按 0 分算进分母，分数会莫名其妙低一截。 */
 function partOf(sections: SectionPractice[], match: (type: SectionType) => boolean) {
   let correct = 0
   let total = 0
   for (const section of sections) {
-    if (!match(section.type)) continue
+    if (!section.submitted || !match(section.type)) continue
     correct += section.correctCount
     total += section.totalCount
   }

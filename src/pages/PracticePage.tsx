@@ -144,12 +144,13 @@ export function PracticePage() {
   const allSubmitted = Boolean(attempt?.sections.every((item) => item.submitted))
 
   // 主观题草稿的自动保存单独收成一个 hook（防抖、409 竞态、离开页面补存都在里面）。
-  const { responseDraft, responseStatus, changeResponse, flushResponse } = useResponseAutosave({
-    attempt,
-    section,
-    setAttempt,
-    show,
-  })
+  const { responseDraft, responseStatus, changeResponse, flushResponse, flushOnLeave } =
+    useResponseAutosave({
+      attempt,
+      section,
+      setAttempt,
+      show,
+    })
   useEffect(() => {
     questionStart.current = Date.now()
   }, [activeSectionIndex, questionIndex, attemptId])
@@ -160,6 +161,15 @@ export function PracticePage() {
     questionStart,
     show,
   })
+
+  // 会话过期时 AuthProvider 不会在这条路径上自动补游客（那会让这次作答变成别人的记录），
+  // 只广播事件；这里用现有的 toast 告诉用户「写的还在页面上，但要重新登录才存得住」。
+  useEffect(() => {
+    const onExpired = () =>
+      show('会话已过期，这次作答已无法保存，请重新登录后继续', 'error')
+    window.addEventListener('es:session-expired', onExpired)
+    return () => window.removeEventListener('es:session-expired', onExpired)
+  }, [show])
 
   const applyAnswer = (target: QuestionPractice, selected: string | null, uncertain: string | null) => {
     if (!attempt || !section || section.submitted || target.checked) return
@@ -200,7 +210,8 @@ export function PracticePage() {
   useEffect(() => {
     sectionChangeRef.current = () => {
       if (section && (section.type === 'writing' || section.type === 'translation') && responseDraft) {
-        void flushResponse()
+        // 失败已经在 hook 里收敛成 error 状态，这里只挡住未处理的 rejection。
+        void flushResponse().catch(() => undefined)
       }
       setShowTranslation(false)
       resetLookup()
@@ -496,7 +507,13 @@ export function PracticePage() {
               查看总结果 <IconArrowRight />
             </Link>
           ) : (
-            <Link className="btn btn-ghost small leave-link" to={`/papers?scope=${attempt.scope}`}>
+            <Link
+              className="btn btn-ghost small leave-link"
+              to={`/papers?scope=${attempt.scope}`}
+              // 「先离开」是路由跳转，不触发 pagehide；不在这里补一次写入，
+              // 刚敲进去的草稿就只留在本地兜底里（下次进来会被当成没保存）。
+              onClick={() => flushOnLeave()}
+            >
               先离开
             </Link>
           )}

@@ -8,7 +8,9 @@ export function readDeviceMode(
   coarse = window.matchMedia('(pointer: coarse)').matches,
 ): DeviceMode {
   if (width <= 640) return 'phone'
-  if (width <= 1200 && coarse) return 'tablet'
+  // 1280/1366 的横屏平板（iPad Pro 12.9 横放 1366、Surface 1280）也是平板：
+  // 它们用笔、用手指滚，只是比竖屏宽。判「平板」看的是指针粗细，不是宽度上限。
+  if (width <= 1366 && coarse) return 'tablet'
   return 'desktop'
 }
 

@@ -2,13 +2,17 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { isSelectionCorrect, normalizeOption, tallyQuadrants } from '../server/scoring'
 
-test('normalizeOption：去空格、转大写、只认 A–P', () => {
+test('normalizeOption：去空格、转大写、只认 A–R', () => {
   assert.equal(normalizeOption('a'), 'A')
   assert.equal(normalizeOption('  c '), 'C')
   assert.equal(normalizeOption('P'), 'P')
+  // 长篇阅读（matching）有 17–18 个段落，答案会到 Q / R；原先只认到 P，
+  // 选 Q/R 直接 400、交卷按未答判错。
+  assert.equal(normalizeOption('Q'), 'Q')
+  assert.equal(normalizeOption(' r '), 'R')
   assert.equal(normalizeOption(''), null)
   assert.equal(normalizeOption('AB'), null)
-  assert.equal(normalizeOption('Q'), null)
+  assert.equal(normalizeOption('S'), null)
   assert.equal(normalizeOption('1'), null)
   assert.equal(normalizeOption(null), null)
   assert.equal(normalizeOption(undefined), null)

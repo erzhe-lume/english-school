@@ -61,12 +61,14 @@
   --fs-zh: 14px;
   --fs-def: 14px;
   /* 字号刻度 —— 全站唯一来源。值按 px 记录（16px 根字号下 = 原 px），要整体放大就改这里。 */
-  --sz-8: 0.5rem;
-  --sz-85: 0.53125rem;
-  --sz-9: 0.5625rem;
-  --sz-95: 0.59375rem;
-  --sz-10: 0.625rem;
-  --sz-105: 0.65625rem;
+  /* 9–10.5px 这几档在真机上读不出来（audit 的字号阈值就是 11px）。
+     档名保留是为了不动调用方，值统一抬到 11px —— 新代码直接用 --sz-11。 */
+  --sz-8: 0.6875rem;
+  --sz-85: 0.6875rem;
+  --sz-9: 0.6875rem;
+  --sz-95: 0.6875rem;
+  --sz-10: 0.6875rem;
+  --sz-105: 0.6875rem;
   --sz-11: 0.6875rem;
   --sz-115: 0.71875rem;
   --sz-12: 0.75rem;
@@ -4040,7 +4042,10 @@ code {
   border-radius: 4px;
   background: var(--paper-raised);
   box-shadow: 0 14px 36px rgba(30, 27, 23, 0.15);
-  animation: toast-in 180ms ease both;
+  /* 进场动画不能用 fill-mode: both —— 它会把 to 帧的 transform 一直压在最前面，
+     优先级高于内联样式，卡片就再也拖不动了（拖动只写 transform）。
+     动画演完就交还控制权，内联 transform 才生效。 */
+  animation: toast-in 180ms ease;
 }
 
 .lookup-panel.dragging {
@@ -4169,6 +4174,12 @@ code {
   }
 
   html[data-device='phone'] .pen-toolbar .toolbar-status {
+    display: none;
+  }
+
+  /* 手机上这一行正好塞满（8 个 40px + 完成），再放把手就横向溢出。
+     手机本来也是一只手把着底部工具条，拖来拖去没有收益 —— 只在平板/桌面上给。 */
+  html[data-device='phone'] .pen-toolbar-grip {
     display: none;
   }
 
@@ -4967,14 +4978,63 @@ html[data-device='phone'] .pen-area.is-annotating {
 
 /* 平板专属：工具条上的「滚动 / 手写」开关，以及更适合触控的按钮尺寸。
    桌面端不触发（`html[data-device]` 由 src/lib/device.ts 在运行时挂上）。 */
-.pen-draw-toggle {
+/* 平板专属：工具条左侧的拖动手柄，以及「滚动 / 手写」两枚并排的开关。 */
+.pen-toolbar-grip {
+  position: relative;
+  width: 14px;
+  height: 34px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pen-toolbar-grip::before {
+  content: '';
+  position: absolute;
+  inset: 30% 4px;
+  border-radius: 2px;
+  background-image: radial-gradient(circle, var(--ink-faint) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+  opacity: 0.6;
+}
+
+.pen-toolbar-grip:active {
+  cursor: grabbing;
+}
+
+.pen-toolbar-wrap.is-dragging .pen-toolbar {
+  box-shadow: 0 12px 28px rgba(30, 27, 23, 0.18);
+}
+
+.pen-mode-switch {
   display: inline-flex;
-  width: auto;
-  align-items: center;
-  padding: 0 8px;
+  flex: 0 0 auto;
+  padding: 2px;
+  border: 1px solid var(--line);
   border-radius: 999px;
+  background: var(--paper-deep);
+}
+
+.pen-mode-option {
+  min-width: 44px;
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
   font-size: var(--sz-11);
   letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.pen-mode-option.active {
+  background: var(--ink);
+  color: var(--paper-raised);
 }
 
 /* 42px 是平板上一根手指能按准的下限；批注态 audit:tap 走不到，只能在这里保证。 */
@@ -5003,9 +5063,14 @@ html[data-device='tablet'] .toolbar-status {
   text-overflow: ellipsis;
 }
 
-html[data-device='tablet'] .pen-toolbar .pen-draw-toggle {
-  width: auto;
-  padding: 0 12px;
+html[data-device='tablet'] .pen-toolbar-grip {
+  width: 20px;
+  height: 42px;
+}
+
+html[data-device='tablet'] .pen-mode-option {
+  min-width: 52px;
+  height: 38px;
 }
 
 .tool-button:disabled {
@@ -5128,7 +5193,10 @@ html[data-device='tablet'] .pen-toolbar .pen-draw-toggle {
 
 .tool-done {
   height: 27px;
+  flex: 0 0 auto;
   padding: 0 8px;
+  /* 工具条上加了把手之后，手机那一行更挤：「完成」被压成两行。两个字不许折。 */
+  white-space: nowrap;
   border: 0;
   border-radius: 999px;
   background: var(--ink);
@@ -8974,4 +9042,90 @@ html[data-device='tablet'] .pen-toolbar .pen-draw-toggle {
 
 .unit-note-add {
   min-width: 40px;
+}
+
+/* ---------- 触摸设备的目标尺寸层 ----------
+   宽度断点管版式，指针粗细管「手指能不能点准」。
+   1280/1366 的横屏平板、带触摸的笔记本都落在 1201px 以上，宽度断点管不到它们，
+   所以这一层用 (pointer: coarse) 兜底：导航、词典字母索引、数字输入、原文里的词。
+   放文件末尾 + 统一 .app-shell 前缀，才能压过上面各层的同名前缀规则。 */
+@media (pointer: coarse) {
+  .app-shell .brand,
+  .app-shell .account-chip,
+  .app-shell .desktop-nav .nav-link {
+    min-height: 44px;
+    padding-block: 0;
+  }
+
+  .app-shell .theme-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .app-shell .dict-letter {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 8px;
+  }
+
+  .app-shell .me-number input {
+    min-height: 40px;
+  }
+
+  .app-shell .filter-chip {
+    min-height: 40px;
+  }
+
+  /* 原文里每个词都是查词入口，行内要留够 40px，又不能让行距炸开 */
+  .app-shell .transcript-lines .word-token {
+    padding: 8px 2px;
+    margin: -8px 0;
+  }
+
+  /* 按钮类：手指落点给到 40px。.small 的花色按钮（34px）在触摸屏上同样要点准 */
+  .app-shell .btn,
+  .app-shell .btn.small,
+  .app-shell .tool-button,
+  .app-shell .icon-button,
+  .app-shell .section-tab,
+  .app-shell .accent-switch button,
+  .app-shell .reading-scale-btn,
+  .app-shell input[type='search'],
+  .app-shell .me-row select {
+    min-height: 40px;
+  }
+
+  .app-shell .icon-button,
+  .app-shell .reading-scale-btn,
+  .app-shell .accent-switch button {
+    min-width: 40px;
+  }
+
+  /* 朗读按钮有两档（normal 34 / small 26），手指都要按得准 */
+  .app-shell .speaker-button,
+  .app-shell .speaker-button.small {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  /* 纯文字链接在桌面是 20–22px 高的一行字，触摸设备上给到 40px 的可点区 */
+  .app-shell .text-link,
+  .app-shell .back-link {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* 我的页的每日新词 / 复习上限 chips 宽 39px，差一点就是点不准 */
+  .app-shell .choice-chip {
+    min-width: 44px;
+    min-height: 40px;
+  }
+
+  /* 原文里的词是查词入口：行内把可点区撑到 40px，用负 margin 收回行距 */
+  .app-shell .word-token {
+    min-height: 40px;
+    padding: 8px 2px;
+    margin: -8px 0;
+  }
 }

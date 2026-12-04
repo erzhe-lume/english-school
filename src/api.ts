@@ -97,7 +97,6 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   } finally {
     if (timer !== null) window.clearTimeout(timer)
   }
-  if (res.status === 204 || options.expect === 'empty') return undefined as T
   const text = await res.text()
   let data: unknown = null
   try {
@@ -114,6 +113,9 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     }
     throw new ApiError(res.status, error?.code || 'REQUEST_FAILED', error?.message || '请求失败')
   }
+  // 只有确认 res.ok 之后才允许「按空响应收下」：放在 !res.ok 之前的话，
+  // 任何带 expect:'empty' 的写接口拿到 4xx/5xx 都会被当成成功，调用方连错误都看不见。
+  if (res.status === 204 || options.expect === 'empty') return undefined as T
   // 接口声称是 JSON 却给了空响应：明确报错，别把 null 当成对象扔给调用方解构。
   if (data === null) {
     throw new ApiError(res.status, 'EMPTY_RESPONSE', '服务端返回了空响应')

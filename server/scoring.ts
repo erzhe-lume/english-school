@@ -5,11 +5,11 @@
  */
 import type { Quadrants } from '../shared/types'
 
-/** 选项标识：A–P，够覆盖单选与「多选合并成单值」的 A–H 组合。 */
+/** 选项标识：A–R。单选只用到 A–D，matching 小节段落多，答案会到 Q/R —— 限到 P 会把这类题判成未答。 */
 export function normalizeOption(value: unknown): string | null {
   if (typeof value !== 'string') return null
   const trimmed = value.trim().toUpperCase()
-  return /^[A-P]$/.test(trimmed) ? trimmed : null
+  return /^[A-R]$/.test(trimmed) ? trimmed : null
 }
 
 /** 答案比对：两边都先归一化，避免 'a'/'A' 与前后空格造成的误判。 */

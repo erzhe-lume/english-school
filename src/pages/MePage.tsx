@@ -4,6 +4,7 @@ import { ApiError, api } from '../api'
 import { newIdempotencyKey } from '../lib/idempotency'
 import { useAuth } from '../auth'
 import { useAsync } from '../lib/useAsync'
+import type { UserSettings } from '../../shared/types'
 import { useRevealGroup } from '../lib/motion'
 import { getAccent, setAccent, speak, speechAvailable, type Accent } from '../lib/speech'
 import { useToast } from '../toast'
@@ -55,13 +56,17 @@ export function MePage() {
   // 一次导入意图一把键：选好文件时生成，重试复用，成功后清空
   const importKeyRef = useRef('')
 
+  // 只在第一次拿到设置时灌入本地 state。之后 settingsState.data 的变化都来自
+  // 我们自己刚保存成功的返回值（见 rememberSettings），再回灌一遍会把另一个
+  // 输入框里还没保存的编辑冲掉。
+  const hydratedRef = useRef(false)
   useEffect(() => {
-    if (settingsState.data) {
-      setGoal(settingsState.data.settings.dailyGoal)
-      setActiveBook(settingsState.data.settings.activeBook)
-      setExamDate(settingsState.data.settings.examDate)
-      setReviewCap(settingsState.data.settings.reviewCap ?? 60)
-    }
+    if (!settingsState.data || hydratedRef.current) return
+    hydratedRef.current = true
+    setGoal(settingsState.data.settings.dailyGoal)
+    setActiveBook(settingsState.data.settings.activeBook)
+    setExamDate(settingsState.data.settings.examDate)
+    setReviewCap(settingsState.data.settings.reviewCap ?? 60)
   }, [settingsState.data])
 
   const chooseBook = async (bookId: string) => {
@@ -84,11 +89,21 @@ export function MePage() {
     return <ErrorState message={settingsState.error} onRetry={settingsState.reload} />
   }
 
+  /**
+   * 保存成功后必须把服务端返回值写回 settingsState。
+   * 只 setGoal 的话缓存里还是旧值，「值不一样才保存」的失焦判断就永远成立 ——
+   * 每失焦一次就再发一条 PUT、再弹一次 toast，看起来像设置从来没存上。
+   */
+  const rememberSettings = (settings: UserSettings) => {
+    settingsState.setData({ settings })
+  }
+
   const saveReviewCap = async (next: number) => {
     setSaving(true)
     try {
       const result = await api.settings.update({ reviewCap: next })
       setReviewCap(result.settings.reviewCap)
+      rememberSettings(result.settings)
       show('复习配额已更新', 'success')
     } catch (error) {
       show(error instanceof Error ? error.message : '保存失败', 'error')
@@ -102,6 +117,7 @@ export function MePage() {
     try {
       const result = await api.settings.update({ examDate: next })
       setExamDate(result.settings.examDate)
+      rememberSettings(result.settings)
       show(next ? '考试日期已记录' : '已清除考试日期', 'success')
     } catch (error) {
       show(error instanceof Error ? error.message : '保存失败', 'error')
@@ -117,6 +133,7 @@ export function MePage() {
     try {
       const result = await api.settings.update({ dailyGoal: safeGoal })
       setGoal(result.settings.dailyGoal)
+      rememberSettings(result.settings)
       show(safeGoal === 0 ? '每日目标已设为不限' : '每日目标已更新', 'success')
     } catch (error) {
       show(error instanceof Error ? error.message : '保存失败', 'error')
@@ -358,6 +375,8 @@ export function MePage() {
                 aria-label="自定义每日新词"
                 onChange={(event) => setGoal(Number(event.target.value) || 0)}
                 onBlur={() => {
+                  // settingsState.data 里是「最近一次成功保存的值」（saveGoal 会写回），
+                  // 只有真的改了才发请求，否则每失焦一次就重复 PUT 一次。
                   if (settingsState.data && goal !== settingsState.data.settings.dailyGoal) void saveGoal()
                 }}
                 onKeyDown={(event) => {
@@ -401,6 +420,7 @@ export function MePage() {
                 aria-label="自定义到期复习上限"
                 onChange={(event) => setReviewCap(Number(event.target.value) || 0)}
                 onBlur={() => {
+                  // 同上：与最近一次保存成功的配额比，别每次失焦都重发一遍。
                   if (settingsState.data && reviewCap !== settingsState.data.settings.reviewCap) void saveReviewCap(reviewCap)
                 }}
                 onKeyDown={(event) => {

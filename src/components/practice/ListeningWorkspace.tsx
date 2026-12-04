@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type {
   QuestionPractice,
   SectionPractice,
+  TranscriptGroup,
   TranscriptSegment,
 } from '../../../shared/types'
 import { OptionRow } from './OptionRow'
@@ -20,6 +21,102 @@ function formatTime(value: number | null): string {
   const seconds = Math.max(0, Math.floor(value))
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
 }
+
+/**
+ * 原文栏单独成组件并 memo：一段听力原文有 900 多个词按钮（三段加起来 2,700+），
+ * 而「点题号跳转」只会让当前题变，原文一个字都没变。
+ * 之前整块跟着父组件重渲，点一次题号要重建 2,700 个按钮（实测 120ms 一帧）。
+ */
+const TranscriptPanel = memo(function TranscriptPanel({
+  groups,
+  loopA,
+  loopB,
+  showZh,
+  onWordClick,
+  onPlayLine,
+}: {
+  groups: TranscriptGroup[]
+  loopA: number | null
+  loopB: number | null
+  showZh: boolean
+  onWordClick?: (word: string, sentence: string, paragraph: string) => void
+  onPlayLine: (line: TranscriptSegment, extend: boolean) => void
+}) {
+  const hasSegments = groups.some((group) => (group.segments?.length ?? 0) > 0)
+  return (
+    <div className="listen-script">
+      {groups.map((group) => (
+        <section key={group.label} className="transcript-group">
+          {groups.length > 1 ? <h4>{cleanLabel(group.label)}</h4> : null}
+          {group.segments?.length ? (
+            <div className="transcript-lines">
+              {group.segments.map((line, index) => {
+                const active = loopA !== null && loopB !== null && Math.abs(loopA - line.t0 / 1000) < 0.01
+                return (
+                  // 这一行里还有逐词的按钮（点词查义），所以外壳不能是 <button>
+                  // —— 按钮不能嵌套按钮，浏览器解析会错位，React 也会报警。
+                  <div
+                    key={`${line.t0}-${index}`}
+                    role="button"
+                    tabIndex={0}
+                    className={`transcript-line${active ? ' active' : ''}`}
+                    title={`${formatTime(line.t0 / 1000)} · 点一下循环这一句`}
+                    onClick={(event) => onPlayLine(line, event.shiftKey)}
+                    onKeyDown={(event) => {
+                      if (event.key !== 'Enter' && event.key !== ' ') return
+                      event.preventDefault()
+                      onPlayLine(line, event.shiftKey)
+                    }}
+                  >
+                    <span className="transcript-time">{formatTime(line.t0 / 1000)}</span>
+                    <span className="transcript-en">
+                      {onWordClick ? (
+                        <WordTokens
+                          text={line.en}
+                          context={line.en}
+                          onWordClick={onWordClick}
+                          keyPrefix={`seg-${line.t0}`}
+                          stopPropagation
+                        />
+                      ) : (
+                        line.en
+                      )}
+                    </span>
+                    {showZh && line.zh ? <span className="transcript-line-zh">{line.zh}</span> : null}
+                  </div>
+                )
+              })}
+            </div>
+          ) : (
+            <div className="transcript-lines flat">
+              {splitTranscriptSentences(group.transcript).map((sentence, index) => (
+                <p key={`flat-${index}`} className="transcript-line static">
+                  <span className="transcript-en">
+                    {onWordClick ? (
+                      <WordTokens
+                        text={sentence}
+                        context={sentence}
+                        onWordClick={onWordClick}
+                        keyPrefix={`flat-${index}`}
+                      />
+                    ) : (
+                      sentence
+                    )}
+                  </span>
+                </p>
+              ))}
+            </div>
+          )}
+        </section>
+      ))}
+      <p className="micro-note transcript-hint">
+        {hasSegments
+          ? '点一句就循环这一句；按住 Shift 再点后一句，两句连起来循环。'
+          : '这套的音频是整段文件，句子按标点切好了：可以逐句读、点词查词，但不能逐句跳转。'}
+      </p>
+    </div>
+  )
+})
 
 export function ListeningWorkspace({
   section,
@@ -64,6 +161,23 @@ export function ListeningWorkspace({
 
   const units = useMemo(() => buildUnits(section, transcripts), [section, transcripts])
   const hasSegments = transcripts.some((group) => (group.segments?.length ?? 0) > 0)
+  // 提交后的听力节默认把三段原文全展开，一进这一节就要一次性建 2,700 多个词按钮，
+  // 切小节因此要 240ms 才出第一帧。改成一段一段挂：题目区先画，原文随后按段补齐。
+  const [readyUnits, setReadyUnits] = useState(0)
+  useEffect(() => {
+    setReadyUnits(0)
+    const timers: number[] = []
+    for (let i = 1; i <= units.length; i += 1) {
+      timers.push(window.setTimeout(() => setReadyUnits(i), 60 * i))
+    }
+    return () => timers.forEach((timer) => window.clearTimeout(timer))
+  }, [section.id, units.length])
+  // playSentence 依赖 loopA/loopB，身份每次都变；memo 的原文栏要一个稳定的入口。
+  // 注意：赋值必须放在 playSentence 定义之后（const 有暂时性死区）。
+  const playSentenceRef = useRef<(line: TranscriptSegment, extend: boolean) => void>(() => undefined)
+  const onPlayLine = useCallback((line: TranscriptSegment, extend: boolean) => {
+    playSentenceRef.current(line, extend)
+  }, [])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -158,6 +272,7 @@ export function ListeningWorkspace({
     audio.currentTime = start
     void audio.play().catch(() => undefined)
   }
+  playSentenceRef.current = playSentence
 
   /** 播这一组：没有逐句时间轴时按组的起止毫秒兜住整段。 */
   const playUnit = (unit: ListeningUnit) => {
@@ -294,10 +409,17 @@ export function ListeningWorkspace({
       ) : null}
 
       <div className="listening-units">
-        {units.map((unit) => {
+        {units.map((unit, unitIndex) => {
           const open = Boolean(openScripts[unit.key])
           const scriptable = unit.transcripts.length > 0
           const answered = unit.questions.filter((item) => item.selected).length
+          // 3,096 道听力题的 explanation.why 就是本段原文的中文译文（why === zh）。
+          // 原文栏已经逐句给过中文了，解析里再重复一遍等于同一段话读两遍 —— 内容一样就省掉。
+          const scriptZh = new Set(
+            unit.transcripts
+              .flatMap((group) => (group.segments ?? []).map((segment) => segment.zh?.trim()))
+              .filter((line): line is string => Boolean(line)),
+          )
           return (
             <article key={unit.key} className="card listening-unit">
               <div className="listen-unit-head">
@@ -364,98 +486,33 @@ export function ListeningWorkspace({
                           正确答案 {item.correctAnswer}
                           {item.selected ? ` · 你选 ${item.selected}` : ' · 未作答'}
                         </p>
-                        {item.explanation?.why || item.explanation?.trap ? (
-                          <details className="listening-explanation">
-                            <summary>解析</summary>
-                            {item.explanation?.why ? <p>{item.explanation.why}</p> : null}
-                            {item.explanation?.trap ? <p>{item.explanation.trap}</p> : null}
-                          </details>
-                        ) : null}
+                        {(() => {
+                          const why = item.explanation?.why?.trim() ?? ''
+                          const showWhy = why.length > 0 && !scriptZh.has(why)
+                          if (!showWhy && !item.explanation?.trap) return null
+                          return (
+                            <details className="listening-explanation">
+                              <summary>解析</summary>
+                              {showWhy ? <p>{item.explanation?.why}</p> : null}
+                              {item.explanation?.trap ? <p>{item.explanation.trap}</p> : null}
+                            </details>
+                          )
+                        })()}
                       </>
                     ) : null}
                   </section>
                 ))}
               </div>
 
-              {open && scriptable ? (
-                <div className="listen-script">
-                  {unit.transcripts.map((group) => (
-                    <section key={group.label} className="transcript-group">
-                      {unit.transcripts.length > 1 ? <h4>{cleanLabel(group.label)}</h4> : null}
-                      {group.segments?.length ? (
-                        <div className="transcript-lines">
-                          {group.segments.map((line, index) => {
-                            const active =
-                              loopA !== null && loopB !== null && Math.abs(loopA - line.t0 / 1000) < 0.01
-                            return (
-                              // 这一行里还有逐词的按钮（点词查义），所以外壳不能是 <button>
-                              // —— 按钮不能嵌套按钮，浏览器解析会错位，React 也会报警。
-                              <div
-                                key={`${line.t0}-${index}`}
-                                role="button"
-                                tabIndex={0}
-                                className={`transcript-line${active ? ' active' : ''}`}
-                                title={`${formatTime(line.t0 / 1000)} · 点一下循环这一句`}
-                                onClick={(event) => playSentence(line, event.shiftKey)}
-                                onKeyDown={(event) => {
-                                  if (event.key !== 'Enter' && event.key !== ' ') return
-                                  event.preventDefault()
-                                  playSentence(line, event.shiftKey)
-                                }}
-                              >
-                                <span className="transcript-time">{formatTime(line.t0 / 1000)}</span>
-                                <span className="transcript-en">
-                                  {onWordClick ? (
-                                    <WordTokens
-                                      text={line.en}
-                                      context={line.en}
-                                      onWordClick={(word, sentenceText, paragraph) =>
-                                        onWordClick(word, sentenceText, paragraph)
-                                      }
-                                      keyPrefix={`seg-${line.t0}`}
-                                      stopPropagation
-                                    />
-                                  ) : (
-                                    line.en
-                                  )}
-                                </span>
-                                {showZh && line.zh ? (
-                                  <span className="transcript-line-zh">{line.zh}</span>
-                                ) : null}
-                              </div>
-                            )
-                          })}
-                        </div>
-                      ) : (
-                        <div className="transcript-lines flat">
-                          {splitTranscriptSentences(group.transcript).map((sentence, index) => (
-                            <p key={`flat-${index}`} className="transcript-line static">
-                              <span className="transcript-en">
-                                {onWordClick ? (
-                                  <WordTokens
-                                    text={sentence}
-                                    context={sentence}
-                                    onWordClick={(word, sentenceText, paragraph) =>
-                                      onWordClick(word, sentenceText, paragraph)
-                                    }
-                                    keyPrefix={`flat-${index}`}
-                                  />
-                                ) : (
-                                  sentence
-                                )}
-                              </span>
-                            </p>
-                          ))}
-                        </div>
-                      )}
-                    </section>
-                  ))}
-                  <p className="micro-note transcript-hint">
-                    {hasSegments
-                      ? '点一句就循环这一句；按住 Shift 再点后一句，两句连起来循环。'
-                      : '这套的音频是整段文件，句子按标点切好了：可以逐句读、点词查词，但不能逐句跳转。'}
-                  </p>
-                </div>
+              {open && scriptable && unitIndex < readyUnits ? (
+                <TranscriptPanel
+                  groups={unit.transcripts}
+                  loopA={loopA}
+                  loopB={loopB}
+                  showZh={showZh}
+                  onWordClick={onWordClick}
+                  onPlayLine={onPlayLine}
+                />
               ) : null}
             </article>
           )

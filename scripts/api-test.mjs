@@ -147,6 +147,8 @@ async function bootServer(attempt = 1) {
         DB_PATH: TMP_DB_REL,
         JWT_SECRET: 'api-test-secret-0123456789abcdef0123',
         AUDIO_DIR,
+        // 一轮要建十几个游客，生产默认 5 次/小时会让它中途 429；真用户碰不到这个量。
+        GUEST_RATE_LIMIT_MAX: '200',
         NODE_ENV: 'test',
       },
       stdio: ['ignore', 'pipe', 'pipe'],

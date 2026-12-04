@@ -143,6 +143,22 @@ function localKey(targetType: AnnotationTargetType, targetId: string) {
   return `es:annotation:${targetType}:${targetId}`
 }
 
+// 批注工具条被拖到的位置：只记绝对值，读的时候还要按视口再夹一次（横竖屏切换后
+// 旧坐标可能已经落在屏幕外）。
+const TOOLBAR_POS_KEY = 'es:penToolbar'
+
+function readToolbarPos(): { x: number; y: number } | null {
+  try {
+    const raw = localStorage.getItem(TOOLBAR_POS_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as { x?: unknown; y?: unknown }
+    if (typeof parsed.x !== 'number' || typeof parsed.y !== 'number') return null
+    return { x: parsed.x, y: parsed.y }
+  } catch {
+    return null
+  }
+}
+
 interface StoredAnnotation {
   savedAt: number
   data: AnnotationDoc
@@ -186,6 +202,19 @@ export function PenCanvas({
   // 「后面页面往下滑这个没有跟着下来」）。要纯手指写字，工具条里有「手写」开关。
   const [device, setDevice] = useState<DeviceMode>('desktop')
   const [fingerDraw, setFingerDraw] = useState(false)
+  // 工具条的自由位置：null = 用样式表里那个角落（平板右下 / 手机右下 / 桌面右上）。
+  const [toolbarPos, setToolbarPos] = useState<{ x: number; y: number } | null>(() => readToolbarPos())
+  const toolbarDragRef = useRef<{
+    pointerId: number
+    dx: number
+    dy: number
+    x: number
+    y: number
+    baseX: number
+    baseY: number
+    moved: boolean
+  } | null>(null)
+  const toolbarFrameRef = useRef(0)
   const touchTablet = device === 'tablet'
   const active = controlledActive ?? internalActive
   const changeActive = (next: boolean) => {
@@ -649,9 +678,131 @@ export function PenCanvas({
     }, 120)
   }
 
+  /**
+   * 手指手势切换。切成「滚动」时把按下中的那一笔一起作废 —— 手指还压在纸面上时
+   * 改模式，松手前最后几个 move 仍然会走旧的 fingerDraw，补出一道短线，
+   * 看上去就是「切了滚动，第一下还是出墨」。
+   */
   const choosePenColor = (mode: PenColorMode) => {
     updatePenStyle({ colorMode: mode })
   }
+
+  const switchFingerDraw = (next: boolean) => {
+    if (!next) {
+      pendingRef.current = null
+      drawingRef.current = null
+      liveRef.current = null
+      liveDrawnRef.current = 0
+      scheduleRedraw()
+    }
+    setFingerDraw(next)
+  }
+
+  const clampToolbar = (x: number, y: number) => {
+    const el = toolbarWrapRef.current
+    const width = el?.offsetWidth || 260
+    const height = el?.offsetHeight || 48
+    const maxX = Math.max(8, window.innerWidth - width - 8)
+    const maxY = Math.max(8, window.innerHeight - height - 8)
+    return { x: Math.min(maxX, Math.max(8, x)), y: Math.min(maxY, Math.max(8, y)) }
+  }
+
+  const startToolbarDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    const target = event.target as HTMLElement
+    const onGrip = Boolean(target.closest('.pen-toolbar-grip'))
+    // 工具条上九成面积是按钮，按住按钮要能正常使用；只有左边那道把手和
+    // 工具条自己的空白处可以起拖。
+    if (!onGrip && target.closest('button, input, select, a')) return
+    const wrap = toolbarWrapRef.current
+    if (!wrap) return
+    const rect = wrap.getBoundingClientRect()
+    toolbarDragRef.current = {
+      pointerId: event.pointerId,
+      dx: event.clientX - rect.left,
+      dy: event.clientY - rect.top,
+      x: rect.left,
+      y: rect.top,
+      baseX: rect.left,
+      baseY: rect.top,
+      moved: false,
+    }
+    try {
+      wrap.setPointerCapture(event.pointerId)
+    } catch {
+      /* Safari 偶尔拒绝，window 上的兜底还在 */
+    }
+  }
+
+  const moveToolbarDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = toolbarDragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const next = clampToolbar(event.clientX - drag.dx, event.clientY - drag.dy)
+    if (!drag.moved) {
+      if (Math.hypot(next.x - drag.baseX, next.y - drag.baseY) < 4) return
+      drag.moved = true
+      toolbarWrapRef.current?.classList.add('is-dragging')
+    }
+    event.preventDefault()
+    drag.x = next.x
+    drag.y = next.y
+    if (toolbarFrameRef.current) return
+    toolbarFrameRef.current = requestAnimationFrame(() => {
+      toolbarFrameRef.current = 0
+      const wrap = toolbarWrapRef.current
+      if (!wrap) return
+      wrap.style.transform = `translate3d(${drag.x - drag.baseX}px, ${drag.y - drag.baseY}px, 0)`
+    })
+  }
+
+  const endToolbarDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = toolbarDragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    toolbarDragRef.current = null
+    if (toolbarFrameRef.current) {
+      cancelAnimationFrame(toolbarFrameRef.current)
+      toolbarFrameRef.current = 0
+    }
+    const wrap = toolbarWrapRef.current
+    if (!wrap) return
+    wrap.classList.remove('is-dragging')
+    if (!drag.moved) {
+      wrap.style.transform = ''
+      return
+    }
+    const final = clampToolbar(drag.x, drag.y)
+    setToolbarPos(final)
+    try {
+      localStorage.setItem(TOOLBAR_POS_KEY, JSON.stringify(final))
+    } catch {
+      /* 存不下也不影响本次会话 */
+    }
+    requestAnimationFrame(() => {
+      const node = toolbarWrapRef.current
+      if (node) node.style.transform = ''
+    })
+  }
+
+  const resetToolbarPos = () => {
+    setToolbarPos(null)
+    try {
+      localStorage.removeItem(TOOLBAR_POS_KEY)
+    } catch {
+      /* 同上 */
+    }
+  }
+
+  // 横竖屏切换后旧坐标可能落在屏幕外，进场和 resize 时各夹一次。
+  useEffect(() => {
+    if (!toolbarPos) return
+    const reclamp = () => {
+      const next = clampToolbar(toolbarPos.x, toolbarPos.y)
+      if (next.x !== toolbarPos.x || next.y !== toolbarPos.y) setToolbarPos(next)
+    }
+    reclamp()
+    window.addEventListener('resize', reclamp)
+    return () => window.removeEventListener('resize', reclamp)
+  }, [toolbarPos])
 
   const choosePenWidth = (width: number) => {
     updatePenStyle({ width })
@@ -716,12 +867,34 @@ export function PenCanvas({
       <canvas ref={canvasRef} className="pen-canvas" aria-hidden="true" />
       {children}
 
-      <div className="pen-toolbar-wrap" data-no-annotate ref={toolbarWrapRef}>
+      <div
+        className="pen-toolbar-wrap"
+        data-no-annotate
+        ref={toolbarWrapRef}
+        onPointerDown={startToolbarDrag}
+        onPointerMove={moveToolbarDrag}
+        onPointerUp={endToolbarDrag}
+        onPointerCancel={endToolbarDrag}
+        style={
+          toolbarPos
+            ? { left: toolbarPos.x, top: toolbarPos.y, right: 'auto', bottom: 'auto' }
+            : undefined
+        }
+      >
         {/* 提示跟着工具条走：钉在纸面左上角会压住 PASSAGE 小标，而且滚走了就看不见。 */}
         {active ? <div className="pen-mode-hint">{touchTablet && !fingerDraw ? '批注中 · 手指滚动、笔书写' : '批注中 · 完成后可作答'}</div> : null}
         {active ? (
           <>
             <div className="pen-toolbar" role="toolbar" aria-label="批注工具">
+              <button
+                type="button"
+                className="pen-toolbar-grip"
+                aria-label="拖动工具条（双击复位）"
+                title="按住拖动 · 双击复位"
+                onDoubleClick={resetToolbarPos}
+              >
+                <span aria-hidden="true" />
+              </button>
               <button
                 className={`tool-button${tool === 'pen' ? ' active' : ''}`}
                 onClick={() => setTool('pen')}
@@ -764,22 +937,39 @@ export function PenCanvas({
                 />
               </button>
               {touchTablet ? (
-                <button
-                  type="button"
-                  className={`tool-button pen-draw-toggle${fingerDraw ? ' active' : ''}`}
-                  // 用 pointerdown 而不是 click：写完一笔之后浏览器偶尔会把紧跟其后的
-                  // click 吞掉（touch-action: none 的手势收尾），这一下点空就直接表现为
-                  // 「点了滚动，还是出墨」。按下即切换，不受 click 抑制影响。
-                  onPointerDown={(event) => {
-                    event.preventDefault()
-                    event.stopPropagation()
-                    setFingerDraw((value) => !value)
-                  }}
-                  aria-pressed={fingerDraw}
-                  title={fingerDraw ? '手指也能书写（点一下改成只用笔）' : '手指滚动、笔书写（点一下改成手指书写）'}
-                >
-                  {fingerDraw ? '手写' : '滚动'}
-                </button>
+                // 两个选项同时摆出来，当前那个是实心的。原来是一枚会翻转的按钮
+                // （写着「滚动」时其实已经在滚动模式），用户点它想「切到滚动」，
+                // 实际切到了手写 —— 于是「切了滚动还是出墨」。
+                <div className="pen-mode-switch" role="group" aria-label="手指手势">
+                  <button
+                    type="button"
+                    className={`pen-mode-option${fingerDraw ? '' : ' active'}`}
+                    aria-pressed={!fingerDraw}
+                    onPointerDown={(event) => {
+                      // 用 pointerdown 而不是 click：写完一笔之后浏览器偶尔会把紧跟其后的
+                      // click 吞掉（touch-action: none 的手势收尾）。
+                      event.preventDefault()
+                      event.stopPropagation()
+                      switchFingerDraw(false)
+                    }}
+                    title="手指滚动页面，只有笔能写"
+                  >
+                    滚动
+                  </button>
+                  <button
+                    type="button"
+                    className={`pen-mode-option${fingerDraw ? ' active' : ''}`}
+                    aria-pressed={fingerDraw}
+                    onPointerDown={(event) => {
+                      event.preventDefault()
+                      event.stopPropagation()
+                      switchFingerDraw(true)
+                    }}
+                    title="手指也能写字"
+                  >
+                    手写
+                  </button>
+                </div>
               ) : null}
               <span className="tool-divider" />
               <button className="tool-button" onClick={undo} disabled={!undoDepth} aria-label="撤销" title="撤销">

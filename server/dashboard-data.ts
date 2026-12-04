@@ -127,7 +127,7 @@ export function readDashboard(userId: string): DashboardData {
       `SELECT date(a.checked_at, 'localtime') AS day, COUNT(*) AS n
          FROM answers a
          JOIN attempts att ON att.id = a.attempt_id
-        WHERE att.user_id = ? AND a.checked_at IS NOT NULL AND a.checked_at >= ?
+        WHERE att.user_id = ? AND a.checked_at IS NOT NULL AND a.selected IS NOT NULL AND a.checked_at >= ?
         GROUP BY day`,
     )
     .all(userId, weekStart.toISOString()) as Array<{ day: string; n: number }>
@@ -272,6 +272,7 @@ export function readDashboard(userId: string): DashboardData {
          JOIN sections s ON s.id = q.section_id
         WHERE a.attempt_id IN (SELECT id FROM attempts WHERE user_id = ?)
           AND a.checked_at IS NOT NULL
+          AND a.selected IS NOT NULL
         GROUP BY s.type`,
     )
     .all(userId) as Array<{ type: SectionType; total: number; correct: number; avg_ms: number | null }>

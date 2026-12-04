@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { OptionId } from '../../../shared/types'
 import { api } from '../../api'
 import { IconCheck, IconClose } from '../Icons'
@@ -13,6 +13,19 @@ interface GlossItem {
 }
 
 const WORD_RE = /[A-Za-z][A-Za-z'’-]*/g
+
+// 触摸设备上选项里的词按钮本来就被 CSS 关掉了点击（`@media (hover: none) and (pointer: coarse)`
+// 里 `.option-text .word-token { pointer-events: none }`，原因见 AGENTS：手指落点几乎必然在某
+// 个词上，不拦掉就会「点选项弹出词典、答案没记上」）。既然点不到，就不该建 —— 100 个选项
+// 一次要建近 300 个按钮，切小节时这笔开销落在最需要快的那一帧上。
+let coarsePointer: boolean | null = null
+function isCoarsePointer(): boolean {
+  if (coarsePointer === null) {
+    coarsePointer =
+      typeof window !== 'undefined' && window.matchMedia('(hover: none) and (pointer: coarse)').matches
+  }
+  return coarsePointer
+}
 
 export function OptionRow({
   option,
@@ -39,6 +52,16 @@ export function OptionRow({
   const [glossLoading, setGlossLoading] = useState(false)
   const [glossItems, setGlossItems] = useState<GlossItem[]>([])
   const [glossError, setGlossError] = useState('')
+  // 列表里 OptionRow 只按 A–D 复用到下一题（换题时组件实例是同一个），
+  // 「词义」面板的状态却是本地的：不跟着题干清，切到下一题会继续显示上一题的词义。
+  const glossTextRef = useRef(option.text)
+  useEffect(() => {
+    glossTextRef.current = option.text
+    setGlossOpen(false)
+    setGlossLoading(false)
+    setGlossItems([])
+    setGlossError('')
+  }, [option.text])
 
   const isSelected = selected === option.id
   const isUncertain = uncertain === option.id
@@ -65,15 +88,20 @@ export function OptionRow({
     }
     setGlossOpen(true)
     if (glossItems.length > 0 || words.length === 0) return
+    // 请求回来时这一行可能已经换成下一题的选项了：认一下题干再落状态，
+    // 否则回包晚一步就把上一题的词义贴到新题上。
+    const askedFor = option.text
     setGlossLoading(true)
     setGlossError('')
     try {
       const result = await api.words.gloss(words)
+      if (glossTextRef.current !== askedFor) return
       setGlossItems(result.items)
     } catch (error) {
+      if (glossTextRef.current !== askedFor) return
       setGlossError(error instanceof Error ? error.message : '词义暂时取不到')
     } finally {
-      setGlossLoading(false)
+      if (glossTextRef.current === askedFor) setGlossLoading(false)
     }
   }
 
@@ -95,7 +123,7 @@ export function OptionRow({
     >
       <span className="option-letter">{option.id}</span>
       <span className="option-text">
-        {onWordClick ? (
+        {onWordClick && !isCoarsePointer() ? (
           <WordTokens
             text={option.text}
             context={option.text}

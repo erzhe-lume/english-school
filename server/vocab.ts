@@ -141,7 +141,15 @@ function retireLegacyBooks() {
          WHERE active_book NOT IN (SELECT id FROM system_wordbooks)`,
       )
       .run(DEFAULT_BOOK).changes
-    db.prepare('DELETE FROM word_reviews WHERE word_id NOT IN (SELECT word_id FROM wordbook_membership)').run()
+    // 只清「这本书独有的词」的复习记录。早先是无条件删除「不在任何系统词书里」的行，
+    // 但自建词书（wordbook_words）与生词本里的词本来就不在系统词书 —— 每次启动都会
+    // 把它们的 box / due_at / 正确数清零，等于把进度偷偷抹掉。
+    db.prepare(
+      `DELETE FROM word_reviews
+        WHERE word_id NOT IN (SELECT word_id FROM wordbook_membership)
+          AND NOT EXISTS (SELECT 1 FROM wordbook_words wbw WHERE wbw.word_id = word_reviews.word_id)
+          AND NOT EXISTS (SELECT 1 FROM notebook n WHERE n.user_id = word_reviews.user_id AND n.word_id = word_reviews.word_id)`,
+    ).run()
     if (ids.length || moved) {
       console.log(`[db] retired word books: ${ids.join(', ') || 'none'} · active_book 归一 ${moved}`)
     }

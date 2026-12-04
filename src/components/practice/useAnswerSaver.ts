@@ -5,6 +5,16 @@ import type { ToastTone } from '../../toast'
 
 export type SaveState = 'idle' | 'saving' | 'saved' | 'error'
 
+interface AnswerBody {
+  selected: string | null
+  uncertain: string | null
+  timeMs: number
+}
+
+// 一次答题失败后的退避间隔：1s / 2s / 4s，最多补 3 次。
+// 弱网下「马上重试」几乎必然再失败，退避一次就够把抖动期熬过去。
+const RETRY_DELAYS = [1000, 2000, 4000]
+
 /**
  * 客观题答案的自动保存。
  *
@@ -26,8 +36,46 @@ export function useAnswerSaver({
   const timers = useRef(new Map<number, number>())
   // 每个待发答案留一份载荷：卸载时去抖来不及跑，就用 keepalive 请求补发，
   // 否则「点完选项马上切页/关标签」这一下答案就没了（objective 题没有别的兜底）。
-  const payloads = useRef(new Map<number, { selected: string | null; uncertain: string | null; timeMs: number }>())
+  // 发送失败时载荷也留在这里（不能删），重试与卸载补发都靠它。
+  const payloads = useRef(new Map<number, AnswerBody>())
   const generation = useRef(0)
+  // 重试要能再次调用发送函数，而发送函数又要 import 重试 —— 用 ref 打这个环。
+  const deliverRef = useRef<((questionId: number, body: AnswerBody, tries: number) => void) | null>(null)
+
+  const deliver = useCallback(
+    (questionId: number, body: AnswerBody, tries: number) => {
+      const current = generation.current
+      void (async () => {
+        try {
+          await api.attempts.saveAnswer(attemptId, questionId, body)
+          // 只有真写成功才丢掉载荷：先删后发的话，失败就等于这段答案只剩内存一份。
+          payloads.current.delete(questionId)
+          if (current === generation.current) setSaveState('saved')
+        } catch (err) {
+          // 失败不丢载荷，放回 map 并按 1s/2s/4s 退避重试；
+          // 原来这里只 toast 不重试，弱网一次抖动就等于这道题白做了。
+          payloads.current.set(questionId, body)
+          if (tries < RETRY_DELAYS.length) {
+            if (current === generation.current) setSaveState('saving')
+            const retry = window.setTimeout(() => {
+              timers.current.delete(questionId)
+              deliverRef.current?.(questionId, body, tries + 1)
+            }, RETRY_DELAYS[tries])
+            timers.current.set(questionId, retry)
+            return
+          }
+          // 退避用完才算真失败：这时候提示用户，别在中途连弹三条。
+          if (current === generation.current) setSaveState('error')
+          show(err instanceof Error ? err.message : '自动保存失败', 'error')
+        }
+      })()
+    },
+    [attemptId, show],
+  )
+
+  useEffect(() => {
+    deliverRef.current = deliver
+  }, [deliver])
 
   useEffect(() => {
     const pending = timers.current
@@ -54,31 +102,25 @@ export function useAnswerSaver({
 
   const queueSave = useCallback(
     (next: QuestionPractice) => {
-      const current = ++generation.current
+      // 每次作答都推进代数：旧请求（含重试）回来时认领不到「已保存」。
+      generation.current += 1
       setSaveState('saving')
       const previous = timers.current.get(next.id)
       if (previous) window.clearTimeout(previous)
       // 单题耗时封顶 30 分钟：切走很久再回来时不该把整段时间算进这道题。
-      const body = {
+      const body: AnswerBody = {
         selected: next.selected,
         uncertain: next.uncertain,
         timeMs: Math.min(30 * 60 * 1000, Date.now() - (questionStart.current ?? Date.now())),
       }
       payloads.current.set(next.id, body)
-      const timer = window.setTimeout(async () => {
+      const timer = window.setTimeout(() => {
         timers.current.delete(next.id)
-        payloads.current.delete(next.id)
-        try {
-          await api.attempts.saveAnswer(attemptId, next.id, body)
-          if (current === generation.current) setSaveState('saved')
-        } catch (err) {
-          if (current === generation.current) setSaveState('error')
-          show(err instanceof Error ? err.message : '自动保存失败', 'error')
-        }
+        deliverRef.current?.(next.id, body, 0)
       }, 320)
       timers.current.set(next.id, timer)
     },
-    [attemptId, questionStart, show],
+    [questionStart],
   )
 
   /** 提交小节前把界面上还没落库的状态标成已保存。 */

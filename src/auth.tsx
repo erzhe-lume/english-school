@@ -57,6 +57,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let busy = false
     const onUnauthenticated = () => {
+      // 正在做题时不能悄悄换成新游客：作答记录是挂在原会话上的，
+      // 换一个游客等于把这次作答变成别人的，交上去也没处查、草稿永远存不进去。
+      // 这里保留现状并广播事件，由练习页提示「重新登录后继续」。
+      if (window.location.pathname.startsWith('/practice/')) {
+        window.dispatchEvent(new CustomEvent('es:session-expired'))
+        return
+      }
       if (busy) return
       busy = true
       void refresh()

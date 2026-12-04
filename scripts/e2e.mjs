@@ -104,6 +104,8 @@ async function bootServer() {
       DB_PATH: dbPath,
       JWT_SECRET: 'e2e-secret-0123456789abcdef0123456',
       AUDIO_DIR: path.join(ROOT, 'data/audio'),
+      // e2e 一轮建十几个游客；生产默认 5 次/小时会中途 429。
+      GUEST_RATE_LIMIT_MAX: '200',
       NODE_ENV: 'production',
     },
   })

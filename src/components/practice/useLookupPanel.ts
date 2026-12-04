@@ -115,6 +115,8 @@ export function useLookupPanel({ questionId, notify }: Options) {
     if (lookupDrag.current) return
     const panel = lookupRef.current
     if (!panel) return
+    // 进场动画还在演的时候抓起来拖：动画会压住内联 transform，先把动画停掉。
+    panel.style.animation = 'none'
     const rect = panel.getBoundingClientRect()
     const pointerId = event.pointerId
     const previousSelect = document.body.style.userSelect
@@ -146,6 +148,19 @@ export function useLookupPanel({ questionId, notify }: Options) {
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
       window.removeEventListener('pointercancel', onCancel)
+      if (frame) {
+        cancelAnimationFrame(frame)
+        frame = 0
+      }
+      setLookupPos((previous) =>
+        previous && previous.x === dragPoint.x && previous.y === dragPoint.y ? previous : dragPoint,
+      )
+      // React 在离散事件里提交完这一次更新之后才轮到 rAF：那时 left/top 已经是终点，
+      // 清掉 transform 不会闪回旧位置。
+      requestAnimationFrame(() => {
+        const node = lookupRef.current
+        if (node) node.style.transform = ''
+      })
       try {
         panel.releasePointerCapture(pointerId)
       } catch {
@@ -157,19 +172,30 @@ export function useLookupPanel({ questionId, notify }: Options) {
       lookupDragMoved.current = false
     }
 
+    // 拖动期间不碰 state：每个 pointermove 都 setLookupPos 会把整棵练习页重渲一遍，
+    // iPad 上表现就是「卡片跟着手指走，但一顿一顿的」。这里只写 transform，
+    // 抬手时再把最终坐标交给 React；尺寸在按下时量一次就够（拖动不会改宽高）。
+    const panelWidth = rect.width
+    const panelHeight = rect.height
+    let dragPoint = { x: startX, y: startY }
+    let frame = 0
+    const applyFrame = () => {
+      frame = 0
+      const node = lookupRef.current
+      if (!node) return
+      node.style.transform = `translate3d(${dragPoint.x - startX}px, ${dragPoint.y - startY}px, 0)`
+    }
     const onMove = (native: PointerEvent) => {
       if (!lookupDrag.current || native.pointerId !== pointerId) return
-      const currentPanel = lookupRef.current
-      if (!currentPanel) return
       native.preventDefault()
       lookupDragMoved.current = true
-      const currentRect = currentPanel.getBoundingClientRect()
-      const maxX = Math.max(8, window.innerWidth - currentRect.width - 8)
-      const maxY = Math.max(8, window.innerHeight - currentRect.height - 8)
-      setLookupPos({
+      const maxX = Math.max(8, window.innerWidth - panelWidth - 8)
+      const maxY = Math.max(8, window.innerHeight - panelHeight - 8)
+      dragPoint = {
         x: Math.min(maxX, Math.max(8, native.clientX - lookupDrag.current.offsetX)),
         y: Math.min(maxY, Math.max(8, native.clientY - lookupDrag.current.offsetY)),
-      })
+      }
+      if (!frame) frame = requestAnimationFrame(applyFrame)
     }
 
     const onUp = (native: PointerEvent) => {

@@ -57,10 +57,13 @@ export const authRateLimit = createRateLimit({
  * 一次建了 5 个游客身份轮着用。正常人的上限是「白天在公司、晚上在家、
  * 手机再加一个」，一小时 3 次封顶，5 次留了余量。
  * key 是「IP + 路径」，所以同一个人换设备不会互相挤。
+ *
+ * `GUEST_RATE_LIMIT_MAX` 只给自动化用：`scripts/api-test.mjs` 一轮要建十几个游客，
+ * 5 次的阈值会让它跑到第 19 组就 429（真用户碰不到这个量）。
  */
 export const guestRateLimit = createRateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 5,
+  max: Number(process.env.GUEST_RATE_LIMIT_MAX) > 0 ? Number(process.env.GUEST_RATE_LIMIT_MAX) : 5,
   message: '创建游客账号太频繁，请稍后再试。',
 })
 
